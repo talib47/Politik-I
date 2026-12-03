@@ -8,7 +8,11 @@ const dayIndex=()=>Math.floor(dayStart()/864e5);
 const dueToday=()=>dueCards(0).filter(x=>!x.id.startsWith("br-"));
 /* Probe-Essay laut Plan (21, 14 und 7 Tage vor dem Termin, Seminar je einen Tag später): ab dem Plantag ein eigener Schritt der Einheit */
 function probeDue(){ if(!essaysOf(0).length) return null; const now=Date.now(), P=examPlan().filter(p=>!p.done&&p.when!=null&&p.when-now<=864e5); return P.length?P[P.length-1]:null; }
-function freshChapter(){ for(const ch of courseChs()){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && (CARDS[ch.n]||[]).some(x=>!isSeen(x.id))) return ch.n; } return 0; }
+/* Neue Karten (03.12., aus BiWi II): erst aus begonnenen Sitzungen, sonst in der Reihenfolge der Sitzungen; neue Karten
+   zeigen sich zuerst zum Kennenlernen (views.js). Fragen, Gliederung und Alles aufschreiben bleiben bei gelesenen Sitzungen. */
+function freshChapter(){ const has=n=>(CARDS[n]||[]).some(x=>!isSeen(x.id));
+  for(const ch of courseChs()){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && has(ch.n)) return ch.n; }
+  for(const ch of courseChs()) if(has(ch.n)) return ch.n; return 0; }
 /* Höchstens vier Schritte (aus BiWi II, 23.11.): 1 Karten (fällige, neue und ein paar neue Begriffe in einem Stapel),
    2 Fragen (Verständnisfragen, Selbsttest und Zuordnen gemischt, alle als Auswahlkarten),
    3 abwechselnd Gliederung in 10 Minuten oder Alles aufschreiben (das offene Format der Essay-Prüfung), 4 Neu lernen.
