@@ -110,6 +110,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 | Motivationssatz unter der Wochenübersicht | ✓ | ✓ | ✓ | ✓ |
 | Claude-Brücke (diese Datei + Block unter Statistik) | ✓ | ✓ | ✓ | ✓ |
 | Statistik in der festen Reihenfolge | ✓ | ✓ | ✓ | ✓ |
+| Statistik je Hälfte getrennt (Lernzeit, Aktionen, Serie, Termine, Zurücksetzen folgen dem Umschalter; `dayC` in W&G I) | – (eine Hälfte) | ○ (ungeprüft) | – (eine Hälfte) | ✓ |
 | Abstände vor der Prüfung (`spaceDays`) | ✓ | ✓ | ✓ | ✓ |
 | Lernen im Spiel: neue Karten erst zum Kennenlernen (Etikett „neu · kennenlernen“, Weiter ohne Bewertung, Wischen in beide Richtungen ohne Farbe), am Ende der Runde als „Abfrage“; „Mehr dazu in der Lektion“ öffnet die passende Lektion als Blatt über der Karte (`isIntro`, `lessonFor`, `showLessonSheet` in `views.js`); neue Karten auch ohne gelesene Lektion, in Vorlesungsreihenfolge (`FRESH_ORDER` in `session.js`) | ✓ | ✓ | ✓ | – (abgeschaltet am 03.12., `WG_INTRO=false`: jede Karte sofort mit Farbe und Sicher/Nicht sicher) |
 | Wiederholungen in der Runde gedeckelt (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde; Zähler „Karte x von n“, danach „Nochmal x von y“; `canRequeue`/`cardCount` in `views.js`, `cur.n0`) | ✓ | ✓ | ✓ | ✓ (`wgCanRequeue`; Zähler zählt verschiedene Karten, Wiederholung als Zusatz „nochmal“/„Abfrage“, weil W&G I Wiederholungen vier Karten später einschiebt) |
@@ -147,6 +148,7 @@ Stand der Recherche vom 04.11.2026. Jede App folgt diesen Regeln. Wer davon abwe
 
 Neueste oben. Format: `- JJJJ-MM-TT · App(s) · Chat · Was · Warum`. Der Block „Claude-Brücke“ in der App zeigt die letzten Einträge, die die App betreffen.
 
+- 2026-12-26 · W&G I · Projekt W&G I · Fächer in Statistik und Übersicht ganz getrennt: Lernzeit, Aktionen, Serie, Uhrzeiten, Termine, „Was bevorsteht“, Brücke und Zurücksetzen gelten nur noch für das gewählte Fach (`dayC`, `hoursOf`, `log[Tag].c`, `hoursC`); Termine stehen nur noch beim eigenen Fach; „Was bevorsteht“ nennt das nötige Tagespensum bis zum Termin · Talib: will in einem Fach nichts vom anderen sehen
 - 2026-12-26 · BiWi II · Projekt BiWi II · Karte c9-18 (Heines Baum) geteilt: c9-18 fragt nur noch die vier behandelten Lernformen ab (nichtassoziativ oder assoziativ), neu c9-20 perzeptuelles Lernen mit Kurzerklärung je Form; Pfeilkürzel (stehen auf c9-06) und die Zeile „Grau gedruckt“ (steht in Lektion 9-2) weg · Talib: zu viel auf einer Karte
 - 2026-12-26 · BiWi II · Projekt BiWi II · Vergleichstabelle auf Karten (`cb-tbl`, bisher nur c9-16): Merkmal in eigener Spalte links statt als Großbuchstaben-Zeile über der linken Antwort, Spalten rücken nach Inhalt zusammen · Talib: Abstand zu groß, Titel über der linken Antwort gequetscht
 - 2026-12-26 · BiWi II · Projekt BiWi II · Karten mit zwei Begriffen: Im Beispiel steht immer, zu welchem Begriff es gehört, in Klammern oder als eigene Zeile „Beispiel Eigenreflex: …“ (c9-19, c5-33; alle Vergleichskarten geprüft) · Talib: unklar, welcher Satz zu welchem Reflex gehört
