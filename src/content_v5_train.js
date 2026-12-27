@@ -1,0 +1,95 @@
+/* ================= Vorlesung, Sitzung 5: Essays, Zuordnungen, Begriffe ================= */
+ESSAYS.push(
+ {id:"v5-e1", ch:5, kind:"lang", short:"Wie stark ist der Bundeskanzler?",
+  q:"Erläutern Sie die Stellung des Bundeskanzlers in der Bundesregierung und gegenüber dem Bundestag und beurteilen Sie, ob Deutschland als „Kanzlerdemokratie“ bezeichnet werden kann.",
+  op:"„Erläutern“: Wahl, Sturz und Prinzipien nach Art. 65 GG. „Beurteilen“: Stärken und Grenzen gewichten, Urteil fällen.",
+  gl:["<b>Einleitung:</b> Der Kanzler ist die bekannteste Figur, Leitfrage: Wie viel Macht hat er wirklich?",
+   "<b>Wahl und Schutz:</b> vom Bundestag gewählt, konstruktives Misstrauensvotum, Vertrauensfrage.",
+   "<b>Art. 65 GG:</b> Richtlinienkompetenz, Ressort- und Kollegialprinzip.",
+   "<b>Für „Kanzlerdemokratie“:</b> wählt Minister aus, schwer zu stürzen, EU-Vergleich.",
+   "<b>Dagegen:</b> Koalition, Koalitionsausschuss, Bundesrat, Verfassungsgericht.",
+   "<b>Fazit:</b> starke Stellung im Amt, begrenzte Macht in der Praxis."],
+  k:["Leitfrage in der Einleitung","Wahl durch den Bundestag und konstruktives Misstrauensvotum erklärt","Drei Prinzipien nach Art. 65 GG genannt",
+   "Argument für die starke Stellung","Koalition als Grenze erklärt","Weitere Grenze genannt (z. B. Bundesrat, Verfassungsgericht)","Begründetes Urteil"],
+  m:["Wahlkämpfe drehen sich um Kanzlerkandidaten, und im Ausland steht der Kanzler für Deutschland. Daraus entstand das Schlagwort der Kanzlerdemokratie. Im Folgenden erläutere ich, welche Stellung das Grundgesetz dem Kanzler gibt, und beurteile, ob der Begriff die politische Wirklichkeit trifft.",
+   "Der Bundeskanzler wird als einziges Regierungsmitglied vom Bundestag gewählt. Die Minister schlägt er vor, der Bundespräsident ernennt sie. Stürzen kann ihn der Bundestag nur durch ein konstruktives Misstrauensvotum, also indem er zugleich einen Nachfolger wählt. Umgekehrt kann der Kanzler mit der Vertrauensfrage seine Mehrheit disziplinieren oder Neuwahlen ermöglichen. Diese Regeln sind eine Lehre aus den instabilen Regierungen der Weimarer Republik.",
+   "Innerhalb der Regierung gelten nach Artikel 65 des Grundgesetzes drei Prinzipien. Der Kanzler bestimmt die Richtlinien der Politik. Innerhalb dieses Rahmens leitet jeder Minister sein Haus selbstständig. Über Streit zwischen den Ministerien entscheidet das Kabinett gemeinsam.",
+   "Für eine Kanzlerdemokratie spricht die gesicherte Stellung im Amt. Im europäischen Vergleich haben nur sechs Staaten ein konstruktives Misstrauensvotum, und in manchen Ländern ist der Regierungschef nur Erster unter Gleichen. Der Kanzler sucht außerdem seine Minister aus und bestimmt den Kurs nach außen.",
+   "In der Praxis stößt diese Macht jedoch an Grenzen. Fast alle Regierungen sind Koalitionen. Eine Richtlinie gegen den Willen des Partners durchzusetzen, würde die eigene Mehrheit gefährden. Wichtige Fragen klärt daher oft der Koalitionsausschuss, und Grotz und Schroeder nennen den Kanzler den obersten Koalitionsmanager. Hinzu kommen der Bundesrat, der bei vielen Gesetzen zustimmen muss, und das Bundesverfassungsgericht, das Gesetze aufheben kann.",
+   "Der Begriff Kanzlerdemokratie trifft deshalb nur zum Teil zu. Er beschreibt richtig, dass der Kanzler schwer zu stürzen ist und das Zentrum der Regierung bildet. Er verdeckt aber, dass Regieren in Deutschland vor allem Verhandeln bedeutet. Ich halte es für treffender, von einem starken Amt in einer Verhandlungsdemokratie zu sprechen. Wie viel Macht ein Kanzler tatsächlich hat, hängt stark von den Mehrheiten und vom Zusammenhalt seiner Koalition ab."]},
+ {id:"v5-e2", ch:5, kind:"lang", short:"Bundestag und Kontrolle der Regierung",
+  q:"Erläutern Sie die zentralen Funktionen des Deutschen Bundestages und diskutieren Sie, ob er die Bundesregierung wirksam kontrollieren kann.",
+  op:"„Erläutern“: Merkmale und Funktionen darstellen. „Diskutieren“: Kontrollmöglichkeiten und Grenzen abwägen.",
+  gl:["<b>Einleitung:</b> einziges direkt gewähltes Bundesorgan, Leitfrage zur Kontrolle.",
+   "<b>Funktionen:</b> Wahl, Gesetzgebung, Kontrolle, Kommunikation, Budgetrecht.",
+   "<b>Neuer Dualismus:</b> Regierung und Mehrheit gegen Opposition.",
+   "<b>Zweifel:</b> Mehrheit schont die Regierung, Gesetze stammen aus Ministerien.",
+   "<b>Wirksame Mittel:</b> Untersuchungsausschuss, Fachausschüsse, Anfragen, Normenkontrolle.",
+   "<b>Fazit:</b> Kontrolle funktioniert anders, vor allem durch Opposition und Öffentlichkeit."],
+  k:["Bundestag als direkt gewähltes Organ eingeordnet","Mindestens drei Funktionen erläutert","Neuer Dualismus erklärt","Grenze der Kontrolle begründet",
+   "Mindestens zwei Kontrollinstrumente genannt","Rolle der Opposition gewürdigt","Fazit mit eigener Position"],
+  m:["Der Bundestag ist das einzige Bundesorgan, das die Bürger direkt wählen. Von ihm wird erwartet, dass er die Regierung einsetzt und zugleich überwacht. Ob beides zusammen gelingt, ist umstritten. Im Folgenden erläutere ich die Funktionen des Bundestages und diskutiere, wie wirksam seine Kontrolle ist.",
+   "Der Bundestag wählt den Bundeskanzler und die Hälfte der Verfassungsrichter. Er beschließt die Bundesgesetze und den Haushalt. Er kontrolliert die Regierung und macht politische Alternativen in öffentlichen Debatten sichtbar. Für ein parlamentarisches System ist nach Patzelt vor allem die Kreationsfunktion prägend, also dass die Regierung aus dem Parlament hervorgeht.",
+   "Gerade daraus ergibt sich das Kontrollproblem. Im parlamentarischen System stehen sich nicht Parlament und Regierung gegenüber, sondern Regierung und Mehrheit auf der einen und die Opposition auf der anderen Seite. Dieser Neue Dualismus führt dazu, dass die Mehrheitsfraktionen ihre Regierung stützen und Kritik eher intern äußern. Zudem stammen die meisten verabschiedeten Gesetze aus den Ministerien, die über weit mehr Fachpersonal verfügen als die Fraktionen.",
+   "Dennoch ist die Regierung nicht unkontrolliert. In den Fachausschüssen werden Gesetzentwürfe im Detail geprüft und verändert. Die Opposition kann Anfragen stellen und mit einem Viertel der Abgeordneten einen Untersuchungsausschuss erzwingen. Mit demselben Quorum kann sie ein Gesetz durch eine abstrakte Normenkontrolle in Karlsruhe prüfen lassen. Auch die Mehrheit übt Einfluss aus, weil keine Regierung ohne die Stimmen ihrer Fraktionen handeln kann.",
+   "Wie gut das gelingt, hängt von den Mehrheiten ab. Ist die Opposition klein oder zerstritten, fehlen ihr die nötigen Stimmen. Außerdem findet die Arbeit in den Ausschüssen meist ohne große öffentliche Aufmerksamkeit statt. Der Bundestag ist eben beides, ein Rede- und ein Arbeitsparlament.",
+   "Insgesamt kontrolliert der Bundestag die Regierung wirksam, aber anders, als es die klassische Gewaltenteilung erwarten lässt. Entscheidend sind die Rechte der Opposition und die Öffentlichkeit. Deshalb halte ich starke Minderheitenrechte für wichtiger als die Hoffnung, dass die Mehrheit ihre eigene Regierung öffentlich kritisiert."]},
+ {id:"v5-e3", ch:5, kind:"lang", short:"Verfassungsgericht: Hüter oder Mitregent",
+  q:"Erläutern Sie Aufbau und Aufgaben des Bundesverfassungsgerichts und diskutieren Sie, ob es eher „Hüter der Verfassung“ oder politischer Mitregent ist.",
+  op:"„Erläutern“: Stellung, Richterwahl, Verfahren. „Diskutieren“: Argumente für beide Deutungen abwägen.",
+  gl:["<b>Einleitung:</b> Grundgesetz hat Vorrang, jemand muss ihn sichern.",
+   "<b>Aufbau:</b> Trennungsmodell, zwei Senate, Richterwahl mit Zweidrittelmehrheit, 12 Jahre.",
+   "<b>Aufgaben:</b> Verfassungsbeschwerde, Normenkontrolle, Organstreit, Parteiverbot, Wahlprüfung.",
+   "<b>Mitregent:</b> kippt Gesetze, setzt Fristen, wirkt im Voraus, Opposition nutzt es.",
+   "<b>Hüter:</b> nur auf Antrag, schützt Minderheiten, ausgewogene Richterwahl, Rahmenordnung.",
+   "<b>Fazit:</b> politische Wirkung ja, eigene Agenda nein."],
+  k:["Vorrang der Verfassung als Ausgangspunkt","Aufbau und Richterwahl erläutert","Mindestens zwei Verfahrensarten erklärt","Argument für „Mitregent“",
+   "Argument für „Hüter“","Beispiel für ein Urteil","Fazit mit eigener Position"],
+  m:["Das Grundgesetz steht über allen anderen Gesetzen. Damit dieser Vorrang nicht nur auf dem Papier steht, gibt es seit 1951 das Bundesverfassungsgericht in Karlsruhe. Kritiker werfen ihm vor, die Politik zu stark mitzubestimmen. Im Folgenden erläutere ich Aufbau und Aufgaben und diskutiere, ob es eher Hüter der Verfassung oder Mitregent ist.",
+   "Deutschland folgt dem Trennungsmodell: Neben den übrigen Gerichten steht ein eigenes Verfassungsgericht, anders als beim Supreme Court der USA, der für alle Rechtsfragen zuständig ist. Das Gericht besteht aus zwei Senaten mit je acht Richtern. Bundestag und Bundesrat wählen je die Hälfte mit Zweidrittelmehrheit. Die Amtszeit beträgt zwölf Jahre, eine Wiederwahl ist ausgeschlossen.",
+   "Jeder kann Verfassungsbeschwerde erheben, wenn er sich in seinen Grundrechten verletzt sieht. In der Normenkontrolle prüft das Gericht Gesetze, entweder auf Antrag von Politikern oder auf Vorlage eines Gerichts. Es entscheidet außerdem über Streit zwischen Verfassungsorganen, über Parteiverbote und über Wahlprüfungen.",
+   "Für die Deutung als Mitregent spricht, dass es Gesetze aufheben und dem Gesetzgeber Fristen setzen kann. Der Klimabeschluss von 2021 zwang die Politik zu schnellem Handeln. Oppositionsparteien können mit einer Klage politische Niederlagen nachträglich korrigieren. Schon die Möglichkeit eines Urteils beeinflusst, wie Regierungen ihre Entwürfe formulieren. Schmidt spricht deshalb vom Regieren mit Richtern.",
+   "Dagegen spricht, dass das Gericht nie von sich aus tätig wird. Es kann sich seine Themen nicht aussuchen und verfolgt keine eigene politische Agenda. Die Zweidrittelmehrheit bei der Wahl sorgt für Richter, die über Parteigrenzen hinweg akzeptiert sind. Zudem schützt das Gericht gerade diejenigen, die im Parlament keine Mehrheit haben. Versteht man das Grundgesetz mit Böckenförde als Rahmenordnung, dann setzt es der Politik Grenzen, ohne ihr den Inhalt vorzuschreiben.",
+   "Meiner Ansicht nach ist das Bundesverfassungsgericht in erster Linie Hüter der Verfassung, seine Entscheidungen haben aber unvermeidlich politische Folgen. Problematisch wird es erst, wenn es der Politik zu wenig Spielraum lässt oder wenn die Richterwahl zum Parteienkampf wird. Beides lässt sich nur vermeiden, wenn das Gericht sich zurückhält und die Politik ihre Konflikte zunächst selbst austrägt."]}
+);
+
+Object.assign(WHO_SETS,{
+ v5_prinzip:{q:"Welches Prinzip der Bundesregierung gilt hier?", tip:"Entscheidet eine Person über den Kurs, ein Minister im eigenen Haus oder alle zusammen?",
+   opts:{ri:"Richtlinienkompetenz", re:"Ressortprinzip", ko:"Kollegialprinzip"},
+   why:{ri:"Der Kanzler bestimmt die Grundlinien der Politik.", re:"Jeder Minister leitet sein Ministerium selbstständig.", ko:"Das Kabinett entscheidet gemeinsam, vor allem bei Streit."}},
+ v5_form:{q:"Welche Regierungsform ist das?", tip:"Hat sie eine Mehrheit? Und ist jemand überflüssig?",
+   opts:{ein:"Einparteienregierung", min:"Minimale Gewinnkoalition", sur:"Übergroße Koalition", mdh:"Minderheitsregierung"},
+   why:{ein:"Eine Partei hat allein die Mehrheit.", min:"Jede Partei wird für die Mehrheit gebraucht.", sur:"Mindestens eine Partei wäre für die Mehrheit nicht nötig.", mdh:"Die Regierung hat keine eigene Mehrheit."}},
+ v5_verf:{q:"Welches Verfahren vor dem Bundesverfassungsgericht passt?", tip:"Wer klagt: Bürger, Gericht, Politiker oder ein Organ?",
+   opts:{org:"Organstreit", vb:"Verfassungsbeschwerde", abs:"Abstrakte Normenkontrolle", kon:"Konkrete Normenkontrolle", pv:"Parteiverbot"},
+   why:{org:"Im Organstreit geht es um Rechte von Verfassungsorganen und ihren Teilen.", vb:"Die Verfassungsbeschwerde steht jedem offen, der seine Grundrechte verletzt sieht.", abs:"Abstrakt: Regierungen oder ein Viertel des Bundestags lassen ein Gesetz prüfen.", kon:"Konkret: Ein Gericht legt ein Gesetz aus einem laufenden Fall vor.", pv:"Nur Karlsruhe kann eine Partei verbieten."}}
+});
+WHO.push(
+ {id:"v5-w01", set:"v5_prinzip", ch:5, t:"Der Kanzler legt fest, dass die Regierung außenpolitisch enger mit Frankreich arbeitet.", s:"ri", ex:"Eine Grundlinie der Politik."},
+ {id:"v5-w02", set:"v5_prinzip", ch:5, t:"Der Verkehrsminister entscheidet, wie sein Haus arbeitet.", s:"re", ex:"Innerhalb der Richtlinien ist er frei."},
+ {id:"v5-w03", set:"v5_prinzip", ch:5, t:"Finanz- und Sozialministerium streiten, die ganze Regierung stimmt ab.", s:"ko", ex:"Streit zwischen Ministerien klärt das Kabinett."},
+ {id:"v5-w04", set:"v5_form", ch:5, t:"Drei Parteien haben zusammen 52 von 100 Sitzen, ohne jede einzelne fehlte die Mehrheit.", s:"min", ex:"Es ist sogar die knappste, also auch minimum winning."},
+ {id:"v5-w05", set:"v5_form", ch:5, t:"Eine Regierung mit 45 von 100 Sitzen wird von einer weiteren Partei geduldet.", s:"mdh", ex:"In Nordeuropa vielfach erprobt."},
+ {id:"v5-w06", set:"v5_form", ch:5, t:"Zwei Parteien haben schon 60 von 100 Sitzen und nehmen noch eine dritte auf.", s:"sur", ex:"Die dritte wäre rechnerisch nicht nötig."},
+ {id:"v5-w07", set:"v5_form", ch:5, t:"Eine Partei gewinnt 55 von 100 Sitzen und regiert allein.", s:"ein", ex:"Typisch bei Mehrheitswahl, z. B. Großbritannien."},
+ {id:"v5-w08", set:"v5_verf", ch:5, t:"Ein Viertel der Bundestagsabgeordneten lässt ein neues Gesetz prüfen.", s:"abs", ex:"Ein wichtiges Mittel der Opposition."},
+ {id:"v5-w09", set:"v5_verf", ch:5, t:"Ein Amtsgericht unterbricht einen Prozess, weil es das anzuwendende Gesetz für verfassungswidrig hält.", s:"kon", ex:"Es gibt einen konkreten Fall."},
+ {id:"v5-w10", set:"v5_verf", ch:5, t:"Eine Bürgerin sieht sich durch ein Urteil in ihrer Meinungsfreiheit verletzt.", s:"vb", ex:"Rund 96 % aller Verfahren sind solche Beschwerden."},
+ {id:"v5-w11", set:"v5_verf", ch:5, t:"Eine Fraktion klagt, weil die Regierung ihre Fragen nicht beantwortet.", s:"org", ex:"Auch Teile von Organen dürfen klagen."},
+ {id:"v5-w12", set:"v5_verf", ch:5, t:"Die Bundesregierung beantragt, die rechtsextreme SRP aufzulösen.", s:"pv", ex:"Die SRP wurde 1952 verboten. Auch Bundestag und Bundesrat dürfen einen solchen Antrag stellen."}
+);
+
+TERM_GROUPS.push(
+ {id:"v5-beg", c:"vl", ch:5, t:"Regierung, Bundestag, Verfassungsgericht", items:[
+  {id:"v5-richt", s:"Richtlinienkompetenz", n:"Kanzler bestimmt den Kurs", bed:"Grundlinien der Politik, Art. 65 GG", bsp:"Der Kanzler gibt die Linie in der Europapolitik vor.", falle:"In Koalitionen nur begrenzt durchsetzbar.", q:"Folie 8"},
+  {id:"v5-ressort", s:"Ressortprinzip", n:"Minister leiten ihr Haus selbst", bed:"innerhalb der Richtlinien des Kanzlers", bsp:"Die Gesundheitsministerin entscheidet über Abläufe in ihrem Ministerium.", merk:"Ressort: Zuständigkeitsbereich", q:"Folie 8"},
+  {id:"v5-minwin", s:"Minimal winning coalition", n:"minimale Gewinnkoalition", bed:"Mehrheit, in der keine Partei überflüssig ist", bsp:"CDU/CSU und SPD im 21. Bundestag.", falle:"Nicht verwechseln mit minimum winning, der knappsten Mehrheit.", q:"Folie 13"},
+  {id:"v5-surplus", s:"Surplus coalition", n:"übergroße Koalition", bed:"mehr Parteien als für die Mehrheit nötig", bsp:"Finnland.", merk:"englisch surplus: Überschuss", q:"Folie 14"},
+  {id:"v5-dual", s:"Neuer Dualismus", n:"Regierung und Mehrheit gegen Opposition", bed:"ersetzt den alten Gegensatz von Parlament und Regierung", bsp:"Die Opposition verlangt einen Untersuchungsausschuss.", q:"Folie 19"},
+  {id:"v5-indem", s:"Indemnität", n:"Schutz für Reden und Abstimmungen", bed:"Abgeordnete werden dafür nicht verfolgt", bsp:"Eine scharfe Rede im Plenum bleibt ohne Strafverfahren.", falle:"Immunität schützt vor Strafverfolgung allgemein, der Bundestag kann sie aufheben.", q:"Folie 19"},
+  {id:"v5-enquete", s:"Enquete-Kommission", n:"Beratungsgremium des Bundestages", bed:"bereitet große Zukunftsfragen mit Fachleuten auf", bsp:"Künstliche Intelligenz.", merk:"französisch enquête: Untersuchung", q:"Folie 20"},
+  {id:"v5-normk", s:"Normenkontrolle", n:"Prüfung eines Gesetzes", bed:"passt es zum Grundgesetz? Abstrakt ohne, konkret mit laufendem Gerichtsfall", bsp:"Ein Gericht legt ein Gesetz in Karlsruhe vor.", q:"Folie 26"},
+  {id:"v5-wehr", s:"Wehrhafte Demokratie", n:"Demokratie, die sich verteidigt", bed:"sie kann gegen ihre Gegner vorgehen, z. B. durch Parteiverbote", bsp:"Verbot der KPD 1956.", falle:"Die Hürden sind hoch: Die NPD wurde 2017 nicht verboten.", q:"Folie 26"}
+ ]}
+);
+termsReady();
