@@ -45,7 +45,7 @@ Grundgerüst und Lernformen aus Wirtschaft II übernommen und auf zwei Veranstal
 | `start.js` | Start, Schriftgröße („Aa“), Token aus dem Link |
 
 Herkunft der Inhalte: Folien unmarkiert, Lektüre mit `lit`/`litbox`, sonstige Ergänzungen mit `erg`/`ergbox`.
-Seminar: Folien des Dozenten gibt es je Block in Moodle (Block I seit 27.12. eingebaut, `content_s1_folien.js`; Block II bis VII fehlen noch), sie gehören zum Kern. Die Textgrundlage jeder Sitzung ist der Kern (unmarkiert), Literaturempfehlungen stehen als „Empfehlung“ (`EMPF()`, `litbox`), Ergänzungen wie gehabt.
+Seminar: Folien des Dozenten gibt es je Block in Moodle (Block I und II seit 27.12. eingebaut, `content_s1_folien.js` und `content_s2_folien.js`; Block III bis VII fehlen noch), sie gehören zum Kern. Die Textgrundlage jeder Sitzung ist der Kern (unmarkiert), Literaturempfehlungen stehen als „Empfehlung“ (`EMPF()`, `litbox`), Ergänzungen wie gehabt.
 
 Seminar-Kapitel: `n` 101–109 (= Sitzung I–IX laut Verlaufsplan), IDs `se<Nr>-…` (Lektion `se1-1`, Karte `se1-c01`, Selbsttest `se1-x01`, Essay `se1-e1`, Zuordnung `se1-w01`, Begriff `se-…`). Neue Sitzung: Datei `content_s<Nr>.js` und `content_s<Nr>_train.js` anlegen und in `build.py` vor `start.js` eintragen.
 
@@ -60,7 +60,7 @@ Lernstand: IDs von Lektionen, Karten, Fragen (`Lektions-ID#Nr`), Selbsttests, Es
 ## Stand der Inhalte
 
 Vorlesung: Sitzung 1 (15.10.) mit Lektüre fertig: 14 Lektionen mit 39 Verständnisfragen, 52 Karten, 21 Begriffe, 37 Zuordnungen, 14 Selbsttests, 8 Essay-Fragen. Lektüretexte liegen aufbereitet im claude.ai-Projekt.
-Seminar: Sitzung 1 (29.10.) mit Textgrundlage und allen vier Empfehlungen fertig: 12 Lektionen mit 36 Verständnisfragen, 40 Karten, 18 Begriffe, 42 Zuordnungen, 9 Selbsttests, 5 Essay-Fragen. Block II (12.11., Mielke 2013 mit drei Empfehlungen) fertig: 7 Lektionen mit 18 Verständnisfragen, 20 Karten, 9 Begriffe, 12 Zuordnungen, 4 Selbsttests, 3 Essay-Fragen. Blöcke 3–9 stehen mit Textgrundlage im Lernpfad.
+Seminar: Sitzung 1 (29.10.) mit Textgrundlage und allen vier Empfehlungen fertig: 12 Lektionen mit 36 Verständnisfragen, 40 Karten, 18 Begriffe, 42 Zuordnungen, 9 Selbsttests, 5 Essay-Fragen. Block II (12.11., Mielke 2013 mit drei Empfehlungen) fertig: 7 Lektionen mit 18 Verständnisfragen, 20 Karten, 9 Begriffe, 12 Zuordnungen, 4 Selbsttests, 3 Essay-Fragen. Dazu seit 27.12. die Folien vom 12.11. (`content_s2_folien.js`): 2 Lektionen, 12 Karten, 7 Fragen, 2 Selbsttests, 6 Zuordnungen, 4 Begriffe, Probe-Essays se2-e4 und se2-e5. Blöcke 3–9 stehen mit Textgrundlage im Lernpfad.
 
 ## Updates
 

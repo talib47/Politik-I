@@ -142,7 +142,7 @@ function seHowTo(){
       <b>Inhalt</b><span>Presseberichte der <b>vergangenen Woche</b> zu seminarrelevanten Themen</span>
       <b>Zeitungen</b><span>FAZ, Handelsblatt, Süddeutsche, Welt; dazu FAS, Welt am Sonntag, Die Zeit</span>
       <b>Folien</b><span>PPT mit Schlagzeilen und ggf. Bildern, Grafiken, Tabellen oder Textstellen. Vorbild: Presseschau des Deutschlandfunks</span>
-      <b>Abgabe</b><span>Folien selbst vertonen, <b>nur als MP4</b> auf Sciebo hochladen, Link und PDF der Folien per Mail an Dr. Schwarz, <b>am Vortag der Sitzung bis 12 Uhr</b></span>
+      <b>Abgabe</b><span>Folien selbst vertonen, <b>nur als MP4</b> auf Sciebo hochladen, Link (ohne Passwortschutz) und PDF der Folien per Mail an Dr. Schwarz, <b>am Vortag der Sitzung bis 12 Uhr</b></span>
     </div>
     ${open?"":`<h3>Fahrplan</h3>
     <div class="klist">
