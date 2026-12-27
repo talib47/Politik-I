@@ -68,10 +68,10 @@ check:[
 ]},
 {id:"v3-3", t:"Europarecht: was in Deutschland gilt", html:`
 <p>EU-Recht steht über nationalem Recht, ähnlich wie Bundesrecht über Landesrecht (Grotz/Schroeder, S. 52). Man unterscheidet zwei Stufen.</p>
-<table class="kvq"><tr><th>Primärrecht</th><th>Sekundärrecht</th></tr>
-<tr><td>die Verträge: EUV, AEUV, Grundrechtecharta</td><td>was die EU-Organe auf dieser Grundlage beschließen</td></tr>
-<tr><td>wirkt wie eine Verfassung</td><td>wirkt wie einfache Gesetze</td></tr>
-<tr><td>Änderung nur einstimmig durch alle Mitgliedstaaten</td><td>meist gemeinsam durch Rat und Parlament</td></tr></table>
+<p><b>Primärrecht</b></p>
+<ul><li>die Verträge: EUV, AEUV, Grundrechtecharta</li><li>wirkt wie eine Verfassung</li><li>Änderung nur einstimmig durch alle Mitgliedstaaten</li></ul>
+<p><b>Sekundärrecht</b></p>
+<ul><li>was die EU-Organe auf dieser Grundlage beschließen</li><li>wirkt wie einfache Gesetze</li><li>meist gemeinsam durch Rat und Parlament</li></ul>
 <h3>Vier Formen des Sekundärrechts</h3>
 <div class="merk"><b>Was bindet wie?</b><div class="mrows">
 <div><span class="ml">Verordnung</span><span>gilt sofort und überall</span></div>
@@ -125,11 +125,10 @@ check:[
 <li>die der <b>Bürger der Mitgliedstaaten</b>, vertreten durch ihre Regierungen im <b>Rat</b></li></ul>
 <p>Daraus folgt ein Dilemma: Sollen alle Menschen gleich viel zählen oder alle Staaten? Der Kompromiss im Parlament heißt <b>degressive Proportionalität</b>: Große Staaten haben mehr Sitze, aber weniger pro Einwohner. In Deutschland kommen rund 865.000 Menschen auf einen Sitz, in Malta gut 82.000 (S. 62).</p>
 <h3>Demokratiedefizit: die Argumente</h3>
-<table class="kvq"><tr><th>Für ein Defizit</th><th>Dagegen</th></tr>
-<tr><td>Parlament ohne Initiativrecht, mit begrenzter Kontrolle</td><td>Parlament wurde seit Beginn stärker aufgewertet als jedes andere Organ</td></tr>
-<tr><td>ungleiches Stimmgewicht der Bürger</td><td>schützt kleine Staaten</td></tr>
-<tr><td>Kommission, EuGH und EZB sind nicht direkt gewählt</td><td>Regierungen im Rat sind demokratisch gewählt, die Kommission braucht die Zustimmung des Parlaments</td></tr>
-<tr><td>kein europäischer Demos mit gemeinsamer Öffentlichkeit (Schmidt, S. 96)</td><td>starke Gewaltenteilung, konsensdemokratische Züge</td></tr></table>
+<p><b>Für ein Defizit</b></p>
+<ul><li>Parlament ohne Initiativrecht, mit begrenzter Kontrolle</li><li>ungleiches Stimmgewicht der Bürger</li><li>Kommission, EuGH und EZB sind nicht direkt gewählt</li><li>kein europäischer Demos mit gemeinsamer Öffentlichkeit (Schmidt, S. 96)</li></ul>
+<p><b>Dagegen</b></p>
+<ul><li>Parlament wurde seit Beginn stärker aufgewertet als jedes andere Organ</li><li>Das ungleiche Stimmgewicht schützt kleine Staaten.</li><li>Regierungen im Rat sind demokratisch gewählt, die Kommission braucht die Zustimmung des Parlaments</li><li>starke Gewaltenteilung, konsensdemokratische Züge</li></ul>
 <div class="merk"><b>Zwei Urteile im Vergleich</b><div class="mrows">
 <div><span class="ml">Grotz/Schroeder</span><span>„Mehrebenen-Demokratie“ mit Abstrichen</span></div>
 <div><span class="ml">Schmidt</span><span>strukturelles Demokratiedefizit, das auf EU-Ebene nicht ausgeglichen wird</span></div></div></div>
@@ -146,10 +145,10 @@ check:[
 ]},
 {id:"v3-6", t:"Europäisierung: Wer gewinnt, wer verliert?", html:`
 <p><b>Europäisierung</b> heißt hier: Die EU verändert, wie Politik in Deutschland gemacht wird. Schmidt (S. 93–96) fragt, wer dabei Macht gewinnt.</p>
-<table class="kvq"><tr><th>Integrationsgewinner</th><th>Integrationsverlierer</th></tr>
-<tr><td>Kommission, EuGH, EZB</td><td>Bundestag und andere nationale Parlamente</td></tr>
-<tr><td>Bundesregierung: Sie macht im Rat europäische Gesetze mit</td><td>Bundesrat, Länder und Kommunen</td></tr>
-<tr><td>große Wirtschaftsverbände in Brüssel</td><td>Bundesbank, seit die EZB die Geldpolitik macht</td></tr></table>
+<p><b>Integrationsgewinner</b></p>
+<ul><li>Kommission, EuGH, EZB</li><li>Bundesregierung: Sie macht im Rat europäische Gesetze mit</li><li>große Wirtschaftsverbände in Brüssel</li></ul>
+<p><b>Integrationsverlierer</b></p>
+<ul><li>Bundestag und andere nationale Parlamente</li><li>Bundesrat, Länder und Kommunen</li><li>Bundesbank, seit die EZB die Geldpolitik macht</li></ul>
 <p>Das Muster dahinter: <b>Aufwertung der Exekutive</b> und der europäischen Gerichte, <b>Abwertung der Legislative</b>.</p>
 <h3>Aber kein reiner Verlust</h3>
 <ul><li>Vertragsänderungen brauchen die Zustimmung <b>aller</b> nationalen Parlamente. Rechtlich haben sie dort <b>„das letzte Wort“</b>.</li>
