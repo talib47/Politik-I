@@ -45,7 +45,7 @@ Grundgerüst und Lernformen aus Wirtschaft II übernommen und auf zwei Veranstal
 | `start.js` | Start, Schriftgröße („Aa“), Token aus dem Link |
 
 Herkunft der Inhalte: Folien unmarkiert, Lektüre mit `lit`/`litbox`, sonstige Ergänzungen mit `erg`/`ergbox`.
-Seminar: keine Folien. Die Textgrundlage jeder Sitzung ist der Kern (unmarkiert), Literaturempfehlungen stehen als „Empfehlung“ (`EMPF()`, `litbox`), Ergänzungen wie gehabt.
+Seminar: Folien des Dozenten gibt es je Block in Moodle (Stand 27.12. noch nicht eingebaut), sie gehören zum Kern. Die Textgrundlage jeder Sitzung ist der Kern (unmarkiert), Literaturempfehlungen stehen als „Empfehlung“ (`EMPF()`, `litbox`), Ergänzungen wie gehabt.
 
 Seminar-Kapitel: `n` 101–109 (= Sitzung I–IX laut Verlaufsplan), IDs `se<Nr>-…` (Lektion `se1-1`, Karte `se1-c01`, Selbsttest `se1-x01`, Essay `se1-e1`, Zuordnung `se1-w01`, Begriff `se-…`). Neue Sitzung: Datei `content_s<Nr>.js` und `content_s<Nr>_train.js` anlegen und in `build.py` vor `start.js` eintragen.
 

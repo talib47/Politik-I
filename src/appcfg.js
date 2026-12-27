@@ -10,15 +10,16 @@ const APP={
  project:"Politik I",                           /* Name des claude.ai-Projekts für „Update“ */
  projectUrl:"https://claude.ai/project/01a140f2-0f81-7602-94ae-b8e2f64fd69c",
  /* Erwartete Unterlagen je Sitzung bzw. Block (Vorlesungsplan, Verlaufsplan online_03): Folien nach der Vorlesung,
-    Seminartexte liegen schon vorher in Moodle */
- expect:c=>{ const SE={2:"Mielke 2013",3:"Schuett-Wetschky 2005",4:"von Beyme/Busch 2023",5:"Schimmelfennig 2024",6:"Weidenfeld 2021",7:"Lippert 2020",8:"Niemann/Junne 2011",9:"Abels 2020"};
+    Seminartexte liegen schon im Projekt, Folien erscheinen je Block in Moodle */
+ expect:c=>{ /* Seminar: laut Moodle-Screenshot vom 27.12. gibt es je Block auch Folien und Videos; alle Texte liegen seit 10.11. im Projekt, es fehlen nur die Folien */
+   const R="Folien zum Referat", P="Folien zur Presseschau", SE={3:[R],4:[R],5:[R],6:[P],7:[P,R]};
    /* Vorlesung: genaue Dateien laut Moodle-Screenshot vom 27.12.; Grotz/Schroeder, von Beyme/Busch und Schmidt liegen seit 27.12. als ganze Bücher vor */
    const VL={3:["keine Folien in Moodle (Gastvortrag)","Kapitel aus den Büchern, die schon da sind"],4:["FOLIEN Vorlesung 261119"],5:["Folien 261126"],6:["261203 Repräsentation-Responsivität","Hülder 2025 (Link)"],7:["EU 261210"],8:["Folien 261217 (Parteien und Wahlen)"],9:["Folien","Heinze 2022","Lewandowsky 2025"],10:["Folien","Schwanholz 2026","Lauth 2015"]};
    const ts=d=>{ const [t,m]=d.split(".").map(Number); return new Date(m>=8?2026:2027,m-1,t,c==="vl"?16:8).getTime(); };
    /* vorab eingebaut, aber Folien fehlen noch (ok:false): eigener Schlüssel, damit der Block nach dem Termin weiter erinnert */
    const offen=n=>{ const u=UPLOADS.find(u=>u.ch===n); return u?u.items.filter(i=>!i.ok).map(i=>i.t):[]; };
-   return CHAPTERS.filter(x=>x.c===c&&x.date).map(x=>({ch:offen(x.n).length?"offen-"+x.n:x.n, label:(c==="se"?"Block "+(ROM[x.no]||x.no):"Sitzung "+x.no), date:x.date, ts:ts(x.date), pre:c==="se",
-     items:offen(x.n).length?offen(x.n):c==="se"?["Textgrundlage "+(SE[x.no]||""),"Literaturempfehlungen","Moodle-Screenshot des Blocks"]:(VL[x.no]||["Folien","Lektüre laut Folie"])})); },
+   return CHAPTERS.filter(x=>x.c===c&&x.date).map(x=>({ch:offen(x.n).length?"offen-"+x.n:x.n, label:(c==="se"?"Block "+(ROM[x.no]||x.no):"Sitzung "+x.no), date:x.date, ts:ts(x.date), pre:false,
+     items:offen(x.n).length?offen(x.n):c==="se"?["Folien des Dozenten",...(SE[x.no]||[])]:(VL[x.no]||["Folien","Lektüre laut Folie"])})); },
  focus:{                                        /* Lernmodus ohne Ablenkung (status.js) */
   views:["cards","recall","who","kreuz","essay","exam","outline","dump"],
   prog:()=>{ const P={cards:()=>cur.deck&&cardCount(), recall:()=>cur.rq&&{i:cur.rq.i,n:cur.rq.list.length},
@@ -38,10 +39,11 @@ const APP={
    {id:"se-termin", t:"Presseschau-Termin zugeteilt und notiert: 09.1, Block IX (Do 21.01.)", d:"zugeteilt"},
    {id:"se-psam", t:"Presseschau: Artikel gesammelt und Folien gebaut", d:"13.–18.01."},
    {id:"se-presse", t:"Presseschau aufgenommen, MP4 auf Sciebo, Link und PDF per Mail", d:"Mi 20.01., 12 Uhr"},
+   {id:"se-vote", t:"Über die Essaythemen abgestimmt (Link in Moodle unter 17.12.)", d:"Frist in Moodle prüfen"},
    {id:"se-bib1", t:"Bibliotheksschein Teil 1"},
    {id:"se-bib2", t:"Bibliotheksschein Teil 2"},
    {id:"se-bib3", t:"Bibliotheksschein Teil 3: Fachrecherche Politikwissenschaft"},
-   {id:"se-bibup", t:"Bestätigung als PDF in Moodle hochgeladen", d:"bis Fr 05.02."},
+   {id:"se-bibup", t:"Bestätigung als PDF in Moodle hochgeladen", d:"bis Fr 05.02., 23:59"},
    {id:"se-his", t:"Zur Prüfung in HIS in One angemeldet", d:"Frist im HIS prüfen"}
   ]}
 };

@@ -80,7 +80,7 @@ function renderHome(){
     ${ready?todayBlock():""}
     ${homeReview()}
     ${nx&&ready?`<div class="block"><p class="eyebrow">Als Nächstes · ${nx.label}</p><h2>${nx.title}</h2><button class="btn ghost" id="goNext">Weiter lernen</button></div>`:""}
-    ${chs.length?`<p class="sect"><span>Sitzungen</span><span>${state.course==="vl"?"Folien nach jeder Sitzung":"Texte auf Moodle, asynchron"}</span></p><div class="block"><div class="tlist">${chs.map(chapRow).join("")}</div></div>`:""}
+    ${chs.length?`<p class="sect"><span>Sitzungen</span><span>${state.course==="vl"?"Folien nach jeder Sitzung":"Texte und Folien auf Moodle, asynchron"}</span></p><div class="block"><div class="tlist">${chs.map(chapRow).join("")}</div></div>`:""}
     ${examInfoBlock()}
     ${state.course==="vl"?essayHowTo():seHowTo()}`;
   if($("#goNext")) $("#goNext").onclick=nx.go;
@@ -109,7 +109,7 @@ function examInfoBlock(){
       <b>Aufgabe</b><span>ein Essay von <b>etwa 500 Wörtern</b> zu <b>einer von drei Fragen</b>. Die Fragen kommen aus den Themen der wöchentlichen Präsentationen.</span>
       <b>Bewertung</b><span>bestanden oder nicht bestanden. Vier Kriterien: Aufbau und Struktur, Argumentation, Fachwissen, Anwendung des fachspezifischen Wissens. Je Kriterium „gut“, „hinreichend“ oder „unzureichend“. Bestanden, wenn kein Kriterium unzureichend ist.</span>
       <b>Termin</b><span>${when}, 8–10 Uhr. Wiederholung: Termin folgt</span>
-      <b>Themen</b><span>werden am Ende der Vorlesungszeit abgestimmt und in der Abschlusssitzung am 28.01. (Zoom) bekannt gegeben, die konkreten Fragen nicht</span>
+      <b>Themen</b><span>werden am Ende der Vorlesungszeit abgestimmt (Vorabstimmung in Moodle unter 17.12.) und in der Abschlusssitzung am 28.01. (Zoom) bekannt gegeben, die konkreten Fragen nicht</span>
     </div>
     <p class="small muted" style="margin:0">Quelle: Verlaufsplan und Moodle-Kurs von Dr. Oliver Schwarz. Die Projektbeschreibung nennt noch Bieber und „Klausur“, es gilt der Verlaufsplan.</p></div>
   <div class="block"><h2>Weitere Anforderungen</h2>

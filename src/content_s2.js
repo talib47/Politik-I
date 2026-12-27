@@ -5,9 +5,9 @@
    Handbuch der deutschen Parteien. Moodle nennt bei den drei Empfehlungen 2013, die PDFs sind die Ausgabe 2018.
    Darüber hinaus: erg/ergbox. IDs se2-… nie umbenennen.
    Umfang bewusst schlanker als Block I (Prüfauftrag 10.11.2026: Lernzeit am Abend). */
-UPLOADS.push({c:"se", ch:102, known:true, src:"Moodle-Screenshot (10.11.) und Verlaufsplan", items:[
+UPLOADS.push({c:"se", ch:102, known:true, src:"Moodle-Screenshot (27.12.) und Verlaufsplan", items:[
  {k:"Textgrundlage", t:"Mielke 2013", ok:true}, {k:"Empfehlung", t:"Lucardie 2018", ok:true}, {k:"Empfehlung", t:"Merten 2018", ok:true},
- {k:"Empfehlung", t:"Niedermayer 2018", ok:true}], added:"2026-11-10"});
+ {k:"Empfehlung", t:"Niedermayer 2018", ok:true}, {k:"Folien", t:"Folien des Dozenten", ok:false}], added:"2026-11-10"});
 chOf(102).lit="Textgrundlage: Mielke (2013), Handbuch Regierungsforschung, S. 175–186. Empfehlungen: Lucardie (2018), Merten (2018), Niedermayer (2018), Handbuch der deutschen Parteien. Alle als PDF im Moodle-Kurs.";
 
 const FIG_KONFLIKT=`<svg viewBox="0 0 360 300" role="img" aria-label="Zweidimensionale Konfliktstruktur des deutschen Parteiensystems nach Mielke" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
