@@ -215,6 +215,7 @@ CARDS[6]=[
  {id:"v6-c23", f:"Warum bindet sich die Opposition sprachlich häufiger zurück?", b:"Regierung: durch die Wahlmehrheit schon gebunden\nOpposition: gleicht das Fehlen dieser Bindung sprachlich aus\nHinweis: Hülder nennt das nur eine mögliche Erklärung."},
  {id:"v6-c24", f:"Brettschneider: Wann stärkt Responsivität die Legitimation?", b:"Bedingung: Die Bürger müssen sie wahrnehmen.\nFolge: Sie muss kommuniziert werden."}
 ];
+Object.assign(CARD_CTX,{"v6-c01":"Grundmodell","v6-c02":"Warum nicht nur wählen?","v6-c03":"Fachbegriff","v6-c04":"Grundgesetz","v6-c05":"Leicht zu verwechseln","v6-c06":"Bundestag in Zahlen","v6-c07":"Zusammensetzung","v6-c08":"Zwei Positionen","v6-c09":"Repräsentationslücke","v6-c10":"Zwei Wahlen im Vergleich","v6-c11":"Grundbegriff","v6-c12":"Definition","v6-c13":"Befunde","v6-c14":"Befunde","v6-c15":"Befunde","v6-c16":"Grundbegriff","v6-c17":"Begründung","v6-c18":"Vermittler","v6-c19":"Bundestag","v6-c20":"Zwei Richtungen","v6-c21":"Überblick","v6-c22":"Repräsentationslücke","v6-c23":"Regierung und Opposition","v6-c24":"Zusammenhang"});
 
 KREUZ.push(
  {id:"v6-x01", ch:6, stem:"Zur demokratischen Legitimation gilt:", s:[
