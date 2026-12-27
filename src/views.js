@@ -106,12 +106,12 @@ function examInfoBlock(){
   return `<div class="block"><h2>So wird geprüft</h2>
     <div class="klist">
       <b>Form</b><span><b>Essayklausur, 60 Minuten</b>, in Präsenz in der PC-Hall Essen (A-009), keine Hilfsmittel</span>
-      <b>Aufgabe</b><span>ein Essay von <b>etwa 500 Wörtern</b> zu <b>einer von drei Fragen</b>. Die Fragen kommen aus den Themen der wöchentlichen Präsentationen.</span>
-      <b>Bewertung</b><span>bestanden oder nicht bestanden. Vier Kriterien: Aufbau und Struktur, Argumentation, Fachwissen, Anwendung des fachspezifischen Wissens. Je Kriterium „gut“, „hinreichend“ oder „unzureichend“. Bestanden, wenn kein Kriterium unzureichend ist.</span>
+      <b>Aufgabe</b><span>ein Essay von <b>etwa 500 Wörtern</b> zu <b>einer von drei Fragen</b>. Die Fragen kommen aus den Themen der wöchentlichen Präsentationen. Drei Beispiele stehen in Block I, Lektion 1.</span>
+      <b>Bewertung</b><span>bestanden oder nicht bestanden. Vier Kriterien: Aufbau und Struktur, Argumentation (roter Faden, analytischer Rahmen), Fachwissen, Anwendung des fachspezifischen Wissens. Je Kriterium „gut“, „hinreichend“ oder „unzureichend“. Bestanden, wenn kein Kriterium unzureichend ist.</span>
       <b>Termin</b><span>${when}, 8–10 Uhr. Wiederholung: Termin folgt</span>
       <b>Themen</b><span>werden am Ende der Vorlesungszeit abgestimmt (Vorabstimmung in Moodle unter 17.12.) und in der Abschlusssitzung am 28.01. (Zoom) bekannt gegeben, die konkreten Fragen nicht</span>
     </div>
-    <p class="small muted" style="margin:0">Quelle: Verlaufsplan und Moodle-Kurs von Dr. Oliver Schwarz. Die Projektbeschreibung nennt noch Bieber und „Klausur“, es gilt der Verlaufsplan.</p></div>
+    <p class="small muted" style="margin:0">Quelle: Verlaufsplan, Einführungsfolien und Moodle-Kurs von Dr. Oliver Schwarz. Die Projektbeschreibung nennt noch Bieber und „Klausur“, es gilt der Verlaufsplan.</p></div>
   <div class="block"><h2>Weitere Anforderungen</h2>
     <div class="klist">
       <b>Lektüre</b><span>Textgrundlage jeder Sitzung vorbereitend lesen</span>
@@ -138,7 +138,7 @@ function seHowTo(){
   return `<div class="block"><h2>Presseschau (Studienleistung)</h2>
     ${open?`<p class="small" style="margin:0 0 8px"><b>Thema wählen bis Mi 04.11., 23:59</b> in Moodle unter „Vergabe Presseschauen und Referate“.</p>`:`<p class="small"><b>Dein Termin: 09.1 Presseschau</b> zu Block IX „Die EU: effizient, effektiv und demokratisch?“ (Do 21.01., Textgrundlage Abels 2020). Abgabe <b>Mi 20.01., 12 Uhr</b>.</p>`}
     <div class="klist">
-      <b>Länge</b><span>etwa 10 Minuten (ein Referat wären 20–25 Minuten)</span>
+      <b>Länge</b><span>nicht länger als 10 Minuten (ein Referat höchstens 25 Minuten)</span>
       <b>Inhalt</b><span>Presseberichte der <b>vergangenen Woche</b> zu seminarrelevanten Themen</span>
       <b>Zeitungen</b><span>FAZ, Handelsblatt, Süddeutsche, Welt; dazu FAS, Welt am Sonntag, Die Zeit</span>
       <b>Folien</b><span>PPT mit Schlagzeilen und ggf. Bildern, Grafiken, Tabellen oder Textstellen. Vorbild: Presseschau des Deutschlandfunks</span>

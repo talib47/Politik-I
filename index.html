@@ -1191,12 +1191,12 @@ function examInfoBlock(){
   return `<div class="block"><h2>So wird geprüft</h2>
     <div class="klist">
       <b>Form</b><span><b>Essayklausur, 60 Minuten</b>, in Präsenz in der PC-Hall Essen (A-009), keine Hilfsmittel</span>
-      <b>Aufgabe</b><span>ein Essay von <b>etwa 500 Wörtern</b> zu <b>einer von drei Fragen</b>. Die Fragen kommen aus den Themen der wöchentlichen Präsentationen.</span>
-      <b>Bewertung</b><span>bestanden oder nicht bestanden. Vier Kriterien: Aufbau und Struktur, Argumentation, Fachwissen, Anwendung des fachspezifischen Wissens. Je Kriterium „gut“, „hinreichend“ oder „unzureichend“. Bestanden, wenn kein Kriterium unzureichend ist.</span>
+      <b>Aufgabe</b><span>ein Essay von <b>etwa 500 Wörtern</b> zu <b>einer von drei Fragen</b>. Die Fragen kommen aus den Themen der wöchentlichen Präsentationen. Drei Beispiele stehen in Block I, Lektion 1.</span>
+      <b>Bewertung</b><span>bestanden oder nicht bestanden. Vier Kriterien: Aufbau und Struktur, Argumentation (roter Faden, analytischer Rahmen), Fachwissen, Anwendung des fachspezifischen Wissens. Je Kriterium „gut“, „hinreichend“ oder „unzureichend“. Bestanden, wenn kein Kriterium unzureichend ist.</span>
       <b>Termin</b><span>${when}, 8–10 Uhr. Wiederholung: Termin folgt</span>
       <b>Themen</b><span>werden am Ende der Vorlesungszeit abgestimmt (Vorabstimmung in Moodle unter 17.12.) und in der Abschlusssitzung am 28.01. (Zoom) bekannt gegeben, die konkreten Fragen nicht</span>
     </div>
-    <p class="small muted" style="margin:0">Quelle: Verlaufsplan und Moodle-Kurs von Dr. Oliver Schwarz. Die Projektbeschreibung nennt noch Bieber und „Klausur“, es gilt der Verlaufsplan.</p></div>
+    <p class="small muted" style="margin:0">Quelle: Verlaufsplan, Einführungsfolien und Moodle-Kurs von Dr. Oliver Schwarz. Die Projektbeschreibung nennt noch Bieber und „Klausur“, es gilt der Verlaufsplan.</p></div>
   <div class="block"><h2>Weitere Anforderungen</h2>
     <div class="klist">
       <b>Lektüre</b><span>Textgrundlage jeder Sitzung vorbereitend lesen</span>
@@ -1223,7 +1223,7 @@ function seHowTo(){
   return `<div class="block"><h2>Presseschau (Studienleistung)</h2>
     ${open?`<p class="small" style="margin:0 0 8px"><b>Thema wählen bis Mi 04.11., 23:59</b> in Moodle unter „Vergabe Presseschauen und Referate“.</p>`:`<p class="small"><b>Dein Termin: 09.1 Presseschau</b> zu Block IX „Die EU: effizient, effektiv und demokratisch?“ (Do 21.01., Textgrundlage Abels 2020). Abgabe <b>Mi 20.01., 12 Uhr</b>.</p>`}
     <div class="klist">
-      <b>Länge</b><span>etwa 10 Minuten (ein Referat wären 20–25 Minuten)</span>
+      <b>Länge</b><span>nicht länger als 10 Minuten (ein Referat höchstens 25 Minuten)</span>
       <b>Inhalt</b><span>Presseberichte der <b>vergangenen Woche</b> zu seminarrelevanten Themen</span>
       <b>Zeitungen</b><span>FAZ, Handelsblatt, Süddeutsche, Welt; dazu FAS, Welt am Sonntag, Die Zeit</span>
       <b>Folien</b><span>PPT mit Schlagzeilen und ggf. Bildern, Grafiken, Tabellen oder Textstellen. Vorbild: Presseschau des Deutschlandfunks</span>
@@ -2085,7 +2085,7 @@ const APP={
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-27", "a": "Politik I", "w": "Seminar: Block „Unterlagen“ nach Moodle-Screenshot berichtigt (je Block fehlen „Folien des Dozenten“, ab Block III auch Referat oder Presseschau; die Texte liegen schon im Projekt), Vorabstimmung der Essaythemen in der Erledigt-Liste", "y": "Talib hat den ganzen Seminarkurs als Screenshot geschickt; bisher galt fälschlich „Seminar ohne Folien“"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 10 „Polarisierung, Fallstudien und Vergleiche“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Schwanholz 2026 und Lauth/Pickel/Pickel 2015 (Kap. 1–3), Folien vom 14.01. fehlen noch", "y": "Talib geht Datum für Datum vor; damit ist die Lektüre aller Vorlesungssitzungen drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 9 „Herausforderungen für die Demokratie“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Heinze 2022 und Lewandowsky 2025 (Auszug), Folien vom 07.01. fehlen noch", "y": "Talib geht Datum für Datum vor und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 8 „Parteien, Wahlen und Wahlverhalten“ (12 Lektionen, 37 Karten, 36 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) aus Folien 17.12. und Lektüre (Grotz/Schroeder Kap. 5 und 6, Schmidt Kap. II und III, von Beyme/Busch Kap. 4 und 5)", "y": "Talib geht Datum für Datum vor; damit sind alle Vorlesungen bis zur Winterpause drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 7 „Politisches System der EU“ (8 Lektionen, 24 Karten, 24 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe) aus Folien 10.12. und Grotz/Schroeder Kap. 3 und 5.3; Kapitel 7 und 8 umbenannt, Parteien jetzt bei Sitzung 8; Kontextzeilen auf den Karten der Sitzung 6 ergänzt", "y": "Folien vom 10.12. behandeln die EU statt der geplanten Parteien, diese kommen laut Folie 32 in der Woche danach"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 6 „Demokratische Legitimation“ (8 Lektionen, 24 Karten, 24 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe) aus Folien 03.12. und Hülder „Republik der Repräsentationslücken?“ (pw-portal.de)", "y": "Talib geht Datum für Datum vor"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block I: Einführungsfolien vom 29.10. nachgetragen (1 Lektion, 6 Karten, 3 Fragen, 1 Selbsttest) und erste Beispiel-Klausurfrage von Schwarz als Probe-Essay mit Musteressay (se2-e4, Block II); Bewertungsfragen und Länge der Presseschau nach den Folien", "y": "Talib geht jetzt auch das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar: Block „Unterlagen“ nach Moodle-Screenshot berichtigt (je Block fehlen „Folien des Dozenten“, ab Block III auch Referat oder Presseschau; die Texte liegen schon im Projekt), Vorabstimmung der Essaythemen in der Erledigt-Liste", "y": "Talib hat den ganzen Seminarkurs als Screenshot geschickt; bisher galt fälschlich „Seminar ohne Folien“"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 10 „Polarisierung, Fallstudien und Vergleiche“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Schwanholz 2026 und Lauth/Pickel/Pickel 2015 (Kap. 1–3), Folien vom 14.01. fehlen noch", "y": "Talib geht Datum für Datum vor; damit ist die Lektüre aller Vorlesungssitzungen drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 9 „Herausforderungen für die Demokratie“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Heinze 2022 und Lewandowsky 2025 (Auszug), Folien vom 07.01. fehlen noch", "y": "Talib geht Datum für Datum vor und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 8 „Parteien, Wahlen und Wahlverhalten“ (12 Lektionen, 37 Karten, 36 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) aus Folien 17.12. und Lektüre (Grotz/Schroeder Kap. 5 und 6, Schmidt Kap. II und III, von Beyme/Busch Kap. 4 und 5)", "y": "Talib geht Datum für Datum vor; damit sind alle Vorlesungen bis zur Winterpause drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 7 „Politisches System der EU“ (8 Lektionen, 24 Karten, 24 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe) aus Folien 10.12. und Grotz/Schroeder Kap. 3 und 5.3; Kapitel 7 und 8 umbenannt, Parteien jetzt bei Sitzung 8; Kontextzeilen auf den Karten der Sitzung 6 ergänzt", "y": "Folien vom 10.12. behandeln die EU statt der geplanten Parteien, diese kommen laut Folie 32 in der Woche danach"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -2214,7 +2214,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-27", "a": "Politik I", "w": "Seminar: Block „Unterlagen“ nach Moodle-Screenshot berichtigt (je Block fehlen „Folien des Dozenten“, ab Block III auch Referat oder Presseschau; die Texte liegen schon im Projekt), Vorabstimmung der Essaythemen in der Erledigt-Liste", "y": "Talib hat den ganzen Seminarkurs als Screenshot geschickt; bisher galt fälschlich „Seminar ohne Folien“"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 10 „Polarisierung, Fallstudien und Vergleiche“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Schwanholz 2026 und Lauth/Pickel/Pickel 2015 (Kap. 1–3), Folien vom 14.01. fehlen noch", "y": "Talib geht Datum für Datum vor; damit ist die Lektüre aller Vorlesungssitzungen drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 9 „Herausforderungen für die Demokratie“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Heinze 2022 und Lewandowsky 2025 (Auszug), Folien vom 07.01. fehlen noch", "y": "Talib geht Datum für Datum vor und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 8 „Parteien, Wahlen und Wahlverhalten“ (12 Lektionen, 37 Karten, 36 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) aus Folien 17.12. und Lektüre (Grotz/Schroeder Kap. 5 und 6, Schmidt Kap. II und III, von Beyme/Busch Kap. 4 und 5)", "y": "Talib geht Datum für Datum vor; damit sind alle Vorlesungen bis zur Winterpause drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 7 „Politisches System der EU“ (8 Lektionen, 24 Karten, 24 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe) aus Folien 10.12. und Grotz/Schroeder Kap. 3 und 5.3; Kapitel 7 und 8 umbenannt, Parteien jetzt bei Sitzung 8; Kontextzeilen auf den Karten der Sitzung 6 ergänzt", "y": "Folien vom 10.12. behandeln die EU statt der geplanten Parteien, diese kommen laut Folie 32 in der Woche danach"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 6 „Demokratische Legitimation“ (8 Lektionen, 24 Karten, 24 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe) aus Folien 03.12. und Hülder „Republik der Repräsentationslücken?“ (pw-portal.de)", "y": "Talib geht Datum für Datum vor"}];
+const BRUECKE=[{"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block I: Einführungsfolien vom 29.10. nachgetragen (1 Lektion, 6 Karten, 3 Fragen, 1 Selbsttest) und erste Beispiel-Klausurfrage von Schwarz als Probe-Essay mit Musteressay (se2-e4, Block II); Bewertungsfragen und Länge der Presseschau nach den Folien", "y": "Talib geht jetzt auch das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar: Block „Unterlagen“ nach Moodle-Screenshot berichtigt (je Block fehlen „Folien des Dozenten“, ab Block III auch Referat oder Presseschau; die Texte liegen schon im Projekt), Vorabstimmung der Essaythemen in der Erledigt-Liste", "y": "Talib hat den ganzen Seminarkurs als Screenshot geschickt; bisher galt fälschlich „Seminar ohne Folien“"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 10 „Polarisierung, Fallstudien und Vergleiche“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Schwanholz 2026 und Lauth/Pickel/Pickel 2015 (Kap. 1–3), Folien vom 14.01. fehlen noch", "y": "Talib geht Datum für Datum vor; damit ist die Lektüre aller Vorlesungssitzungen drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 9 „Herausforderungen für die Demokratie“ (9 Lektionen, 32 Karten, 27 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) vorab aus Heinze 2022 und Lewandowsky 2025 (Auszug), Folien vom 07.01. fehlen noch", "y": "Talib geht Datum für Datum vor und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 8 „Parteien, Wahlen und Wahlverhalten“ (12 Lektionen, 37 Karten, 36 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 11 Zuordnungen, 10 Begriffe) aus Folien 17.12. und Lektüre (Grotz/Schroeder Kap. 5 und 6, Schmidt Kap. II und III, von Beyme/Busch Kap. 4 und 5)", "y": "Talib geht Datum für Datum vor; damit sind alle Vorlesungen bis zur Winterpause drin"}, {"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 7 „Politisches System der EU“ (8 Lektionen, 24 Karten, 24 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe) aus Folien 10.12. und Grotz/Schroeder Kap. 3 und 5.3; Kapitel 7 und 8 umbenannt, Parteien jetzt bei Sitzung 8; Kontextzeilen auf den Karten der Sitzung 6 ergänzt", "y": "Folien vom 10.12. behandeln die EU statt der geplanten Parteien, diese kommen laut Folie 32 in der Woche danach"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -7877,6 +7877,67 @@ TERM_GROUPS.push(
 );
 termsReady();
 
+/* ================= Seminar, Block I: Folien des Dozenten (Schwarz, 29.10.2026, 26 Folien), nachgetragen am 27.12. =================
+   Kern (unmarkiert). Fachinhalt nur Folien 2–6, dazu Klausurhinweise Folien 19–24. IDs se1-… nie umbenennen.
+   Beispielfragen (Folien 20–22) sinngemäß gekürzt. Frage 1 als Probe-Essay se2-e4 (Block II); Frage 2 gehört zu Block III/IV, Frage 3 zu Block V. */
+{ const u=UPLOADS.find(x=>x.ch===101), i=u.items.find(x=>x.k==="Folien"); i.ok=true; i.t="Folien des Dozenten (01_einführung)"; u.added="2026-12-27"; }
+chOf(101).lit="Folien „I. Einführung“ (29.10.). "+chOf(101).lit;
+
+LESSONS[101].unshift({id:"se1-13", t:"Folien: Politik, System und die Klausurfragen", html:`
+<p>Du willst morgens in den Bus steigen, und das Ticket ist teurer geworden. Wer hat das entschieden, wie lief das ab, und nach welchen Regeln? Genau so sortiert die Politikwissenschaft Politik.</p>
+<h3>Was Wissenschaft leisten soll</h3>
+<p>Schwarz beginnt mit <b>Patzelt (2007, S. 67)</b>: Wissenschaft will Aussagen, die <b>empirisch und logisch</b> besser abgesichert sind als das, was der gesunde Menschenverstand schon hergibt. Für dein Essay heißt das: nicht nur meinen, sondern mit Begriffen und Belegen begründen.</p>
+<h3>Politik in einer Frage</h3>
+<div class="quote">Was soll wie in welchem Rahmen allgemein verbindlich gemacht werden?<cite>Folie 4, nach Bernauer et al. 2009, S. 56</cite></div>
+<div class="merk"><b>Drei Wörter, drei Dimensionen</b><div class="mrows">
+<div><span class="ml">Was → Policy</span><span>Inhalte, Ziele, Programme und Instrumente in einem Politikfeld</span></div>
+<div><span class="ml">Wie → Politics</span><span>Prozesse: Konflikt und Konsens, Macht erwerben und erhalten, konkurrierende Interessen</span></div>
+<div><span class="ml">Rahmen → Polity</span><span>Struktur des Systems: Institutionen, Organisation, Normen</span></div></div></div>
+<p>Auf der Folie überschneiden sich die drei Kreise. Sie lassen sich also trennen, kommen in der Wirklichkeit aber zusammen vor.</p>
+<h3>Politisches System: zwei Schaubilder</h3>
+<ul><li><b>Easton (1965):</b> Aus der Umwelt kommen <b>Forderungen</b> (demands) und <b>Unterstützung</b> (support) als Inputs. Das System macht daraus <b>Entscheidungen und Handlungen</b> (Outputs). Diese wirken zurück auf neue Inputs.</li>
+<li><b>Almond et al. (2010):</b> Sie öffnen Eastons Kasten und zeigen <b>drei Gruppen von Funktionen</b>, dazu <b>zwei Umwelten</b>, die gesellschaftliche und die internationale.</li></ul>
+<div class="merk"><b>Funktionen bei Almond et al.</b><div class="mrows">
+<div><span class="ml">System</span><span>Sozialisation, Rekrutierung, Kommunikation</span></div>
+<div><span class="ml">Prozess</span><span>Interessen artikulieren, Interessen bündeln (Aggregation), Policy-making, umsetzen und bewerten</span></div>
+<div><span class="ml">Policy</span><span>Extraktion, Regulierung, Distribution</span></div></div></div>
+<div class="ergbox"><b>Ergänzung</b>Extraktion heißt: Der Staat holt sich Mittel, zum Beispiel Steuern. Beide Modelle kennst du ausführlicher aus der Vorlesung, Sitzung 1.</div>
+<h3>So sehen Klausurfragen bei Schwarz aus</h3>
+<p>Er zeigt drei Beispiele (hier gekürzt). Alle drei sind gleich gebaut: <b>erst ein Konzept erläutern, dann einen aktuellen Fall diskutieren.</b></p>
+<ol class="gl"><li><b>AfD und Parteiensystem:</b> Rolle der Parteien erläutern, Stellung der AfD analysieren, Herausforderungen für Parlament, Repräsentation und Parteiendemokratie diskutieren. <span class="small muted">Block II</span></li>
+<li><b>Social Media und Jugendschutz:</b> Rolle von Bundestag und Bundesregierung darstellen, Chancen und Grenzen der Regulierung im Föderalismus diskutieren, mit Beispielen aus anderen Ländern. <span class="small muted">Block III und IV</span></li>
+<li><b>Deutschlands Rolle in der EU:</b> mit theoretischen Ansätzen erläutern, dann diskutieren: gestaltende Führungsmacht oder zurückhaltender Koordinator? <span class="small muted">Block V</span></li></ol>
+<p class="small muted">Es sind Beispiele. Welche Themen drankommen, wird abgestimmt und am 28.01. bekannt gegeben, die genauen Fragen nicht.</p>
+<h3>Woran er das Essay misst</h3>
+<ul><li><b>Aufbau und Struktur:</b> Ist der Text nachvollziehbar gegliedert?</li>
+<li><b>Argumentation:</b> Führt ein roter Faden zur Antwort? Gibt es einen <b>analytischen Rahmen</b>?</li>
+<li><b>Fachwissen:</b> Sind Konzepte und Begriffe richtig verwendet und erklärt?</li>
+<li><b>Anwendung:</b> Werden Theorien und Konzepte wirklich für die Frage eingesetzt?</li></ul>
+<div class="merk"><b>Das bleibt hängen</b>Was = Policy, wie = Politics, Rahmen = Polity. Und im Essay: ein Konzept erklären und es dann auf den Fall anwenden.</div>`,
+check:[
+ {q:"„Was soll wie in welchem Rahmen allgemein verbindlich gemacht werden?“ Welches Wort steht für Politics?", o:["Was","Wie","Rahmen"], a:1, ex:"Politics ist der Prozess: Wie wird gestritten, verhandelt und entschieden?",
+  w:{0:"„Was“ steht für Policy, also für die Inhalte.",2:"„In welchem Rahmen“ steht für Polity, also für Institutionen und Normen."}},
+ {q:"Was zeigen Almond et al. (2010) zusätzlich zu Easton?", o:["Forderungen und Unterstützung als zwei Arten von Inputs","Die Rückwirkung von Outputs auf neue Inputs","Welche Funktionen im Inneren des Systems ablaufen"], a:2, ex:"Easton zeigt das System als Kasten. Almond et al. füllen ihn mit System-, Prozess- und Policy-Funktionen.",
+  w:{0:"Diese Unterscheidung steht schon in Eastons Schaubild.",1:"Auch die Rückkopplung gibt es schon bei Easton."}},
+ {q:"Wie sind die drei Beispielfragen von Schwarz aufgebaut?", o:["Konzept erläutern, dann einen aktuellen Fall diskutieren","Einen Text aus dem Seminar zusammenfassen, dann den Autor kritisieren","Begriffe definieren, dann Jahreszahlen und Urteile aufzählen"], a:0, ex:"Darum brauchst du für jedes Thema beides: ein passendes Konzept mit Autor und einen Fall, auf den du es anwendest.",
+  w:{1:"Eine Zusammenfassung verlangt keine der drei Fragen. Texte sind Werkzeug, nicht Thema.",2:"Reines Aufzählen reicht nicht: Alle drei Fragen verlangen am Ende eine Diskussion."}}
+]});
+
+CARDS[101].unshift(
+ {id:"se1-c45", f:"Politik in einer Frage: Welches Wort gehört zu welcher Dimension?", b:"Was: Policy\nWie: Politics\nIn welchem Rahmen: Polity\nBeispiel: Handyverbot an Schulen (was), Streit im Landtag (wie), Kultur ist Ländersache (Rahmen)"},
+ {id:"se1-c46", f:"Wissenschaft nach Patzelt (2007)", b:"Was: Aussagen herstellen, die über den gesunden Menschenverstand hinausgehen\nWorin besser: im empirischen und logischen Wahrheitsgehalt\nBeispiel: Statt „Die Jugend wählt nicht“ die Wahlbeteiligung nach Alter prüfen"},
+ {id:"se1-c47", f:"Eastons Schaubild (1965): Weg vom Input zum Output", b:"Inputs: Forderungen und Unterstützung\nSystem: verarbeitet sie\nOutputs: Entscheidungen und Handlungen\nDanach: Rückwirkung auf neue Inputs"},
+ {id:"se1-c48", f:"Almond et al. (2010): drei Gruppen von Funktionen", b:"System: Sozialisation, Rekrutierung, Kommunikation\nProzess: Artikulation, Aggregation, Policy-making, Umsetzung und Bewertung\nPolicy: Extraktion, Regulierung, Distribution"},
+ {id:"se1-c49", f:"Essay bei Schwarz: Was prüft er bei „Argumentation“?", b:"1. Roter Faden bis zur Antwort auf die Frage\n2. Analytischer Rahmen\nBeispiel: Mit Repräsentation und Integration (Mielke) durch das ganze Essay führen"},
+ {id:"se1-c50", f:"Bauplan der Beispiel-Klausurfragen von Schwarz", b:"Teil 1: Konzept oder Institution erläutern\nTeil 2: auf einen aktuellen Fall anwenden und diskutieren\nBeispiel: Theorien zur Europapolitik erläutern, dann „Führungsmacht oder Koordinator?“"});
+Object.assign(CARD_CTX,{"se1-c45":"Folie 4","se1-c46":"Folie 2","se1-c47":"Folie 5","se1-c48":"Folie 6","se1-c49":"Folie 23","se1-c50":"Folien 20–22"});
+Object.assign(CARD_INFO,{"se1-c48":"Extraktion: Der Staat holt sich Mittel, etwa Steuern. Distribution: Er verteilt sie."});
+
+KREUZ.push({id:"se1-x10", ch:101, stem:"Zu den Einführungsfolien von Schwarz gilt:", s:[
+ ["Polity bezeichnet die Prozesse von Konfliktaustragung und Machterwerb.", false, "Das ist Politics. Polity ist die Struktur: Institutionen, Organisation, Normen."],
+ ["In Eastons Schaubild sind Forderungen und Unterstützung Inputs.", true, "Demands und support gehen in das System hinein, Entscheidungen und Handlungen kommen heraus."],
+ ["Bei Almond et al. gehört die Rekrutierung zu den Prozessfunktionen.", false, "Rekrutierung ist eine Systemfunktion, zusammen mit Sozialisation und Kommunikation."]]});
+
 /* ================= Seminar, Block II (12.11., asynchron): Politische Parteien und Wahlen =================
    Textgrundlage (Kern, unmarkiert): Mielke (2013), Parteiensysteme, gesellschaftliche Konflikte und komplexe Wählermärkte,
    in: Korte/Grunden (Hrsg.), Handbuch Regierungsforschung, S. 175–186.
@@ -8240,6 +8301,34 @@ TERM_GROUPS.push(
  ]}
 );
 
+/* Block II: Beispiel-Klausurfrage 1 von Schwarz (Einführungsfolien 29.10.2026, Folie 20), Frage gekürzt, Musteressay eigene Formulierung.
+   Theorie: Mielke 2013 und Merten 2018 (Block II). Aktuelle Angaben sind Ergänzung, Stand 27.12.2026: VG Köln, Beschluss 26.02.2026, 13 L 1109/25;
+   mündliche Verhandlung in der Hauptsache laut BMI am 10.03.2027. Vor der Klausur prüfen. Neutral bleiben, beide Seiten zeigen. */
+ESSAYS.push({id:"se2-e4", ch:102, kind:"lang", short:"Beispielfrage von Schwarz: AfD im Parteiensystem",
+  q:"(Beispielfrage von Schwarz, gekürzt) Erläutern Sie Rolle und Bedeutung politischer Parteien im parlamentarischen Regierungssystem. Analysieren Sie davon ausgehend die Stellung der AfD im Parteiensystem und diskutieren Sie, welche Herausforderungen ihr Aufstieg für parlamentarische Prozesse, politische Repräsentation und die Stabilität der Parteiendemokratie bringt.",
+  op:"„Erläutern“: Funktionen der Parteien mit Autor. „Analysieren“: AfD mit diesen Begriffen einordnen. „Diskutieren“: Herausforderungen abwägen, auch die Gegenposition, dann Stellung nehmen. Stand der Einstufung (27.12.2026): Der Verfassungsschutz stufte die AfD im Mai 2025 als gesichert rechtsextremistisch ein. Das Verwaltungsgericht Köln hat das im Februar 2026 vorläufig untersagt, die Hauptsache ist offen. Vor der Klausur noch einmal prüfen.",
+  gl:["<b>Einleitung:</b> Aufstieg der AfD, Leitfrage, analytischer Rahmen: Repräsentation und Integration (Mielke).",
+   "<b>Rolle der Parteien:</b> Art. 21 GG, Parteienstaat, Vermittler zwischen Gesellschaft und Staat, tragen Regierung und Opposition.",
+   "<b>Stellung der AfD:</b> kulturelle Konfliktlinie, seit 2017 im Bundestag, 2025 zweitstärkste Kraft, von Koalitionen im Bund ausgeschlossen, Streit um die Einstufung.",
+   "<b>Herausforderung Parlament und Repräsentation:</b> Mehrheitsbildung schwieriger. Repräsentationslücke gegen Gefahr für Minderheiten und Grundordnung.",
+   "<b>Herausforderung Stabilität:</b> wehrhafte Demokratie, Parteienprivileg, Verbot nur durch das BVerfG, Für und Wider.",
+   "<b>Fazit:</b> eigene Antwort mit Bedingung und Grenze."],
+  k:["Analytischer Rahmen genannt und durchgehalten (z. B. Repräsentation und Integration)",
+   "Rolle der Parteien mit Art. 21 GG und Autor erläutert",
+   "Stellung der AfD mit Fachbegriffen eingeordnet (Konfliktlinie, Segmentierung)",
+   "Einstufung sachlich richtig: Bewertung des Verfassungsschutzes, gerichtlich nicht abschließend geklärt",
+   "Folgen für parlamentarische Mehrheiten erklärt",
+   "Repräsentation von beiden Seiten diskutiert",
+   "Fazit beantwortet die Frage mit begründeter Position"],
+  m:[
+ "Bei der Bundestagswahl 2025 wurde die AfD mit 20,8 Prozent zweitstärkste Kraft. Was bedeutet das für die Parteiendemokratie? Ich untersuche die Frage mit den beiden Funktionen, die Gerd Mielke (2013) Parteien zuschreibt: Repräsentation und Integration.",
+ "Parteien vermitteln zwischen Gesellschaft und Staat. Sie übertragen gesellschaftliche Konflikte in die politische Entscheidung (Repräsentation) und binden die Gruppen dahinter in das System ein (Integration). Art. 21 GG gibt ihnen dafür einen Verfassungsauftrag, weshalb man vom Parteienstaat spricht. Im parlamentarischen Regierungssystem kommt hinzu: Parteien stellen die Kandidaten auf, ihre Fraktionen tragen die Regierung oder bilden die Opposition.",
+ "Die AfD lässt sich vor allem auf der kulturellen Konfliktlinie zwischen libertären und autoritären Vorstellungen einordnen, besonders beim Thema Zuwanderung. Seit 2017 sitzt sie im Bundestag. Zugleich schließen die anderen Bundestagsparteien Koalitionen mit ihr im Bund aus, das Parteiensystem ist also stark segmentiert. Umstritten ist ihre Einstufung: Der Verfassungsschutz bewertete sie im Mai 2025 als gesichert rechtsextremistisch, die Partei klagte. Das Verwaltungsgericht Köln untersagte die Einstufung im Februar 2026 vorläufig, eine Entscheidung in der Hauptsache steht aus.",
+ "Für das Parlament entsteht zunächst ein Problem der Mehrheitsbildung. Wenn eine große Fraktion als Partner ausscheidet, bleiben weniger mögliche Koalitionen, oft zwischen ungleichen Partnern. Verfassungsändernde Mehrheiten werden schwieriger, weil dafür zwei Drittel der Abgeordneten nötig sind. Auch Regierungen aus sehr verschiedenen Parteien haben es schwer, ein klares Profil zu zeigen, was neue Unzufriedenheit erzeugen kann. Dagegen lässt sich einwenden, dass eine starke Opposition zum Parlamentarismus gehört und Kompromisse zwischen verschiedenen Parteien nichts Neues sind.",
+ "Bei der Repräsentation gibt es zwei Lesarten. Nach Mielkes Logik weist der Erfolg einer neuen Partei auf eine Repräsentationslücke hin: Wähler fühlen sich von den bisherigen Parteien nicht vertreten. So gesehen macht die AfD einen vorhandenen Konflikt sichtbar. Kritiker halten dagegen, dass Repräsentation in der Demokratie die gleiche Würde aller voraussetzt. Wer Gruppen aus dem Volk ausschließen will, stört die Integration. Genau darauf stützt der Verfassungsschutz seine Bewertung, während die AfD sie als politisch motiviert zurückweist.",
+ "Für die Stabilität stellt sich damit die Frage der wehrhaften Demokratie. Wegen des Parteienprivilegs kann nur das Bundesverfassungsgericht eine Partei verbieten. Befürworter eines Verfahrens verweisen auf den Schutz der Grundordnung. Gegner warnen vor einem Eingriff in den Wettbewerb und davor, dass die Anliegen der Wähler bestehen bleiben. Das NPD-Urteil von 2017 zeigt zudem, wie hoch die Hürden sind.",
+ "Der Aufstieg der AfD fordert die Parteiendemokratie also doppelt heraus: Sie muss Konflikte repräsentieren und zugleich ihre Grundlagen schützen. Der analytische Rahmen zeigt, warum beides zusammengehört: Repräsentation ohne Integration verschärft den Konflikt, Integration ohne Repräsentation übergeht ihn. Rechtliche Mittel klären nur, ob eine Partei die Grenzen der Verfassung überschreitet. Die Repräsentationslücke können sie nicht schließen. Entscheidend ist deshalb aus meiner Sicht, ob die übrigen Parteien Wähler wieder einbinden, ohne Grundrechte zur Verhandlung zu stellen. Offen bleibt, wie die Gerichte entscheiden."]});
+
 /* Start: erst sofort zeigen, dann mit den anderen Geräten abgleichen */
 /* Zoom gilt pro Gerät (nicht synchronisiert) */
 (function(){ let z=parseFloat(lsGet("p1-zoom"))||1;
@@ -8264,7 +8353,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="074fc9b5006a", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="c86c9cd37a1b", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
