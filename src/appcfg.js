@@ -12,9 +12,11 @@ const APP={
  /* Erwartete Unterlagen je Sitzung bzw. Block (Vorlesungsplan, Verlaufsplan online_03): Folien nach der Vorlesung,
     Seminartexte liegen schon vorher in Moodle */
  expect:c=>{ const SE={2:"Mielke 2013",3:"Schuett-Wetschky 2005",4:"von Beyme/Busch 2023",5:"Schimmelfennig 2024",6:"Weidenfeld 2021",7:"Lippert 2020",8:"Niemann/Junne 2011",9:"Abels 2020"};
+   /* Vorlesung: genaue Dateien laut Moodle-Screenshot vom 27.12.; Grotz/Schroeder, von Beyme/Busch und Schmidt liegen seit 27.12. als ganze Bücher vor */
+   const VL={3:["keine Folien in Moodle (Gastvortrag)","Kapitel aus den Büchern, die schon da sind"],4:["FOLIEN Vorlesung 261119"],5:["Folien 261126"],6:["261203 Repräsentation-Responsivität","Hülder 2025 (Link)"],7:["EU 261210"],8:["Folien 261217"],9:["Folien","Heinze 2022","Lewandowsky 2025"],10:["Folien","Schwanholz 2026","Lauth 2015"]};
    const ts=d=>{ const [t,m]=d.split(".").map(Number); return new Date(m>=8?2026:2027,m-1,t,c==="vl"?16:8).getTime(); };
    return CHAPTERS.filter(x=>x.c===c&&x.date).map(x=>({ch:x.n, label:(c==="se"?"Block "+(ROM[x.no]||x.no):"Sitzung "+x.no), date:x.date, ts:ts(x.date), pre:c==="se",
-     items:c==="se"?["Textgrundlage "+(SE[x.no]||""),"Literaturempfehlungen","Moodle-Screenshot des Blocks"]:["Folien","Lektüre laut Folie"]})); },
+     items:c==="se"?["Textgrundlage "+(SE[x.no]||""),"Literaturempfehlungen","Moodle-Screenshot des Blocks"]:(VL[x.no]||["Folien","Lektüre laut Folie"])})); },
  focus:{                                        /* Lernmodus ohne Ablenkung (status.js) */
   views:["cards","recall","who","kreuz","essay","exam","outline","dump"],
   prog:()=>{ const P={cards:()=>cur.deck&&cardCount(), recall:()=>cur.rq&&{i:cur.rq.i,n:cur.rq.list.length},

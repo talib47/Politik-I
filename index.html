@@ -2036,9 +2036,11 @@ const APP={
  /* Erwartete Unterlagen je Sitzung bzw. Block (Vorlesungsplan, Verlaufsplan online_03): Folien nach der Vorlesung,
     Seminartexte liegen schon vorher in Moodle */
  expect:c=>{ const SE={2:"Mielke 2013",3:"Schuett-Wetschky 2005",4:"von Beyme/Busch 2023",5:"Schimmelfennig 2024",6:"Weidenfeld 2021",7:"Lippert 2020",8:"Niemann/Junne 2011",9:"Abels 2020"};
+   /* Vorlesung: genaue Dateien laut Moodle-Screenshot vom 27.12.; Grotz/Schroeder, von Beyme/Busch und Schmidt liegen seit 27.12. als ganze Bücher vor */
+   const VL={3:["keine Folien in Moodle (Gastvortrag)","Kapitel aus den Büchern, die schon da sind"],4:["FOLIEN Vorlesung 261119"],5:["Folien 261126"],6:["261203 Repräsentation-Responsivität","Hülder 2025 (Link)"],7:["EU 261210"],8:["Folien 261217"],9:["Folien","Heinze 2022","Lewandowsky 2025"],10:["Folien","Schwanholz 2026","Lauth 2015"]};
    const ts=d=>{ const [t,m]=d.split(".").map(Number); return new Date(m>=8?2026:2027,m-1,t,c==="vl"?16:8).getTime(); };
    return CHAPTERS.filter(x=>x.c===c&&x.date).map(x=>({ch:x.n, label:(c==="se"?"Block "+(ROM[x.no]||x.no):"Sitzung "+x.no), date:x.date, ts:ts(x.date), pre:c==="se",
-     items:c==="se"?["Textgrundlage "+(SE[x.no]||""),"Literaturempfehlungen","Moodle-Screenshot des Blocks"]:["Folien","Lektüre laut Folie"]})); },
+     items:c==="se"?["Textgrundlage "+(SE[x.no]||""),"Literaturempfehlungen","Moodle-Screenshot des Blocks"]:(VL[x.no]||["Folien","Lektüre laut Folie"])})); },
  focus:{                                        /* Lernmodus ohne Ablenkung (status.js) */
   views:["cards","recall","who","kreuz","essay","exam","outline","dump"],
   prog:()=>{ const P={cards:()=>cur.deck&&cardCount(), recall:()=>cur.rq&&{i:cur.rq.i,n:cur.rq.list.length},
@@ -2079,7 +2081,7 @@ const APP={
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-23", "a": "Politik I", "w": "Übernommen aus BiWi II: Karten-Bedienung (Tippen dreht, Wischen bewertet nur aufgedeckt, auch neben der Karte, Schwung, Kopfschütteln, auf Touch ohne Knöpfe), ruhige iPad-Ansicht (Karte mittig, Lernstand als Punkte `lvlDots`, Zurück als Wort, „Nächster Schritt“ nur als Text), Platte „Heute“ ganz antippbar, Beispielzeilen abgesetzt (`EXRE`/`exHTML`, auch in `toRich`/`richText`, Gegenüberstellungen bleiben Tabelle), Auswahlkarten (`qcRender` in `kreuz.js`) für Verständnisfragen, Selbsttest und „Was gehört wohin?“ (Antwortreihenfolge weiter gemischt, Tipp hinter der Glühbirne, Kacheln bei 180 % Schrift ohne Überlauf), Tageseinheit mit höchstens vier Schritten (Karten mit fälligen, neuen und 3 neuen Begriffen; Fragen gemischt; abwechselnd Gliederung in 10 Minuten oder Alles aufschreiben statt Rechenaufgabe; Neu lernen; Plantag unverändert Probe-Essay plus Karten) und ehrlich (Probe-Essay zählt nach „Ergebnis speichern“), Diktieren in Essay üben, Gliederung und Alles aufschreiben (nicht im Probe-Essay); alle Karten nach Lernprinzip 10: 7 geteilt (neu v1-c54, se1-c41 bis se1-c44, se2-c21, se2-c22), rund 40 in Leitwort-Zeilen oder mit Anzahl vorne, 21 mit Beispielzeile; Abkürzungen zum Antippen noch offen", "y": "Talib: alle BiWi-II-Verbesserungen in Politik I, Muster freigegeben"}, {"d": "2026-11-17", "a": "BiWi II, Politik I", "w": "Link „Tippen“ auf der Kartenvorderseite entfernt (Antwort eintippen bei Karten); offene Aufgaben und Essays werden weiter getippt", "y": "Talib nutzt ihn nie; Wirtschaft II und W&G I folgen, sobald ein Chat dort schreiben darf"}, {"d": "2026-11-10", "a": "Politik I", "w": "Seminar Block II „Parteien und Wahlen“ als Muster für die übrigen Blöcke: Mielke 2013 als Kern, Lucardie, Merten, Niedermayer als Empfehlung (7 Lektionen, 20 Karten, 18 Fragen, 4 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe), schlanker als Block I", "y": "Talib will das Seminar komplett abgedeckt haben, Texte für Block II–IX liegen im Projekt"}, {"d": "2026-11-10", "a": "alle", "w": "`design.css`: Im Lernmodus sind Tableiste und „Aa“ jetzt auch für VoiceOver und Tastatur verborgen (`visibility:hidden` nach der Animation), sichtbar ändert sich nichts", "y": "Prüfauftrag Politik I: unsichtbare Leiste war noch fokussierbar und wurde als Kontrastfehler gemessen"}, {"d": "2026-11-10", "a": "Politik I", "w": "Prüfauftrag komplett: 4 Fragen verraten die Antwort nicht mehr durch Länge (v1-13#2, v1-8#2, v1-14#1, se1-3#1), 3 neue Karten für ungeübte Kernbegriffe (v1-c51 Subtypen, v1-c52 Steuerungsskepsis, se1-c40 Lowi), Probe-Essays des Seminars an eigenen Tagen (Fr 15.01., 22.01., 29.01.: nicht auf der Presseschau-Abgabe, letzter nach der Themenbekanntgabe 28.01.)", "y": "Beide Prüfungen am 04.02., sonst zwei Probe-Essays an einem Abend"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 2 „Demokratien bestimmen, Regierungssysteme, Grundgesetz“ (8 Lektionen, 29 Karten, 24 Fragen, 4 Selbsttests, 3 Probe-Essays mit Musteressay, 14 Zuordnungen, 9 Begriffe) aus Folien 05.11. und Lektüre (Lijphart, Steffani, Grotz/Schroeder Kap. 2, von Beyme/Busch Kap. 2, Schmidt Kap. I); Block „Unterlagen“ nennt für die Vorlesung jetzt die genauen Dateinamen aus Moodle", "y": "Talib geht die Uploads Datum für Datum durch und verlor bei langen Listen den Überblick; Sitzung 2 ist Muster für 3–8"}, {"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-23", "a": "Politik I", "w": "Übernommen aus BiWi II: Karten-Bedienung (Tippen dreht, Wischen bewertet nur aufgedeckt, auch neben der Karte, Schwung, Kopfschütteln, auf Touch ohne Knöpfe), ruhige iPad-Ansicht (Karte mittig, Lernstand als Punkte `lvlDots`, Zurück als Wort, „Nächster Schritt“ nur als Text), Platte „Heute“ ganz antippbar, Beispielzeilen abgesetzt (`EXRE`/`exHTML`, auch in `toRich`/`richText`, Gegenüberstellungen bleiben Tabelle), Auswahlkarten (`qcRender` in `kreuz.js`) für Verständnisfragen, Selbsttest und „Was gehört wohin?“ (Antwortreihenfolge weiter gemischt, Tipp hinter der Glühbirne, Kacheln bei 180 % Schrift ohne Überlauf), Tageseinheit mit höchstens vier Schritten (Karten mit fälligen, neuen und 3 neuen Begriffen; Fragen gemischt; abwechselnd Gliederung in 10 Minuten oder Alles aufschreiben statt Rechenaufgabe; Neu lernen; Plantag unverändert Probe-Essay plus Karten) und ehrlich (Probe-Essay zählt nach „Ergebnis speichern“), Diktieren in Essay üben, Gliederung und Alles aufschreiben (nicht im Probe-Essay); alle Karten nach Lernprinzip 10: 7 geteilt (neu v1-c54, se1-c41 bis se1-c44, se2-c21, se2-c22), rund 40 in Leitwort-Zeilen oder mit Anzahl vorne, 21 mit Beispielzeile; Abkürzungen zum Antippen noch offen", "y": "Talib: alle BiWi-II-Verbesserungen in Politik I, Muster freigegeben"}, {"d": "2026-11-17", "a": "BiWi II, Politik I", "w": "Link „Tippen“ auf der Kartenvorderseite entfernt (Antwort eintippen bei Karten); offene Aufgaben und Essays werden weiter getippt", "y": "Talib nutzt ihn nie; Wirtschaft II und W&G I folgen, sobald ein Chat dort schreiben darf"}, {"d": "2026-11-10", "a": "Politik I", "w": "Seminar Block II „Parteien und Wahlen“ als Muster für die übrigen Blöcke: Mielke 2013 als Kern, Lucardie, Merten, Niedermayer als Empfehlung (7 Lektionen, 20 Karten, 18 Fragen, 4 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe), schlanker als Block I", "y": "Talib will das Seminar komplett abgedeckt haben, Texte für Block II–IX liegen im Projekt"}, {"d": "2026-11-10", "a": "alle", "w": "`design.css`: Im Lernmodus sind Tableiste und „Aa“ jetzt auch für VoiceOver und Tastatur verborgen (`visibility:hidden` nach der Animation), sichtbar ändert sich nichts", "y": "Prüfauftrag Politik I: unsichtbare Leiste war noch fokussierbar und wurde als Kontrastfehler gemessen"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -2208,7 +2210,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-23", "a": "Politik I", "w": "Übernommen aus BiWi II: Karten-Bedienung (Tippen dreht, Wischen bewertet nur aufgedeckt, auch neben der Karte, Schwung, Kopfschütteln, auf Touch ohne Knöpfe), ruhige iPad-Ansicht (Karte mittig, Lernstand als Punkte `lvlDots`, Zurück als Wort, „Nächster Schritt“ nur als Text), Platte „Heute“ ganz antippbar, Beispielzeilen abgesetzt (`EXRE`/`exHTML`, auch in `toRich`/`richText`, Gegenüberstellungen bleiben Tabelle), Auswahlkarten (`qcRender` in `kreuz.js`) für Verständnisfragen, Selbsttest und „Was gehört wohin?“ (Antwortreihenfolge weiter gemischt, Tipp hinter der Glühbirne, Kacheln bei 180 % Schrift ohne Überlauf), Tageseinheit mit höchstens vier Schritten (Karten mit fälligen, neuen und 3 neuen Begriffen; Fragen gemischt; abwechselnd Gliederung in 10 Minuten oder Alles aufschreiben statt Rechenaufgabe; Neu lernen; Plantag unverändert Probe-Essay plus Karten) und ehrlich (Probe-Essay zählt nach „Ergebnis speichern“), Diktieren in Essay üben, Gliederung und Alles aufschreiben (nicht im Probe-Essay); alle Karten nach Lernprinzip 10: 7 geteilt (neu v1-c54, se1-c41 bis se1-c44, se2-c21, se2-c22), rund 40 in Leitwort-Zeilen oder mit Anzahl vorne, 21 mit Beispielzeile; Abkürzungen zum Antippen noch offen", "y": "Talib: alle BiWi-II-Verbesserungen in Politik I, Muster freigegeben"}, {"d": "2026-11-17", "a": "BiWi II, Politik I", "w": "Link „Tippen“ auf der Kartenvorderseite entfernt (Antwort eintippen bei Karten); offene Aufgaben und Essays werden weiter getippt", "y": "Talib nutzt ihn nie; Wirtschaft II und W&G I folgen, sobald ein Chat dort schreiben darf"}, {"d": "2026-11-10", "a": "Politik I", "w": "Seminar Block II „Parteien und Wahlen“ als Muster für die übrigen Blöcke: Mielke 2013 als Kern, Lucardie, Merten, Niedermayer als Empfehlung (7 Lektionen, 20 Karten, 18 Fragen, 4 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe), schlanker als Block I", "y": "Talib will das Seminar komplett abgedeckt haben, Texte für Block II–IX liegen im Projekt"}, {"d": "2026-11-10", "a": "alle", "w": "`design.css`: Im Lernmodus sind Tableiste und „Aa“ jetzt auch für VoiceOver und Tastatur verborgen (`visibility:hidden` nach der Animation), sichtbar ändert sich nichts", "y": "Prüfauftrag Politik I: unsichtbare Leiste war noch fokussierbar und wurde als Kontrastfehler gemessen"}, {"d": "2026-11-10", "a": "Politik I", "w": "Prüfauftrag komplett: 4 Fragen verraten die Antwort nicht mehr durch Länge (v1-13#2, v1-8#2, v1-14#1, se1-3#1), 3 neue Karten für ungeübte Kernbegriffe (v1-c51 Subtypen, v1-c52 Steuerungsskepsis, se1-c40 Lowi), Probe-Essays des Seminars an eigenen Tagen (Fr 15.01., 22.01., 29.01.: nicht auf der Presseschau-Abgabe, letzter nach der Themenbekanntgabe 28.01.)", "y": "Beide Prüfungen am 04.02., sonst zwei Probe-Essays an einem Abend"}];
+const BRUECKE=[{"d": "2026-12-27", "a": "Politik I", "w": "Vorlesung Sitzung 2 „Demokratien bestimmen, Regierungssysteme, Grundgesetz“ (8 Lektionen, 29 Karten, 24 Fragen, 4 Selbsttests, 3 Probe-Essays mit Musteressay, 14 Zuordnungen, 9 Begriffe) aus Folien 05.11. und Lektüre (Lijphart, Steffani, Grotz/Schroeder Kap. 2, von Beyme/Busch Kap. 2, Schmidt Kap. I); Block „Unterlagen“ nennt für die Vorlesung jetzt die genauen Dateinamen aus Moodle", "y": "Talib geht die Uploads Datum für Datum durch und verlor bei langen Listen den Überblick; Sitzung 2 ist Muster für 3–8"}, {"d": "2026-12-03", "a": "Politik I, Wirtschaft II, W&G I", "w": "Übernommen aus BiWi II: „Runde gedeckelt“ (je Karte höchstens zweimal, insgesamt höchstens die Hälfte der Runde, Zähler wächst nicht) und „Lernen im Spiel“ (neue Karten erst kennenlernen ohne Bewertung, dann Abfrage; „Mehr dazu in der Lektion“ als Blatt; neue Karten auch ohne gelesene Lektion der Reihe nach, in Politik I bleiben Fragen, Gliederung und Alles aufschreiben bei begonnenen Sitzungen); W&G I ohne „Mehr dazu“ (keine Lektionen), Abfrage und Wiederholung dort vier Karten später wie bisher; Muster in BiWi II freigegeben", "y": "Talib: „passt“, beide Muster in alle Apps"}, {"d": "2026-11-23", "a": "Politik I", "w": "Übernommen aus BiWi II: Karten-Bedienung (Tippen dreht, Wischen bewertet nur aufgedeckt, auch neben der Karte, Schwung, Kopfschütteln, auf Touch ohne Knöpfe), ruhige iPad-Ansicht (Karte mittig, Lernstand als Punkte `lvlDots`, Zurück als Wort, „Nächster Schritt“ nur als Text), Platte „Heute“ ganz antippbar, Beispielzeilen abgesetzt (`EXRE`/`exHTML`, auch in `toRich`/`richText`, Gegenüberstellungen bleiben Tabelle), Auswahlkarten (`qcRender` in `kreuz.js`) für Verständnisfragen, Selbsttest und „Was gehört wohin?“ (Antwortreihenfolge weiter gemischt, Tipp hinter der Glühbirne, Kacheln bei 180 % Schrift ohne Überlauf), Tageseinheit mit höchstens vier Schritten (Karten mit fälligen, neuen und 3 neuen Begriffen; Fragen gemischt; abwechselnd Gliederung in 10 Minuten oder Alles aufschreiben statt Rechenaufgabe; Neu lernen; Plantag unverändert Probe-Essay plus Karten) und ehrlich (Probe-Essay zählt nach „Ergebnis speichern“), Diktieren in Essay üben, Gliederung und Alles aufschreiben (nicht im Probe-Essay); alle Karten nach Lernprinzip 10: 7 geteilt (neu v1-c54, se1-c41 bis se1-c44, se2-c21, se2-c22), rund 40 in Leitwort-Zeilen oder mit Anzahl vorne, 21 mit Beispielzeile; Abkürzungen zum Antippen noch offen", "y": "Talib: alle BiWi-II-Verbesserungen in Politik I, Muster freigegeben"}, {"d": "2026-11-17", "a": "BiWi II, Politik I", "w": "Link „Tippen“ auf der Kartenvorderseite entfernt (Antwort eintippen bei Karten); offene Aufgaben und Essays werden weiter getippt", "y": "Talib nutzt ihn nie; Wirtschaft II und W&G I folgen, sobald ein Chat dort schreiben darf"}, {"d": "2026-11-10", "a": "Politik I", "w": "Seminar Block II „Parteien und Wahlen“ als Muster für die übrigen Blöcke: Mielke 2013 als Kern, Lucardie, Merten, Niedermayer als Empfehlung (7 Lektionen, 20 Karten, 18 Fragen, 4 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 9 Begriffe), schlanker als Block I", "y": "Talib will das Seminar komplett abgedeckt haben, Texte für Block II–IX liegen im Projekt"}, {"d": "2026-11-10", "a": "alle", "w": "`design.css`: Im Lernmodus sind Tableiste und „Aa“ jetzt auch für VoiceOver und Tastatur verborgen (`visibility:hidden` nach der Animation), sichtbar ändert sich nichts", "y": "Prüfauftrag Politik I: unsichtbare Leiste war noch fokussierbar und wurde als Kontrastfehler gemessen"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -3515,6 +3517,436 @@ TERM_GROUPS.push(
 );
 termsReady();
 
+/* ================= Vorlesung, Sitzung 2 (05.11.): Demokratien bestimmen, Regierungssysteme, Grundgesetz =================
+   Kern (unmarkiert): Folien Schwanholz „Folien 261105“ (27 Folien).
+   Lektüre (lit/litbox): Lijphart (2012) Kap. 1, 14, 16, 17; Steffani (1979) S. 61–104; Grotz/Schroeder (2021) Kap. 1.1 und 2;
+   Schmidt (2022) Kap. I; von Beyme/Busch (2023) Kap. 2.
+   Föderalismus (Grotz/Schroeder Kap. 4, von Beyme/Busch Kap. 10) und Kommunen (Grotz/Schroeder Kap. 14) stehen bei Moodle auch unter dem 05.11.,
+   kommen auf den Folien aber nicht vor. Sie gehören inhaltlich zu Sitzung 4 (Föderalismus, Bund, Länder, Kommunen).
+   Darüber hinaus: erg/ergbox. IDs v2-… nie umbenennen. Umfang schlank wie Seminar Block II. */
+UPLOADS.push({c:"vl", ch:2, known:true, src:"Moodle-Screenshot (27.12.)", items:[
+ {k:"Folien", t:"Folien 05.11.", ok:true}, {k:"Lektüre", t:"Lijphart 2012", ok:true}, {k:"Lektüre", t:"Steffani 1979", ok:true},
+ {k:"Lektüre", t:"Grotz/Schroeder 2021, Kap. 2", ok:true}, {k:"Lektüre", t:"von Beyme/Busch 2023, Kap. 2", ok:true}, {k:"Lektüre", t:"Schmidt 2022, Kap. I", ok:true}], added:"2026-12-27"});
+chOf(2).lit="Lektüre: Lijphart (2012), Steffani (1979), Grotz/Schroeder (2021, Kap. 2), von Beyme/Busch (2023, Kap. 2), Schmidt (2022, Kap. I). Die Kapitel zu Föderalismus und Kommunen kommen in Sitzung 4.";
+
+const FIG_LANDKARTE=(()=>{ const X=v=>180+v*72, Y=v=>140-v*50;
+  const P=[["UK",1.1,1.05,1],["SWE",-.8,1.05,1],["GER",-.8,-2.4,1],["USA",.65,-2.2,1],["NZ",.45,1.7],["CH",-1.7,-1.45],["FRA",.85,.2],["AUT",-.45,-1.05],["CAN",1,-1.7],["ITA",-1.1,.4]];
+  return `<svg viewBox="0 0 360 300" role="img" aria-label="Landkarte der Demokratien nach Lijphart: links Konsensus, rechts Mehrheit, oben Einheitsstaat, unten Bundesstaat" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
+  <line x1="30" y1="140" x2="330" y2="140" style="stroke:var(--muted);stroke-width:1.2"/><line x1="180" y1="30" x2="180" y2="278" style="stroke:var(--muted);stroke-width:1.2"/>
+  <text x="180" y="20" text-anchor="middle" style="fill:var(--muted)">Einheitsstaat</text><text x="180" y="294" text-anchor="middle" style="fill:var(--muted)">Bundesstaat</text>
+  <text x="30" y="156" style="fill:var(--muted)">Konsensus</text><text x="330" y="156" text-anchor="end" style="fill:var(--muted)">Mehrheit</text>
+  ${P.map(([n,x,y,b])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${b?5.5:3.5}" style="fill:${b?"var(--accent)":"var(--muted)"}"/><text x="${X(x)+8}" y="${Y(y)+4}" style="fill:${b?"var(--ink)":"var(--muted)"};font-weight:${b?700:400}">${n}</text>`).join("")}
+</svg><p class="small muted" style="text-align:center;margin-top:0">Nach Lijphart 2012, S. 244 (Folie 10), Lage gerundet. Fett: auf der Folie rot eingekreist.</p>`; })();
+
+LESSONS[2]=[
+{id:"v2-1", t:"Lijphart: Macht konzentrieren oder streuen?", html:`
+<p>In Sitzung 1 ging es darum, Demokratien von Autokratien zu trennen. Jetzt geht es um Unterschiede <i>zwischen</i> Demokratien. <b>Arend Lijphart</b> untersucht sie in <b>„Patterns of Democracy“</b> (2012).</p>
+<div class="quote">Wie lassen sich die Strukturen von Demokratien unterscheiden, und wie hängen sie mit Leistung und Partizipation zusammen?<cite>Leitfrage, Folie 7, sinngemäß</cite></div>
+<p>Der zentrale Gedanke ist <b>Machtstreuung gegen Machtkonzentration</b>.</p>
+<div class="merk"><b>So geht Lijphart vor</b><div class="mrows">
+<div><span class="ml">Fälle</span><span>36 etablierte Demokratien</span></div>
+<div><span class="ml">Messung</span><span>zehn Variablen, mit einer Faktoranalyse auf zwei Dimensionen verteilt</span></div>
+<div><span class="ml">Dimensionen</span><span>Exekutive-Parteien-Dimension und föderal-unitarische Dimension</span></div>
+<div><span class="ml">Ergebnis</span><span>zweidimensionale Landkarte mit Mehrheits- und Konsensusdemokratien</span></div></div></div>
+<div class="litbox"><b>Lektüre: Wer soll regieren, wenn das Volk uneins ist?</b>
+<p>So stellt Lijphart die Frage (S. 1 f.). Das <b>Mehrheitsmodell</b> antwortet: die Mehrheit des Volkes. Das <b>Konsensusmodell</b> antwortet: so viele Menschen wie möglich. Auch dort zählt die Mehrheit, aber nur als <b>Mindestanforderung</b>.</p>
+<p>Grotz/Schroeder (S. 4–6) übersetzen das in zwei Ansprüche an jede Demokratie:</p>
+<table class="kvq"><tr><th>Konsensprinzip</th><th>Mehrheitsprinzip</th></tr>
+<tr><td>Interessenvielfalt abbilden</td><td>handlungsfähig sein</td></tr>
+<tr><td>Inklusion, Repräsentation</td><td>Effizienz, Transparenz</td></tr>
+<tr><td>vor allem Input-Legitimation</td><td>vor allem Output-Legitimation</td></tr></table>
+<p>Beides zugleich voll zu erfüllen geht nicht: Es bleibt ein <b>Zielkonflikt</b>. Je mehr Interessen mitreden, desto schwieriger wird die Entscheidung.</p></div>
+<p class="small muted">Für deinen GL-Unterricht: Klassenrat. Einfache Abstimmung geht schnell (Mehrheit), reden bis fast alle zustimmen dauert länger, bindet aber mehr Kinder ein (Konsensus).</p>`,
+check:[
+ {q:"Welcher Gedanke steht im Zentrum von Lijpharts „Patterns of Democracy“?", o:["Freie Wahlen gegen manipulierte Wahlen","Machtstreuung gegen Machtkonzentration","Direkte gegen repräsentative Demokratie"], a:1, ex:"Alle zehn Variablen fragen im Kern, ob Macht gebündelt oder verteilt ist.",
+  w:{0:"Das trennt Demokratien von Autokratien. Lijphart vergleicht nur etablierte Demokratien.",2:"Volksabstimmungen sind keine seiner zehn Variablen."}},
+ {q:"Wie antwortet das Konsensusmodell auf die Frage, wer regieren soll, wenn das Volk uneins ist?", o:["So viele Menschen wie möglich","Die Mehrheit der Wählerinnen und Wähler","Unabhängige Fachleute und Gerichte"], a:0, ex:"Die einfache Mehrheit ist dort nur die Mindestanforderung. Ziel ist breite Beteiligung.",
+  w:{1:"Das ist die Antwort des Mehrheitsmodells.",2:"Gerichte begrenzen Macht, sollen aber auch im Konsensusmodell nicht selbst regieren."}},
+ {q:"Welche Legitimation betont das Mehrheitsprinzip nach Grotz/Schroeder besonders?", o:["Die Input-Legitimation durch Inklusion","Die Output-Legitimation durch Handlungsfähigkeit","Die Legitimation durch Tradition und Herkunft"], a:1, ex:"Eine klare Mehrheit entscheidet zügig, und alle wissen, wer verantwortlich ist.",
+  w:{0:"Das ist der Schwerpunkt des Konsensprinzips.",2:"Das gehört nicht zu den beiden Prinzipien."}}
+]},
+{id:"v2-2", t:"Zehn Merkmale, zwei Dimensionen", html:`
+<p>Lijphart misst jede Demokratie an <b>zehn Merkmalen</b>. Fünf gehören zur Exekutive-Parteien-Dimension, fünf zur föderal-unitarischen Dimension (Folien 9 und 11).</p>
+<h3>Exekutive-Parteien-Dimension</h3>
+<table class="kvq"><tr><th>Konsensusdemokratie</th><th>Mehrheitsdemokratie</th></tr>
+<tr><td>Koalitionsregierung</td><td>Einparteienregierung</td></tr>
+<tr><td>Gleichgewicht von Exekutive und Legislative</td><td>Dominanz der Exekutive</td></tr>
+<tr><td>Mehrparteiensystem</td><td>Zweiparteiensystem</td></tr>
+<tr><td>Verhältniswahl</td><td>Mehrheitswahl</td></tr>
+<tr><td>Korporatismus</td><td>Pluralismus der Interessengruppen</td></tr></table>
+<h3>Föderal-unitarische Dimension</h3>
+<table class="kvq"><tr><th>Konsensusdemokratie</th><th>Mehrheitsdemokratie</th></tr>
+<tr><td>Bundesstaat</td><td>Zentralstaat</td></tr>
+<tr><td>Zweikammersystem</td><td>Einkammersystem</td></tr>
+<tr><td>schwer veränderbare Verfassung</td><td>leicht veränderbare Verfassung</td></tr>
+<tr><td>richterliche Überprüfung der Gesetze</td><td>keine richterliche Überprüfung</td></tr>
+<tr><td>autonome Zentralbank</td><td>von der Exekutive abhängige Zentralbank</td></tr></table>
+<p><b>Merkhilfe:</b> Dimension 1 fragt, wer <i>in der Regierung und im Parlament</i> mitredet. Dimension 2 fragt, welche <i>getrennten Institutionen</i> die Regierung bremsen.</p>
+<div class="litbox"><b>Lektüre: zwei schwierige Begriffe</b>
+<p><b>Korporatismus</b> heißt: Wenige starke Spitzenverbände stimmen sich mit der Regierung ab. <b>Pluralismus</b> heißt hier: Viele Verbände konkurrieren frei gegeneinander (Lijphart, S. 3; Grotz/Schroeder, S. 6).</p></div>
+<div class="ergbox"><b>Ergänzung:</b> Auch „Pluralismus“ steht hier auf der Seite der <i>Mehrheits</i>demokratie. Das überrascht, weil das Wort sonst nach Vielfalt klingt. Gemeint ist nur der ungeordnete Wettbewerb der Verbände.</div>`,
+check:[
+ {q:"Welche Merkmalsgruppe gehört komplett zur Konsensusdemokratie?", o:["Verhältniswahl, Koalitionsregierung, Zweikammersystem","Mehrheitswahl, Zweiparteiensystem, abhängige Zentralbank","Verhältniswahl, Einparteienregierung, Pluralismus der Verbände"], a:0, ex:"Alle drei streuen Macht: bei der Wahl, in der Regierung und in der Gesetzgebung.",
+  w:{1:"Das sind durchweg Merkmale der Mehrheitsdemokratie.",2:"Die Verhältniswahl passt, Einparteienregierung und Pluralismus stehen aber auf der Mehrheitsseite."}},
+ {q:"Welches Merkmal gehört zur föderal-unitarischen Dimension?", o:["Zahl der Parteien im Parlament","Art des Wahlsystems","Autonomie der Zentralbank"], a:2, ex:"Eine unabhängige Zentralbank ist eine eigene Institution, die die Regierung begrenzt.",
+  w:{0:"Die Parteienzahl gehört zur Exekutive-Parteien-Dimension.",1:"Auch das Wahlsystem gehört zur Exekutive-Parteien-Dimension."}},
+ {q:"Was bedeutet Korporatismus?", o:["Viele kleine Verbände konkurrieren frei miteinander","Wenige Spitzenverbände stimmen sich mit der Regierung ab","Unternehmen übernehmen staatliche Aufgaben und Betriebe"], a:1, ex:"Die Abstimmung zielt auf Kompromisse und passt deshalb zur Konsensusdemokratie.",
+  w:{0:"Das ist der Pluralismus der Interessengruppen, ein Merkmal der Mehrheitsdemokratie.",2:"Das wäre Privatisierung."}}
+]},
+{id:"v2-3", t:"Die Landkarte: vier Typen, Ergebnisse, Kritik", html:`
+<p>Legt man beide Dimensionen übereinander, entsteht die <b>„Landkarte der Demokratien“</b> mit vier Feldern (Folien 10 und 12).</p>
+${FIG_LANDKARTE}
+<table class="kvq"><tr><th colspan="2">Vier Typen mit Beispiel</th></tr>
+<tr><td>Konsensus, einheitsstaatlich</td><td>nordische Staaten, z. B. Schweden</td></tr>
+<tr><td>Konsensus, föderalistisch</td><td>Deutschland</td></tr>
+<tr><td>Mehrheit, einheitsstaatlich</td><td>Vereinigtes Königreich</td></tr>
+<tr><td>Mehrheit, föderal</td><td>USA</td></tr></table>
+<h3>Lijpharts Ergebnisse (Folie 13)</h3>
+<ul><li>Konsensusdemokratien steuern Politik und Wirtschaft <b>nicht schlechter</b> als Mehrheitsdemokratien.</li>
+<li>Sie haben eine <b>höhere Demokratiequalität</b> und sind sozialpolitisch <b>„kinder and gentler“</b>, also freundlicher und sanfter.</li>
+<li>Mehrheitsdemokratien passen zu <b>homogenen</b>, Konsensusdemokratien zu <b>heterogenen</b> Gesellschaften.</li></ul>
+<h3>Kritik (Folie 13)</h3>
+<ul><li>Die <b>Fallauswahl</b> gilt als willkürlich.</li>
+<li>Die <b>Auswahl der Variablen</b> ist schlecht begründet.</li>
+<li>Die Länder sind <b>sozioökonomisch sehr unterschiedlich</b> (reichere und ärmere).</li>
+<li>Die <b>Datengrundlage</b> ist uneinheitlich: teils Zahlen, teils Expertenwissen.</li>
+<li>Die <b>Wertung</b> wird angezweifelt. Schmidt (2013): Ein „besser oder schlechter“ taugt nicht.</li></ul>
+<div class="litbox"><b>Lektüre: Lijphart im Original</b>
+<p>„Kinder, gentler“ zeigt sich für ihn an vier Feldern: <b>Sozialstaat, Umweltschutz, Strafjustiz, Entwicklungshilfe</b> (S. 274 f., 288). Die Vorteile gelten aber nur für die <b>Exekutive-Parteien-Dimension</b>. Die föderale Dimension hat kaum messbare Wirkung, hilft aber großen und tief gespaltenen Ländern (S. 295).</p>
+<p>Er schränkt selbst ein: Vielleicht steckt hinter Konsensus-Institutionen <i>und</i> sanfter Politik dieselbe <b>konsensorientierte Kultur</b> (S. 301). Dann wären die Institutionen nicht die Ursache.</p></div>
+<div class="litbox"><b>Lektüre: Und Deutschland?</b>
+<p>Schmidt (2022, S. 18 f.) nennt es eine <b>Mischung aus Mehrheits- und Konkordanzdemokratie</b>: Wahlen und Parteienwettbewerb folgen der Mehrheit, Bundesrat und Verfassungsänderungen verlangen breite Einigung.</p></div>`,
+check:[
+ {q:"Wo ordnet Lijphart die USA ein?", o:["Föderale Mehrheitsdemokratie","Föderalistische Konsensusdemokratie","Einheitsstaatliche Mehrheitsdemokratie"], a:0, ex:"In der ersten Dimension liegen die USA auf der Mehrheitsseite, in der zweiten sind sie stark föderal.",
+  w:{1:"Das ist das Feld von Deutschland.",2:"Das ist das Feld des Vereinigten Königreichs."}},
+ {q:"Was meint Lijphart, wenn er Konsensusdemokratien „kinder and gentler“ nennt?", o:["Sie führen kürzere und seltenere Wahlkämpfe","Sie machen eine sozialere, sanftere Politik","Sie haben jüngere Abgeordnete im Parlament"], a:1, ex:"Belege sucht er bei Sozialstaat, Umwelt, Strafjustiz und Entwicklungshilfe.",
+  w:{0:"Über die Häufigkeit von Wahlkämpfen sagt der Begriff nichts.",2:"„Kinder“ ist hier Englisch und heißt „freundlicher“."}},
+ {q:"Welche Kritik an Lijphart steht auf der Folie?", o:["Er vergleicht nur Autokratien miteinander","Er verzichtet vollständig auf messbare Variablen","Er mischt Zahlen und Expertenwissen als Datengrundlage"], a:2, ex:"Dazu kommen Fallauswahl, Variablenauswahl, sozioökonomische Unterschiede und die Wertung.",
+  w:{0:"Es sind 36 etablierte Demokratien.",1:"Er nutzt gerade zehn Variablen. Umstritten ist ihre Auswahl."}}
+]},
+{id:"v2-4", t:"Steffani: parlamentarisch oder präsidentiell?", html:`
+<p>Regierungssysteme werden danach unterschieden, wie <b>Exekutive und Legislative</b> zueinander stehen: Wie wirken Staatsoberhaupt, Regierung und Parlament zusammen, und wer hat welche Kompetenz (Folie 15)?</p>
+<p><b>Winfried Steffani</b> (1979) braucht dafür ein einziges entscheidendes Merkmal:</p>
+<div class="merk"><b>Primäres Merkmal</b><div class="mrows">
+<div><span class="ml">parlamentarisch</span><span>Das Parlament kann die Regierung aus politischen Gründen abberufen.</span></div>
+<div><span class="ml">präsidentiell</span><span>Politische Abberufung ist nicht möglich, höchstens eine verfassungsrechtliche.</span></div></div></div>
+<h3>Supplementäre Merkmale (Folie 16)</h3>
+<table class="kvq"><tr><th>parlamentarisch</th><th>präsidentiell</th></tr>
+<tr><td>Regierungsamt und Mandat vereinbar</td><td>Inkompatibilität: beides zusammen ist verboten</td></tr>
+<tr><td>Fraktionsdisziplin</td><td>geringe oder keine Fraktionsdisziplin</td></tr>
+<tr><td>Regierung kann das Parlament auflösen</td><td>kein Auflösungsrecht</td></tr>
+<tr><td>Rücktrittspflicht der gesamten Regierung</td><td>keine Rücktrittspflicht</td></tr></table>
+<p><b>Die Logik dahinter:</b> Kann das Parlament die Regierung stürzen, braucht sie eine verlässliche Mehrheit. Darum gibt es Fraktionsdisziplin. Kann es sie nicht stürzen, dürfen Abgeordnete freier abstimmen.</p>
+<div class="litbox"><b>Lektüre: Steffani, S. 77–83 und 100–104</b>
+<ul><li>Fraktionsdisziplin ist laut Steffani vor allem <b>systembedingt</b>, nicht Ausdruck von Ideologie.</li>
+<li>Im parlamentarischen System bilden <b>Regierung und Parlamentsmehrheit eine Einheit</b>. Die Gegenspielerin ist die <b>Opposition</b>.</li>
+<li>Im präsidentiellen System stehen sich <b>Präsident und Parlament</b> als getrennte Organe gegenüber.</li></ul></div>
+<p class="small muted">Folie 17 zeigt genau das: Regierung und Parlamentsmehrheit in einem Kasten, die Opposition mit Kritik, Kontrolle und Alternativen daneben.</p>`,
+check:[
+ {q:"Welches ist Steffanis primäres Unterscheidungsmerkmal?", o:["Ob das Volk den Regierungschef direkt wählt","Ob das Parlament die Regierung politisch abberufen kann","Ob der Staat ein Bundesstaat oder Einheitsstaat ist"], a:1, ex:"Alle anderen Merkmale sind supplementär, also ergänzend.",
+  w:{0:"Die Direktwahl ist ein wichtiger Punkt, aber nicht Steffanis Hauptkriterium.",2:"Das ist eine andere Ebene. Bundesstaaten gibt es in beiden Systemen, etwa Deutschland und die USA."}},
+ {q:"Warum gibt es im parlamentarischen System starke Fraktionsdisziplin?", o:["Weil das Grundgesetz Abgeordnete an Weisungen bindet","Weil Abgeordnete dort weniger politische Erfahrung haben","Weil die Regierung sich auf eine stabile Mehrheit stützen muss"], a:2, ex:"Ohne verlässliche Mehrheit könnte die Regierung jederzeit stürzen. Steffani nennt das systembedingt.",
+  w:{0:"Im Gegenteil: Nach Art. 38 GG sind Abgeordnete an Weisungen nicht gebunden.",1:"Davon ist nirgends die Rede."}},
+ {q:"Was bedeutet Inkompatibilität?", o:["Regierungsamt und Parlamentsmandat schließen sich aus","Regierung und Opposition arbeiten nicht zusammen","Gesetze des Parlaments verstoßen gegen die Verfassung"], a:0, ex:"Wer in den USA Minister wird, muss sein Mandat im Kongress abgeben.",
+  w:{1:"Inkompatibilität betrifft Ämter, nicht die Zusammenarbeit von Lagern.",2:"Das wäre Verfassungswidrigkeit."}}
+]},
+{id:"v2-5", t:"USA, Deutschland, Großbritannien im Vergleich", html:`
+<p>Die USA sind das Musterbeispiel des präsidentiellen, Großbritannien und Deutschland Beispiele des parlamentarischen Systems.</p>
+<table class="kvq"><tr><th>Deutschland</th><th>USA</th></tr>
+<tr><td>Bundestagsmehrheit und Kabinett bilden die Regierungsmehrheit</td><td>Gewaltenteilung: Der Präsident ist nicht auf eine Mehrheit im Kongress gestützt</td></tr>
+<tr><td>Kanzler wird vom Bundestag gewählt</td><td>Präsident wird vom Volk über Wahlleute gewählt</td></tr>
+<tr><td>Abwahl durch konstruktives Misstrauensvotum</td><td>politische Abwahl nicht möglich</td></tr>
+<tr><td>Vertrauensfrage und Auflösung möglich</td><td>beides nicht möglich</td></tr>
+<tr><td>geteilte Exekutive: Kanzler und Bundespräsident</td><td>geschlossene Exekutive: Präsident ist Regierungschef und Staatsoberhaupt</td></tr>
+<tr><td>Parteien zentral, Opposition als Minderheit im Bundestag</td><td>Parteien weniger wichtig, keine Opposition in diesem Sinn</td></tr></table>
+<p class="small muted">Folie 19, gekürzt.</p>
+<h3>Legitimation</h3>
+<p>In den USA sind <b>Präsident und Kongress jeweils direkt</b> durch Wahlen legitimiert. In Deutschland hat die <b>Exekutive nur eine indirekte</b> Legitimation, vermittelt über den Bundestag.</p>
+<h3>Checks and Balances (Folie 18)</h3>
+<ul><li>Der Präsident hat ein <b>aufschiebendes Veto</b> gegen Gesetze.</li>
+<li>Der Kongress hat das <b>Ausgabenbewilligungsrecht</b>, kann den Präsidenten aber nicht per Misstrauensvotum stürzen.</li>
+<li>Der Präsident ernennt die obersten Richter <b>mit Zustimmung des Senats</b>. Das Gericht kontrolliert die Verfassungsmäßigkeit.</li></ul>
+<div class="litbox"><b>Lektüre: Steffani 1979</b>
+<p>Die USA kennzeichnet weniger die Trennung als die <b>Verschränkung der Gewalten</b>. Neustadts Formel: „separated institutions sharing powers“ (S. 63 f.).</p>
+<table class="kvq"><tr><th colspan="2">Drei Kombinationen (S. 100–104)</th></tr>
+<tr><td>USA</td><td>präsidentiell, Bundesstaat, <b>Arbeitsparlament</b> (Macht in den Ausschüssen)</td></tr>
+<tr><td>Großbritannien</td><td>parlamentarisch, Einheitsstaat, <b>Redeparlament</b> (Macht im Plenum)</td></tr>
+<tr><td>Deutschland</td><td>parlamentarisch, Bundesstaat, <b>Zwischenform</b> aus beidem</td></tr></table>
+<p>Dazu passen seine Etiketten: Großbritannien mit <b>Premierhegemonie</b>, Deutschland mit <b>Kanzlerhegemonie</b>.</p></div>
+<div class="ergbox"><b>Ergänzung:</b> Steffanis Text ist von 1979. Heute stimmen die Parteien im US-Kongress deutlich geschlossener ab. „Geringe Fraktionsdisziplin“ beschreibt also das Grundmodell, nicht mehr jede Abstimmung.</div>`,
+check:[
+ {q:"Was heißt „geschlossene Exekutive“ in den USA?", o:["Der Präsident ist Staatsoberhaupt und Regierungschef zugleich","Die Sitzungen des Kabinetts sind nicht öffentlich","Präsident und Kongress regieren als eine Einheit"], a:0, ex:"In Deutschland ist die Exekutive geteilt: Kanzler und Bundespräsident.",
+  w:{1:"„Geschlossen“ meint die Ämter in einer Hand, nicht die Vertraulichkeit.",2:"Präsident und Kongress sind gerade getrennt gewählt und getrennt im Amt."}},
+ {q:"Warum hat die deutsche Bundesregierung nur eine indirekte Legitimation?", o:["Weil der Bundespräsident sie allein auswählt","Weil das Volk den Bundestag wählt und dieser den Kanzler","Weil der Bundesrat jeder Ministerin zustimmen muss"], a:1, ex:"In den USA sind dagegen Präsident und Kongress jeweils durch eigene Wahlen legitimiert.",
+  w:{0:"Der Bundespräsident schlägt den Kanzler vor und ernennt ihn, gewählt wird er vom Bundestag.",2:"Der Bundesrat wirkt bei Gesetzen mit, nicht bei der Regierungsbildung."}},
+ {q:"Wie ordnet Steffani den Deutschen Bundestag ein?", o:["Als reines Redeparlament nach britischem Vorbild","Als reines Arbeitsparlament nach US-Vorbild","Als Zwischenform aus Rede- und Arbeitsparlament"], a:2, ex:"Im Bundestag zählen Plenarredner und Ausschussexperten gleichermaßen.",
+  w:{0:"Das britische Unterhaus ist das Redeparlament.",1:"Der US-Kongress ist das Arbeitsparlament."}}
+]},
+{id:"v2-6", t:"Dazwischen: Semi-Präsidentialismus und Subtypen", html:`
+<p>Viele Länder passen in keine der beiden Schubladen. <b>Maurice Duverger</b> (1980) beschreibt deshalb den <b>Semi-Präsidentialismus</b>, Beispiel <b>Frankreich</b> (Folie 20).</p>
+<ul><li>Der Präsident wird <b>direkt oder quasi-direkt</b> für eine feste Amtszeit gewählt.</li>
+<li>Er hat <b>beachtliche exekutive Befugnisse</b>, muss sie aber mit <b>Premierminister und Kabinett</b> teilen.</li>
+<li>Die Regierung ist vom <b>Vertrauen des Parlaments</b> abhängig. Der Präsident kann sie nicht gegen den Willen der Versammlung entlassen.</li>
+<li>Er ist nicht unbedingt Chef der Exekutive und muss mit dem Premier <b>koexistieren</b>.</li></ul>
+<h3>Fünf Typen nach Shugart und Carey (1992)</h3>
+<table class="kvq"><tr><th colspan="2">Wo liegt die Macht? (Folie 21)</th></tr>
+<tr><td>präsidentiell</td><td>beim Präsidenten</td></tr>
+<tr><td>präsidentiell-parlamentarisch</td><td>überwiegend beim Präsidenten, Minister sind ihm <i>und</i> dem Parlament verpflichtet</td></tr>
+<tr><td>premier-präsidentiell</td><td>überwiegend beim Parlament, Präsident und Premier teilen sich die Macht</td></tr>
+<tr><td>parlamentarisch</td><td>beim Parlament</td></tr>
+<tr><td>versammlungsunabhängige Regierung</td><td>Das Parlament wählt die Regierung, danach handelt sie unabhängig von ihm</td></tr></table>
+<div class="ergbox"><b>Ergänzung: Beispiele zum Merken</b> Präsidentiell: USA. Präsidentiell-parlamentarisch: Weimarer Republik. Premier-präsidentiell: Frankreich. Parlamentarisch: Deutschland. Versammlungsunabhängig: Schweiz.</div>
+<h3>Steffanis Gegenposition</h3>
+<p>Steffani bleibt bei <b>zwei</b> Grundtypen und kennt keinen dritten. Entscheidend ist nur die Abberufbarkeit (Folie 21, rechts):</p>
+<ul><li><b>Präsidentiell</b> heißt <b>geschlossene Exekutive</b>.</li>
+<li><b>Parlamentarisch</b> heißt <b>doppelte Exekutive</b>. Frankreich und Weimar sind für ihn nur Untertypen, parlamentarische Systeme mit <b>Präsidialdominanz</b>.</li></ul>
+<p>Das ist ein guter Streitpunkt für einen Essay: Braucht man die dritte Kategorie, oder reicht eine genauere Beschreibung der zwei Grundtypen?</p>`,
+check:[
+ {q:"Was kennzeichnet den Semi-Präsidentialismus nach Duverger?", o:["Ein vom Parlament gewählter Präsident ohne eigene Befugnisse","Ein gewählter Präsident neben einem Premier, den das Parlament stützt","Ein gewählter Präsident, der ohne Premier und Kabinett regiert"], a:1, ex:"Beide teilen sich die Exekutive und müssen koexistieren. Beispiel: Frankreich.",
+  w:{0:"Das erinnert an ein parlamentarisches System mit repräsentativem Präsidenten.",2:"Das wäre das präsidentielle System wie in den USA."}},
+ {q:"Wo liegt die Macht im premier-präsidentiellen System überwiegend?", o:["Beim Parlament","Beim Präsidenten","Beim Verfassungsgericht"], a:0, ex:"Der Name hilft: Der Premier steht vorn, und er hängt vom Parlament ab.",
+  w:{1:"Das gilt für den präsidentiell-parlamentarischen Typ.",2:"Gerichte kommen in dieser Typologie nicht vor."}},
+ {q:"Wie ordnet Steffani die Weimarer Republik und Frankreich ein?", o:["Als eigenen dritten Grundtyp zwischen den Systemen","Als präsidentielle Systeme mit geschlossener Exekutive","Als parlamentarische Systeme mit Präsidialdominanz"], a:2, ex:"Das Parlament kann die Regierung abberufen. Nach dem primären Merkmal sind beide parlamentarisch.",
+  w:{0:"Das ist Duvergers Idee. Steffani lehnt eine dritte Kategorie ab.",1:"Beide haben eine doppelte Exekutive aus Präsident und Regierungschef."}}
+]},
+{id:"v2-7", t:"Das Grundgesetz: Entstehung, Aufbau, Organe", html:`
+<p>Keine andere deutsche Verfassung galt so lange. Dabei war das Grundgesetz <b>1949 als Provisorium</b> gedacht. Darum heißt es <b>„Grundgesetz“ und nicht „Verfassung“</b>: Der Name sollte die Vorläufigkeit zeigen (Folie 23).</p>
+<div class="litbox"><b>Lektüre: Warum Provisorium, und von wem?</b>
+<p>Man hoffte, die deutsche Teilung bald zu überwinden (Grotz/Schroeder, S. 26). Der Weg: <b>Frankfurter Dokumente</b> der Westalliierten (1. Juli 1948), <b>Verfassungskonvent von Herrenchiemsee</b> (August 1948), <b>Parlamentarischer Rat</b> in Bonn, gewählt von den Landtagen. Verkündet am <b>23. Mai 1949</b>, ohne Volksabstimmung.</p>
+<p>Schmidt (S. 14 f.) widerspricht der These, das Grundgesetz sei von den Besatzungsmächten diktiert: Der Anstoß und Vorgaben kamen von den Alliierten, Entwurf und Beschluss waren deutsches Werk.</p></div>
+<h3>Aufbau in sechs Teilen (Folien 23 und 24)</h3>
+<ol><li><b>Präambel</b>, nach der Wiedervereinigung geändert</li>
+<li><b>Grundrechte</b>, Art. 1–19</li>
+<li><b>Grundlagen der Staatsorganisation</b>, Art. 20–37, mit den Strukturprinzipien in Art. 20</li>
+<li><b>Verfassungsorgane</b>, Art. 38–69</li>
+<li><b>Verfahren der Staatstätigkeit</b>, Art. 70–115, etwa Gesetzgebung, Rechtsprechung, Finanzen</li>
+<li><b>Übergangs- und Schlussbestimmungen</b>, Art. 116–146</li></ol>
+<p>Die Grundrechte sind <b>Abwehrrechte</b> des Einzelnen gegen den Staat. Sie binden alle drei Gewalten <b>unmittelbar</b> (Art. 1 Abs. 3).</p>
+<h3>Verfassungsorgane (Folie 25)</h3>
+<table class="kvq"><tr><th>fünf ständige</th><th>zwei nicht ständige</th></tr>
+<tr><td>Bundestag, Bundesrat, Bundespräsident, Bundesregierung, Bundesverfassungsgericht</td><td>Bundesversammlung (wählt den Bundespräsidenten), Gemeinsamer Ausschuss (Verteidigungsfall)</td></tr></table>
+<p class="small muted">Mehr zu den einzelnen Organen in Sitzung 4 und 5.</p>`,
+check:[
+ {q:"Warum heißt die deutsche Verfassung „Grundgesetz“?", o:["Der Name sollte ihren vorläufigen Charakter zeigen","Der Name war schon in der Weimarer Republik üblich","Der Name sollte die Grundrechte an den Anfang stellen"], a:0, ex:"Man hoffte 1949, die Teilung bald zu überwinden, und wollte sie nicht festschreiben.",
+  w:{1:"Dort hieß sie Weimarer Reichsverfassung.",2:"Die Grundrechte stehen zwar vorn, das ist aber nicht der Grund für den Namen."}},
+ {q:"Welches Organ gehört zu den nicht ständigen Verfassungsorganen?", o:["Bundesrat","Bundesversammlung","Bundesverfassungsgericht"], a:1, ex:"Sie tritt nur zusammen, um den Bundespräsidenten zu wählen. Das zweite ist der Gemeinsame Ausschuss.",
+  w:{0:"Der Bundesrat ist ein ständiges Organ (Art. 50–53 GG).",2:"Das Bundesverfassungsgericht ist ein ständiges Organ."}},
+ {q:"Wer erarbeitete das Grundgesetz in Bonn?", o:["Die drei westlichen Militärgouverneure","Eine vom Volk direkt gewählte Nationalversammlung","Der von den Landtagen gewählte Parlamentarische Rat"], a:2, ex:"Er tagte vom 1. September 1948 bis zum 23. Mai 1949. Grundlage war der Bericht aus Herrenchiemsee.",
+  w:{0:"Die Alliierten gaben Anstoß und Rahmen und mussten zustimmen, schrieben den Text aber nicht.",1:"Auf eine direkte Wahl wurde bewusst verzichtet, um den vorläufigen Charakter zu betonen."}}
+]},
+{id:"v2-8", t:"Strukturprinzipien, Lehren aus Weimar, Europa", html:`
+<p>Der Kern des Grundgesetzes steht in <b>Art. 20</b>. Die Folie nennt ihn „Strukturprinzipien“.</p>
+<div class="litbox"><b>Lektüre: fünf Prinzipien plus eins</b> (Grotz/Schroeder, S. 36–39; Schmidt, S. 11–14)
+<table class="kvq">
+<tr><td><b>Demokratie</b></td><td>Alle Staatsgewalt geht vom Volke aus, vor allem durch Wahlen.</td></tr>
+<tr><td><b>Republik</b></td><td>Staatsoberhaupt auf Zeit statt Monarch.</td></tr>
+<tr><td><b>Rechtsstaat</b></td><td>Bindung an Recht und Gesetz, Gewaltenteilung, unabhängige Gerichte.</td></tr>
+<tr><td><b>Bundesstaat</b></td><td>Macht ist auf Bund und Länder verteilt.</td></tr>
+<tr><td><b>Sozialstaat</b></td><td>sozialer Ausgleich, im Text kaum ausgeführt.</td></tr>
+<tr><td><b>Offener Staat</b></td><td>Hoheitsrechte dürfen an zwischenstaatliche Einrichtungen gehen (Art. 24). Steht nicht in Art. 20.</td></tr></table>
+<p><b>Merkwort:</b> <b>D</b>ie <b>R</b>ote <b>R</b>ose <b>B</b>lüht <b>S</b>chön: Demokratie, Republik, Rechtsstaat, Bundesstaat, Sozialstaat.</p></div>
+<div class="litbox"><b>Lektüre: Schutz der Verfassung</b>
+<ul><li><b>Zweidrittelmehrheit</b> in Bundestag <i>und</i> Bundesrat für jede Änderung (Art. 79 Abs. 2)</li>
+<li><b>Ewigkeitsklausel</b> (Art. 79 Abs. 3): Die Grundsätze der Art. 1 und 20 sind unabänderlich, ebenso die Gliederung in Länder</li>
+<li><b>Wehrhafte Demokratie</b>: Parteiverbot (Art. 21), Verwirkung von Grundrechten (Art. 18), Widerstandsrecht (Art. 20 Abs. 4)</li></ul></div>
+<div class="litbox"><b>Lektüre: Lehren aus Weimar</b> (Grotz/Schroeder, Tab. 2.2)
+<table class="kvq"><tr><th>Weimar</th><th>Grundgesetz</th></tr>
+<tr><td>starker, direkt gewählter Reichspräsident</td><td>schwacher, indirekt gewählter Bundespräsident</td></tr>
+<tr><td>Kanzler vom Präsidenten abhängig</td><td>Kanzler vom Bundestag gewählt, konstruktives Misstrauensvotum</td></tr>
+<tr><td>Volksentscheide möglich</td><td>fast nur repräsentativ</td></tr>
+<tr><td>Parteien ohne Verfassungsrang</td><td>Parteien in Art. 21</td></tr>
+<tr><td>kaum Schutz vor Verfassungsfeinden</td><td>wehrhafte Demokratie</td></tr></table></div>
+<h3>Die EU im Grundgesetz (Folie 26)</h3>
+<p>Schon die <b>Präambel</b> bekennt sich ausdrücklich zur europäischen Integration: Deutschland will „als gleichberechtigtes Glied in einem vereinten Europa“ dem Frieden dienen.</p>
+<div class="litbox"><b>Lektüre:</b> Lange reichte ein einfaches Gesetz, um Hoheitsrechte zu übertragen (<b>Art. 24</b>, „Integrationshebel“). Mit dem Vertrag von Maastricht kam 1992 der <b>Europaartikel 23</b>. Seitdem braucht es für solche Schritte in der EU Zweidrittelmehrheiten in Bundestag und Bundesrat. Der Kern des Art. 79 Abs. 3 bleibt tabu (Grotz/Schroeder, S. 45 f.). Der Preis des offenen Staates ist laut Schmidt (S. 21) ein <b>Demokratieproblem</b>: Der demokratisch kontrollierbare Bereich wird kleiner.</div>
+<div class="ergbox"><b>Ergänzung:</b> Ende 2024 wurden Stellung und Aufbau des Bundesverfassungsgerichts genauer im Grundgesetz verankert (Art. 93 und 94), um es besser vor politischem Zugriff zu schützen. Ein gutes aktuelles Beispiel für wehrhafte Demokratie.</div>`,
+check:[
+ {q:"Was schützt die Ewigkeitsklausel (Art. 79 Abs. 3 GG)?", o:["Alle Artikel des Grundgesetzes vor jeder Änderung","Nur die Vorschriften über die Verfassungsorgane","Die Grundsätze der Art. 1 und 20 und die Gliederung in Länder"], a:2, ex:"Selbst eine Zweidrittelmehrheit in Bundestag und Bundesrat kann sie nicht abschaffen.",
+  w:{0:"Das Grundgesetz wurde oft geändert, zwischen 1949 und 2020 durch 65 Gesetze.",1:"Die Regeln über einzelne Organe lassen sich mit Zweidrittelmehrheit ändern."}},
+ {q:"Welche Lehre aus Weimar betrifft das Staatsoberhaupt?", o:["Es wird indirekt gewählt und hat wenig Macht","Es wird direkt gewählt und kann Notverordnungen erlassen","Es wird vom Kanzler ernannt und führt die Regierung"], a:0, ex:"Der Reichspräsident hatte seine Macht am Ende gegen die Demokratie eingesetzt.",
+  w:{1:"Das beschreibt den Weimarer Reichspräsidenten.",2:"Die Bundesversammlung wählt den Bundespräsidenten, die Regierung führt der Kanzler."}},
+ {q:"Welcher Artikel regelt seit 1992 die Mitwirkung Deutschlands an der EU?", o:["Artikel 1","Artikel 23","Artikel 146"], a:1, ex:"Vorher lief die Übertragung von Hoheitsrechten über Art. 24. Der alte Art. 23 hatte den Beitritt der ostdeutschen Länder geregelt.",
+  w:{0:"Art. 1 schützt die Menschenwürde.",2:"Art. 146 regelt, wann das Grundgesetz seine Gültigkeit verliert."}}
+]}
+];
+
+CARDS[2]=[
+ {id:"v2-c01", f:"Worum geht es in Lijpharts „Patterns of Democracy“ (2012)?", b:"Frage: Wie unterscheiden sich Demokratien, und wie hängt das mit Leistung und Partizipation zusammen?\nKern: Machtstreuung gegen Machtkonzentration"},
+ {id:"v2-c02", f:"Lijphart: Wie viele Fälle, Variablen und Dimensionen?", b:"Fälle: 36 etablierte Demokratien\nVariablen: zehn\nDimensionen: zwei (Exekutive-Parteien und föderal-unitarisch)"},
+ {id:"v2-c03", f:"Wer soll regieren, wenn das Volk uneins ist? Mehrheits- und Konsensusmodell", b:"Mehrheitsmodell: die Mehrheit\nKonsensusmodell: so viele wie möglich\nBeispiel: Klassenrat stimmt sofort ab (Mehrheit) oder verhandelt, bis fast alle zustimmen (Konsensus)."},
+ {id:"v2-c04", f:"Die fünf Merkmale der Exekutive-Parteien-Dimension", b:"1. Regierung: Koalition oder eine Partei\n2. Exekutive und Legislative: Gleichgewicht oder Dominanz\n3. Parteiensystem\n4. Wahlsystem\n5. Interessengruppen"},
+ {id:"v2-c05", f:"Die fünf Merkmale der föderal-unitarischen Dimension", b:"1. Bundesstaat oder Zentralstaat\n2. Zwei Kammern oder eine\n3. Verfassung schwer oder leicht änderbar\n4. Richterliche Überprüfung ja oder nein\n5. Zentralbank autonom oder abhängig"},
+ {id:"v2-c06", f:"Korporatismus und Pluralismus bei Lijphart", b:"Korporatismus: Spitzenverbände stimmen sich mit der Regierung ab (Konsensus)\nPluralismus: viele Verbände konkurrieren frei (Mehrheit)"},
+ {id:"v2-c07", f:"Landkarte der Demokratien: vier Typen mit Beispiel", b:"Konsensus, einheitsstaatlich: Schweden\nKonsensus, föderalistisch: Deutschland\nMehrheit, einheitsstaatlich: Großbritannien\nMehrheit, föderal: USA"},
+ {id:"v2-c08", f:"Lijpharts drei Ergebnisse", b:"1. Konsensusdemokratien steuern nicht schlechter.\n2. Sie haben höhere Demokratiequalität und sind „kinder and gentler“.\n3. Mehrheit passt zu homogenen, Konsensus zu heterogenen Gesellschaften."},
+ {id:"v2-c09", f:"Fünf Kritikpunkte an Lijphart", b:"1. Fallauswahl willkürlich\n2. Variablen schlecht begründet\n3. Länder sozioökonomisch sehr verschieden\n4. Datengrundlage uneinheitlich\n5. Wertung „besser oder schlechter“ zweifelhaft (Schmidt)"},
+ {id:"v2-c10", f:"Steffanis primäres Merkmal", b:"Frage: Kann das Parlament die Regierung politisch abberufen?\nJa: parlamentarisch\nNein: präsidentiell"},
+ {id:"v2-c11", f:"Vier supplementäre Merkmale des parlamentarischen Systems (Steffani)", b:"1. Amt und Mandat vereinbar\n2. Fraktionsdisziplin\n3. Regierung kann das Parlament auflösen\n4. Rücktrittspflicht der gesamten Regierung"},
+ {id:"v2-c12", f:"Inkompatibilität", b:"Was: Regierungsamt und Parlamentsmandat schließen sich aus.\nWo: präsidentielles System\nBeispiel: Wer in den USA Minister wird, gibt seinen Sitz im Kongress ab."},
+ {id:"v2-c13", f:"Warum ist Fraktionsdisziplin im parlamentarischen System nötig?", b:"Grund: Das Parlament kann die Regierung stürzen, sie braucht also eine stabile Mehrheit.\nSteffani: systembedingt, nicht ideologisch"},
+ {id:"v2-c14", f:"Wer steht wem gegenüber? Parlamentarisch und präsidentiell", b:"Parlamentarisch: Regierung plus Parlamentsmehrheit gegen Opposition\nPräsidentiell: Präsident gegen Parlament"},
+ {id:"v2-c15", f:"Exekutive in Deutschland und in den USA", b:"Deutschland: geteilt (Kanzler und Bundespräsident), indirekt legitimiert\nUSA: geschlossen (Präsident ist beides), durch eigene Wahl legitimiert"},
+ {id:"v2-c16", f:"Checks and Balances in den USA: drei Beispiele", b:"Präsident: aufschiebendes Veto gegen Gesetze\nKongress: bewilligt die Ausgaben\nSenat: muss der Ernennung oberster Richter zustimmen"},
+ {id:"v2-c17", f:"Redeparlament und Arbeitsparlament (Steffani)", b:"Redeparlament: Macht im Plenum (Großbritannien)\nArbeitsparlament: Macht in den Ausschüssen (USA)\nBundestag: Zwischenform"},
+ {id:"v2-c18", f:"Semi-Präsidentialismus nach Duverger (1980)", b:"Präsident: direkt oder quasi-direkt gewählt, eigene Befugnisse\nDaneben: Premier und Kabinett, vom Vertrauen des Parlaments abhängig\nFolge: Beide müssen koexistieren.\nBeispiel im Text: Frankreich"},
+ {id:"v2-c19", f:"Fünf Typen nach Shugart/Carey (1992)", b:"1. Präsidentiell\n2. Präsidentiell-parlamentarisch\n3. Premier-präsidentiell\n4. Parlamentarisch\n5. Versammlungsunabhängige Regierung"},
+ {id:"v2-c20", f:"Präsidentiell-parlamentarisch und premier-präsidentiell: Wo liegt die Macht?", b:"Präsidentiell-parlamentarisch: überwiegend beim Präsidenten\nPremier-präsidentiell: überwiegend beim Parlament\nBeispiel: Weimar (präsidentiell-parlamentarisch), Frankreich (premier-präsidentiell)"},
+ {id:"v2-c21", f:"Wie ordnet Steffani Frankreich und Weimar ein?", b:"Einordnung: parlamentarisch mit Präsidialdominanz\nGrund: Das Parlament kann die Regierung abberufen.\nFolge: Einen dritten Grundtyp lehnt er ab."},
+ {id:"v2-c22", f:"Warum „Grundgesetz“ statt „Verfassung“?", b:"Grund: 1949 als Provisorium gedacht, die Teilung sollte bald enden.\nHeute: seit 1990 gilt es für das gesamte deutsche Volk."},
+ {id:"v2-c23", f:"Aufbau des Grundgesetzes in sechs Teilen", b:"1. Präambel\n2. Grundrechte (Art. 1–19)\n3. Grundlagen der Staatsorganisation (Art. 20–37)\n4. Verfassungsorgane\n5. Verfahren der Staatstätigkeit\n6. Schlussbestimmungen (bis Art. 146)"},
+ {id:"v2-c24", f:"Die fünf ständigen Verfassungsorgane", b:"Bundestag\nBundesrat\nBundespräsident\nBundesregierung\nBundesverfassungsgericht"},
+ {id:"v2-c25", f:"Die zwei nicht ständigen Verfassungsorgane und ihre Aufgabe", b:"Bundesversammlung: wählt den Bundespräsidenten\nGemeinsamer Ausschuss: ersetzt Bundestag und Bundesrat im Verteidigungsfall"},
+ {id:"v2-c26", f:"Fünf Strukturprinzipien aus Art. 20 GG", b:"Demokratie\nRepublik\nRechtsstaat\nBundesstaat\nSozialstaat"},
+ {id:"v2-c27", f:"Ewigkeitsklausel", b:"Wo: Art. 79 Abs. 3 GG\nSchützt: Grundsätze der Art. 1 und 20, Gliederung in Länder\nFolge: Auch eine Zweidrittelmehrheit kann sie nicht abschaffen."},
+ {id:"v2-c28", f:"Vier Lehren aus Weimar im Grundgesetz", b:"1. Schwacher statt starker Präsident\n2. Kanzler gestärkt (konstruktives Misstrauensvotum)\n3. Parteien mit Verfassungsrang\n4. Wehrhafte Demokratie"},
+ {id:"v2-c29", f:"Wo steht Europa im Grundgesetz?", b:"Präambel: Glied in einem vereinten Europa\nArt. 24: Hoheitsrechte per einfachem Gesetz übertragbar\nArt. 23 (seit 1992): für die EU Zweidrittelmehrheit in Bundestag und Bundesrat"}
+];
+Object.assign(CARD_CTX,{
+ "v2-c01":"Demokratien vergleichen","v2-c02":"Methode","v2-c03":"Zwei Grundmodelle (Lektüre)","v2-c04":"Dimension 1","v2-c05":"Dimension 2","v2-c06":"Verbände (Lektüre)",
+ "v2-c07":"Wer liegt wo?","v2-c08":"Was herauskommt","v2-c09":"Grenzen der Studie","v2-c10":"Regierungssysteme unterscheiden","v2-c11":"Ergänzende Merkmale","v2-c12":"Amt und Mandat",
+ "v2-c13":"Die Logik des Systems","v2-c14":"Wo verläuft die Grenze?","v2-c15":"Ländervergleich","v2-c16":"USA","v2-c17":"Parlamentstypen (Lektüre)","v2-c18":"Zwischen den Systemen",
+ "v2-c19":"Subtypen","v2-c20":"Leicht zu verwechseln","v2-c21":"Steffani gegen Duverger","v2-c22":"Entstehung","v2-c23":"Überblick","v2-c24":"Organe","v2-c25":"Organe",
+ "v2-c26":"Kern des Grundgesetzes (Lektüre)","v2-c27":"Schutz der Verfassung (Lektüre)","v2-c28":"Warum das Grundgesetz so aussieht (Lektüre)","v2-c29":"Offener Staat"});
+Object.assign(CARD_INFO,{
+ "v2-c01":"Arend Lijphart, niederländisch-amerikanischer Politikwissenschaftler. Erste Auflage 1999, zweite 2012. Aussprache etwa „Leip-hart“.",
+ "v2-c10":"Winfried Steffani, Parlamentarische und präsidentielle Demokratie (1979). Gelesen wurde der Aufsatz zu USA, Großbritannien und Deutschland (S. 61–104).",
+ "v2-c18":"Maurice Duverger ist auch durch „Duvergers Gesetz“ bekannt: Mehrheitswahl begünstigt Zweiparteiensysteme.",
+ "v2-c20":"Die Länderbeispiele stehen nicht auf der Folie, sie sind ergänzt."});
+
+KREUZ.push(
+ {id:"v2-x01", ch:2, stem:"Zu Lijpharts Landkarte der Demokratien gilt:", s:[
+  ["Deutschland liegt im Feld der föderalistischen Konsensusdemokratien.", true, "Koalitionen, Verhältniswahl, Bundesrat und Verfassungsgericht streuen Macht."],
+  ["Ein pluralistisches Verbändesystem ist ein Merkmal der Konsensusdemokratie.", false, "Es steht auf der Seite der <b>Mehrheits</b>demokratie. Zur Konsensusdemokratie gehört der Korporatismus."],
+  ["Lijphart untersucht 36 Demokratien anhand von zehn Variablen.", true, "Je fünf Variablen bilden eine Dimension."]]},
+ {id:"v2-x02", ch:2, stem:"Zum parlamentarischen Regierungssystem nach Steffani gilt:", s:[
+  ["Regierungsmitglieder müssen ihr Mandat im Parlament abgeben.", false, "Amt und Mandat sind <b>vereinbar</b>. Die Inkompatibilität gehört zum präsidentiellen System."],
+  ["Das Parlament kann die Regierung aus politischen Gründen abberufen.", true, "Das ist das primäre Merkmal."],
+  ["Die Fraktionsdisziplin ist gering, weil jede Abgeordnete frei gewählt ist.", false, "Fraktionsdisziplin ist hier <b>typisch</b>, weil die Regierung eine stabile Mehrheit braucht."]]},
+ {id:"v2-x03", ch:2, stem:"Zu den Mischformen gilt:", s:[
+  ["Im premier-präsidentiellen System liegt die Macht überwiegend beim Präsidenten.", false, "Sie liegt überwiegend beim <b>Parlament</b>. Beim präsidentiell-parlamentarischen Typ ist es der Präsident."],
+  ["Frankreich ist das Fallbeispiel für Semi-Präsidentialismus.", true, "Der Präsident muss mit einem Premier koexistieren, der vom Parlament abhängt."],
+  ["Steffani führt den Semi-Präsidentialismus als dritten Grundtyp ein.", false, "Das tut <b>Duverger</b>. Steffani bleibt bei zwei Grundtypen."]]},
+ {id:"v2-x04", ch:2, stem:"Zum Grundgesetz gilt:", s:[
+  ["Es wurde 1949 als Provisorium verabschiedet.", true, "Darum heißt es nicht „Verfassung“."],
+  ["Die Grundrechte binden nur Verwaltung und Gerichte, nicht den Gesetzgeber.", false, "Sie binden <b>alle drei</b> Gewalten unmittelbar (Art. 1 Abs. 3 GG)."],
+  ["Die Präambel bekennt sich zur europäischen Integration.", true, "Sie spricht vom gleichberechtigten Glied in einem vereinten Europa."]]}
+);
+
+/* ================= Vorlesung, Sitzung 2: Essays, Zuordnungen, Begriffe =================
+   Essays im Format der Vorlesungsprüfung (60 Minuten, am PC). Grundlage: Folien 05.11. und Lektüre (siehe content_v2.js). */
+
+ESSAYS.push(
+ {id:"v2-e1", ch:2, kind:"lang", short:"Lijpharts Landkarte bewerten",
+  q:"Erläutern Sie Arend Lijpharts Unterscheidung von Mehrheits- und Konsensusdemokratien und diskutieren Sie, ob sich daraus ableiten lässt, welcher Demokratietyp besser ist.",
+  op:"„Erläutern“: Modell mit Dimensionen, Merkmalen und Länderbeispielen darstellen. „Diskutieren“: Ergebnisse und Kritik abwägen und Stellung nehmen.",
+  gl:["<b>Einleitung:</b> Demokratien verteilen Macht verschieden. Frage: Ist ein Typ besser?",
+   "<b>Modell:</b> Machtkonzentration gegen Machtstreuung, 36 Demokratien, zehn Variablen, zwei Dimensionen.",
+   "<b>Landkarte:</b> vier Typen mit Schweden, Deutschland, Großbritannien, USA.",
+   "<b>Für die Konsensusdemokratie:</b> nicht schlechtere Steuerung, höhere Demokratiequalität, „kinder and gentler“.",
+   "<b>Dagegen:</b> Fallauswahl, Variablen, Daten, Kultur als mögliche Ursache, Wertung fragwürdig.",
+   "<b>Fazit:</b> Es kommt auf die Gesellschaft an: homogen oder heterogen."],
+  k:["Problemstellung in der Einleitung (Unterschiede zwischen Demokratien, nicht zu Autokratien)",
+   "Zentraler Gedanke genannt: Machtkonzentration gegen Machtstreuung",
+   "Beide Dimensionen mit je mindestens zwei Merkmalen erklärt",
+   "Vier Typen der Landkarte mit mindestens zwei Länderbeispielen",
+   "Lijpharts Ergebnisse korrekt wiedergegeben (Steuerung, Demokratiequalität, kinder and gentler)",
+   "Mindestens zwei Kritikpunkte erläutert",
+   "Fazit mit begründeter eigener Position"],
+  m:["Alle Demokratien beruhen auf freien Wahlen, doch sie verteilen die Macht danach sehr unterschiedlich. In Großbritannien regiert meist eine einzige Partei, in Deutschland fast immer eine Koalition, die sich zusätzlich mit dem Bundesrat einigen muss. Arend Lijphart ordnet solche Unterschiede in „Patterns of Democracy“ (2012) und kommt zu dem Ergebnis, dass Konsensusdemokratien insgesamt besser abschneiden. Im Folgenden erläutere ich sein Modell und prüfe, ob dieser Schluss trägt.",
+   "Im Zentrum steht der Gegensatz von Machtkonzentration und Machtstreuung. Lijphart vergleicht 36 etablierte Demokratien anhand von zehn Variablen, die sich auf zwei Dimensionen verteilen. Die Exekutive-Parteien-Dimension fragt, ob eine Partei allein oder eine Koalition regiert, ob die Exekutive dominiert, wie viele Parteien es gibt, wie gewählt wird und wie Verbände eingebunden sind. Die föderal-unitarische Dimension fragt nach dem Staatsaufbau, der Zahl der Kammern, der Änderbarkeit der Verfassung, der richterlichen Überprüfung von Gesetzen und der Unabhängigkeit der Zentralbank.",
+   "Aus beiden Dimensionen entsteht eine Landkarte mit vier Feldern. Großbritannien ist eine einheitsstaatliche Mehrheitsdemokratie, die USA sind eine föderale. Schweden steht für die einheitsstaatliche, Deutschland für die föderalistische Konsensusdemokratie: Verhältniswahl, Koalitionen, Bundesrat und Bundesverfassungsgericht zwingen zur Einigung.",
+   "Für die Konsensusdemokratie sprechen Lijpharts Befunde. Sie steuert Wirtschaft und Politik nicht schlechter als die Mehrheitsdemokratie, obwohl man ihr oft Langsamkeit vorwirft. Zugleich erreicht sie eine höhere Demokratiequalität und eine Politik, die er „kinder and gentler“ nennt, also sozialer und sanfter. Demokratietheoretisch leuchtet das ein: Wer mehr Gruppen beteiligt, stärkt die Input-Legitimation und vermeidet dauerhaft unterlegene Minderheiten.",
+   "Gegen eine einfache Rangfolge sprechen jedoch mehrere Einwände. Die Fallauswahl gilt als willkürlich, die Auswahl der Variablen als schlecht begründet, und die Daten stammen teils aus Statistiken, teils aus Expertenurteilen. Außerdem unterscheiden sich die Länder stark in ihrem Wohlstand, sodass unklar bleibt, was auf die Institutionen zurückgeht. Lijphart räumt selbst ein, dass hinter Konsensusinstitutionen und sozialer Politik dieselbe konsensorientierte Kultur stehen könnte. Schließlich hat auch die Mehrheitsdemokratie eigene Stärken: Entscheidungen fallen schneller, und die Wähler wissen genau, wer verantwortlich ist.",
+   "Insgesamt ist Lijpharts Landkarte ein sehr brauchbares Instrument, um Demokratien zu beschreiben und zu vergleichen. Als Beweis für die Überlegenheit eines Typs reicht sie nicht aus. Überzeugender ist sein Hinweis, dass Mehrheitsdemokratien zu homogenen und Konsensusdemokratien zu heterogenen Gesellschaften passen. Die Frage nach dem besseren Typ lässt sich deshalb nur mit Blick auf die jeweilige Gesellschaft beantworten. Für ein vielfältiges und föderales Land wie Deutschland spricht aus meiner Sicht mehr für die Machtstreuung, auch wenn sie Zeit kostet."]},
+ {id:"v2-e2", ch:2, kind:"lang", short:"Parlamentarisch oder präsidentiell",
+  q:"Vergleichen Sie das parlamentarische und das präsidentielle Regierungssystem am Beispiel Deutschlands und der USA. Beurteilen Sie, ob es daneben die Kategorie des Semi-Präsidentialismus braucht.",
+  op:"„Vergleichen“: Gemeinsamkeiten und Unterschiede nach klaren Kriterien. „Beurteilen“: Argumente gewichten und ein begründetes Urteil fällen.",
+  gl:["<b>Einleitung:</b> Verhältnis von Exekutive und Legislative als Kriterium.",
+   "<b>Steffani:</b> primäres Merkmal Abberufbarkeit, supplementäre Merkmale.",
+   "<b>Deutschland:</b> Kanzler vom Bundestag, Misstrauensvotum, Regierungsmehrheit gegen Opposition, geteilte Exekutive.",
+   "<b>USA:</b> eigene Wahl, keine Abwahl, Inkompatibilität, Checks and Balances, geschlossene Exekutive.",
+   "<b>Semi-Präsidentialismus:</b> Duverger und Frankreich, Subtypen von Shugart/Carey, Gegenposition Steffani.",
+   "<b>Urteil:</b> Nutzen der dritten Kategorie abwägen."],
+  k:["Vergleichskriterium genannt (Verhältnis von Exekutive und Legislative)",
+   "Steffanis primäres Merkmal korrekt erklärt",
+   "Mindestens zwei supplementäre Merkmale angewandt",
+   "Deutschland und USA nach denselben Kriterien verglichen",
+   "Semi-Präsidentialismus nach Duverger mit Frankreich erklärt",
+   "Gegenposition dargestellt (Steffani: zwei Grundtypen, Präsidialdominanz)",
+   "Begründetes Urteil"],
+  m:["Wer regiert, und wer kann die Regierung wieder loswerden? An dieser Frage scheiden sich demokratische Regierungssysteme. Verglichen werden sie nach dem Verhältnis von Exekutive und Legislative. Im Folgenden vergleiche ich Deutschland und die USA und beurteile anschließend, ob neben den beiden Grundtypen eine dritte Kategorie nötig ist.",
+   "Winfried Steffani (1979) nennt ein einziges primäres Merkmal: Kann das Parlament die Regierung aus politischen Gründen abberufen, ist das System parlamentarisch, kann es das nicht, ist es präsidentiell. Hinzu kommen supplementäre Merkmale. Im parlamentarischen System sind Regierungsamt und Mandat vereinbar, es gibt Fraktionsdisziplin, ein Auflösungsrecht und die Rücktrittspflicht der gesamten Regierung. Im präsidentiellen System fehlt all das.",
+   "Deutschland zeigt den parlamentarischen Typ. Der Bundestag wählt den Kanzler und kann ihn durch ein konstruktives Misstrauensvotum ersetzen. Regierung und Bundestagsmehrheit bilden deshalb eine politische Einheit, deren Gegenspielerin die Opposition ist. Weil die Regierung ohne stabile Mehrheit stürzen könnte, ist Fraktionsdisziplin für das System notwendig. Die Exekutive ist zwischen Kanzler und Bundespräsident geteilt und nur indirekt über den Bundestag legitimiert.",
+   "In den USA werden Präsident und Kongress getrennt gewählt und sind jeweils unmittelbar legitimiert. Der Kongress kann den Präsidenten nicht aus politischen Gründen abwählen, der Präsident kann den Kongress nicht auflösen. Niemand darf zugleich der Regierung und dem Kongress angehören. Die Organe sind aber nicht nur getrennt, sondern verschränkt: Der Präsident hat ein Veto, der Kongress bewilligt die Ausgaben, der Senat stimmt der Ernennung oberster Richter zu. Der Präsident ist Staatsoberhaupt und Regierungschef in einer Person, die Exekutive also geschlossen.",
+   "Manche Staaten passen auf den ersten Blick in keines der beiden Muster. In Frankreich gibt es einen gewählten Präsidenten mit beachtlichen Befugnissen und zugleich einen Premierminister, der vom Vertrauen des Parlaments abhängt. Maurice Duverger (1980) spricht deshalb von Semi-Präsidentialismus. Shugart und Carey (1992) unterscheiden noch feiner, je nachdem, ob die Macht überwiegend beim Präsidenten oder beim Parlament liegt. Für die Kategorie spricht, dass sie ein eigenes Problem sichtbar macht: Zwei Spitzen der Exekutive müssen miteinander auskommen, auch wenn sie verschiedenen Lagern angehören.",
+   "Steffani hält dagegen. Nach seinem Merkmal ist Frankreich parlamentarisch, denn das Parlament kann die Regierung abberufen. Er ordnet es als parlamentarisches System mit Präsidialdominanz ein. Diese Lösung ist sparsam und eindeutig, verdeckt aber, wie sehr ein direkt gewählter Präsident die politische Praxis verändert. Ich halte die Kategorie des Semi-Präsidentialismus daher für sinnvoll, wenn man die Funktionsweise eines Systems verstehen will. Für die grundlegende Einordnung genügt Steffanis Frage nach der Abberufbarkeit. Beide Ansätze schließen sich also nicht aus, sondern beantworten verschiedene Fragen."]},
+ {id:"v2-e3", ch:2, kind:"lang", short:"Grundgesetz und die Lehren aus Weimar",
+  q:"Erläutern Sie, inwiefern das Grundgesetz als Antwort auf das Scheitern der Weimarer Republik verstanden werden kann, und diskutieren Sie, ob eine Verfassung allein die Demokratie schützen kann.",
+  op:"„Erläutern“: Regelungen nennen und auf Weimar beziehen. „Diskutieren“: Reichweite und Grenzen verfassungsrechtlichen Schutzes abwägen.",
+  gl:["<b>Einleitung:</b> Provisorium von 1949, heute die langlebigste deutsche Verfassung.",
+   "<b>Institutionen:</b> schwacher Bundespräsident, starker Kanzler, konstruktives Misstrauensvotum, Parteien in Art. 21.",
+   "<b>Schutz des Kerns:</b> Grundrechte vorn und bindend, Ewigkeitsklausel, wehrhafte Demokratie, Bundesverfassungsgericht.",
+   "<b>Einschränkung:</b> auch Kontinuitäten zu Weimar und älteren Verfassungen.",
+   "<b>Grenzen:</b> Verfassung braucht Demokraten, Beispiele Polen und Ungarn.",
+   "<b>Fazit:</b> notwendig, aber nicht hinreichend."],
+  k:["Entstehungskontext genannt (1949, Provisorium)",
+   "Mindestens drei Lehren aus Weimar mit dem jeweiligen Weimarer Gegenstück",
+   "Ewigkeitsklausel korrekt erklärt (Art. 79 Abs. 3, Art. 1 und 20)",
+   "Wehrhafte Demokratie mit einem Instrument erklärt",
+   "Grenzen verfassungsrechtlichen Schutzes diskutiert",
+   "Fazit mit begründeter eigener Position"],
+  m:["Das Grundgesetz wurde 1949 als Provisorium verabschiedet, und genau das sollte sein Name anzeigen. Heute ist es die langlebigste demokratische Verfassung der deutschen Geschichte. Viele seiner Regeln lassen sich als Antwort auf das Scheitern der Weimarer Republik lesen. Ob solche Regeln eine Demokratie allein schützen können, ist eine andere Frage.",
+   "Am deutlichsten zeigt sich die Abgrenzung bei den Verfassungsorganen. Der Weimarer Reichspräsident wurde direkt gewählt, konnte Kanzler ernennen und entlassen und mit Notverordnungen regieren. Der Bundespräsident wird dagegen von der Bundesversammlung gewählt und hat vor allem repräsentative Aufgaben. Gestärkt wurde der Bundeskanzler: Er wird vom Bundestag gewählt und kann nur durch ein konstruktives Misstrauensvotum gestürzt werden, also wenn sich zugleich eine neue Mehrheit findet. Auch die Parteien, die in der Weimarer Verfassung keine besondere Rolle spielten, erhielten mit Artikel 21 Verfassungsrang.",
+   "Hinzu kommt der Schutz des Verfassungskerns. Die Grundrechte stehen am Anfang und binden Gesetzgebung, Verwaltung und Rechtsprechung unmittelbar. Änderungen verlangen eine Zweidrittelmehrheit in Bundestag und Bundesrat, und die Ewigkeitsklausel in Artikel 79 Absatz 3 entzieht die Grundsätze der Artikel 1 und 20 jeder Änderung. Als wehrhafte Demokratie kann die Bundesrepublik verfassungsfeindliche Parteien durch das Bundesverfassungsgericht verbieten lassen. Das Grundgesetz wehrt sich also gegen den Fall, dass Mehrheiten die Demokratie auf legalem Weg abschaffen.",
+   "Das Grundgesetz ist allerdings nicht nur ein Gegenentwurf. Republik, Bundesstaat und Rechtsstaat waren bereits in Weimar verankert, viele Grundrechte gehen auf die Paulskirchenverfassung von 1849 zurück. Der Parlamentarische Rat knüpfte an deutsche Traditionen an und veränderte gezielt, was sich als gefährlich erwiesen hatte.",
+   "Reicht das? Für die Bedeutung der Verfassung spricht, dass die Bundesrepublik Herausforderungen durch extremistische Parteien und Terrorismus auf dem Boden des Grundgesetzes bewältigt hat. Dagegen spricht der Blick nach Polen und Ungarn, wo gewählte Mehrheiten ihre Macht trotz einer soliden Verfassung missbrauchten. Verfassungsregeln wirken nur, wenn Gerichte unabhängig bleiben und wenn Politiker und Bürger sie verteidigen. Zudem war Weimar nicht allein an seiner Verfassung gescheitert, sondern auch daran, dass zu viele Akteure die Demokratie ablehnten.",
+   "Das Grundgesetz ist damit eine überzeugende Antwort auf Weimar, weil es Macht verteilt, den Kern der Demokratie schützt und stabile Regierungen fördert. Es kann den Angriff auf die Demokratie erschweren und Zeit gewinnen. Ersetzen kann es die Bereitschaft der Bürgerinnen und Bürger nicht, diese Ordnung zu tragen. Eine gute Verfassung ist also notwendig, aber nicht hinreichend."]}
+);
+
+/* ---------- Was gehört wohin? ---------- */
+Object.assign(WHO_SETS,{
+ v2_demtyp:{q:"Mehrheits- oder Konsensusdemokratie?", tip:"Wird Macht gebündelt oder verteilt?",
+   opts:{mehr:"Mehrheitsdemokratie", kons:"Konsensusdemokratie"},
+   why:{mehr:"Mehrheitsdemokratien konzentrieren die Macht bei der Regierungsmehrheit.", kons:"Konsensusdemokratien verteilen die Macht auf viele Akteure."}},
+ v2_regsys:{q:"Welches Regierungssystem ist das?", tip:"Kann das Parlament die Regierung stürzen? Gibt es daneben einen gewählten Präsidenten mit eigener Macht?",
+   opts:{parl:"Parlamentarisch", praes:"Präsidentiell", semi:"Semi-präsidentiell"},
+   why:{parl:"Parlamentarisch: Die Regierung hängt allein vom Parlament ab.", praes:"Präsidentiell: Die Regierung ist politisch nicht abberufbar.", semi:"Semi-präsidentiell: gewählter Präsident plus Premier, der das Vertrauen des Parlaments braucht."}},
+ v2_autor:{q:"Von wem stammt das?", quote:true, tip:"Machtstreuung, Abberufbarkeit oder geteilte Exekutive?",
+   opts:{lijphart:"Lijphart", steffani:"Steffani", duverger:"Duverger", shugart:"Shugart/Carey"}}
+});
+WHO.push(
+ {id:"v2-w01", set:"v2_demtyp", ch:2, t:"Eine Partei gewinnt die Wahl und regiert allein.", s:"mehr", ex:"Einparteienregierung statt Koalition."},
+ {id:"v2-w02", set:"v2_demtyp", ch:2, t:"Spitzenverbände von Arbeitgebern und Gewerkschaften stimmen sich mit der Regierung ab.", s:"kons", ex:"Korporatismus."},
+ {id:"v2-w03", set:"v2_demtyp", ch:2, t:"Das Parlament ändert die Verfassung mit einfacher Mehrheit.", s:"mehr", ex:"Leicht veränderbare Verfassung."},
+ {id:"v2-w04", set:"v2_demtyp", ch:2, t:"Ein Verfassungsgericht kann Gesetze für ungültig erklären.", s:"kons", ex:"Richterliche Überprüfung der Gesetzgebung."},
+ {id:"v2-w05", set:"v2_demtyp", ch:2, t:"Viele Verbände werben unabgestimmt und in Konkurrenz um Einfluss.", s:"mehr", ex:"Pluralismus der Interessengruppen steht bei Lijphart auf der Mehrheitsseite."},
+ {id:"v2-w06", set:"v2_demtyp", ch:2, t:"Zwei verschieden zusammengesetzte Kammern müssen einem Gesetz zustimmen.", s:"kons", ex:"Zweikammersystem."},
+ {id:"v2-w07", set:"v2_regsys", ch:2, t:"Der Regierungschef braucht im Parlament eine stabile Mehrheit und sitzt selbst als Abgeordneter darin.", s:"parl", ex:"Amt und Mandat sind vereinbar, die Regierung ist abberufbar."},
+ {id:"v2-w08", set:"v2_regsys", ch:2, t:"Staatsoberhaupt und Regierungschef sind eine Person, die vom Parlament nicht politisch abgewählt werden kann.", s:"praes", ex:"Geschlossene Exekutive wie in den USA."},
+ {id:"v2-w09", set:"v2_regsys", ch:2, t:"Der direkt gewählte Präsident muss mit einem Premier aus dem gegnerischen Lager zusammenarbeiten.", s:"semi", ex:"Beide müssen koexistieren, Fallbeispiel Frankreich."},
+ {id:"v2-w10", set:"v2_regsys", ch:2, t:"Eine Abgeordnete wird Ministerin und muss deshalb ihr Mandat aufgeben, weil sich beide Ämter ausschließen.", s:"praes", ex:"Inkompatibilität ist nach Steffani ein Merkmal des präsidentiellen Systems."},
+ {id:"v2-w11", set:"v2_regsys", ch:2, t:"Regierung und Parlamentsmehrheit bilden eine Einheit, kontrolliert vor allem durch die Opposition.", s:"parl", ex:"So zeigt es das Schaubild auf Folie 17."},
+ {id:"v2-w12", set:"v2_autor", ch:2, t:"Fraktionsdisziplin ist keine Frage der Ideologie, sondern folgt aus dem Regierungssystem.", s:"steffani", ex:"Steffani: systembedingt, weil die Regierung eine stabile Mehrheit braucht."},
+ {id:"v2-w13", set:"v2_autor", ch:2, t:"Der Präsident besitzt beachtliche Befugnisse, muss sie aber mit einem Premier teilen, der vom Parlament abhängt.", s:"duverger", ex:"Duverger (1980): Semi-Präsidentialismus."},
+ {id:"v2-w14", set:"v2_autor", ch:2, t:"Demokratien, die Macht streuen, machen eine freundlichere und sanftere Politik.", s:"lijphart", ex:"„Kinder and gentler“ (Lijphart 2012)."}
+);
+
+/* ---------- Begriffe ---------- */
+TERM_GROUPS.push(
+ {id:"v2-beg", c:"vl", ch:2, t:"Demokratietypen, Regierungssysteme, Grundgesetz", items:[
+  {id:"v2-konsens", s:"Konsensusdemokratie", n:"Demokratietyp, der Macht auf viele verteilt", bed:"Lijphart: Koalitionen, Verhältniswahl, starke zweite Kammer, Verfassungsgericht", bsp:"Deutschland und die Schweiz.", falle:"Es müssen nicht alle zustimmen. Gesucht wird eine möglichst breite Mehrheit.", q:"Folien 8–12"},
+  {id:"v2-mehrheit", s:"Mehrheitsdemokratie", n:"Demokratietyp, der Macht bei der Mehrheit bündelt", bed:"Lijphart: Einparteienregierung, Mehrheitswahl, starke Exekutive", bsp:"Großbritannien.", falle:"Auch die USA zählen dazu, obwohl sie ein Bundesstaat sind.", q:"Folien 8–12"},
+  {id:"v2-korp", s:"Korporatismus", n:"Abstimmung weniger Spitzenverbände mit der Regierung", bed:"Merkmal der Konsensusdemokratie, Gegenstück: Pluralismus der Interessengruppen", bsp:"Arbeitgeber und Gewerkschaften verhandeln gemeinsam mit der Regierung.", q:"Folie 11, Grotz/Schroeder S. 6"},
+  {id:"v2-inkomp", s:"Inkompatibilität", n:"Regierungsamt und Mandat schließen sich aus", bed:"supplementäres Merkmal des präsidentiellen Systems nach Steffani", bsp:"Ein US-Senator, der Minister wird, verlässt den Senat.", merk:"in-kompatibel: passt nicht zusammen", q:"Folie 16"},
+  {id:"v2-semi", s:"Semi-Präsidentialismus", n:"gewählter Präsident plus vom Parlament abhängiger Premier", bed:"Duverger (1980): geteilte Exekutive, beide müssen koexistieren", bsp:"Frankreich.", falle:"Für Steffani ist das nur ein parlamentarisches System mit Präsidialdominanz.", q:"Folie 20"},
+  {id:"v2-konmiss", s:"Konstruktives Misstrauensvotum", n:"Abwahl des Kanzlers nur durch Wahl eines neuen", bed:"Art. 67 GG, Lehre aus Weimar: keine Mehrheit nur zum Stürzen", bsp:"1982 löste Helmut Kohl so Helmut Schmidt ab.", falle:"Nicht die Vertrauensfrage. Die stellt der Kanzler selbst.", q:"Folie 19, Grotz/Schroeder S. 36"},
+  {id:"v2-ewig", s:"Ewigkeitsklausel", n:"unabänderlicher Kern des Grundgesetzes", bed:"Art. 79 Abs. 3 GG: Grundsätze der Art. 1 und 20, Gliederung in Länder", bsp:"Die Abschaffung der Bundesländer wäre auch mit Zweidrittelmehrheit unzulässig.", falle:"Nicht das ganze Grundgesetz ist geschützt, nur sein Kern.", q:"Grotz/Schroeder S. 35 f."},
+  {id:"v2-wehr", s:"Wehrhafte Demokratie", n:"Demokratie, die sich gegen ihre Feinde schützt", bed:"Parteiverbot (Art. 21), Verwirkung von Grundrechten (Art. 18), Widerstandsrecht (Art. 20 Abs. 4)", bsp:"Verbotsverfahren gegen eine verfassungsfeindliche Partei.", q:"Grotz/Schroeder S. 37 f."},
+  {id:"v2-offen", s:"Offener Staat", n:"Staat, der Hoheitsrechte abgeben darf", bed:"Art. 23 und 24 GG: Übertragung an die EU und andere zwischenstaatliche Einrichtungen", bsp:"Die Geldpolitik liegt bei der Europäischen Zentralbank.", q:"Schmidt 2022, S. 14"}
+ ]}
+);
+termsReady();
+
 /* ================= Seminar, Sitzung 1 (29.10., Zoom): Begriff und Konzept des politischen Systems =================
    Textgrundlage (Kern, unmarkiert): Korte/Fröhlich (2009), Kap. 1 „Politisches System und Regierungsforschung“, S. 9–24.
    Literaturempfehlungen (als Empfehlung markiert, litbox/lit): Croissant (2010), Lauth (2010), Pickel/Pickel (2016), Schneider/Janning (2006).
@@ -4627,7 +5059,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="11b0cbd53ab7", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="66d87b016e6c", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
