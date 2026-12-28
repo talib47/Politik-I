@@ -29,7 +29,7 @@ const CHAPTERS=[
   {n:105, c:"se", no:5, date:"03.12.", title:"Deutschland in der Europäischen Union", teaser:"Schimmelfennig (2024): Deutschland in der EU, theoretische Annäherungen."},
   {n:106, c:"se", no:6, date:"10.12.", title:"Die wichtigsten Organe der EU und ihre Funktionen", teaser:"Weidenfeld (2021): Institutionelle Architektur der EU."},
   {n:107, c:"se", no:7, date:"17.12.", title:"Die Erweiterung der EU", teaser:"Lippert (2020): Die Erweiterungsgeschichte der Europäischen Union."},
-  {n:108, c:"se", no:8, date:"14.01.", title:"Europa als normative Macht?", teaser:"Niemann/Junne (2011): Europa als normative Macht?"},
+  {n:108, c:"se", no:8, date:"14.01.", title:"Europa als normative Macht?", teaser:"Zivilmacht, normative Macht, sanfter Hegemon: Niemann/Junne, Duchêne, Bull, Manners, Diez. Dazu zwei aktuelle Fälle."},
   {n:109, c:"se", no:9, date:"21.01.", title:"Die EU: effizient, effektiv und demokratisch?", teaser:"Abels (2020): Legitimität, Legitimation und das Demokratiedefizit der EU."}
 ];
 const LESSONS={}, CARDS={}, ESSAYS=[], KREUZ=[];
