@@ -44,7 +44,7 @@ const APP={
    {id:"se-termin", t:"Presseschau-Termin zugeteilt und notiert: 09.1, Block IX (Do 21.01.)", d:"zugeteilt"},
    {id:"se-psam", t:"Presseschau: Artikel gesammelt und Folien gebaut", d:"13.–18.01."},
    {id:"se-presse", t:"Presseschau aufgenommen, MP4 auf Sciebo, Link und PDF per Mail", d:"Mi 20.01., 12 Uhr"},
-   {id:"se-vote", t:"Über die Essaythemen abgestimmt (Link in Moodle unter 17.12.)", d:"Frist in Moodle prüfen"},
+   {id:"se-vote", t:"Vorabstimmung über die Essaythemen (Link in Moodle unter 17.12.)", d:"laut Folie bis zur Woche nach dem 17.12., sofort in Moodle prüfen"},
    {id:"se-his", t:"Essayklausur in HISinOne geprüft", d:"Status „zugelassen“ und Uhrzeit am 04.02."}
   ]}
 };
