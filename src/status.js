@@ -124,7 +124,7 @@ function bindTodo(){
 /* Ein kurzer Satz unter der Wochenübersicht, je nach Lernverhalten. Variante wechselt täglich, nicht bei jedem Öffnen. */
 function motivLine(){
   const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const at=i=>{ const d=new Date(); d.setDate(d.getDate()-i); return state.days[key(d)]||0; };
+  const at=i=>{ const d=new Date(); d.setDate(d.getDate()-i); return typeof dayCount==="function"?dayCount(key(d)):state.days[key(d)]||0; };
   const pick=a=>a[new Date().getDate()%a.length];
   const t=at(0); let streak=0; for(let i=t?0:1;i<60&&at(i);i++) streak++;
   let gap=null; for(let i=0;i<60;i++) if(at(i)){ gap=i; break; }

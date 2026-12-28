@@ -30,8 +30,10 @@ function bindRubric(r,pre,after){
 }
 const musterHTML=x=>`<p class="small muted">So könnte eine gute Antwort aussehen. Beispiele und Zusatzwissen darin gehen teils über die Folien hinaus.</p><div class="musterp">${x.m.map(p=>`<p>${p}</p>`).join("")}</div>`;
 const glHTML=x=>`<ol class="gl">${x.gl.map(g=>`<li>${g}</li>`).join("")}</ol>`;
+/* Roter Faden: gemischt nur Fragen aus Sitzungen, deren Theorie gelesen ist (die Probe-Essays nehmen weiter alles) */
+const begonnen=n=>{ const A=essaysOf(n); if(n) return A; const S=kapSet(true), B=A.filter(x=>S.has(x.ch)); return B.length?B:A; };
 function pickEssay(n,onlyLong){
-  let L=essaysOf(n); if(onlyLong&&L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
+  let L=onlyLong?essaysOf(n):begonnen(n); if(onlyLong&&L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
   const w=L.map(x=>{ const s=essayScore(x.id); return !s?4:(s.p<s.max*.75?3:1); });
   let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; }
   return L[Math.min(i,L.length-1)];
@@ -59,13 +61,14 @@ function renderEssay(){
     attachDictation($("#et"));
     let t=null; $("#et").oninput=e=>{ state.drafts[x.id]=e.target.value; $("#ewc").textContent=wcLabel(e.target.value,x); clearTimeout(t); t=setTimeout(save,1200); };
     $("#eh").onclick=()=>{ E.help=!E.help; const y=window.scrollY; renderEssay(); window.scrollTo(0,y); };
-    $("#ed").onclick=()=>{ save(); E.phase="bewerten"; E.r=Object.assign({},(essayScore(x.id)||{}).r||{}); renderEssay(); window.scrollTo(0,0); };
+    $("#ed").onclick=()=>{ save(); E.phase="bewerten"; E.checks=Object.assign({},E.checks,ckPre(x,state.drafts[x.id]||"")); E.r=Object.assign({},(essayScore(x.id)||{}).r||{}); renderEssay(); window.scrollTo(0,0); };
     $("#en").onclick=()=>{ save(); const others=L.filter(y=>y.id!==x.id); openEssay(n, others.length?pick(others).id:x.id); };
   } else {
-    const pts=()=>x.k.filter((_,j)=>E.checks[j]).length;
+    const pts=()=>x.k.filter((_,j)=>E.checks[j]).length, R=ckRun(x,text), an=R.n>=8;
     $("#app").innerHTML=`${head}
+      ${ckHead(R,isSE(x)?SE_WORDS:0,x.kind==="lang")}
       <div class="block"><h3>Erwartungshorizont</h3><p class="small muted">Hake ab, was in deinem Text klar und fachlich richtig vorkommt.</p>
-        ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="q${j}" ${E.checks[j]?"checked":""}><span>${k}</span></label>`).join("")}
+        ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="q${j}" ${E.checks[j]?"checked":""}><span>${k}${an?ckNote(R.it[j]):""}</span></label>`).join("")}
         <p class="pts" id="ep">${pts()} von ${x.k.length}</p>
         <div class="row"><button class="btn" id="es">Speichern</button><button class="btn ghost" id="ecl">Von Claude bewerten lassen</button></div><div id="ecopy"></div></div>
       ${isSE(x)?rubricHTML(E.r=E.r||{},"er"):""}
@@ -137,20 +140,21 @@ function renderExam(){
       <div class="essay"><textarea id="xt" style="min-height:22rem" placeholder="Erst gliedern, dann schreiben …">${esc(e.text||"")}</textarea><p class="wc" id="xwc">${wcLabel(e.text,x)}</p></div>
       <div class="row" style="margin:8px 0 16px"><button class="btn" id="xg">Abgeben</button><button class="btn ghost small" id="xq">Abbrechen</button></div>`;
     $("#xt").oninput=ev=>{ e.text=ev.target.value; $("#xwc").textContent=wcLabel(e.text,x); examSave(); };
-    $("#xg").onclick=()=>{ const b=$("#xg"); if(examLeft()>0&&!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Wirklich abgeben?"; return; } e.used=Date.now()-e.start; e.phase="grade"; save(); renderExam(); window.scrollTo(0,0); };
+    $("#xg").onclick=()=>{ const b=$("#xg"); if(examLeft()>0&&!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Wirklich abgeben?"; return; } e.used=Date.now()-e.start; e.phase="grade"; e.checks=ckPre(x,e.text); save(); renderExam(); window.scrollTo(0,0); };
     $("#xq").onclick=()=>{ const b=$("#xq"); if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Wirklich abbrechen (Text geht verloren)"; return; } state.examRun=null; save(); renderExam(); };
     examTimer=setInterval(()=>{ const c=$("#clock"); if(!c||view!=="exam"){ clearInterval(examTimer); return; } const l=examLeft(); c.textContent=l>0?mmss(l):"Zeit um"; if(l<=0) c.style.color="var(--bad)"; },1000);
     return;
   }
-  const pts=()=>x.k.filter((_,j)=>e.checks[j]).length;
+  const pts=()=>x.k.filter((_,j)=>e.checks[j]).length, R=ckRun(x,e.text||""), an=R.n>=8;
   const usedMin=Math.max(1,Math.min(e.min,Math.round((e.used||0)/60000))), wpm=Math.round(wordCount(e.text)/usedMin*10)/10;
   const tempo=isSE(x)&&e.min>=60?(wordCount(e.text)>=SE_WORDS*.8?`Tempo passt: ${String(wpm).replace(".",",")} Wörter pro Minute.`:`Für etwa ${SE_WORDS} Wörter in 60 Minuten brauchst du im Schnitt gut 8 Wörter pro Minute, Planung eingerechnet. Du lagst bei ${String(wpm).replace(".",",")}. Die Prüfung schreibst du am PC: Übe Probe-Essays am iPad mit Tastatur.`):"";
   $("#app").innerHTML=`<p class="eyebrow">Probe-Essay · Bewertung · ${usedMin} von ${e.min} Minuten genutzt · ${wordCount(e.text)} Wörter</p>
     ${tempo?`<p class="small muted" style="margin:0 0 10px">${tempo}</p>`:""}
     <div class="block"><p style="margin:0"><b>${x.q}</b></p></div>
     <div class="block"><h3>Dein Essay</h3>${(e.text||"").trim()?`<p class="essaytext">${esc(e.text)}</p>`:`<p class="small muted" style="margin:0">Kein Text.</p>`}</div>
+    ${ckHead(R,isSE(x)?SE_WORDS:0,true)}
     <div class="block"><h3>Erwartungshorizont</h3><p class="small muted">Streng abhaken: nur, was wirklich im Text steht.</p>
-      ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="g${j}" ${e.checks[j]?"checked":""}><span>${k}</span></label>`).join("")}
+      ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="g${j}" ${e.checks[j]?"checked":""}><span>${k}${an?ckNote(R.it[j]):""}</span></label>`).join("")}
       <p class="pts" id="gp">${pts()} von ${x.k.length}</p>
       <div class="row"><button class="btn ghost" id="gcl">Von Claude bewerten lassen</button></div><div id="gcopy"></div></div>
     ${isSE(x)?rubricHTML(e.r=e.r||{},"xr"):""}
@@ -171,7 +175,7 @@ function renderExam(){
    Ergebnis in state.outl[id] = {p, max, n, t}. Der Text kann als Anfang ins ganze Essay übernommen werden. */
 let outlineTimer=null;
 function pickOutline(n){
-  let L=essaysOf(n); if(L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
+  let L=begonnen(n); if(L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
   const o=state.outl||{}; return L.slice().sort((a,b)=>((o[a.id]||{}).t||0)-((o[b.id]||{}).t||0)||Math.random()-.5)[0];
 }
 function openOutline(n,id){ n=n||0; const x=id?ESSAYS.find(e=>e.id===id):pickOutline(n); cur.ol={n, id:x&&x.id, phase:"write", t0:Date.now(), text:"", checks:{}}; go("outline"); }

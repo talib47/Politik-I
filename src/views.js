@@ -53,7 +53,10 @@ function render(){ renderNav(); ({home:renderHome,chapter:renderChapter,lesson:r
 const backTo=label=>`<button class="crumb" id="crumb">← ${label}</button>`;
 function bindCrumb(fn){ const b=$("#crumb"); if(b) b.onclick=fn; }
 const chLabel=n=>{ const c=chOf(n); return c?"Sitzung "+c.no:""; };
-function logDay(){ const k=today(); state.days[k]=(state.days[k]||0)+1; }
+/* Aktionen je Tag, gesamt (days) und je Hälfte (daysC, seit 28.12.). Tage davor gehören zur Vorlesung, weil das Seminar noch nicht geübt war. */
+function logDay(){ const k=today(), C=state.daysC, c=state.course; state.days[k]=(state.days[k]||0)+1; C[c]=C[c]||{}; C[c][k]=(C[c][k]||0)+1; }
+function dayCount(k){ const C=state.daysC||{}, mit=["vl","se"].some(c=>(C[c]||{})[k]); return mit?(C[state.course]||{})[k]||0:state.course==="vl"?state.days[k]||0:0; }
+const sessKey=()=>today()+(state.course==="se"?"-se":"");
 const copyForClaude=(text,holder)=>copyText(text,holder);
 
 /* Umschalter Vorlesung / Seminar oben auf den Übersichtsseiten (wie in der W&G-I-App) */
@@ -82,7 +85,7 @@ function renderHome(){
     ${leistBlock()}
     ${homeReview()}
     ${nx&&ready?`<div class="block"><p class="eyebrow">Als Nächstes · ${nx.label}</p><h2>${nx.title}</h2><button class="btn ghost" id="goNext">Weiter lernen</button></div>`:""}
-    ${chs.length?`<p class="sect"><span>Sitzungen</span><span>${state.course==="vl"?"Folien nach jeder Sitzung":"Texte und Folien auf Moodle, asynchron"}</span></p><div class="block"><div class="tlist">${chs.map(chapRow).join("")}</div></div>`:""}
+    ${chs.length?`<p class="sect"><span>Sitzungen</span><button class="allnlm" data-dl="0" aria-label="Alles herunterladen">Alle ${DL_ICON}</button></p><div class="block"><div class="tlist">${chs.map(ch=>isReady(ch.n)?`<div class="chaprow">${chapRow(ch)}<button class="chapdl" data-dl="${ch.n}" aria-label="${esc(ch.title)} herunterladen">${DL_ICON}</button></div>`:chapRow(ch)).join("")}</div></div>`:""}
     ${examInfoBlock()}
     ${state.course==="vl"?essayHowTo():seHowTo()}`;
   if($("#goNext")) $("#goNext").onclick=nx.go;
@@ -90,6 +93,7 @@ function renderHome(){
   /* Die ganze Platte „Heute“ startet die Einheit, nicht nur der Knopf (aus BiWi II) */
   const td=$(".block.today"); if(td&&$("#goSess")) td.onclick=e=>{ if(e.target.closest("a,button")) return; $("#goSess").click(); };
   bindReview();
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>showExportSheet(+b.dataset.dl));
   document.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{ if(b.disabled) return; cur.ch=+b.dataset.n; go("chapter"); });
 }
 /* So wird geprüft: aus den Unterlagen (Folie Sitzung 1; Seminar laut Modulbeschreibung) */
@@ -203,8 +207,9 @@ function renderChapter(){
       <button class="mode" id="mW"><span class="t">Essay schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Ganze Antwort schreiben, am Erwartungshorizont abhaken, Musteressay lesen.</span></button>`:""}
     </div></div>
     <div class="block"><h3>Lektionen</h3><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
-      return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t}</span>${isUnclear(x.id)?`<span class="chip unk">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>`;
-  bindCrumb(()=>go("home"));
+      return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t}</span>${isUnclear(x.id)?`<span class="chip unk">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>
+    <div class="block"><h3>Theorie mitnehmen</h3>${exportList(n)}</div>`;
+  bindCrumb(()=>go("home")); bindExport(n);
   $("#mL").onclick=()=>openLesson(n,Math.max(0,L.findIndex(x=>!lessonState(x.id))));
   if($("#mK")) $("#mK").onclick=()=>openCards(n);
   if($("#mQ")) $("#mQ").onclick=()=>{ const due=Q.filter(q=>{ const s=qInfo(q.id); return s&&s.due<=Date.now(); }); openRecall(due.length?due.slice(0,8):shuffle(Q).slice(0,8),n); };
@@ -213,7 +218,7 @@ function renderChapter(){
   if($("#mO")) $("#mO").onclick=()=>openOutline(n);
   if($("#mD")) $("#mD").onclick=()=>openDump(n);
   if($("#mW")) $("#mW").onclick=()=>openEssay(n);
-  document.querySelectorAll(".titem").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
+  document.querySelectorAll(".titem[data-i]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
 }
 
 /* ================= Lektion ================= */
@@ -329,11 +334,21 @@ const INTERVAL=[0,0,1,3,7,16];   // Tage bis zur nächsten Abfrage je Fach; Fach
 const dayStart=(t=Date.now())=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
 const isSeen=id=>!!(state.box||{})[id];
 const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
-function dueCards(n){ return allCards(n).filter(x=>isDue(x.id)).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
+/* Roter Faden (28.12., aus BiWi II): Alles Gemischte (Tageseinheit, Üben) nimmt nur begonnene Sitzungen der gewählten Hälfte. Begonnen heißt:
+   eine Lektion gelesen oder drei Karten gesehen; die erste Sitzung gilt immer. voll=true (Übungsaufgaben): nur Sitzungen ohne offene Lektion.
+   Wer eine Sitzung nur über die Karten begonnen hat, bekommt alles daraus. */
+const kapHalb=n=>{ const L=LESSONS[n]||[], g=L.filter(x=>lessonState(x.id)).length; return g>0&&g<L.length; };
+const isRead=c=>{ const r=lessonFor(c); return !r||!!lessonState(LESSONS[r.n][r.i].id); };
+const freshCards=n=>{ const F=allCards(n).filter(x=>!isSeen(x.id)); return kapHalb(n)&&!DECK_NAME[n]?F.filter(isRead):F; };
+function kapSet(voll){ return new Set(courseChs().filter((ch,i)=>isReady(ch.n)&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)&&(!voll||!kapHalb(ch.n))).map(ch=>ch.n)); }
+const kapPos=n=>{ const i=CHAPTERS.findIndex(c=>c.n===n); return i<0?999:i; };
+let CARD_CH=null;
+function cardChapter(id){ if(!CARD_CH){ CARD_CH={}; CHAPTERS.forEach(ch=>(CARDS[ch.n]||[]).forEach(c=>CARD_CH[c.id]=ch.n)); TERMS.forEach(t=>{ CARD_CH["b-"+t.id]=CARD_CH["br-"+t.id]=t.ch; }); } return CARD_CH[id]||0; }
+function dueCards(n){ const S=n?null:kapSet(); return allCards(n).filter(x=>isDue(x.id)&&(!S||S.has(cardChapter(x.id)))).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
   cur.intro={}; cur.introDone={}; if(!cur.free) cur.deck.forEach(c=>{ if(!isSeen(c.id)) cur.intro[c.id]=true; }); go("cards"); }
 function buildDueDeck(n){
-  const due=dueCards(n), fresh=n? allCards(n).filter(x=>!isSeen(x.id)) : [];
+  const due=dueCards(n), fr=n?freshCards(n):[], fresh=n&&!fr.length&&!due.length? allCards(n).filter(x=>!isSeen(x.id)) : fr;
   return due.concat(fresh).slice(0,Math.max(10,Math.min(due.length,30)));
 }
 function buildDeck(n){
@@ -460,16 +475,16 @@ function renderPractice(){
     $("#app").innerHTML=`<p class="eyebrow">${C.eyebrow}</p><h1>Üben</h1><div class="block"><p class="muted" style="margin:0">Für das ${C.short} gibt es noch keine Inhalte. Sobald die ersten Folien im Projekt liegen, kannst du hier gemischt üben.</p></div>`;
     return;
   }
-  const W=essaysOf(0), WH=whoOf(0), T=allCards("b");
+  const Sv=kapSet(true), vollN=[...Sv], KR=kreuzOf(0).filter(x=>Sv.has(x.ch)), W=essaysOf(0), WH=whoOf(0).filter(x=>Sv.has(x.ch)), T=allCards("b");
   $("#app").innerHTML=`<p class="eyebrow">${C.eyebrow}</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus allen fertigen Sitzungen (${ready.map(n=>chOf(n).no).join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">${vollN.length?`Gemischt aus den Sitzungen, deren Theorie du durch hast (${vollN.map(n=>chOf(n).no).join(", ")}).`:"Gemischte Aufgaben kommen dazu, sobald du die Theorie einer Sitzung durch hast."} Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <p class="sect"><span>Wiederholen</span><span></span></p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten und Begriffe, die heute dran sind. Neue Karten lernst du in der jeweiligen Sitzung.</span></button>
       <button class="mode" id="pQ"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Erst selbst überlegen, dann die Auswahl. Falsche Fragen kommen morgen wieder.</span></button>
       ${WH.length?`<button class="mode" id="pW"><span class="t">Was gehört wohin?</span><span class="n">${WH.length} Aussagen</span><span class="d">${state.course==="se"?"Autoren, Zugänge der Regierungsforschung, Regierungssysteme, Policy-Phasen. Verwechseltes kommt öfter.":"Autoren, Regimetypen, Teilregime, Polity/Politics/Policy. Verwechseltes kommt öfter."}</span></button>`:""}
       ${T.length?`<button class="mode" id="pB"><span class="t">Begriffe und Abkürzungen</span><span class="n">${T.length} Begriffe</span><span class="d">In beide Richtungen, dazu das Lexikon mit Beispiel und typischer Verwechslung.</span></button>`:""}
-      <button class="mode" id="pKr"><span class="t">Selbsttest gemischt</span><span class="n">${kreuzOf(0).filter(x=>(kzStat(x.id)||{}).best===4).length}/${kreuzOf(0).length} fehlerfrei</span><span class="d">Fünf Aufgaben mit je drei Aussagen, bevorzugt neue und solche mit Fehlern.</span></button>
+      <button class="mode" id="pKr"><span class="t">Selbsttest gemischt</span><span class="n">${KR.length?`${KR.filter(x=>(kzStat(x.id)||{}).best===4).length}/${KR.length} fehlerfrei`:"erst Theorie lesen"}</span><span class="d">Fünf Aufgaben mit je drei Aussagen, bevorzugt neue und solche mit Fehlern.</span></button>
     </div></div>
     ${W.length?`<p class="sect"><span>Im Prüfungsformat</span><span>${state.course==="se"?"Essay, ca. 500 Wörter, 60 Min.":"Essay, 60 Min."}</span></p>
     <div class="block"><div class="modes">
@@ -479,10 +494,10 @@ function renderPractice(){
       <button class="mode" id="pX"><span class="t">Probe-Essay, 60 Minuten</span><span class="n">${state.examRun?"läuft":(state.exams||[]).filter(e=>(e.c||"vl")===state.course).length+"×"}</span><span class="d">${state.course==="se"?"Wie am 04.02.: drei Fragen, eine wählen, 60 Minuten, keine Hilfen. Danach nach den vier Kriterien bewerten.":"Wie am Prüfungstag: eine Frage, Timer, keine Hilfen. Danach selbst oder von Claude bewerten lassen."}</span></button>
     </div></div>`:""}`;
   $("#pK").onclick=()=>openCards(0);
-  $("#pQ").onclick=()=>{ const d=qDue(); openRecall(d.length?d.slice(0,8):shuffle(allQuestions()).slice(0,8)); };
+  $("#pQ").onclick=()=>{ const d=qDue(); openRecall(d.length?d.slice(0,8):shuffle(allQuestions().filter(q=>lessonState(q.lid)||!qSeenAny())).slice(0,8)); };
   if($("#pW")) $("#pW").onclick=()=>openWho(8);
   if($("#pB")) $("#pB").onclick=()=>go("terms");
-  $("#pKr").onclick=()=>openKreuz(0);
+  $("#pKr").onclick=()=>KR.length?openKreuz(0):toast("Lies zuerst die Theorie einer Sitzung zu Ende.");
   if($("#pO")) $("#pO").onclick=()=>openOutline(0);
   if($("#pD")) $("#pD").onclick=()=>openDump(0);
   if($("#pW2")) $("#pW2").onclick=()=>openEssay(0);
@@ -492,12 +507,12 @@ function renderPractice(){
 /* ================= Statistik ================= */
 let statsArmed=false;
 function renderStats(){
-  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-6+i); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return [d,state.days[k]||0]; });
+  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-6+i); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return [d,dayCount(k)]; });
   const mx=Math.max(1,...days.map(x=>x[1])), wd=["So","Mo","Di","Mi","Do","Fr","Sa"];
   const ready=courseChs().filter(c=>isReady(c.n));
   $("#app").innerHTML=`<h1>Statistik</h1>
     <div class="block"><h2>Letzte 7 Tage</h2>
-      <p class="small muted" style="margin:0">Aktionen pro Tag, Vorlesung und Seminar zusammen: jede beantwortete Karte, Frage oder Zuordnung zählt.</p>
+      <p class="small muted" style="margin:0">Aktionen pro Tag, nur ${COURSES[state.course].short}: jede beantwortete Karte, Frage oder Zuordnung zählt.</p>
       <div class="week7">${days.map(([d,n],i)=>`<div class="d${i===6?" today":""}" title="${n===1?"1 Aktion":n+" Aktionen"}">
         <div class="bw"><i style="height:${n?Math.max(4,Math.round(n/mx*100)):0}%"></i></div>
         <span class="wd">${wd[d.getDay()]}</span><span class="dt">${d.getDate()}.${d.getMonth()+1}.</span>
@@ -513,7 +528,7 @@ function renderStats(){
     <div class="block"><h3>Fortschritt zurücksetzen</h3><p class="small muted">Löscht deinen gesamten Lernstand (Vorlesung und Seminar), auch auf den verbundenen Geräten.</p>
       <button class="btn warn" id="rst">${statsArmed?"Wirklich zurücksetzen":"Zurücksetzen"}</button></div>`;
   bindSync(); bindExamPlan(); bindWeak(); bindTodo();
-  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; render(); return; } const c=state.course; state={}; norm(); state.course=c; save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); render(); };
+  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; render(); return; } const c=state.course; state={resetAt:Date.now()}; norm(); state.course=c; save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); render(); };
 }
 
 /* Tastatur (iPad mit Tastatur): Leertaste oder Enter dreht die Karte, → sicher, ← nicht sicher, Z eine Karte zurück */

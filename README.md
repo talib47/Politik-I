@@ -50,6 +50,9 @@ Grundgerüst und Lernformen aus Wirtschaft II übernommen und auf zwei Veranstal
 | `content_s6.js`, `content_s6_train.js` | Seminar Block VI (Kapitel 106): Organe der EU, Folien und Texte zusammen, dazu Fallwissen Veto in der Außenpolitik |
 | `content_s1_train.js` | Seminar Sitzung 1: Essays (Musteressay etwa 500 Wörter), Zuordnungen (`se_…`-Sets), Begriffe |
 | `start.js` | Start, Schriftgröße („Aa“), Token aus dem Link |
+| `export.js`, `pauk.js`, `tools/pdf.py` | „Theorie mitnehmen“: Paukzettel, „Ausführlich“ und Auftrag für NotebookLM, Vorlesung und Seminar getrennt. Nach jedem `build.py` ausführen: `python3 tools/pdf.py` |
+| `check.js` | Vorab-Check der Essays nach Schlüsselwörtern, Test: `python3 tools/check-test.py` |
+| `glossary.js` | Abkürzungen zum Antippen |
 
 Herkunft der Inhalte: Folien unmarkiert, Lektüre mit `lit`/`litbox`, sonstige Ergänzungen mit `erg`/`ergbox`.
 Seminar: Folien des Dozenten gibt es je Block in Moodle (Block I und II seit 27.12. eingebaut, `content_s1_folien.js` und `content_s2_folien.js`; Block III seit 28.12. in `content_s3.js`; Block IV seit 28.12. in `content_s4.js`; Block V seit 28.12. in `content_s5.js`; Block VI seit 28.12. in `content_s6.js`; Block VII seit 28.12. in `content_s7.js`; Block VIII seit 28.12. aus den Texten in `content_s8.js`, Block IX ebenso in `content_s9.js`, Folien folgen), sie gehören zum Kern. Die Textgrundlage jeder Sitzung ist der Kern (unmarkiert), Literaturempfehlungen stehen als „Empfehlung“ (`EMPF()`, `litbox`), Ergänzungen wie gehabt.

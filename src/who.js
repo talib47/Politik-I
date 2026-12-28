@@ -13,7 +13,7 @@ function whoOptions(x){
   return shuffle([x.s].concat(shuffle(pool).slice(0,3)));
 }
 function whoPick(n,ch){
-  const st=state.who||{}, pool=whoOf(ch).slice(), out=[];
+  const st=state.who||{}, S=ch?null:kapSet(true), pool=whoOf(ch).filter(x=>!S||S.has(x.ch)), out=[];
   const w=pool.map(x=>{ const h=st[x.id]; return !h?3 : h.last?1 : 5; });
   while(out.length<Math.min(n,pool.length)){ let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ r-=w[i]; if(r<=0) break; } i=Math.min(i,pool.length-1); out.push(pool.splice(i,1)[0]); w.splice(i,1); }
   return out;

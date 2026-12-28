@@ -5,7 +5,7 @@ const kreuzOf=n=>n? KREUZ.filter(x=>x.ch===n) : KREUZ.filter(x=>isReady(x.ch)&&c
 const kzStat=id=>(state.kreuz||{})[id];
 function kzPoints(item,ans,gs){ const right=item.s.filter((st,j)=>ans[j]===st[1]&&!(gs&&gs[j])).length; return right+(right===3?1:0); }
 function pickKreuz(n,k){
-  const pool=kreuzOf(n).slice(), out=[];
+  const S=n?null:kapSet(true), pool=kreuzOf(n).filter(x=>!S||S.has(x.ch)), out=[];
   while(out.length<Math.min(k,pool.length)){
     const w=pool.map(x=>{ const s=kzStat(x.id); return !s?5:(s.p<4?4:(Date.now()-s.t>3*864e5?2:1)); });
     let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ r-=w[i]; if(r<=0) break; }

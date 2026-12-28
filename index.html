@@ -67,7 +67,8 @@ button{cursor:pointer}
 .parts{display:grid;grid-template-columns:12fr 24fr 24fr;gap:4px;margin:10px 0 8px}
 .parts div{height:10px;border-radius:3px;background:var(--line)}
 .parts div.on{background:var(--accent)}
-.partlist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:.92rem}
+.partlist>*{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.partlist{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;font-size:.92rem}
 .partlist b{font-variant-numeric:tabular-nums}
 
 /* Aufgabenliste */
@@ -119,9 +120,10 @@ button{cursor:pointer}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px;margin:10px 0 4px}
 .week div{background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
 .weekl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:.75rem;color:var(--muted);text-align:center}
-.srow{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+.srow>span:first-child{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;min-width:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
 .srow:first-of-type{border-top:0}
-.srow.ch{grid-template-columns:1fr auto}
+.srow.ch{grid-template-columns:minmax(0,1fr) auto}
 .srow.ch .small{grid-column:1/-1;grid-row:2}
 .srow span{font-variant-numeric:tabular-nums}
 
@@ -142,7 +144,7 @@ nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 .chap.off .no,.chap.off .t{color:var(--muted)}
 .chap:disabled{cursor:default}
 .modes{display:flex;flex-direction:column}
-.mode{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .mode:first-child{border-top:0}
 .mode .t{font-weight:600}
 .mode .d{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
@@ -386,7 +388,7 @@ svg .fillB{fill:var(--accent-soft);opacity:.55;stroke:none}
 .switch button{background:transparent;border:0;padding:10px 6px;font-weight:600;color:var(--muted);line-height:1.25}
 .switch button small{display:block;font-weight:400;font-size:.75rem}
 .switch button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
-.erg{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;vertical-align:middle;margin-left:4px;white-space:nowrap}
+.erg{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;vertical-align:middle;margin-left:4px;white-space:normal}
 .lit{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;vertical-align:middle;margin-left:4px;white-space:nowrap}
 .litbox{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0}
 .litbox>b:first-child{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
@@ -493,11 +495,29 @@ svg .fillB{fill:var(--accent-soft);opacity:.55;stroke:none}
 @media (prefers-reduced-motion:reduce){.dictbtn.on{animation:none}}
 .dictlive{margin:8px 0 0;font-size:.92rem;color:var(--muted);font-style:italic}
 .dictlive.hint{font-style:normal}
+.dictlive p{margin:0 0 8px}.dictlive .row{margin:0 0 10px}
 /* Lernstand als Punkte (aus BiWi II) */
 .lvl{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle;position:relative;top:-1px}
 .lvl i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--muted) 28%,transparent)}
 .lvl i.on{background:var(--accent)}
 .lvnew{margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+/* Theorie mitnehmen (export.js) */
+.chaprow{display:grid;grid-template-columns:minmax(0,1fr) 30px;border-top:1px solid var(--line)}.chaprow:first-child{border-top:0}.chaprow .chap{border-top:0}
+.chapdl{display:flex;align-items:flex-start;justify-content:center;width:44px;min-height:44px;margin-left:-2px;padding:14px 0 0;background:none;border:0;color:var(--muted)}.chapdl svg{width:20px;height:20px}
+.allnlm{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-14px 0;padding:0;background:none;border:0;color:var(--muted);font:inherit;cursor:pointer}.allnlm svg{width:18px;height:18px}.allnlm:active{opacity:.5}@media (hover:hover){.allnlm:hover{color:var(--accent)}}
+.chapdl:active{opacity:.5}@media (hover:hover){.chapdl:hover{color:var(--accent)}}
+/* Vorab-Check für offene Texte (check.js) */
+.cknote{display:block;margin-top:3px;font-size:.84rem;color:var(--muted)}.cknote::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}.ck1::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.ck2::before{color:var(--good);background:currentColor}
+.ckl{list-style:none;margin:10px 0 0;padding:0}.ckl li{padding:4px 0 4px 26px;position:relative;color:var(--muted)}.ckl li::before{content:"○";position:absolute;left:3px}.ckl li.ok{color:var(--ink)}.ckl li.ok::before{content:"✓";color:var(--good);font-weight:700}
+
+/* Abkürzungen zum Antippen (glossary.js) */
+abbr.ab{text-decoration:underline dotted color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;-webkit-tap-highlight-color:transparent;border-radius:3px}
+abbr.ab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.abpop{position:absolute;z-index:60;padding:10px 12px;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.18),0 0 0 .5px var(--line);font-family:var(--sans,inherit);font-size:.92rem;line-height:1.4;animation:abin .14s ease-out}
+.abpop b{color:var(--accent)}.abpop span{display:block;margin-top:2px;color:var(--muted)}
+@keyframes abin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.abpop{animation:none}}
 </style>
 <style>
 /* ===================== Gemeinsames Design aller Lern-Apps („Die Reihe“) =====================
@@ -824,7 +844,7 @@ function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 let state;
 try{ state=JSON.parse(lsGet(KEY)||"null"); }catch(e){ state=null; }
 if(!state||typeof state!=="object") state={};
-function norm(){ for(const k of ["days","lessons","box","due","lapses","qbox","qlapses","who","outl","essays","drafts","kreuz","unclear","examDates","sessions","todo","dump"]) if(!state[k]||typeof state[k]!=="object") state[k]={}; }
+function norm(){ for(const k of ["days","lessons","box","due","lapses","qbox","qlapses","who","outl","essays","drafts","kreuz","unclear","examDates","sessions","todo","dump","daysC"]) if(!state[k]||typeof state[k]!=="object") state[k]={}; }
 norm();
 if(state.course!=="se") state.course="vl";
 function save(){ state.updated=Date.now(); lsSet(KEY,JSON.stringify(state)); schedulePush(); }
@@ -855,10 +875,43 @@ async function pull(){
   if(!ghToken) return null;
   const r=await fetch(GH.api+"?ref="+GH.branch+"&_="+Date.now(),{headers:ghHeaders(),cache:"no-store"});
   if(r.status===404){ remoteSha=null; return {}; }
-  if(r.status===401){ syncStatus="schluessel"; return null; }
+  if(r.status===401||r.status===403){ syncStatus=r.status===401?"abgelaufen":"schluessel"; return null; }  // 403: Schlüssel ohne Zugriff auf dieses Repository
   if(!r.ok) throw new Error(r.status);
   const d=await r.json(); remoteSha=d.sha;
   return JSON.parse(b64dec(d.content));
+}
+/* ===== Zusammenführen statt Überschreiben (26.12.) =====
+   synced = Zeitstempel des Stands, den Gerät und GitHub zuletzt gemeinsam hatten (nur auf diesem Gerät).
+   Hat sich seitdem nur eine Seite geändert, gilt diese. Haben beide weitergelernt, wird je Karte, Frage und Tag zusammengeführt. */
+const SYNCED=KEY+"-synced", syncedAt=()=>+lsGet(SYNCED)||0, setSynced=t=>lsSet(SYNCED,String(t||0));
+function mergeStates(a,b){
+  if((a.resetAt||0)!==(b.resetAt||0)) return Object.assign({},(a.resetAt||0)>(b.resetAt||0)?a:b);   // Zurücksetzen gilt für alle Geräte
+  const N=(a.updated||0)>=(b.updated||0)?a:b, O=N===a?b:a, out=Object.assign({},O,N), obj=k=>[O[k]||{},N[k]||{}];
+  const each=(k,f)=>{ if(!O[k]&&!N[k]) return; const [o,n]=obj(k), m={}; for(const id of new Set([...Object.keys(o),...Object.keys(n)])) m[id]=!(id in n)?o[id]:!(id in o)?n[id]:f(o[id],n[id],id); out[k]=m; };
+  const num=(x,y)=>Math.max(+x||0,+y||0), later=p=>(x,y)=>((x&&x[p])||0)>((y&&y[p])||0)?x:y;
+  for(const k of ["days","sessions","lapses","qlapses"]) each(k,num);
+  for(const k of ["lessons","graphs","kurz","essays","outl","dump"]) each(k,later("t"));
+  for(const k of ["hist","who"]) each(k,later("n"));
+  each("qbox",later("due"));
+  each("kreuz",(x,y)=>Object.assign({},later("t")(x,y),{n:num(x.n,y.n),best:num(x.best,y.best)}));
+  for(const k of ["unclear","todo","drafts","examDates"]) each(k,(x,y)=>y);
+  each("daysC",(x,y)=>{ const m={}; for(const d of new Set([...Object.keys(x||{}),...Object.keys(y||{})])) m[d]=num((x||{})[d],(y||{})[d]); return m; });
+  /* Karten: Fach und Termin gehören zusammen; der spätere Termin stammt von der späteren Wiederholung */
+  const [od,nd]=obj("due"), old=id=>!(id in (N.box||{}))||(id in (O.box||{})&&(od[id]||0)>(nd[id]||0));
+  const box={}, due={}; for(const id of new Set([...Object.keys(O.box||{}),...Object.keys(N.box||{})])){ const S=old(id)?O:N; box[id]=S.box[id]; if(S.due&&id in S.due) due[id]=S.due[id]; }
+  out.box=box; out.due=due;
+  for(const k of ["lvl","streak"]) each(k,(x,y,id)=>(((O.hist||{})[id]||{}).n||0)>(((N.hist||{})[id]||{}).n||0)?x:y);
+  if(O.exams||N.exams) out.exams=[...new Map([...(O.exams||[]),...(N.exams||[])].map(e=>[e.t,e])).values()].sort((x,y)=>x.t-y.t);
+  if(!N.examDate&&O.examDate) out.examDate=O.examDate;
+  out.updated=Date.now(); return out;
+}
+function setState(s){ for(const k of Object.keys(state)) delete state[k]; Object.assign(state,s); norm(); lsSet(KEY,JSON.stringify(state)); }
+/* Holt den Stand von GitHub herein; true = die Anzeige hat sich geändert */
+function absorb(remote){
+  const r=remote.updated||0, l=state.updated||0, s=syncedAt();
+  if(!r||r===l||(s&&r===s)) return false;            // GitHub hat nichts Neues
+  if(!l||(s&&l===s)) setState(remote); else setState(mergeStates(state,remote));
+  return true;
 }
 async function push(){
   if(!ghToken) return;
@@ -866,13 +919,13 @@ async function push(){
   pushing=true;
   try{
     for(let attempt=0;attempt<3;attempt++){
-      const body={message:"Lernstand",branch:GH.branch,content:b64enc(JSON.stringify(state))};
+      const sent=state.updated||0, body={message:"Lernstand",branch:GH.branch,content:b64enc(JSON.stringify(state))};
       if(remoteSha) body.sha=remoteSha;
       const r=await fetch(GH.api,{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)});
-      if(r.ok){ const d=await r.json(); remoteSha=d.content.sha; syncStatus="ok"; lastSync=new Date(); break; }
-      if(r.status===401){ syncStatus="schluessel"; break; }
+      if(r.ok){ const d=await r.json(); remoteSha=d.content.sha; setSynced(sent); syncStatus="ok"; lastSync=new Date(); break; }
+      if(r.status===401||r.status===403){ syncStatus=r.status===401?"abgelaufen":"schluessel"; break; }
       if(r.status===404){ if(!(await ensureBranch())){ syncStatus="fehler"; break; } continue; }  // Zweig fehlt noch: anlegen
-      if(r.status===409||r.status===422){ await pull(); continue; }  // veraltete Version: neu holen und nochmal
+      if(r.status===409||r.status===422){ const rem=await pull(); if(!rem) break; absorb(rem); continue; }  // anderes Gerät war schneller: holen, zusammenführen, nochmal
       syncStatus="fehler"; break;
     }
   }catch(e){ syncStatus="fehler"; }
@@ -881,15 +934,15 @@ async function push(){
 }
 function schedulePush(){ if(!ghToken) return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>{ pushTimer=null; push(); },1500); }
 function flushPush(){ if(pushTimer){ clearTimeout(pushTimer); pushTimer=null; push(); } }
-/* Neuerer Stand gewinnt (Zeitstempel "updated") */
 async function syncFromRemote(){
   if(!ghToken) return false;
   try{
     const remote=await pull();
     if(remote===null) return false;
-    if(remote.updated && remote.updated>(state.updated||0)){ state=Object.assign(state,remote); norm(); lsSet(KEY,JSON.stringify(state)); syncStatus="ok"; lastSync=new Date(); return true; }
-    if((state.updated||0)>(remote.updated||0)) await push();
-    else { syncStatus="ok"; lastSync=new Date(); }
+    const neu=absorb(remote);
+    if((state.updated||0)!==(remote.updated||0)) await push();
+    else { setSynced(state.updated); syncStatus="ok"; lastSync=new Date(); }
+    return neu;
   }catch(e){ syncStatus="fehler"; }
   return false;
 }
@@ -909,7 +962,8 @@ function syncBox(){
     <button class="btn" id="tkGo" style="margin-top:8px">Gerät verbinden</button></div>`;
   const msg={ok:`Dieses Gerät ist verbunden und gleicht automatisch ab${lastSync?", zuletzt um "+lastSync.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):""}.`,
     fehler:"Abgleich gerade nicht möglich, etwa ohne Internet. Dein Stand bleibt auf diesem Gerät und wird später abgeglichen.",
-    schluessel:"Der Schlüssel funktioniert nicht. Prüfe, ob er Zugriff auf das Repository Politik-I hat, oder verbinde mit einem neuen Schlüssel.",
+    schluessel:"Der Schlüssel hat keinen Schreibzugriff auf Politik-I. Auf GitHub unter Settings → Developer settings → Fine-grained tokens beim Schlüssel „Politik-I“ hinzufügen (Contents: Read and write), dann „Jetzt abgleichen“.",
+    abgelaufen:"Der Schlüssel ist abgelaufen oder ungültig. Auf GitHub unter Settings → Developer settings → Fine-grained tokens erneuern, dann hier „Gerät trennen“ und mit dem neuen Schlüssel verbinden. Dein Stand bleibt auf diesem Gerät.",
     aus:"Wird abgeglichen …"}[syncStatus];
   return `<div class="block"><h3>Geräte-Abgleich</h3>
     <p class="small" ${syncStatus==="ok"?'style="color:var(--muted)"':'style="color:var(--bad)"'}>${msg}</p>
@@ -1099,8 +1153,8 @@ function termInline(s){ const m=s.match(TERM); return m? `<b>${inl(m[1])}:</b> $
 /* Beispielbox für Lektionen: links Label, rechts Inhalt */
 function bsp(title,rows){ return `<div class="bsp"><p class="bh">${title}</p><div class="dlist">${rows.map(([k,v])=>`<b>${k}</b><span>${v.split("\n").map(x=>x.startsWith("$")?`<div class="eq">${fx(x.replace(/^\$ ?/,""))}</div>`:inl(x)).join("<br>")}</span>`).join("")}</div></div>`; }
 /* Text kopieren, sonst zum Markieren anzeigen */
-async function copyText(text,holder){
-  try{ await navigator.clipboard.writeText(text); toast("Kopiert. In den Claude-Chat einfügen."); return true; }
+async function copyText(text,holder,ok="Kopiert. In den Claude-Chat einfügen."){
+  try{ await navigator.clipboard.writeText(text); toast(ok); return true; }
   catch(x){ const h=$(holder); if(h){ h.innerHTML=`<textarea class="copybox" readonly>${esc(text)}</textarea>`; const t=h.querySelector("textarea"); t.focus(); t.select(); } toast("Text markiert, jetzt kopieren"); return false; }
 }
 
@@ -1159,7 +1213,10 @@ function render(){ renderNav(); ({home:renderHome,chapter:renderChapter,lesson:r
 const backTo=label=>`<button class="crumb" id="crumb">← ${label}</button>`;
 function bindCrumb(fn){ const b=$("#crumb"); if(b) b.onclick=fn; }
 const chLabel=n=>{ const c=chOf(n); return c?"Sitzung "+c.no:""; };
-function logDay(){ const k=today(); state.days[k]=(state.days[k]||0)+1; }
+/* Aktionen je Tag, gesamt (days) und je Hälfte (daysC, seit 28.12.). Tage davor gehören zur Vorlesung, weil das Seminar noch nicht geübt war. */
+function logDay(){ const k=today(), C=state.daysC, c=state.course; state.days[k]=(state.days[k]||0)+1; C[c]=C[c]||{}; C[c][k]=(C[c][k]||0)+1; }
+function dayCount(k){ const C=state.daysC||{}, mit=["vl","se"].some(c=>(C[c]||{})[k]); return mit?(C[state.course]||{})[k]||0:state.course==="vl"?state.days[k]||0:0; }
+const sessKey=()=>today()+(state.course==="se"?"-se":"");
 const copyForClaude=(text,holder)=>copyText(text,holder);
 
 /* Umschalter Vorlesung / Seminar oben auf den Übersichtsseiten (wie in der W&G-I-App) */
@@ -1188,7 +1245,7 @@ function renderHome(){
     ${leistBlock()}
     ${homeReview()}
     ${nx&&ready?`<div class="block"><p class="eyebrow">Als Nächstes · ${nx.label}</p><h2>${nx.title}</h2><button class="btn ghost" id="goNext">Weiter lernen</button></div>`:""}
-    ${chs.length?`<p class="sect"><span>Sitzungen</span><span>${state.course==="vl"?"Folien nach jeder Sitzung":"Texte und Folien auf Moodle, asynchron"}</span></p><div class="block"><div class="tlist">${chs.map(chapRow).join("")}</div></div>`:""}
+    ${chs.length?`<p class="sect"><span>Sitzungen</span><button class="allnlm" data-dl="0" aria-label="Alles herunterladen">Alle ${DL_ICON}</button></p><div class="block"><div class="tlist">${chs.map(ch=>isReady(ch.n)?`<div class="chaprow">${chapRow(ch)}<button class="chapdl" data-dl="${ch.n}" aria-label="${esc(ch.title)} herunterladen">${DL_ICON}</button></div>`:chapRow(ch)).join("")}</div></div>`:""}
     ${examInfoBlock()}
     ${state.course==="vl"?essayHowTo():seHowTo()}`;
   if($("#goNext")) $("#goNext").onclick=nx.go;
@@ -1196,6 +1253,7 @@ function renderHome(){
   /* Die ganze Platte „Heute“ startet die Einheit, nicht nur der Knopf (aus BiWi II) */
   const td=$(".block.today"); if(td&&$("#goSess")) td.onclick=e=>{ if(e.target.closest("a,button")) return; $("#goSess").click(); };
   bindReview();
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>showExportSheet(+b.dataset.dl));
   document.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{ if(b.disabled) return; cur.ch=+b.dataset.n; go("chapter"); });
 }
 /* So wird geprüft: aus den Unterlagen (Folie Sitzung 1; Seminar laut Modulbeschreibung) */
@@ -1309,8 +1367,9 @@ function renderChapter(){
       <button class="mode" id="mW"><span class="t">Essay schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Ganze Antwort schreiben, am Erwartungshorizont abhaken, Musteressay lesen.</span></button>`:""}
     </div></div>
     <div class="block"><h3>Lektionen</h3><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
-      return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t}</span>${isUnclear(x.id)?`<span class="chip unk">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>`;
-  bindCrumb(()=>go("home"));
+      return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t}</span>${isUnclear(x.id)?`<span class="chip unk">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>
+    <div class="block"><h3>Theorie mitnehmen</h3>${exportList(n)}</div>`;
+  bindCrumb(()=>go("home")); bindExport(n);
   $("#mL").onclick=()=>openLesson(n,Math.max(0,L.findIndex(x=>!lessonState(x.id))));
   if($("#mK")) $("#mK").onclick=()=>openCards(n);
   if($("#mQ")) $("#mQ").onclick=()=>{ const due=Q.filter(q=>{ const s=qInfo(q.id); return s&&s.due<=Date.now(); }); openRecall(due.length?due.slice(0,8):shuffle(Q).slice(0,8),n); };
@@ -1319,7 +1378,7 @@ function renderChapter(){
   if($("#mO")) $("#mO").onclick=()=>openOutline(n);
   if($("#mD")) $("#mD").onclick=()=>openDump(n);
   if($("#mW")) $("#mW").onclick=()=>openEssay(n);
-  document.querySelectorAll(".titem").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
+  document.querySelectorAll(".titem[data-i]").forEach(b=>b.onclick=()=>openLesson(n,+b.dataset.i));
 }
 
 /* ================= Lektion ================= */
@@ -1435,11 +1494,21 @@ const INTERVAL=[0,0,1,3,7,16];   // Tage bis zur nächsten Abfrage je Fach; Fach
 const dayStart=(t=Date.now())=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
 const isSeen=id=>!!(state.box||{})[id];
 const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
-function dueCards(n){ return allCards(n).filter(x=>isDue(x.id)).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
+/* Roter Faden (28.12., aus BiWi II): Alles Gemischte (Tageseinheit, Üben) nimmt nur begonnene Sitzungen der gewählten Hälfte. Begonnen heißt:
+   eine Lektion gelesen oder drei Karten gesehen; die erste Sitzung gilt immer. voll=true (Übungsaufgaben): nur Sitzungen ohne offene Lektion.
+   Wer eine Sitzung nur über die Karten begonnen hat, bekommt alles daraus. */
+const kapHalb=n=>{ const L=LESSONS[n]||[], g=L.filter(x=>lessonState(x.id)).length; return g>0&&g<L.length; };
+const isRead=c=>{ const r=lessonFor(c); return !r||!!lessonState(LESSONS[r.n][r.i].id); };
+const freshCards=n=>{ const F=allCards(n).filter(x=>!isSeen(x.id)); return kapHalb(n)&&!DECK_NAME[n]?F.filter(isRead):F; };
+function kapSet(voll){ return new Set(courseChs().filter((ch,i)=>isReady(ch.n)&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)&&(!voll||!kapHalb(ch.n))).map(ch=>ch.n)); }
+const kapPos=n=>{ const i=CHAPTERS.findIndex(c=>c.n===n); return i<0?999:i; };
+let CARD_CH=null;
+function cardChapter(id){ if(!CARD_CH){ CARD_CH={}; CHAPTERS.forEach(ch=>(CARDS[ch.n]||[]).forEach(c=>CARD_CH[c.id]=ch.n)); TERMS.forEach(t=>{ CARD_CH["b-"+t.id]=CARD_CH["br-"+t.id]=t.ch; }); } return CARD_CH[id]||0; }
+function dueCards(n){ const S=n?null:kapSet(); return allCards(n).filter(x=>isDue(x.id)&&(!S||S.has(cardChapter(x.id)))).sort((a,b)=>((state.due||{})[a.id]||0)-((state.due||{})[b.id]||0)); }
 function openCards(n,free,deck){ cur.cardCh=n; cur.free=!!free; cur.deck=deck?deck.slice():(free?buildDeck(n):buildDueDeck(n)); cur.ci=0; cur.flip=false; cur.right=0; cur.unsure=0; cur.typed=""; cur.tyOpen=false; cur.hist=[]; cur.requeued={}; cur.n0=cur.deck.length;
   cur.intro={}; cur.introDone={}; if(!cur.free) cur.deck.forEach(c=>{ if(!isSeen(c.id)) cur.intro[c.id]=true; }); go("cards"); }
 function buildDueDeck(n){
-  const due=dueCards(n), fresh=n? allCards(n).filter(x=>!isSeen(x.id)) : [];
+  const due=dueCards(n), fr=n?freshCards(n):[], fresh=n&&!fr.length&&!due.length? allCards(n).filter(x=>!isSeen(x.id)) : fr;
   return due.concat(fresh).slice(0,Math.max(10,Math.min(due.length,30)));
 }
 function buildDeck(n){
@@ -1566,16 +1635,16 @@ function renderPractice(){
     $("#app").innerHTML=`<p class="eyebrow">${C.eyebrow}</p><h1>Üben</h1><div class="block"><p class="muted" style="margin:0">Für das ${C.short} gibt es noch keine Inhalte. Sobald die ersten Folien im Projekt liegen, kannst du hier gemischt üben.</p></div>`;
     return;
   }
-  const W=essaysOf(0), WH=whoOf(0), T=allCards("b");
+  const Sv=kapSet(true), vollN=[...Sv], KR=kreuzOf(0).filter(x=>Sv.has(x.ch)), W=essaysOf(0), WH=whoOf(0).filter(x=>Sv.has(x.ch)), T=allCards("b");
   $("#app").innerHTML=`<p class="eyebrow">${C.eyebrow}</p><h1>Üben</h1>
-    <p class="muted">Gemischt aus allen fertigen Sitzungen (${ready.map(n=>chOf(n).no).join(", ")}). Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">${vollN.length?`Gemischt aus den Sitzungen, deren Theorie du durch hast (${vollN.map(n=>chOf(n).no).join(", ")}).`:"Gemischte Aufgaben kommen dazu, sobald du die Theorie einer Sitzung durch hast."} Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
     <p class="sect"><span>Wiederholen</span><span></span></p>
     <div class="block"><div class="modes">
       <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten und Begriffe, die heute dran sind. Neue Karten lernst du in der jeweiligen Sitzung.</span></button>
       <button class="mode" id="pQ"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Erst selbst überlegen, dann die Auswahl. Falsche Fragen kommen morgen wieder.</span></button>
       ${WH.length?`<button class="mode" id="pW"><span class="t">Was gehört wohin?</span><span class="n">${WH.length} Aussagen</span><span class="d">${state.course==="se"?"Autoren, Zugänge der Regierungsforschung, Regierungssysteme, Policy-Phasen. Verwechseltes kommt öfter.":"Autoren, Regimetypen, Teilregime, Polity/Politics/Policy. Verwechseltes kommt öfter."}</span></button>`:""}
       ${T.length?`<button class="mode" id="pB"><span class="t">Begriffe und Abkürzungen</span><span class="n">${T.length} Begriffe</span><span class="d">In beide Richtungen, dazu das Lexikon mit Beispiel und typischer Verwechslung.</span></button>`:""}
-      <button class="mode" id="pKr"><span class="t">Selbsttest gemischt</span><span class="n">${kreuzOf(0).filter(x=>(kzStat(x.id)||{}).best===4).length}/${kreuzOf(0).length} fehlerfrei</span><span class="d">Fünf Aufgaben mit je drei Aussagen, bevorzugt neue und solche mit Fehlern.</span></button>
+      <button class="mode" id="pKr"><span class="t">Selbsttest gemischt</span><span class="n">${KR.length?`${KR.filter(x=>(kzStat(x.id)||{}).best===4).length}/${KR.length} fehlerfrei`:"erst Theorie lesen"}</span><span class="d">Fünf Aufgaben mit je drei Aussagen, bevorzugt neue und solche mit Fehlern.</span></button>
     </div></div>
     ${W.length?`<p class="sect"><span>Im Prüfungsformat</span><span>${state.course==="se"?"Essay, ca. 500 Wörter, 60 Min.":"Essay, 60 Min."}</span></p>
     <div class="block"><div class="modes">
@@ -1585,10 +1654,10 @@ function renderPractice(){
       <button class="mode" id="pX"><span class="t">Probe-Essay, 60 Minuten</span><span class="n">${state.examRun?"läuft":(state.exams||[]).filter(e=>(e.c||"vl")===state.course).length+"×"}</span><span class="d">${state.course==="se"?"Wie am 04.02.: drei Fragen, eine wählen, 60 Minuten, keine Hilfen. Danach nach den vier Kriterien bewerten.":"Wie am Prüfungstag: eine Frage, Timer, keine Hilfen. Danach selbst oder von Claude bewerten lassen."}</span></button>
     </div></div>`:""}`;
   $("#pK").onclick=()=>openCards(0);
-  $("#pQ").onclick=()=>{ const d=qDue(); openRecall(d.length?d.slice(0,8):shuffle(allQuestions()).slice(0,8)); };
+  $("#pQ").onclick=()=>{ const d=qDue(); openRecall(d.length?d.slice(0,8):shuffle(allQuestions().filter(q=>lessonState(q.lid)||!qSeenAny())).slice(0,8)); };
   if($("#pW")) $("#pW").onclick=()=>openWho(8);
   if($("#pB")) $("#pB").onclick=()=>go("terms");
-  $("#pKr").onclick=()=>openKreuz(0);
+  $("#pKr").onclick=()=>KR.length?openKreuz(0):toast("Lies zuerst die Theorie einer Sitzung zu Ende.");
   if($("#pO")) $("#pO").onclick=()=>openOutline(0);
   if($("#pD")) $("#pD").onclick=()=>openDump(0);
   if($("#pW2")) $("#pW2").onclick=()=>openEssay(0);
@@ -1598,12 +1667,12 @@ function renderPractice(){
 /* ================= Statistik ================= */
 let statsArmed=false;
 function renderStats(){
-  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-6+i); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return [d,state.days[k]||0]; });
+  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-6+i); const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return [d,dayCount(k)]; });
   const mx=Math.max(1,...days.map(x=>x[1])), wd=["So","Mo","Di","Mi","Do","Fr","Sa"];
   const ready=courseChs().filter(c=>isReady(c.n));
   $("#app").innerHTML=`<h1>Statistik</h1>
     <div class="block"><h2>Letzte 7 Tage</h2>
-      <p class="small muted" style="margin:0">Aktionen pro Tag, Vorlesung und Seminar zusammen: jede beantwortete Karte, Frage oder Zuordnung zählt.</p>
+      <p class="small muted" style="margin:0">Aktionen pro Tag, nur ${COURSES[state.course].short}: jede beantwortete Karte, Frage oder Zuordnung zählt.</p>
       <div class="week7">${days.map(([d,n],i)=>`<div class="d${i===6?" today":""}" title="${n===1?"1 Aktion":n+" Aktionen"}">
         <div class="bw"><i style="height:${n?Math.max(4,Math.round(n/mx*100)):0}%"></i></div>
         <span class="wd">${wd[d.getDay()]}</span><span class="dt">${d.getDate()}.${d.getMonth()+1}.</span>
@@ -1619,7 +1688,7 @@ function renderStats(){
     <div class="block"><h3>Fortschritt zurücksetzen</h3><p class="small muted">Löscht deinen gesamten Lernstand (Vorlesung und Seminar), auch auf den verbundenen Geräten.</p>
       <button class="btn warn" id="rst">${statsArmed?"Wirklich zurücksetzen":"Zurücksetzen"}</button></div>`;
   bindSync(); bindExamPlan(); bindWeak(); bindTodo();
-  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; render(); return; } const c=state.course; state={}; norm(); state.course=c; save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); render(); };
+  $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; render(); return; } const c=state.course; state={resetAt:Date.now()}; norm(); state.course=c; save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); render(); };
 }
 
 /* Tastatur (iPad mit Tastatur): Leertaste oder Enter dreht die Karte, → sicher, ← nicht sicher, Z eine Karte zurück */
@@ -1654,12 +1723,584 @@ function buzz(){ const cd=$("#theCard"); if(!cd||cd.classList.contains("buzz")) 
   document.addEventListener("click",e=>{ if(window.__noClick&&Date.now()-window.__noClick<400){ e.stopPropagation(); e.preventDefault(); } },true);
 })();
 
-/* ================= Diktieren in Textfeldern (aus BiWi II übernommen, 23.11.) =================
+/* ================= Theorie mitnehmen (28.12., aus BiWi II) =================
+   PDF: fertige Dateien in pdf/, erzeugt von tools/pdf.py nach jedem build.py. iPad und iPhone öffnen das Teilen-Menü
+   (NotebookLM, Dateien, Drucken), am Laptop wird die Datei heruntergeladen. Vorlesung und Seminar sind getrennte Sätze (pdfSet).
+   NotebookLM: eine PDF mit allen Sitzungen als Quelle, dazu ein kurzer Auftrag zum Kopieren (nlmText), immer unter 500 Zeichen. */
+const PDF_SETS={
+  vl:{all:"Politik-I_Vorlesung_Alles.pdf", pauk:"Politik-I_Vorlesung_Alle-Paukzettel.pdf", plural:"Alle Sitzungen", lab:c=>"Sitzung "+c.no, kopf:"Politik I · Vorlesung (Schwanholz)", titel:"Politische Systeme im Vergleich", zusatz:"Lernstoff für den Essay in der Vorlesung, aus Folien und Lektüre.", erg:"Als „Ergänzung“ oder „Lektüre“ Markiertes steht nicht so auf den Folien."},
+  se:{all:"Politik-I_Seminar_Alles.pdf", pauk:"Politik-I_Seminar_Alle-Paukzettel.pdf", plural:"Alle Blöcke", lab:c=>"Block "+c.no, kopf:"Politik I · Seminar (Dr. Schwarz)", titel:"Das politische System Deutschlands und der EU", zusatz:"Lernstoff für die Essayklausur im Seminar, aus Folien, Textgrundlagen und Literaturempfehlungen.", erg:"Als „Ergänzung“ oder „Empfehlung“ Markiertes gehört nicht zu Folien und Textgrundlage."}
+};
+const pdfSet=(c=state.course)=>Object.assign({ns:readyNs(c)},PDF_SETS[c]);
+const pdfName=n=>{ const c=chOf(n); return `Politik-I_${c.c==="se"?"Seminar":"Vorlesung"}_${String(c.no).padStart(2,"0")}_${umlFrei(c.title)}.pdf`; };
+function nlmText(n){
+  const c=n&&chOf(n), se=(c?c.c:state.course)==="se";
+  return `Ich studiere Lehramt Sozialwissenschaften und schreibe am 04.02.2027 ${se?"die Essayklausur im Seminar Politik I (Dr. Schwarz): etwa 500 Wörter in 60 Minuten.":"den Essay zur Vorlesung Politik I (Prof. Schwanholz), 60 Minuten."} `+
+    (c?`Behandle nur „${c.title}“. `:"")+
+    `Erkläre auf Deutsch, einfach, mit aktuellen Beispielen. Nenne Autoren und Begriffe genau, stelle Positionen gegenüber und übe mit mir, wie ich daraus ein Argument baue. Frag mich zwischendurch ab. Nutze nur die Quelle.`;
+}
+const umlFrei=s=>s.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const lessonHTML=x=>{ let h=nb(x.html); if(typeof figSVG==="function") h=h.replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true)); return h; };
+const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10.2M7.8 10.8l4.2 4.2 4.2-4.2M5 19.2h14"/></svg>';
+/* Dieselbe Liste auf der Kapitelseite und im Blatt auf der Startseite */
+const exportList=n=>`<div class="tlist takeaway">
+      ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
+      <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
+      <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>`;
+const nlmList=()=>{ const S=pdfSet(), z=S.ns.filter(n=>PAUK[n]).length; return `<div class="tlist takeaway">
+      ${z?`<button class="titem" id="xPaukAll"><span class="t">Alle Paukzettel</span><span class="small muted">PDF, ${z} Seiten</span></button>`:""}
+      <button class="titem" id="xAll"><span class="t">Alles ausführlich</span><span class="small muted">PDF</span></button>
+      <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
+      <p class="small muted">Für NotebookLM: erst „Alles ausführlich“ als Quelle hochladen. Dann den Auftrag einfügen, zum Beispiel bei der Audio-Zusammenfassung unter „Anpassen“.</p>
+      <p class="small muted">${esc(nlmText(0))}</p>`; };
+function showExportSheet(n){
+  const c=n?CHAPTERS.find(x=>x.n===n):{title:"Alles herunterladen"}, S=pdfSet(), from=document.activeElement, el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",n?c.title+" mitnehmen":c.title);
+  el.innerHTML=`<div class="sheetin"><div class="row between"><p class="eyebrow">${n?S.lab(c):S.plural} · mitnehmen</p><button class="btn ghost lclose">Schließen</button></div><h2>${c.title}</h2>${n?exportList(n):nlmList()}</div>`;
+  const key=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } }, close=()=>{ el.remove(); document.removeEventListener("keydown",key,true); if(from&&from.isConnected) from.focus({preventScroll:true}); };
+  el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); };
+  document.addEventListener("keydown",key,true); document.body.appendChild(el); bindExport(n,close,el); el.querySelector(".lclose").focus({preventScroll:true});
+}
+function bindPdf(b,name,done){
+  if(!b) return; const touch=matchMedia("(pointer:coarse)").matches;
+  /* Datei schon beim Öffnen holen: Das Teilen-Menü braucht sie sofort beim Tippen */
+  let file=null; const load=()=>fetch("pdf/"+name).then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(x=>file=new File([x],name,{type:"application/pdf"}));
+  load().catch(()=>{});
+  b.onclick=async()=>{
+    try{ if(!file) await load(); }catch(e){ toast("PDF nicht erreichbar. Bist du online?"); return; }
+    if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file]}); done(); return; }
+      catch(e){ if(e.name==="AbortError") return; }
+    }
+    const a=document.createElement("a"), u=URL.createObjectURL(file); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),6e4);
+    done(); toast("PDF gespeichert");
+  };
+}
+function bindExport(n,done=()=>{},root=document){
+  const q=s=>root.querySelector(s); if(!q("#xTxt")) return;
+  if(n){ bindPdf(q("#xPdf"),pdfName(n),done); bindPdf(q("#xPauk"),paukName(n),done); }
+  else { const S=pdfSet(); bindPdf(q("#xPaukAll"),S.pauk,()=>{}); bindPdf(q("#xAll"),S.all,()=>{}); done=()=>{}; }   /* Blatt bleibt offen: erst PDF, dann Auftrag */
+  q("#xTxt").onclick=()=>copyText(nlmText(n),"#xBox","Auftrag kopiert").then(ok=>{ if(ok) done(); });
+}
+
+/* ================= Paukzettel: das Nötigste je Kapitel auf einer A4-Seite =================
+   PAUK[n] = Gruppen [Titel, [Zeile, …]]. Zeile = {c: Stichwort links, a: Antwort rechts, t: Muster, k: 1 = Thema einer Beispielfrage von Dr. Schwarz, h: Merkhilfe unter dem Stichwort}. „ *“ am Ende eines Listenpunkts = nur dieser Thema einer Beispielfrage von Dr. Schwarz.
+   Muster (immer gleich verwenden, die Form verrät schon die Art der Antwort):
+     ohne t   ein Satzstück (a = Text)
+     "seq"    Reihenfolge, Stufen, Schritte: nummeriert untereinander. a = ["Wort|Anker|Kern", …] (Kern optional)
+     "stair"  wie seq, dazu treppenartig eingerückt, wenn jede Stufe auf der vorigen aufbaut
+     "set"    Bestandteile ohne Reihenfolge: nebeneinander. a = ["Wort|Anker", …], 2 bis 4 Stück
+     "tab"    Zuordnung ohne Reihenfolge: a = ["Wort|Erklärung|Zusatz", …] (Zusatz optional)
+     "list"   kurze Aufzählung ab 5 Punkten, zweispaltig mit Punkten: a = ["Wort", …]
+     "dir"    Merkmale mit Richtung: a = ["↑ …", "↓ …"], Ausnahme steht abgesetzt zuletzt
+     "pair"   Gegensatz: c = "A ↔ B", a = ["zu A", "zu B"]
+   [[Name]] = Forscher oder Institution, wird dezent farbig. **…** nur für das eine Schlüsselwort.
+   Regeln: Telegrammstil, alles steht auch in der Lektion. Muss auf eine Seite passen, tools/pdf.py bricht sonst ab. */
+const PAUK={};
+const paukName=n=>pdfName(n).replace(".pdf","_Paukzettel.pdf");
+/* ---------- Vorlesung (Schwanholz) ---------- */
+PAUK[1]=[
+ ["Politik",[
+  {c:"3 Dimensionen", t:"tab", a:["Polity|Form|Regelwerk, Verfassung","Politics|Prozess|Interessen, Streit, Macht","Policy|Inhalt|Programme, Gesetze"], h:"Schulgesetz, Streit im Landtag, Rückkehr zu G9"},
+  {c:"Politik, [[Bernauer]]", a:"soziales Handeln für **allgemein verbindliche** Entscheidungen"},
+  {c:"Aussagen prüfen", t:"tab", a:["empirisch|wahr oder falsch","normativ|brauchbar oder unbrauchbar"]}]],
+ ["System",[
+  {c:"[[Easton]], Kreislauf", t:"seq", a:["Input|Forderungen, Unterstützung","System|macht daraus Entscheidungen","Output|wirkt auf die Umwelt","Feedback|führt zu neuem Input"]},
+  {c:"Unterstützung", t:"set", a:["spezifisch|Leistung, Personen","diffus|das System selbst"]},
+  {c:"Legitimation, 3 Formen", t:"set", a:["sozial|Zustimmung","Input|Verfahren","Output|Ergebnis"]}]],
+ ["Demokratie",[
+  {c:"[[Lauth]], 3 Dimensionen", t:"set", a:["Freiheit|politisch","Gleichheit|politisch","Kontrolle|politisch, rechtlich"]},
+  {c:"[[Merkel]], 3 Modelle", t:"stair", a:["minimal|nur Wahlen (Schumpeter)","mittel|plus Rechtsstaat, Kontrolle","maximal|plus gerechte Ergebnisse"]},
+  {c:"Embedded Democracy, 5 Teilregime", t:"list", a:["Wahlen","politische Freiheiten","bürgerliche Rechte","horizontale Kontrolle","effektive Regierungsgewalt"]},
+  {c:"Defekte Demokratie, 4 Typen", t:"tab", a:["exklusiv|Gruppen ohne Wahlrecht","illiberal|Rechtsstaat beschädigt","delegativ|Exekutive umgeht die anderen","Enklave|Vetomächte"]}]],
+ ["Autokratie",[
+  {c:"[[Linz]], 2 Formen", t:"tab", a:["autoritär|begrenzter Pluralismus, Mentalität","totalitär|Monismus, Weltanschauung"]},
+  {c:"3 Säulen der Herrschaft", t:"set", a:["Legitimation|Ideologie, Leistung","Repression|weich, hart","Kooptation|Eliten einbinden"]}]],
+ ["Nicht verwechseln",[
+  {c:"Regime ↔ Regierung", t:"pair", a:["Regeln der Macht","Personen auf Zeit"]},
+  {c:"defekt ↔ hybrid", t:"pair", a:["Merkmale eingeschränkt","Merkmale gemischt"]},
+  {c:"Idealtyp ↔ Realtyp", t:"pair", a:["gedachte Leitidee","echter Fall als Muster"]}]]
+];
+PAUK[2]=[
+ ["Lijphart",[
+  {c:"Leitfrage [[Lijphart]]", a:"Wer regiert, wenn das Volk **uneins** ist?"},
+  {c:"2 Modelle", t:"tab", a:["Mehrheit|Macht bündeln|wenige entscheiden","Konsensus|Macht streuen|möglichst viele"]},
+  {c:"2 Dimensionen", t:"tab", a:["Exekutive-Parteien|Regierung, Parteien, Wahl, Verbände","föderal-unitarisch|Staatsaufbau, Kammern, Gericht"]},
+  {c:"4 Typen", t:"tab", a:["Deutschland|Konsensus, föderal","Schweden|Konsensus, einheitlich","USA|Mehrheit, föderal","Großbritannien|Mehrheit, einheitlich"]},
+  {c:"Ergebnis", a:"Konsensus steuert nicht schlechter, ist „kinder and gentler“"},
+  {c:"Kritik ([[Schmidt]])", a:"Fallauswahl, Variablen, Daten, Wertung „besser“"}]],
+ ["Regierungssystem",[
+  {c:"[[Steffani]], 1 Frage", a:"Kann das Parlament die Regierung **politisch abberufen**?"},
+  {c:"Antwort", t:"set", a:["Ja|parlamentarisch","Nein|präsidentiell"]},
+  {c:"Parlamentarisch, 4 Zusatzmerkmale", t:"list", a:["Amt und Mandat vereinbar","Fraktionsdisziplin","Auflösung möglich","Rücktritt der ganzen Regierung"]},
+  {c:"[[Duverger]], semi-präsidentiell", a:"gewählter Präsident **und** Premier, der das Vertrauen des Parlaments braucht"}]],
+ ["Grundgesetz",[
+  {c:"Art. 20, 5 Prinzipien", t:"list", a:["Demokratie","Republik","Rechtsstaat","Bundesstaat","Sozialstaat"]},
+  {c:"Ewigkeitsklausel", a:"Art. 79 Abs. 3 schützt Art. 1, Art. 20 und die Länder"},
+  {c:"4 Lehren aus Weimar", t:"list", a:["schwacher Präsident","starker Kanzler","Parteien im GG","wehrhafte Demokratie"]}]],
+ ["Nicht verwechseln",[
+  {c:"Deutschland ↔ USA", t:"pair", a:["Mehrheit gegen Opposition","Präsident gegen Parlament"]},
+  {c:"Rede- ↔ Arbeitsparlament", t:"pair", a:["Plenum (London)","Ausschüsse (USA)"]},
+  {c:"Art. 24 ↔ Art. 23", t:"pair", a:["einfaches Gesetz","EU: Zweidrittelmehrheit"]}]]
+];
+PAUK[3]=[
+ ["Was ist die EU?",[
+  {c:"Kein Staat, 3 Gründe", t:"set", a:["Gewalt|kein Monopol","Steuern|darf sie nicht","Verwaltung|kein Unterbau"]},
+  {c:"[[BVerfG]]: Staatenverbund", a:"mehr als Staatenbund, weniger als **Bundesstaat**"},
+  {c:"Wachstum", t:"tab", a:["Vertiefung|mehr Zuständigkeiten|Maastricht 1992","Erweiterung|mehr Staaten|Osterweiterung 2004"]},
+  {c:"Kopenhagen, 3 Kriterien", t:"set", a:["Politik|Demokratie, Recht","Wirtschaft|Markt","Recht|acquis"]}]],
+ ["Recht",[
+  {c:"2 Ebenen", t:"tab", a:["Primärrecht|die Verträge","Sekundärrecht|Beschlüsse der Organe"]},
+  {c:"Einzelermächtigung", a:"Die EU darf nur, was die Verträge ihr **zuweisen**"},
+  {c:"3 Zuständigkeiten", t:"tab", a:["ausschließlich|Zollunion, Euro","geteilt|Umwelt, Landwirtschaft","unterstützend|Bildung, Kultur"]}]],
+ ["Organe",[
+  {c:"Wer macht was?", t:"tab", a:["Europäischer Rat|Regierungschefs, Ziele","Rat der EU|Fachminister, Gesetze","Parlament|entscheidet mit, kein Initiativrecht","Kommission|schlägt vor, überwacht","EuGH|legt EU-Recht aus"]},
+  {c:"Doppelte Mehrheit", t:"set", a:["55 %|der Staaten","65 %|der Bevölkerung"]}]],
+ ["Demokratie",[
+  {c:"Defizit, 4 Argumente", t:"list", a:["kein Initiativrecht","ungleiche Stimmen","Organe nicht direkt gewählt","kein Demos"]},
+  {c:"Zwei Urteile", t:"tab", a:["Grotz/Schroeder|Demokratie mit Abstrichen","Schmidt|strukturelles Defizit"]},
+  {c:"[[Schmidt]], wer gewinnt?", t:"dir", a:["↑ Bundesregierung, EuGH, EZB","↓ Bundestag, Bundesrat, Länder"]}]],
+ ["Nicht verwechseln",[
+  {c:"Verordnung ↔ Richtlinie", t:"pair", a:["gilt sofort","erst nationales Gesetz"]},
+  {c:"Rat der EU ↔ Europarat", t:"pair", a:["Organ der EU","gehört nicht zur EU"]},
+  {c:"supranational<br>↔ intergouvernemental", t:"pair", a:["Organe entscheiden<br>über den Staaten","Regierungen entscheiden<br>miteinander"]}]]
+];
+PAUK[4]=[
+ ["Gewaltenteilung",[
+  {c:"[[Steffani]], 6 Dimensionen", t:"list", a:["horizontal","vertikal (föderativ)","zeitlich","konstitutionell","dezisiv","sozial"]},
+  {c:"Verschränkung", a:"Organe wählen, ernennen und **kontrollieren** sich gegenseitig"}]],
+ ["Föderalismus",[
+  {c:"3 Gründe", t:"set", a:["historisch|Lehre aus NS-Zeit","normativ|Machtkontrolle","ökonomisch|Wettbewerb"]},
+  {c:"Gesetzgebung, 3 Bereiche", t:"tab", a:["nur Bund|Verteidigung","konkurrierend|Strafrecht","Länder|Schule, Polizei"]},
+  {c:"[[Scharpf]]", a:"**Politikverflechtung**: Bund und Länder müssen, Verantwortung unklar"},
+  {c:"[[Lehmbruch]]", a:"**Strukturbruch**: Parteienstreit trifft auf Zwang zur Einigung"},
+  {c:"Pro und Kontra", t:"dir", a:["↑ Regionen zählen, Machtkontrolle","↓ langsam, kleinster gemeinsamer Nenner"]}]],
+ ["Bundesrat, MPK",[
+  {c:"Bundesrat", a:"Landesregierungen, weisungsgebunden, einheitlich"},
+  {c:"Stimmen", t:"set", a:["3 bis 6|je Land","69|insgesamt","35|absolute Mehrheit"]},
+  {c:"MPK", a:"kein Verfassungsorgan, Beschlüsse nur **politisch** bindend"}]],
+ ["Präsident",[
+  {c:"Wahl", a:"Bundesversammlung, 5 Jahre, eine Wiederwahl"},
+  {c:"3 Arten von Macht", t:"tab", a:["Gestaltung|unterschreibt, schlägt Kanzler vor","Diskurs|Kraft des Wortes","Reserve|entscheidet in der Krise"]},
+  {c:"Reserve, 3 Fälle", t:"list", a:["Kanzler ohne absolute Mehrheit","Vertrauensfrage verloren","Gesetzgebungsnotstand"]}]],
+ ["Nicht verwechseln",[
+  {c:"Zustimmung ↔ Einspruch", t:"pair", a:["absolutes Veto","überstimmbar"]},
+  {c:"kooperativ ↔ dual", t:"pair", a:["gemeinsam (Deutschland)","getrennt (USA früher)"]},
+  {c:"geteilt ↔ geschlossen", t:"pair", a:["2 Personen (Deutschland)","1 Person (USA)"]}]]
+];
+PAUK[5]=[
+ ["Regierung",[
+  {c:"Art. 65, 3 Prinzipien", t:"tab", a:["Kanzler|Richtlinien","Ressort|Minister, eigenes Haus","Kollegial|Kabinett entscheidet Streit"]},
+  {c:"Grenze des Kanzlers", a:"braucht den Partner: „oberster **Koalitionsmanager**“"},
+  {c:"Koalitionen", t:"tab", a:["minimal winning|keiner ist überflüssig","minimum winning|knappste Mehrheit","übergroß|mehr als nötig","Minderheit|wird geduldet"]},
+  {c:"Motive", t:"set", a:["office|Ämter","policy|Inhalte"]}]],
+ ["Bundestag",[
+  {c:"4 Funktionen", t:"list", a:["Wahl","Gesetzgebung","Kontrolle","Kommunikation"]},
+  {c:"Neuer Dualismus", a:"Regierung **plus Mehrheit** gegen Opposition"},
+  {c:"Typ", a:"„arbeitendes Redeparlament“, Mischform ([[Steffani]])"},
+  {c:"Gesetz, 7 Schritte", t:"list", a:["1. Initiative","2. erste Lesung","3. Ausschuss","4. zweite, dritte Lesung","5. Bundesrat","6. Unterschrift","7. Verkündung"]}]],
+ ["Karlsruhe",[
+  {c:"Richter", a:"Bundestag und Bundesrat je halb, **zwei Drittel**, 12 Jahre"},
+  {c:"5 Verfahren", t:"list", a:["Organstreit","Verfassungsbeschwerde","Normenkontrolle","Parteiverbot","Wahlprüfung"]},
+  {c:"[[Böckenförde]]", a:"**Rahmenordnung**: Grenzen ja, nicht jede Lösung"},
+  {c:"[[Schmidt]]", a:"„Regieren mit Richtern“, Gericht als **Mitregent**"}]],
+ ["Nicht verwechseln",[
+  {c:"Misstrauen ↔ Vertrauen", t:"pair", a:["Bundestag, neuer Kanzler","Kanzler fragt, Neuwahl"]},
+  {c:"Immunität ↔ Indemnität", t:"pair", a:["Schutz vor Strafverfahren","Schutz für Rede und Stimme"]},
+  {c:"abstrakt ↔ konkret", t:"pair", a:["Politik fragt, kein Fall","Gericht fragt, mit Fall"]},
+  {c:"frei ↔ imperativ", t:"pair", a:["Mandat im Bundestag","Mandat im Bundesrat"]}]]
+];
+PAUK[6]=[
+ ["Legitimation",[
+  {c:"[[Hülder]], 3 Säulen", t:"set", a:["Repräsentation|Wahl, Mandat","Responsivität|zuhören, handeln","Rückbindung|sprachlich"]},
+  {c:"[[Ismayr]]", a:"Legitimation ist ein **Prozess**, die Wahl allein reicht nicht"},
+  {c:"Wahlgrundsätze, 5", t:"list", a:["allgemein","unmittelbar","frei","gleich","geheim"]}]],
+ ["Repräsentation",[
+  {c:"21. Bundestag", t:"set", a:["32,4 %|Frauen","5,1 %|unter 30"]},
+  {c:"Spiegelbild nötig?", t:"tab", a:["Oschmann|ja, sonst „Demokratiesimulation“","Schäuble|nein, gibt es nie genau"]},
+  {c:"Systemische Lücke", a:"Nichtwähler **plus** Wähler gescheiterter Parteien"},
+  {c:"In Zahlen", t:"set", a:["2013|44,2 %","2025|31,2 %"]}]],
+ ["Responsivität",[
+  {c:"[[Walter]], 2 Teile", t:"seq", a:["aufnehmen|Wünsche der Bürger","handeln|in der Gesetzgebung"]},
+  {c:"Eher ja", t:"tab", a:["Brettschneider|besser als behauptet","Köhler|für die eigenen Wähler"]},
+  {c:"Eher nein", t:"tab", a:["Elsässer u. a.|Ärmere werden selten gehört","Mau|Politik folgt der Generation 50 plus"]}]],
+ ["Kommunikation",[
+  {c:"[[Sarcinelli]], Kette", t:"seq", a:["zustimmen|Politik braucht Zustimmung","begründen|also muss sie erklären","kommunizieren|also muss sie sprechen"]},
+  {c:"[[Klein]]", a:"Plenardebatten sind **Legitimationsdebatten**"},
+  {c:"Vermittler", t:"set", a:["Parteien|","Verbände|","Medien|"]}]],
+ ["Fazit",[
+  {c:"[[Hülder]], 4 Lücken", t:"tab", a:["demografisch|wer sitzt drin?","systemisch|wer fehlt ganz?","inhaltlich|welches Thema fehlt?","kommunikativ|wer wird angesprochen?"]}]],
+ ["Nicht verwechseln",[
+  {c:"Repräsentation<br>↔ Repräsentativität", t:"pair", a:["für andere handeln","zusammengesetzt wie<br>das Volk"]},
+  {c:"legitimieren<br>↔ delegitimieren", t:"pair", a:["ich spreche fürs Volk","du sprichst nicht fürs Volk"]}]]
+];
+PAUK[7]=[
+ ["Eigener Art",[
+  {c:"Sui generis, 3 Gründe", t:"set", a:["Geschichte|Vertiefung, Erweiterung","Aufbau|eigene Architektur","Gewalt|kein Monopol"]},
+  {c:"6 Prinzipien", t:"list", a:["Subsidiarität","Supranationalität","Solidarität","Rechtstreue","Kompromiss","degressive Proportionalität"]},
+  {c:"Binnenmarkt, 4 Freiheiten", t:"list", a:["Waren","Personen","Dienstleistungen","Kapital"]}]],
+ ["Geschichte",[
+  {c:"Verträge, 8 Schritte", t:"list", a:["1. EGKS","2. Rom","3. Fusion","4. Einheitliche Akte","5. Maastricht","6. Amsterdam","7. Nizza","8. Lissabon"]},
+  {c:"Erweiterung", t:"tab", a:["1973|Dänemark, Großbritannien, Irland","1995|Finnland, Österreich, Schweden","2004|zehn Staaten, vor allem im Osten"]}]],
+ ["Demokratiedefizit",[
+  {c:"Dreieck der Vorlesung", t:"set", a:["Legitimation|","Partizipation|","Repräsentation|"]},
+  {c:"Lissabon, 4 Antworten", t:"list", a:["stärkeres Parlament","nationale Parlamente","Bürgerinitiative","doppelte Mehrheit"]},
+  {c:"Bürgerinitiative", a:"7 Bürger aus 7 Ländern, **1 Million** Unterschriften"}]],
+ ["Europawahl",[
+  {c:"[[Reif]], [[Schmitt]] 1980", a:"**nationale Nebenwahlen**: weniger wichtig, Innenpolitik zählt"},
+  {c:"Merkmale", t:"dir", a:["↑ kleine Parteien","↓ Beteiligung, Regierungsparteien"]},
+  {c:"Beteiligung", t:"set", a:["1979|rund 62 %","2014|knapp 43 %","2024|rund 51 %"]}]],
+ ["Nicht verwechseln",[
+  {c:"strukturell<br>↔ institutionell", t:"pair", a:["kein europäisches Volk","Organe ohne genug<br>Mitsprache"]},
+  {c:"EU27: 2007 ↔ 2020", t:"pair", a:["mit Großbritannien,<br>ohne Kroatien","mit Kroatien,<br>ohne Großbritannien"]},
+  {c:"EVP ↔ S&D", t:"pair", a:["Christdemokraten, 188","Sozialdemokraten, 136"]}]]
+];
+PAUK[8]=[
+ ["Parteien",[
+  {c:"[[Sartori]]", a:"tritt zu **Wahlen** an, um Kandidaten in Ämter zu bringen"},
+  {c:"[[Strøm]], 3 Ziele", t:"set", a:["vote|Stimmen","office|Ämter","policy|Inhalte"]},
+  {c:"4 Funktionen", t:"list", a:["Interessen vertreten","Politik gestalten","integrieren","Personal auswählen"]},
+  {c:"5 Konfliktlinien", t:"tab", a:["Staat, Kirche|CDU/CSU, FDP","Arbeit, Kapital|SPD","Reform, Revolution|Die Linke","materiell, postmateriell|Grüne","offen, geschlossen|AfD"]},
+  {c:"4 Parteitypen", t:"seq", a:["Honoratioren|wenige Angesehene","Masse|eine Gruppe, feste Ideologie","Volkspartei|alle Schichten, weniger Ideologie","Kartell|eng mit dem Staat"]}]],
+ ["Wahlen",[
+  {c:"3 Funktionen", t:"set", a:["Repräsentation|","Legitimation|und Kontrolle","Integration|"]},
+  {c:"3 Länder", t:"tab", a:["Deutschland|personalisierte Verhältniswahl","Großbritannien|relative Mehrheit","Frankreich|absolute Mehrheit"]},
+  {c:"Reform 2023", t:"set", a:["630 Sitze|fest","Zweitstimme|muss decken","Überhang|abgeschafft"]},
+  {c:"Grundmandatsklausel", a:"3 Wahlkreise ersetzen 5 %; Karlsruhe 2024: **gilt weiter**"}]],
+ ["Wahlverhalten",[
+  {c:"Nichtwähler, 4 Typen", t:"list", a:["unecht (verhindert)","abwägend","unzufrieden","politikfern"]},
+  {c:"Beteiligung", t:"dir", a:["↑ Bildung, Kaufkraft","↓ Arbeitslosigkeit"]},
+  {c:"Wahlentscheidung", t:"tab", a:["langfristig|Lage, Konfession, Parteibindung","kurzfristig|Kandidat, Thema, Kompetenz"]}]],
+ ["Nicht verwechseln",[
+  {c:"Mehrheit ↔ Verhältnis", t:"pair", a:["klare Mehrheit","genaues Abbild"]},
+  {c:"Format ↔ Fragmentierung", t:"pair", a:["Zahl der Parteien","zählt auch die Größe"]},
+  {c:"deskriptiv ↔ substanziell", t:"pair", a:["Abbild","Handeln für andere"]}]]
+];
+PAUK[9]=[
+ ["Populismus",[
+  {c:"[[Mudde]]", a:"„reines **Volk**“ gegen „korrupte **Elite**“"},
+  {c:"Dünne Ideologie", a:"kleiner Kern, verbindet sich mit anderen Ideologien"},
+  {c:"Konflikt mit der Demokratie, 3 Gründe", t:"seq", a:["ein Volkswille|kein Pluralismus","Alleinvertretung|nur wir sprechen fürs Volk","Hindernis|Gerichte, Medien"]}]],
+ ["Drei Stufen",[
+  {c:"Ziel, [[Lewandowsky]]", t:"stair", a:["populistisch|illiberale Demokratie","radikal|autoritäre Demokratie","extrem|Autokratie"]},
+  {c:"[[Mudde]], radikale Rechte", t:"set", a:["Nativismus|nur „Einheimische“","Autoritarismus|strenge Ordnung"]}]],
+ ["Neue Rechte",[
+  {c:"Woher", a:"Frankreich 1968, Kreis um [[Benoist]]"},
+  {c:"Metapolitik", a:"erst **Kultur und Sprache**, dann Politik (nach Gramsci)"},
+  {c:"Ethnopluralismus", a:"Kulturen trennen; „Kultur“ ersetzt „Rasse“"}]],
+ ["Ursachen, Folgen",[
+  {c:"[[Arzheimer]], 3 Ebenen", t:"tab", a:["Mikro|Einstellungen, Kandidaten","Meso|Parteien, Parteiensystem","Makro|Zuwanderung, Medien, Institutionen"]},
+  {c:"Relative Deprivation", a:"**Gefühl**, zu kurz zu kommen, nicht messbare Armut"},
+  {c:"Protestwahl?", a:"reicht nicht: Viele wollen die **Inhalte**"},
+  {c:"Einfluss", t:"tab", a:["direkt|regiert mit","indirekt|andere übernehmen die Positionen"]},
+  {c:"Umbau, 3 Felder", t:"set", a:["Justiz|","Medien|","Gesellschaft|"]}]],
+ ["Was tun?",[
+  {c:"2 Strategien", t:"tab", a:["Engage|übernehmen, koalieren","Disengage|Abstand halten, isolieren"]},
+  {c:"Cordon sanitaire", a:"wirkt nur **von Anfang an** und **von allen**"},
+  {c:"Positionen übernehmen", t:"tab", a:["Heinze|umstritten","Lewandowsky|nützt meist nicht"]}]],
+ ["Nicht verwechseln",[
+  {c:"radikal ↔ extrem", t:"pair", a:["gegen Teile der<br>liberalen Demokratie","gegen die Demokratie<br>als Ganzes"]},
+  {c:"Angebot ↔ Nachfrage", t:"pair", a:["Partei, Strategie","Wähler, Einstellungen"]}]]
+];
+PAUK[10]=[
+ ["Polarisierung",[
+  {c:"Bild", t:"set", a:["Trampeltier|2 Höcker: polarisiert","Dromedar|1 Höcker: Mitte stark"]},
+  {c:"[[Schwanholz]], 3 Arten", t:"tab", a:["kognitiv|Sachthemen","affektiv|Gefühle gegen Gruppen","wahrgenommen|Eindruck von Spaltung"]},
+  {c:"Ist Deutschland polarisiert?", t:"tab", a:["Mau|nein, Gruppen liegen nah","Merkel|ja, Kosmopoliten gegen Kommunitaristen"]},
+  {c:"3 Verstärker", t:"set", a:["Parteien|populistische","Ungleichheit|ökonomisch","Online|nur Eindruck"]}]],
+ ["Gegenmittel",[
+  {c:"Kern", a:"persönliche, respektvolle **Begegnung**"},
+  {c:"Schule, 3 Gründe", t:"set", a:["Schulpflicht|erreicht alle","Begegnung|ohne Bildschirm","Übung|streiten lernen"]},
+  {c:"Neutral?", a:"gegenüber Parteien ja, gegenüber dem **Grundgesetz** nein"}]],
+ ["Vergleichen",[
+  {c:"[[Lijphart]], 4 Methoden", t:"list", a:["Experiment","Statistik (viele Fälle)","Vergleich (wenige)","Fallstudie (ein Fall)"]},
+  {c:"Variablen", t:"tab", a:["x, unabhängig|vermutete Ursache","y, abhängig|wird erklärt","Kontext|Rahmen"]},
+  {c:"Tertium comparationis", a:"gemeinsamer **Maßstab** des Vergleichs"}]],
+ ["Fallstudien",[
+  {c:"5 Typen", t:"tab", a:["repräsentativ|typisch","prototypisch|Vorläufer","abweichend|passt nicht zur Theorie","entscheidend|Härtetest","archetypisch|begründet eine Theorie"]},
+  {c:"Selection bias", a:"nur Fälle **mit** dem Ergebnis gewählt"}]],
+ ["Nicht verwechseln",[
+  {c:"MSCD ↔ MDCD", t:"pair", a:["ähnliche Fälle,<br>Ergebnis verschieden","verschiedene Fälle,<br>Ergebnis gleich"]},
+  {c:"Differenz ↔ Konkordanz", t:"pair", a:["suche den Unterschied","suche das Gemeinsame"]},
+  {c:"synchron ↔ diachron", t:"pair", a:["gleiche Zeit","verschiedene Zeiten"]}]]
+];
+/* ---------- Seminar (Dr. Schwarz): k:1 = Thema einer Beispielfrage von ihm ---------- */
+PAUK[101]=[
+ ["Grundbegriffe",[
+  {c:"Politik, 3 Fragen", t:"tab", a:["Polity|in welchem Rahmen?","Politics|wie?","Policy|was?"]},
+  {c:"Macht, [[Korte]]", a:"kein Besitz, täglich **erarbeitet**, vor allem durch Kommunikation"},
+  {c:"Governance, 4 Formen", t:"list", a:["Hierarchie","Netzwerk","Verhandlung","Wettbewerb"]},
+  {c:"[[Schuppert]], 4 Zugänge", t:"tab", a:["Struktur|Institutionen","Prozess|Politikmanagement","Inhalte|Politikfelder","Kommunikation|Medien"]}]],
+ ["Regierungssysteme",[
+  {c:"[[Steffani]], Primärmerkmal", a:"Kann das Parlament die Regierung **abberufen**?"},
+  {c:"[[Linz]], Gefahr Präsident", t:"list", a:["starr (divided government)","doppelte Legitimation","winner takes all"]},
+  {c:"[[Lijphart]]: Deutschland", a:"**föderale Konsensdemokratie**"},
+  {c:"[[Tsebelis]], Vetospieler", a:"ihre Zustimmung ist für einen Wechsel **nötig**"},
+  {c:"Politikwechsel leichter bei", t:"set", a:["wenigen|Vetospielern","Nähe|im Programm"]}]],
+ ["Kultur",[
+  {c:"[[Almond]], [[Verba]]", t:"tab", a:["parochial|kein Bezug zum System","subject|bewertet nur Ergebnisse","participant|weiß und beteiligt sich"]},
+  {c:"[[Lipset]], Raster", t:"tab", a:["A|legitim und effektiv: stabil","B|nur legitim: Krise","C|nur effektiv: instabil","D|weder noch: Zusammenbruch"], h:"BRD: von C nach A"}]],
+ ["Policy",[
+  {c:"Zyklus", t:"seq", a:["Problem|Agenda-Setting","Programm|Formulierung","Umsetzung|Implementation","Bewertung|Evaluation, Ende"]},
+  {c:"[[Mayntz]], 3 Programme", t:"set", a:["regulativ|Verbot","Anreiz|Prämie","Leistung|Angebot"]},
+  {c:"[[Lowi]]", a:"**Policy** bestimmt **Politics**"}]],
+ ["Nicht verwechseln",[
+  {c:"Darstellung<br>↔ Entscheidung", t:"pair", a:["Bühne, Medien","Verfahren, Ausschuss"]},
+  {c:"diffus ↔ spezifisch", t:"pair", a:["System, langfristig","Leistung, schwankt"]},
+  {c:"innen ↔ außen", t:"pair", a:["mehr Mitspieler im Land","EU, Globalisierung"], h:"Verlust an Souveränität"}]]
+];
+PAUK[102]=[
+ ["Parteien",[
+  {c:"[[Mielke]], 2 Aufgaben", k:1, t:"set", a:["Repräsentation|Konflikte übertragen","Integration|Gruppen einbinden"]},
+  {c:"3 Besonderheiten", k:1, t:"seq", a:["Einfluss|strukturell hoch","Gatekeeper|im Parlament","bündeln|und durchsetzen"]},
+  {c:"Art. 21 GG, 4 Grundsätze", t:"list", a:["Freiheit","Gleichheit","Öffentlichkeit","innere Demokratie"]},
+  {c:"Verbot", a:"nur [[BVerfG]]; NPD 2017: verfassungsfeindlich, **ohne Potenzialität**"}]],
+ ["Parteiensystem",[
+  {c:"Union + SPD", k:1, t:"set", a:["1976|91,2 %","2005|69,4 %","2009|56,8 %"]},
+  {c:"Seit 1990, 3 Trends", k:1, t:"dir", a:["↑ mehr Parteien","↑ stärkere Schwankung","↓ Beteiligung, Bindung"]},
+  {c:"2 Cleavages", t:"tab", a:["ökonomisch|Gerechtigkeit gegen Marktfreiheit","kulturell|libertär gegen autoritär"]},
+  {c:"[[Mielke]], These", a:"Nicht die Wähler, die **Eliten** haben sich entfernt"},
+  {c:"Repräsentationslücke", a:"Kurs der SPD unter Schröder → Raum für **Die Linke**"}]],
+ ["Wahlverhalten",[
+  {c:"4 Ansätze", t:"tab", a:["mikrosoziologisch|Umfeld|Lazarsfeld","makrosoziologisch|Cleavages|Lipset, Rokkan","sozialpsychologisch|Partei, Kandidat, Thema|Campbell","Rational Choice|Nutzen|Downs"]},
+  {c:"Kritik", t:"tab", a:["mikro|erklärt keinen schnellen Wechsel","makro|erklärt nicht den Einzelnen","psychologisch|Gewichtung unklar","rational|niemand weiß alles"]}]],
+ ["Nicht verwechseln",[
+  {c:"Volkspartei ↔ catch-all", t:"pair", a:["breit, aber mit Profil","breit, ohne Profil"]},
+  {c:"system ↔ party change", t:"pair", a:["Zahl und Größe","Typ der Partei"]},
+  {c:"Duverger: innen ↔ außen", t:"pair", a:["im Parlament entstanden","außerhalb entstanden"]}]]
+];
+PAUK[103]=[
+ ["Begriffe",[
+  {c:"Regierung, 3 Kreise", t:"stair", a:["engste|nur das Kabinett","enge|plus Kanzleramt, Ministerien","weite|plus Parlament"]},
+  {c:"[[Zürn]], regieren", a:"Konflikte **gezielt regeln**, dauerhaft, ohne bloße Gewalt"},
+  {c:"ZPES", a:"Parlament, Regierung, Gerichte: aus **Input** wird **Output**"}]],
+ ["Wer entscheidet?",[
+  {c:"[[Schuett-Wetschky]]", t:"tab", a:["entscheiden|Regierungsparteien, Fraktionen","beschließen|Regierung und Parlament"], h:"Die Organe sind die Arme der Parteien."},
+  {c:"[[Rudzio]], informelles Zentrum", t:"list", a:["Bundesregierung","Regierungsparteien","Regierungsfraktionen"]},
+  {c:"Geschlossen, 3 Gründe", t:"set", a:["handeln|Mehrheit","glaubwürdig|beim Wähler","Amt|der Minister"]}]],
+ ["Der Streit",[
+  {c:"[[Kirchhof]]: Parlament verliert an", t:"list", a:["EU","Parteien","Kommissionen","Absprachen mit Verbänden"]},
+  {c:"[[Schuett-Wetschky]] dagegen", t:"list", a:["war nie anders","Parlament = Parteileute","Parteigründung ist frei","BVerfG billigt es"]},
+  {c:"Fazit", a:"Krise der **Theorie**, nicht der Praxis"}]],
+ ["Grenzen",[
+  {c:"[[Schmidt]], 4 Machtgrenzen", t:"list", a:["Opposition, Bundesrat","Verfassung, Gerichte","EU","Verwaltung der Länder"]},
+  {c:"[[Beyme]]", a:"**kooperativer Parlamentarismus**: oft muss man sich einigen"},
+  {c:"[[Schwarz]], Fazit", a:"Gewaltenteilung heißt **Verschränkung**, nicht Trennung"}]],
+ ["Nicht verwechseln",[
+  {c:"Entscheidung<br>↔ Beschluss", t:"pair", a:["legt Inhalt fest","formale Abstimmung"]},
+  {c:"Vetospieler ↔ Mitregent", t:"pair", a:["ohne ihn geht nichts","Einfluss, kein Veto nötig"]},
+  {c:"sozial ↔ dezisiv", t:"pair", a:["Ämter offen für alle","viele wirken mit"]},
+  {c:"Herrschaft ↔ Versorgung", t:"pair", a:["Posten für die Politik","Posten als Dank"], h:"Patronage (Decker)"}]]
+];
+PAUK[104]=[
+ ["Grundlagen",[
+  {c:"Wer ist souverän?", t:"tab", a:["Staatenbund|die Glieder","Bundesstaat|beide Ebenen","Einheitsstaat|das Zentrum"]},
+  {c:"3 Leitbilder", k:1, t:"tab", a:["kooperativ|gemeinsam absprechen","verflochten|gemeinsam entscheiden müssen","Wettbewerb|selbst entscheiden"]},
+  {c:"[[Elazar]]", t:"set", a:["self rule|jede für sich","shared rule|gemeinsam"]}]],
+ ["Verflechtung",[
+  {c:"[[Scharpf]] 1985, die Falle", t:"seq", a:["schlechte Lösungen|ineffizient, passen nicht","kein Ausweg|kann eigene Regeln nicht ändern"]},
+  {c:"Einwände", t:"list", a:["Akteure lernen","zu viel Blick auf Geld","löste auch Probleme","Schwächen gibt es auch ohne"]},
+  {c:"Parteienbundesstaat", a:"Opposition bremst über den **Bundesrat**"}]],
+ ["Reformen",[
+  {c:"5 Stationen", t:"tab", a:["1969|Verflechtung","1994|nach der Einheit","2006|Entflechtung","2009|Schuldenbremse","2017|Finanzausgleich, mehr Bund"]},
+  {c:"Zustimmungsgesetze", t:"set", a:["55 %|nach 1969","37 %|2017 bis 2021"]},
+  {c:"[[Benz]]: 2004 scheitert", t:"set", a:["Leitidee|Nullsummenspiel","Ablauf|schlecht organisiert","Spitze|schwach"]}]],
+ ["Fall: Social Media",[
+  {c:"Wer regelt was?", k:1, t:"tab", a:["Bund|Jugendschutzgesetz","Länder|Staatsvertrag","EU|Digital Services Act"]},
+  {c:"Altersgrenze (12/2026)", k:1, t:"tab", a:["13|Bundesregierung","14|elf Länder","15|EU-Kommission","16|Australien, gilt schon"]}]],
+ ["Nicht verwechseln",[
+  {c:"funktional ↔ dual", t:"pair", a:["Bund: Gesetz, Land: Vollzug","jede Ebene ganz"]},
+  {c:"arguing ↔ bargaining", t:"pair", a:["mit Gründen, öffentlich","Tausch, hinter Türen"]},
+  {c:"Landesregierung<br>↔ Landtag", t:"pair", a:["gewinnt Mitsprache","verliert Macht"]}]]
+];
+PAUK[105]=[
+ ["Europäisierung",[
+  {c:"Definition", a:"**Rückwirkung** der Integration auf den Nationalstaat"},
+  {c:"2 Richtungen", t:"tab", a:["uploading|eigenes Modell nach Brüssel|EZB nach Muster der Bundesbank","downloading|EU-Vorgabe ins Land|Richtlinie wird Gesetz"]},
+  {c:"[[Radaelli]], 4 Stufen", t:"tab", a:["−|Retrenchment, Gegenreaktion","0|Inertia, nichts ändert sich","+|Absorption, Kern bleibt","++|Transformation"]},
+  {c:"Goodness of fit", a:"je schlechter es **passt**, desto mehr Druck"}]],
+ ["Mitreden",[
+  {c:"Art. 23 GG", t:"tab", a:["Abs. 2|Regierung informiert früh","Abs. 4|Bundesrat ist beteiligt"]},
+  {c:"Wer verliert?", t:"dir", a:["↑ Bundesregierung im Rat","↓ Bundestag, Landtage"]},
+  {c:"Länder", t:"tab", a:["Sturm|in der Defensive","Grünhage|umfassend beteiligt"]}]],
+ ["Deutschlands Rolle",[
+  {c:"[[Schimmelfennig]]", k:1, a:"**Status-quo-Macht**: bremst Ausbau, rettet vor Zerfall"},
+  {c:"Intergouvernemental, 3 Schritte", k:1, t:"seq", a:["Interessen|aus der Gesellschaft","verhandeln|Regierungen","Macht|entscheidet"]},
+  {c:"Macht kommt von", k:1, t:"set", a:["Verwundbarkeit|gering","Unverzichtbarkeit|hoch"]},
+  {c:"Wenig Macht bei", k:1, t:"set", a:["Steuern|Veto anderer","Asyl|selbst verwundbar"]},
+  {c:"[[Bulmer]], [[Paterson]]", k:1, a:"**reluctant hegemon**: zögerliche Führungsmacht"},
+  {c:"Leitbilder", t:"tab", a:["ab 1950|Vereinigte Staaten von Europa","1990er|Subsidiarität","Eurokrise|Stabilitätsunion","ab 2022|geopolitisches Europa"]}]],
+ ["Nicht verwechseln",[
+  {c:"Integration<br>↔ Europäisierung", t:"pair", a:["Staaten bauen Europa","Europa verändert Staaten"]},
+  {c:"ultra vires ↔ Identität", t:"pair", a:["EU überschreitet Befugnis","Kern des GG berührt"]},
+  {c:"Herzog ↔ Töller", t:"pair", a:["84 % (umstritten)","etwa 40 %"], h:"Anteil der EU an deutschen Gesetzen"}]]
+];
+PAUK[106]=[
+ ["Organe",[
+  {c:"2 Arten", t:"tab", a:["intergouvernemental|Europäischer Rat, Rat der EU","supranational|Parlament, Kommission, Gerichtshof"]},
+  {c:"Europäischer Rat", t:"set", a:["lenken|Leitlinien","wählen|Spitzenposten","gestalten|System"]},
+  {c:"Rat der EU", a:"Minister, Vorsitz wechselt alle **6 Monate**"},
+  {c:"Parlament", t:"dir", a:["↑ Politik gestalten, kontrollieren","↓ Initiativrecht fehlt"]},
+  {c:"Kommission, 4 Rollen", t:"list", a:["Motor","Exekutive","Hüterin der Verträge","Außenvertretung"]},
+  {c:"Gerichtshof, 2 Urteile", t:"tab", a:["Van Gend & Loos|EU-Recht wirkt direkt","Costa/ENEL|EU-Recht hat Vorrang"]}]],
+ ["Entscheiden",[
+  {c:"Qualifizierte Mehrheit", t:"set", a:["55 %|der Staaten","65 %|der Bevölkerung","4|Staaten blockieren"]},
+  {c:"Einstimmig bei", t:"set", a:["Außenpolitik|","Finanzrahmen|","Steuern|"]},
+  {c:"Brückenklausel", a:"von einstimmig zu Mehrheit **ohne neuen Vertrag**"},
+  {c:"Gesetz", t:"seq", a:["Kommission|schlägt vor","Parlament + Rat|entscheiden gleichberechtigt","Trilog|informeller Kompromiss"]},
+  {c:"Subsidiarität", a:"EU nur, wenn Staaten es **nicht ausreichend** können"}]],
+ ["Was ist die EU?",[
+  {c:"[[BVerfG]] 1993", a:"**Staatenverbund**, kein europäisches Staatsvolk"},
+  {c:"[[Schwarz]]", a:"**sui generis**: mehrere Arten zu entscheiden zugleich"},
+  {c:"Vertrag ändern", t:"list", a:["1. Entwurf","2. Konvent","3. Regierungskonferenz","4. Ratifizierung"]}]],
+ ["Nicht verwechseln",[
+  {c:"A-Punkt ↔ B-Punkt", t:"pair", a:["geklärt, nur annehmen","strittig, verhandeln"]},
+  {c:"Zustimmung ↔ Anhörung", t:"pair", a:["Nein stoppt alles","Rat ist nicht gebunden"]},
+  {c:"Ausgaben ↔ Einnahmen", t:"pair", a:["Rat und Parlament","Staaten einstimmig"]},
+  {c:"Ressort ↔ Kollegialität", t:"pair", a:["eigenes Fach","Beschluss aller"]}]]
+];
+PAUK[107]=[
+ ["Beitritt",[
+  {c:"Art. 49 EUV", k:1, a:"jeder **europäische** Staat, der die Werte (Art. 2) achtet"},
+  {c:"Kopenhagen 1993", k:1, t:"tab", a:["politisch|Institutionen, Menschenrechte, Minderheiten","wirtschaftlich|wettbewerbsfähiger Markt","Acquis|das ganze EU-Recht","„vergessen“|Aufnahmefähigkeit der EU"]},
+  {c:"Weg", k:1, t:"seq", a:["Antrag|Stellungnahme der Kommission","Kandidat|Rat einstimmig","Kapitel|Screening, 35 Kapitel","Vertrag|Rat, Parlament, alle Staaten"]}]],
+ ["Runden",[
+  {c:"Jahre", t:"tab", a:["1973|Großbritannien, Irland, Dänemark","1981/86|Griechenland, Spanien, Portugal","1995|Österreich, Schweden, Finnland","2004/07|zwölf Staaten","2013|Kroatien"]},
+  {c:"[[Schwarz]], 3 Modelle", t:"tab", a:["Krönung|erst erfüllen, dann hinein|2004","Sozialisierung|hinein, dann nacharbeiten|2007","Überbrückung|Angebote auf Zeit|Westbalkan"]}]],
+ ["Warum?",[
+  {c:"3 Motive, 3 Theorien", t:"tab", a:["Wohlstand|Intergouvernementalismus","Sicherheit|Realismus","Identität|Konstruktivismus"]},
+  {c:"[[Schimmelfennig]]", a:"**rhetorical action**: Wer mit Werten wirbt, ist gebunden"},
+  {c:"[[Lippert]], Bilanz", t:"dir", a:["↑ Stabilität, größerer Markt","↓ uneinheitlich, überdehnt"]}]],
+ ["Dilemma",[
+  {c:"Kopenhagen-Dilemma", a:"vor dem Beitritt streng, **danach** kaum Mittel"},
+  {c:"Art. 7 EUV", t:"seq", a:["Gefahr|vier Fünftel im Rat","Verletzung|Europäischer Rat einstimmig","Rechte weg|qualifizierte Mehrheit"]},
+  {c:"Beitritt in Stufen", t:"set", a:["50 %|Beobachter","75 %|Rederecht","100 %|ohne Veto","voll|Mitglied"]},
+  {c:"Chancen und Risiken, 3 Prüfpunkte", k:1, t:"set", a:["handeln|Vetos","Struktur|Organe, Geld","Zusammenhalt|Werte"]}]],
+ ["Nicht verwechseln",[
+  {c:"Vertiefung ↔ Erweiterung", t:"pair", a:["Gegenteil: Desintegration","Gegenteil: Austritt"]},
+  {c:"Preparedness ↔ Progress", t:"pair", a:["Stand der Vorbereitung","Verbesserung zuletzt"]}]]
+];
+PAUK[108]=[
+ ["Drei Mächte",[
+  {c:"Wodurch wirken sie?", t:"tab", a:["Militärmacht|Zwang, Waffen","Zivilmacht|Handel, Verträge","normative Macht|prägt, was normal ist"]},
+  {c:"Wer steht wofür?", t:"tab", a:["Duchêne 1972|Zivilmacht","Bull 1982|ohne Militär ein Widerspruch","Manners 2002|normative Macht","Diez 2005|Was bewirkt diese Rede?"]}]],
+ ["Manners",[
+  {c:"5 Hauptnormen", t:"list", a:["Frieden","Freiheit","Demokratie","Rechtsstaat","Menschenrechte"]},
+  {c:"3 Gründe", t:"set", a:["Geschichte|nach dem Krieg","Hybrid|über und zwischen Staaten","Verträge|Werte im Recht"]},
+  {c:"3 Behauptungen", t:"seq", a:["Sein|sie verändert Normen","Handeln|sie verhält sich so","Sollen|sie soll es tun"]},
+  {c:"Beispiel", a:"**Todesstrafe**: kein eigener Nutzen, auch gegen Partner"}]],
+ ["Prüfen",[
+  {c:"[[Niemann]], [[Junne]], 3 Fragen", t:"seq", a:["Wirkung|Ändert sich die Norm?","Motiv|Norm oder Interesse?","Umgang|zuhören oder Einheitslösung?"]},
+  {c:"3 Hegemonen", t:"tab", a:["sanft|Soft Power","normativ|meint es ernst, nutzt Druck","strategisch|Normen als Tarnung"]},
+  {c:"2 Fälle", t:"tab", a:["Bosnien|wenig Mitsprache, harte Mittel","Moldau|Anreize, doppelte Standards"]},
+  {c:"Fazit", a:"in der Nähe **soft hegemony**, in der Welt mehr Anspruch als Wirkung"}]],
+ ["Kritik",[
+  {c:"4 Stimmen", t:"tab", a:["Bicchi|Eurozentrismus","Sjursen|klingt wie Selbstlob","Hyde-Price|Werkzeug der Mächtigen","Nicolaïdis|EUtopie: innen verfehlt"]},
+  {c:"[[Diez]]", a:"**Othering**: „wir“ schafft „die anderen“. Hilfe: Reflexivität"}]],
+ ["Nicht verwechseln",[
+  {c:"Zivil- ↔ normative Macht", t:"pair", a:["greifbare Mittel, bewahrt","Ideen, verändert"]},
+  {c:"Soft ↔ Hard Power", t:"pair", a:["anziehen, überzeugen","drohen, bestrafen"]},
+  {c:"inklusiv ↔ reflexiv", t:"pair", a:["andere reden mit","sich selbst prüfen"]}]]
+];
+PAUK[109]=[
+ ["Legitimation",[
+  {c:"3 Formen", k:1, t:"tab", a:["Input|Wer darf mitbestimmen?|Scharpf","Output|Was kommt heraus?|Scharpf","Throughput|Wie läuft das Verfahren?|Schmidt"]},
+  {c:"[[Schmidt]], gutes Verfahren", t:"list", a:["wirksam","verantwortlich","transparent","inklusiv","offen"]},
+  {c:"Zusammenspiel", a:"Schlechter **Throughput** beschädigt alles, guter fällt kaum auf"},
+  {c:"Wende: Maastricht", t:"seq", a:["permissive consensus|still gewähren lassen","constraining dissensus|Streit bremst"]}]],
+ ["Die Debatte",[
+  {c:"Vorwürfe, 5", k:1, t:"list", a:["nationale Parlamente verlieren","EU-Parlament zu schwach","keine europäischen Wahlen","zu weit weg","Politik weicht ab"]},
+  {c:"Kein Defizit", k:1, t:"tab", a:["Majone|EU ist Regulierer, unabhängig ist gut","Moravcsik|mit echten Staaten vergleichen"]},
+  {c:"Doch ein Defizit", k:1, t:"tab", a:["Follesdal, Hix|Wettbewerb um Führung fehlt","Kielmansegg|kein europäisches Volk"]},
+  {c:"[[Habermas]]", a:"**Exekutivföderalismus**: Regierungen an Parlamenten vorbei"},
+  {c:"[[Nicolaïdis]]", a:"**Demoi-kratie**: Völker regieren gemeinsam, nicht als eines"}]],
+ ["Reformen",[
+  {c:"Nutzen und Grenze", k:1, t:"tab", a:["Parlament|mehr Input|kein Initiativrecht","Bürgerinitiative|setzt Themen|erzwingt nichts","Frühwarnsystem|bindet Parlamente ein|kein Veto","Spitzenkandidat|Wahl mit Gesicht|nicht verbindlich"]},
+  {c:"Kongruenz-Dilemma", a:"entschieden wird **europäisch**, kontrolliert **national**"},
+  {c:"Fälle (12/2026)", k:1, t:"tab", a:["SAFE|150 Mrd. ohne Parlament, Klage","My Voice, My Choice|über 1,1 Mio., nur Verweis auf Fonds"]}]],
+ ["Nicht verwechseln",[
+  {c:"voice ↔ influence", t:"pair", a:["gehört werden","etwas ändern"]},
+  {c:"Legitimität ↔ Legitimation", t:"pair", a:["ist anerkannt","Weg dorthin"]},
+  {c:"Effizienz ↔ Umverteilung", t:"pair", a:["unabhängige Stelle genügt","gewählte Mehrheit nötig"], h:"Majone"}]]
+];
+
+/* ================= Abkürzungen zum Antippen (28.12., aus BiWi II; EU, SPD, CDU und Ähnliches bewusst nicht) =================
+   Bekannte Kürzel werden überall in der App dezent gepunktet unterstrichen. Tippen zeigt eine kleine Blase
+   mit Langform und einem Satz Bedeutung; Tippen irgendwo sonst schließt sie. Auf Karten dreht ein Tipp
+   auf ein Kürzel die Karte nicht um. In Antwortknöpfen wird nichts markiert (dort zählt der Tipp als Antwort). */
+const ABBR={
+ "GG":["Grundgesetz","Verfassung der Bundesrepublik, seit 1949"],
+ "BVerfG":["Bundesverfassungsgericht","Karlsruhe, prüft Gesetze am Grundgesetz"],
+ "EuGH":["Europäischer Gerichtshof","legt EU-Recht verbindlich aus, Sitz in Luxemburg"],
+ "EZB":["Europäische Zentralbank","sorgt für stabile Preise im Euroraum, Sitz in Frankfurt"],
+ "EUV":["Vertrag über die Europäische Union","einer der beiden Grundverträge der EU"],
+ "AEUV":["Vertrag über die Arbeitsweise der EU","der zweite Grundvertrag, regelt die Einzelheiten"],
+ "ZPES":["zentrales politisches Entscheidungssystem","Parlament, Regierung und Gerichte"],
+ "MPK":["Ministerpräsidentenkonferenz","Treffen der 16 Regierungschefs der Länder"],
+ "MSCD":["Most Similar Cases Design","ähnliche Fälle, verschiedenes Ergebnis"],
+ "MDCD":["Most Different Cases Design","verschiedene Fälle, gleiches Ergebnis"],
+ "MSS":["Most Similar Systems","anderer Name für MSCD: ähnliche Fälle"],
+ "MDS":["Most Different Systems","anderer Name für MDCD: verschiedene Fälle"],
+ "EGKS":["Europäische Gemeinschaft für Kohle und Stahl","Montanunion von 1951, Anfang der EU"],
+ "EWG":["Europäische Wirtschaftsgemeinschaft","1957 in Rom gegründet, Vorläufer der EU"],
+ "EG":["Europäische Gemeinschaft(en)","Name vor der Gründung der EU"],
+ "EFTA":["Europäische Freihandelsassoziation","Freihandel ohne politische Union, z. B. Norwegen, Schweiz"],
+ "EVP":["Europäische Volkspartei","größte Fraktion im EU-Parlament, mit CDU und CSU"],
+ "S&D":["Sozialdemokraten im EU-Parlament","zweitgrößte Fraktion, mit der SPD"],
+ "COSAC":["Konferenz der EU-Ausschüsse der Parlamente","nationale Parlamente und EU-Parlament tauschen sich aus"],
+ "COREPER":["Ausschuss der Ständigen Vertreter","bereitet die Sitzungen des Rates vor, deutsch AStV"],
+ "AStV":["Ausschuss der Ständigen Vertreter","bereitet die Sitzungen des Rates vor, auch COREPER"],
+ "SAFE":["Security Action for Europe","EU-Kredite für Rüstung, bis zu 150 Milliarden Euro"],
+ "BTI":["Bertelsmann Transformation Index","misst Demokratie und Marktwirtschaft in vielen Ländern"],
+ "MINK":["Macht, Ideologie, Normen, Kommunikation","vier Seiten der Politik nach Patzelt"],
+ "AGIL":["Adaptation, Goal Attainment, Integration, Latent Pattern Maintenance","vier Aufgaben jedes Systems nach Parsons"],
+ "PDS":["Partei des Demokratischen Sozialismus","Nachfolgerin der SED, später Die Linke"],
+ "NPD":["Nationaldemokratische Partei Deutschlands","2017 nicht verboten, heute „Die Heimat“"],
+ "SRP":["Sozialistische Reichspartei","1952 als rechtsextrem verboten"],
+ "KPD":["Kommunistische Partei Deutschlands","1956 verboten"],
+ "IWF":["Internationaler Währungsfonds","gibt Staaten Kredite gegen Auflagen"],
+ "WTO":["Welthandelsorganisation","Regeln für den Welthandel"],
+ "BSW":["Bündnis Sahra Wagenknecht","Partei, 2024 gegründet"]
+};
+const ABBR_RE=new RegExp("(^|[^\\p{L}\\p{N}])("+Object.keys(ABBR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[ \\u00a0]")).join("|")+")(s?)(?![\\p{L}\\p{N}])","gu");
+function abbrMark(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentElement; if(!p||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    if(p.closest("abbr,svg,button,textarea,input,select,script,style,.eq,#sessbar,#focusbar,nav,.qhtxt,.abpop")) return NodeFilter.FILTER_REJECT;
+    ABBR_RE.lastIndex=0; return ABBR_RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const L=[]; while(w.nextNode()) L.push(w.currentNode);
+  for(const n of L){ const t=n.nodeValue, f=document.createDocumentFragment(); let last=0; ABBR_RE.lastIndex=0; let m;
+    while((m=ABBR_RE.exec(t))){ const s=m.index+m[1].length, k=m[2].replace(/\u00a0/g," ");
+      f.append(t.slice(last,s)); const a=document.createElement("abbr"); a.className="ab"; a.dataset.ab=k; a.textContent=m[2]+m[3]; a.tabIndex=0; a.setAttribute("role","button"); a.setAttribute("aria-label",m[2]+": "+ABBR[k][0]); f.append(a); last=s+m[2].length+m[3].length; }
+    f.append(t.slice(last)); n.replaceWith(f); }
+}
+function abbrClose(){ document.querySelectorAll(".abpop").forEach(x=>x.remove()); }
+function abbrOpen(a){ abbrClose(); const [lang,txt]=ABBR[a.dataset.ab]||[]; if(!lang) return;
+  const p=document.createElement("div"); p.className="abpop"; p.setAttribute("role","tooltip");
+  p.innerHTML=`<b>${a.textContent}</b> · ${lang}<span>${txt}</span>`; document.body.appendChild(p);
+  const r=a.getBoundingClientRect(), pw=Math.min(300,window.innerWidth-24); p.style.width=pw+"px";
+  let x=r.left+r.width/2-pw/2; x=Math.max(12,Math.min(x,window.innerWidth-pw-12));
+  const below=r.bottom+8+p.offsetHeight<window.innerHeight; p.style.left=x+"px"; p.style.top=(below?r.bottom+8:r.top-8-p.offsetHeight)+window.scrollY+"px"; }
+/* Tippen auf ein Kürzel: Blase zeigen und nichts anderes auslösen (Karte drehen, Weiter …) */
+["pointerdown","pointerup","click"].forEach(t=>document.addEventListener(t,e=>{
+  const a=e.target.closest&&e.target.closest("abbr.ab");
+  if(a){ e.stopPropagation(); e.preventDefault(); window.__noClick=Date.now(); if(t==="click") abbrOpen(a); return; }
+  if(t==="pointerdown"&&!e.target.closest(".abpop")) abbrClose();
+},true));
+document.addEventListener("keydown",e=>{ const a=document.activeElement; if(a&&a.matches&&a.matches("abbr.ab")&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); e.stopPropagation(); abbrOpen(a); } else if(e.key==="Escape") abbrClose(); },true);
+window.addEventListener("scroll",abbrClose,{passive:true});
+(function(){ const app=document.getElementById("app"); if(!app) return; let q=0;
+  new MutationObserver(()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; abbrMark(app); }); }).observe(app,{childList:true,subtree:true}); abbrMark(app); })();
+
+/* ================= Diktieren in Textfeldern (aus BiWi II, 28.12.) =================
    Mikrofon-Knopf unten rechts im Textfeld. Spracherkennung des Geräts (Web Speech API, de-DE):
    schreibt in Echtzeit direkt ins Feld (der gerade gesprochene Satz wird laufend ersetzt, fertige Sätze bleiben geglättet stehen).
    Glätten ohne KI, nur nach festen Regeln: Füllwörter (äh, ähm …) und doppelte Wörter raus,
    gesprochene Satzzeichen („Punkt“, „Komma“, „neue Zeile“, „Spiegelstrich“) umsetzen, Satzanfänge groß.
-   Gibt es keine Spracherkennung im Browser, zeigt der Knopf den Weg über das Mikrofon der Tastatur. */
+   Gibt es keine Spracherkennung im Browser, zeigt der Knopf den Weg über das Mikrofon der Tastatur.
+   Firefox ab 160 (26.12.): erkennt nur auf dem Gerät und braucht dafür einmalig ein Sprachmodell (rund 700 MB). Die Rückfrage dazu kommt von Firefox.
+   Nur install() lädt, und nur direkt aus einem Tippen heraus; start() ohne Modell scheitert (Mozilla: dom/media/docs/SpeechRecognition.md).
+   Deshalb prüft die App vorher (dictCheck), erklärt den Download, startet nie blind neu und nennt bei jedem Fehler einen Weg ohne Download.
+   Firefox liefert jedes Wort einzeln als fertiges Ergebnis: Geglättet wird darum immer das ganze Diktat, nicht das einzelne Stück. */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function cleanSpeech(t){
   let s=" "+t+" ";
@@ -1670,37 +2311,83 @@ function cleanSpeech(t){
      .replace(/\s+komma(?=\s)/gi,",").replace(/\s+punkt(?=\s|$)/gi,".");
   s=s.replace(/\b(\p{L}+)(\s+\1\b)+/giu,"$1");
   s=s.replace(/[ \t]+([,.!?:])/g,"$1").replace(/([,.!?:])(?=\p{L})/gu,"$1 ").replace(/[ \t]{2,}/g," ").replace(/ *\n */g,"\n").trim();
-  s=s.replace(/(^|[.!?]\s+|\n-?\s*)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+  s=s.replace(/([.!?]\s+|\n-?\s*)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
   return s;
 }
+/* Stand der Spracherkennung: "da" (läuft sofort), "laden" (Modell fehlt noch), "laeuft" (Download läuft), "aus" (nicht möglich) */
+const DICT={st:SR?"da":"aus", lokal:false};
+const DLANG="de-DE", DBR=/Firefox/.test(navigator.userAgent)?"Firefox":"Der Browser";
+async function dictCheck(){
+  if(!SR||typeof SR.available!=="function"||DICT.st==="laeuft") return DICT.st;
+  try{
+    if(await SR.available({langs:[DLANG],processLocally:false})==="available"){ DICT.st="da"; return DICT.st; }
+    const l=await SR.available({langs:[DLANG],processLocally:true}); DICT.lokal=true;
+    DICT.st=l==="available"?"da":l==="downloading"?"laeuft_fremd":l==="downloadable"?"laden":"aus";
+  }catch(x){ /* ältere Browser: wie bisher einfach starten */ }
+  return DICT.st;
+}
+/* Diktat des Betriebssystems: braucht weder App noch Browser-Modell */
+function dictOhne(){ const u=navigator.userAgent, touch=navigator.maxTouchPoints>1;
+  if(/iPhone|iPad/.test(u)||(/Mac/.test(u)&&touch)||/Android/.test(u)) return "Tippe ins Textfeld und dann auf das Mikrofon der Bildschirmtastatur.";
+  if(/Windows/.test(u)) return "Klicke ins Textfeld und drücke <b>Windows-Taste + H</b>. Dann schreibt Windows mit, in jedem Browser.";
+  if(/Mac/.test(u)) return "Klicke ins Textfeld und wähle in der Menüleiste <b>Bearbeiten → Diktat starten</b>. Dann schreibt der Mac mit, in jedem Browser.";
+  return "Öffne die App in Chrome oder Edge. Dort klappt das Diktieren ohne Download."; }
 function attachDictation(ta){
   if(!ta||ta.dataset.dict) return; ta.dataset.dict="1";
   const wrap=document.createElement("div"); wrap.className="dictwrap"; ta.parentNode.insertBefore(wrap,ta); wrap.appendChild(ta);
   const b=document.createElement("button"); b.type="button"; b.className="dictbtn"; b.setAttribute("aria-label","Diktieren"); b.title="Diktieren";
   b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
   wrap.appendChild(b);
-  const live=document.createElement("p"); live.className="dictlive"; live.hidden=true; live.setAttribute("aria-live","polite"); wrap.after(live);
-  let rec=null, on=false;
-  /* Echtzeit: Das Feld zeigt immer festen Text plus den gerade gesprochenen Satz; fertige Sätze werden fest. */
-  let base="";
-  const join=(v,c)=>{ if(!c) return v; const sep=!v||/\s$/.test(v)||/^\n/.test(c)?"":" "; const cap=!v.trim()||/[.!?:]\s*$/.test(v)||/\n\s*$/.test(v); return v+sep+(cap?c.charAt(0).toUpperCase()+c.slice(1):c); };
-  const show=(interim)=>{ ta.value=join(base,cleanSpeech(interim)); ta.dispatchEvent(new Event("input",{bubbles:true})); ta.scrollTop=ta.scrollHeight; };
-  const stop=()=>{ on=false; b.classList.remove("on"); b.setAttribute("aria-label","Diktieren"); live.hidden=true; live.textContent=""; try{ rec&&rec.stop(); }catch(x){} };
+  const live=document.createElement("div"); live.className="dictlive hint"; live.hidden=true; live.setAttribute("aria-live","polite"); wrap.after(live);
+  let rec=null, on=false, base="", roh="", t0=0, kurz=0;
+  dictCheck();
+  /* Echtzeit: Das Feld zeigt immer den Text vor dem Diktat plus das ganze bisher Gesprochene, frisch geglättet. */
+  const join=(v,c)=>{ if(!c) return v; const sep=!v||/\s$/.test(v)||/^[\n,.!?:]/.test(c)?"":" "; const cap=!v.trim()||/[.!?:]\s*$/.test(v)||/\n\s*$/.test(v); return v+sep+(cap?c.charAt(0).toUpperCase()+c.slice(1):c); };
+  const show=interim=>{ ta.value=join(base,cleanSpeech(roh+" "+interim)); ta.dispatchEvent(new Event("input",{bubbles:true})); ta.scrollTop=ta.scrollHeight; };
+  const hint=h=>{ live.innerHTML=h; live.hidden=!h; };
+  /* Nach dem Stopp kommen die letzten Wörter noch nach; ganz=true verwirft sie (selbst getippt oder Ansicht verlassen) */
+  const stop=ganz=>{ on=false; b.classList.remove("on"); b.setAttribute("aria-label","Diktieren"); try{ rec&&rec.stop(); }catch(x){} if(ganz) rec=null; };
+  const ohne=()=>`<p><b>Ohne Download:</b> ${dictOhne()}</p>`;
+  const FEHLER={
+    "not-allowed":"Das Mikrofon ist für diese Seite nicht erlaubt. Tippe links neben der Adresse auf das Symbol und erlaube es.",
+    "service-not-allowed":"Der Browser lässt die Spracherkennung hier nicht zu.",
+    "audio-capture":"Es wurde kein Mikrofon gefunden.",
+    "network":"Die Spracherkennung ist gerade nicht erreichbar.",
+    "language-not-supported":"Der Browser hat kein deutsches Sprachmodell bereit." };
+  const start=()=>{
+    rec=new SR(); rec.lang=DLANG; rec.continuous=true; rec.interimResults=true; if(DICT.lokal) rec.processLocally=true;
+    base=ta.value; roh=""; t0=Date.now();
+    const r0=rec;
+    rec.onresult=e=>{ if(rec!==r0) return; let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) roh+=" "+r[0].transcript; else interim+=" "+r[0].transcript; } show(interim); };
+    rec.onerror=e=>{ if(rec!==r0||e.error==="no-speech"||e.error==="aborted") return; stop(); hint(`<p>${FEHLER[e.error]||"Die Spracherkennung wurde abgebrochen."}</p>${ohne()}`); dictCheck(); };
+    /* Nach einer Pause beendet der Browser von selbst: weitermachen, aber nicht endlos, wenn er sofort wieder abbricht */
+    rec.onend=()=>{ if(rec!==r0||!on) return; kurz=Date.now()-t0<1500?kurz+1:0; if(kurz>=3){ stop(); hint(`<p>Die Spracherkennung bricht sofort wieder ab.</p>${ohne()}`); return; } try{ start(); }catch(x){ stop(); } };
+    const p=rec.start(); if(p&&p.catch) p.catch(x=>{ if(rec===r0&&on){ stop(); hint(`<p>${FEHLER[x&&x.name==="NotAllowedError"?"not-allowed":""]||"Die Spracherkennung konnte nicht starten."}</p>${ohne()}`); } });
+    on=true; b.classList.add("on"); b.setAttribute("aria-label","Diktieren beenden");
+  };
+  const laden=()=>{
+    hint(`<p><b>Einmalig nötig:</b> ${DBR} erkennt Sprache direkt auf deinem Gerät und braucht dafür ein Sprachmodell (bei Firefox rund 700 MB, am besten im WLAN). Die Rückfrage kommt vom Browser, nicht von der App.</p>
+      <div class="row"><button type="button" class="btn ghost" id="dLoad">Sprachmodell laden</button></div>${ohne()}`);
+    /* install() muss direkt im Tippen aufgerufen werden, sonst lehnt Firefox ab */
+    live.querySelector("#dLoad").onclick=()=>{ let p; try{ p=SR.install({langs:[DLANG],processLocally:true}); }catch(x){ p=Promise.reject(x); }
+      DICT.st="laeuft"; hint(`<p>${DBR} fragt jetzt oben neben der Adresse und lädt dann. Lass diese Seite offen, bis hier „Fertig“ steht. Tippen kannst du währenddessen.</p>`);
+      Promise.resolve(p).catch(()=>false).then(async ok=>{ DICT.st="laden"; await dictCheck();
+        if(ok||DICT.st==="da"){ DICT.st="da"; DICT.lokal=true; hint(`<p><b>Fertig.</b> Tippe auf das Mikrofon und sprich los.</p>`); }
+        else hint(`<p><b>${DBR} hat das Modell nicht geladen.</b> Prüfe: stabiles WLAN, mindestens 2 GB freier Speicher, kein privates Fenster, und in den Einstellungen des Browsers darf KI bzw. Spracherkennung nicht blockiert sein.</p><div class="row"><button type="button" class="btn ghost" id="dNoch">Nochmal versuchen</button></div>${ohne()}`);
+        const n=live.querySelector("#dNoch"); if(n) n.onclick=laden; }); };
+  };
   b.onclick=()=>{
-    if(!SR){ live.hidden=!live.hidden; live.className="dictlive hint"; live.textContent="Diktieren hier über die Tastatur: ins Feld tippen, dann auf das Mikrofon der Bildschirmtastatur."; return; }
-    if(on) return stop();
-    rec=new SR(); rec.lang="de-DE"; rec.continuous=true; rec.interimResults=true;
-    base=ta.value;
-    rec.onresult=e=>{ let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) base=join(base,cleanSpeech(r[0].transcript)); else interim+=r[0].transcript; } show(interim); };
-    rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed"){ stop(); live.hidden=false; live.className="dictlive hint"; live.textContent="Mikrofon nicht erlaubt. In den Einstellungen für Safari das Mikrofon freigeben oder das Mikrofon der Tastatur nutzen."; } };
-    rec.onend=()=>{ if(on){ try{ rec.start(); }catch(x){ stop(); } } };
-    try{ rec.start(); on=true; b.classList.add("on"); b.setAttribute("aria-label","Diktieren beenden"); live.hidden=true; }
-    catch(x){ stop(); }
+    if(on){ stop(); return; }
+    if(!live.hidden&&DICT.st!=="da"&&DICT.st!=="laeuft"){ hint(""); return; }
+    if(DICT.st==="laeuft"||DICT.st==="laeuft_fremd"){ hint(`<p>${DBR} lädt das Sprachmodell noch. Lass die Seite offen.</p>${ohne()}`); dictCheck(); return; }
+    if(DICT.st==="laden") return laden();
+    if(DICT.st==="aus"){ hint(`<p>Dieser Browser kann hier keine deutsche Sprache erkennen.</p>${ohne()}`); dictCheck(); return; }
+    hint(""); kurz=0; try{ start(); }catch(x){ stop(); hint(`<p>Die Spracherkennung konnte nicht starten.</p>${ohne()}`); }
   };
   /* Tippt Talib selbst, endet das Diktat, damit nichts überschrieben wird */
-  ta.addEventListener("beforeinput",()=>{ if(on) stop(); });
+  ta.addEventListener("beforeinput",()=>{ if(rec) stop(true); });
   /* Beim Verlassen der Ansicht aufhören */
-  const obs=new MutationObserver(()=>{ if(!document.body.contains(ta)){ stop(); obs.disconnect(); } }); obs.observe(document.getElementById("app"),{childList:true});
+  const obs=new MutationObserver(()=>{ if(!document.body.contains(ta)){ stop(true); obs.disconnect(); } }); obs.observe(document.getElementById("app"),{childList:true});
 }
 
 /* ================= Verständnisfragen: erst selbst abrufen, dann Auswahl; Wiederholung mit Abstand (aus Wirtschaft II) =================
@@ -1736,6 +2423,7 @@ function qBlock(c,key,a,shown,first){
         <div class="row"><button class="btn small" data-show="${key}">Auswahl zeigen</button><button class="btn ghost small" data-q="${key}" data-k="-1">Weiß ich nicht</button></div>`}
     ${a!==undefined?feedback(c,a):""}</div>`;
 }
+const qSeenAny=()=>allQuestions().some(q=>lessonState(q.lid));
 /* Übungsmodus: fällige Verständnisfragen */
 function openRecall(list,n){ cur.mx=null; const L=list||qDue().slice(0,8); cur.rq={list:L, i:0, ans:undefined, shown:false, right:0, n:n||0}; go("recall"); }
 function renderRecall(){
@@ -1754,7 +2442,7 @@ function renderRecall(){
   const q=L[R.i], c=q.c, ch=chOf(q.n), a=R.ans, done=a!==undefined; if(!done) R.st0=qInfo(q.id); const st=R.st0;
   const ok=done&&a===c.a, why=done&&a>=0&&c.w&&c.w[a];
   qcRender({
-    eye:`${cur.mx?"Verständnisfrage":`Frage ${R.i+1} von ${L.length}`}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
+    eye:`${cur.mx?"Verständnisfrage · "+chLabel(q.n):`Frage ${R.i+1} von ${L.length}`}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
     ctx:`Sitzung ${ch.no} · ${q.lt}`, front:inl(c.q),
     phase:done?"done":R.shown?"open":"front", idk:true,
     opts:optOrder(c).map(k=>({k:String(k),l:c.o[k]})),
@@ -1787,7 +2475,7 @@ function whoOptions(x){
   return shuffle([x.s].concat(shuffle(pool).slice(0,3)));
 }
 function whoPick(n,ch){
-  const st=state.who||{}, pool=whoOf(ch).slice(), out=[];
+  const st=state.who||{}, S=ch?null:kapSet(true), pool=whoOf(ch).filter(x=>!S||S.has(x.ch)), out=[];
   const w=pool.map(x=>{ const h=st[x.id]; return !h?3 : h.last?1 : 5; });
   while(out.length<Math.min(n,pool.length)){ let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ r-=w[i]; if(r<=0) break; } i=Math.min(i,pool.length-1); out.push(pool.splice(i,1)[0]); w.splice(i,1); }
   return out;
@@ -1865,11 +2553,19 @@ const dayIndex=()=>Math.floor(dayStart()/864e5);
 const dueToday=()=>dueCards(0).filter(x=>!x.id.startsWith("br-"));
 /* Probe-Essay laut Plan (21, 14 und 7 Tage vor dem Termin, Seminar je einen Tag später): ab dem Plantag ein eigener Schritt der Einheit */
 function probeDue(){ if(!essaysOf(0).length) return null; const now=Date.now(), P=examPlan().filter(p=>!p.done&&p.when!=null&&p.when-now<=864e5); return P.length?P[P.length-1]:null; }
-/* Neue Karten (03.12., aus BiWi II): erst aus begonnenen Sitzungen, sonst in der Reihenfolge der Sitzungen; neue Karten
-   zeigen sich zuerst zum Kennenlernen (views.js). Fragen, Gliederung und Alles aufschreiben bleiben bei gelesenen Sitzungen. */
-function freshChapter(){ const has=n=>(CARDS[n]||[]).some(x=>!isSeen(x.id));
-  for(const ch of courseChs()){ const L=LESSONS[ch.n]||[]; if(L.some(x=>lessonState(x.id)) && has(ch.n)) return ch.n; }
-  for(const ch of courseChs()) if(has(ch.n)) return ch.n; return 0; }
+/* Roter Faden (28.12., aus BiWi II): Neue Karten kommen nur aus begonnenen Sitzungen (kapSet in views.js), nie still aus der nächsten.
+   Ist eine Sitzung durch, beginnt die nächste mit Schritt „Sitzung x beginnt“, danach kommen deren Karten. */
+function freshChapter(){ const S=kapSet(), c=courseChs().find(ch=>S.has(ch.n)&&freshCards(ch.n).length); return c?c.n:0; }
+const examDaysLeft=()=>{ const T=examDateTs(); return T?Math.ceil((T-dayStart())/864e5):null; };
+/* Tempo bis zur Prüfung: Ungesehenes auf die Tage verteilen, die letzten 10 Tage bleiben für Wiederholung */
+const paceN=(offen,min,max)=>{ const d=examDaysLeft(); return Math.min(max,Math.max(min,d==null||d<0?min:Math.ceil(offen/Math.max(1,d-10)))); };
+/* Nächste Lektion der Reihe nach; eine neue Sitzung erst, wenn alle Karten der begonnenen gesehen sind (oder heute dran sind) */
+function nextLesson(nFresh){ const S=kapSet(), A=courseChs();
+  for(const [p,ch] of A.entries()){ const L=LESSONS[ch.n]; if(!L) continue; const i=L.findIndex(x=>!lessonState(x.id)); if(i<0) continue;
+    const neu=!S.has(ch.n)||!L.some(x=>lessonState(x.id));
+    if(neu&&A.slice(0,p).filter(c=>S.has(c.n)).reduce((a,c)=>a+(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length,0)>nFresh) return null;
+    return {n:ch.n, i, neu, t:L[i].t, left:L.length-i}; }
+  return null; }
 /* Höchstens vier Schritte (aus BiWi II, 23.11.): 1 Karten (fällige, neue und ein paar neue Begriffe in einem Stapel),
    2 Fragen (Verständnisfragen, Selbsttest und Zuordnen gemischt, alle als Auswahlkarten),
    3 abwechselnd Gliederung in 10 Minuten oder Alles aufschreiben (das offene Format der Essay-Prüfung), 4 Neu lernen.
@@ -1878,27 +2574,32 @@ function planToday(){
   /* geübt wird nur, was schon gelesen wurde: begonnene Sitzungen (mindestens eine Lektion bearbeitet) */
   const started=courseChs().filter(ch=>(LESSONS[ch.n]||[]).some(x=>lessonState(x.id)));
   const half=started.some(ch=>{ const L=LESSONS[ch.n]; return L.filter(x=>lessonState(x.id)).length>=L.length/2 && essaysOf(ch.n).length; });
-  const S=[], due=dueToday().slice(0,20), nx=nextStep(), pr=probeDue();
+  const S=[], due=dueToday().slice(0,30), pr=probeDue();
   if(pr){ S.push({k:"exam", t:"Probe-Essay", d:`laut Plan (${pr.lab}): eine Frage, 60 Minuten wie in der Prüfung`, min:60});
     if(due.length) S.push({k:"cards", deck:due, t:"Karten", d:`${due.length} fällig`, min:Math.max(2,Math.round(due.length*.4))});
     return S; }
-  const n=due.length<25?freshChapter():0, fresh=n?allCards(n).filter(x=>!isSeen(x.id)).slice(0,5):[];
-  const terms=due.length<25&&started.length?allCards("b").filter(x=>!isSeen(x.id)).slice(0,3):[];
+  const offen=courseChs().reduce((a,c)=>a+(isReady(c.n)?(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length:0),0), S1=kapSet(true);
+  const n=freshChapter(), fresh=n?freshCards(n).slice(0,paceN(offen,5,15)):[];
+  const terms=started.length?allCards("b").filter(x=>!isSeen(x.id)&&S1.has(cardChapter(x.id))).slice(0,3):[];
+  due.sort((a,b)=>kapPos(cardChapter(a.id))-kapPos(cardChapter(b.id)));   /* Wiederholung nach Sitzungen geordnet, danach Neues */
   const deck=due.concat(fresh,terms);
-  if(deck.length) S.push({k:"cards", deck, t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length+terms.length?`${fresh.length+terms.length} neu`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round(deck.length*.4))});
-  const mx=started.length?mixPlan():[]; if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen gemischt`, min:Math.max(3,Math.round(mx.length*.6))});
+  if(deck.length) S.push({k:"cards", deck, t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus ${chLabel(n)}`:"",terms.length?`${terms.length} neue Begriffe`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round(deck.length*.4))});
+  const mx=started.length?mixPlan():[]; if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
   if(started.length){ const rot=dayIndex()%2, dp=pickDump();
     if((rot===0||!dp)&&half) S.push({k:"outline", t:"Gliederung in 10 Minuten", d:"eine Prüfungsfrage gliedern, wie am Anfang des Essays", min:10});
     else if(dp) S.push({k:"dump", t:"Alles aufschreiben", d:`5 Minuten aus dem Gedächtnis: ${chLabel(dp.n)}`, min:7}); }
-  if(nx&&nx.lesson) S.push({k:"lesson", t:"Neu lernen", d:nx.title, min:5, go:nx.go});
+  const nl=nextLesson(fresh.length); if(nl){ const L0=courseChs().reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,4));
+    S.push({k:"lesson", t:nl.neu?`${chLabel(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`${chLabel(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:5*z, go:()=>openLesson(nl.n,nl.i)}); }
   return S;
 }
 /* Fragenmix: fällige Verständnisfragen, Selbsttest-Aufgaben und Zuordnen, verzahnt (Interleaving) */
 function mixPlan(){
   const q=qDue().slice(0,5).map(x=>({t:"q",q:x})), k=kreuzOf(0).length?pickKreuz(0,2).map(x=>({t:"k",id:x.id})):[], w=whoPick(3).map(x=>({t:"w",x,o:whoOptions(x)}));
   const out=[], parts=[q,k,w]; while(parts.some(p=>p.length)) for(const p of parts) if(p.length) out.push(p.shift());
-  return out;
+  return out.sort((a,b)=>kapPos(mxN(a))-kapPos(mxN(b)));   /* nach Sitzungen geordnet, innerhalb einer Sitzung gemischt */
 }
+const mxN=e=>e.t==="q"?e.q.n:e.t==="k"?KREUZ.find(x=>x.id===e.id).ch:e.x.ch;
+function mxKap(L){ const K=[...new Set(L.map(mxN))].sort((a,b)=>kapPos(a)-kapPos(b)).map(n=>chOf(n).no); return K.length>1?`den Sitzungen ${K.slice(0,-1).join(", ")} und ${K[K.length-1]}`:`Sitzung ${K[0]}`; }
 function openMix(list){ cur.mx={list, i:0, right:0, n:0}; mixShow(); }
 function mixShow(){ const M=cur.mx, e=M.list[M.i];
   if(!e) return mixDone();
@@ -1937,7 +2638,7 @@ function sessNext(done){ if(!sess) return; (sess.done=sess.done||[])[sess.i]=don
 function endSession(){ cur.mx=null; sess=null; updateSessBar(); go("home"); }
 function finishSession(){
   const min=Math.max(1,Math.round((Date.now()-sess.t0)/60000)), n=sess.steps.length, d=(sess.done||[]).filter(Boolean).length, all=d===n;
-  if(all){ state.sessions[today()]=min; save(); }
+  if(all){ state.sessions[sessKey()]=min; save(); }
   sess=null; updateSessBar(); view="sessdone"; renderNav();
   $("#app").innerHTML=all?`<p class="eyebrow">Heute</p><h1>Geschafft</h1><div class="block"><p>Deine Einheit ist fertig, etwa ${min} Minuten.</p>
     <p class="small muted">Morgen stellt die App eine neue Einheit zusammen. Was du heute nicht sicher wusstest, ist dann wieder dabei.${new Date().getHours()>=18?" Abends gelernt? Dann mach morgen früh kurz die fälligen Karten: Mit Schlaf zwischen zwei Runden sitzt der Stoff schneller und länger.":""}</p>
@@ -1959,7 +2660,7 @@ const sessBtn=()=>`<button class="btn" id="sessGo">${sess&&sess.i<sess.steps.len
 document.addEventListener("click",e=>{ if(e.target.closest("#sessGo")) sessNext(true); });
 /* Block auf der Startseite */
 function todayBlock(){
-  const done=(state.sessions||{})[today()], S=planToday(), min=S.reduce((a,s)=>a+s.min,0);
+  const done=(state.sessions||{})[sessKey()], S=planToday(), min=S.reduce((a,s)=>a+s.min,0);
   const plan=examPlanToday();
   if(sess) return `<div class="block today"><p class="eyebrow">Heute</p><h2>Einheit läuft</h2><p class="small muted" style="margin-top:0">Schritt ${sess.i+1} von ${sess.steps.length}: ${sess.steps[sess.i]?sess.steps[sess.i].t:""}</p><button class="btn" id="goSess">Fortsetzen</button></div>`;
   if(!S.length) return "";
@@ -2109,7 +2810,7 @@ const APP={
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IX „Die EU: effizient, effektiv und demokratisch?“ (15 Lektionen, 42 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Abels 2020 und den Empfehlungen Majone 1998, Moravcsik 2002, Follesdal/Hix 2006, Schmidt 2013, Folien vom 21.01. fehlen noch; Beispielfrage von Schwarz zum Demokratiedefizit als Probe-Essay, Fallwissen SAFE und Bürgerinitiative", "y": "Talib geht das Seminar Datum für Datum durch; damit sind alle Blöcke drin"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VIII „Europa als normative Macht?“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Niemann/Junne 2011 und den Empfehlungen Duchêne 1973, Bull 1982, Manners 2002, Diez 2005, Folien vom 14.01. fehlen noch; Fallwissen Todesstrafe, Abkommen mit Israel, SAFE", "y": "Talib geht das Seminar Datum für Datum durch und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VII „Die Erweiterung der EU“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 17.12., Lippert 2020 und den Empfehlungen Lippert 2020 (Beitritt, Austritt, Assoziierung), Schwarz 2014, Schimmelfennig 2023, Kaeding 2024; Beispielfrage von Schwarz zur EU-Erweiterung als Probe-Essay mit eigener Lektion Fallwissen; „So wird geprüft“ um die Klausurinfos vom 17.12. ergänzt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VI „Die wichtigsten Organe der EU und ihre Funktionen“ (16 Lektionen, 41 Karten, 32 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 10.12., Weidenfeld 2021 (Kap. 4–6) und der Empfehlung McCormick 2020 (Kap. 10–14); aktueller Fall im Probe-Essay: Mehrheit statt Veto in der Außenpolitik", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Muster „Prüfungen und Nachweise“, wartet auf Freigabe: eigener Block mit Kalenderblatt, Titel und Resttagen je Leistung, Erledigtes mit grünem Häkchen statt durchgestrichen (`leistBlock` in `plan.js`, Daten `APP.leist`, CSS `.leist` in `head.html`), auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“; Erledigt-Liste dafür gekürzt", "y": "Talib: Termine, Bibliotheksschein und Prüfungsleistungen gingen in den Listen unter"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "alle", "w": "Letzter Abgleich aller Apps: Politik I und Wirtschaft II bekommen Paukzettel (27 Blätter), „Ausführlich“ als PDF je Sitzung und als Sammeldatei, Auftrag für NotebookLM, roten Faden mit Tempo bis zur Prüfung, Geräte-Abgleich, der zusammenführt, und den neuen Vorab-Check für offene Texte (`check.js`, ohne KI, Prognose nach Schlüsselwörtern; eigene Muster werden zu 90 bzw. 94 % erkannt, fremde zu 1 bis 2 %); Politik I dazu Abkürzungen zum Antippen, Diktieren in Firefox und Statistik je Hälfte; BiWi II dazu „Alles aufschreiben“; in allen Apps kein seitlicher Überlauf mehr bei 180 % Schrift. Verdrehte Aussagen nicht in Wirtschaft II, weil die Klausur keine Wahr/Falsch-Aussagen hat. IDs und Lernstände unverändert", "y": "Talib: alle Apps sollen können, was BiWi II kann, danach will er nur noch lernen; damit sind die wartenden Muster freigegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IX „Die EU: effizient, effektiv und demokratisch?“ (15 Lektionen, 42 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Abels 2020 und den Empfehlungen Majone 1998, Moravcsik 2002, Follesdal/Hix 2006, Schmidt 2013, Folien vom 21.01. fehlen noch; Beispielfrage von Schwarz zum Demokratiedefizit als Probe-Essay, Fallwissen SAFE und Bürgerinitiative", "y": "Talib geht das Seminar Datum für Datum durch; damit sind alle Blöcke drin"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VIII „Europa als normative Macht?“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Niemann/Junne 2011 und den Empfehlungen Duchêne 1973, Bull 1982, Manners 2002, Diez 2005, Folien vom 14.01. fehlen noch; Fallwissen Todesstrafe, Abkommen mit Israel, SAFE", "y": "Talib geht das Seminar Datum für Datum durch und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VII „Die Erweiterung der EU“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 17.12., Lippert 2020 und den Empfehlungen Lippert 2020 (Beitritt, Austritt, Assoziierung), Schwarz 2014, Schimmelfennig 2023, Kaeding 2024; Beispielfrage von Schwarz zur EU-Erweiterung als Probe-Essay mit eigener Lektion Fallwissen; „So wird geprüft“ um die Klausurinfos vom 17.12. ergänzt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VI „Die wichtigsten Organe der EU und ihre Funktionen“ (16 Lektionen, 41 Karten, 32 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 10.12., Weidenfeld 2021 (Kap. 4–6) und der Empfehlung McCormick 2020 (Kap. 10–14); aktueller Fall im Probe-Essay: Mehrheit statt Veto in der Außenpolitik", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -2222,7 +2923,7 @@ function bindTodo(){
 /* Ein kurzer Satz unter der Wochenübersicht, je nach Lernverhalten. Variante wechselt täglich, nicht bei jedem Öffnen. */
 function motivLine(){
   const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const at=i=>{ const d=new Date(); d.setDate(d.getDate()-i); return state.days[key(d)]||0; };
+  const at=i=>{ const d=new Date(); d.setDate(d.getDate()-i); return typeof dayCount==="function"?dayCount(key(d)):state.days[key(d)]||0; };
   const pick=a=>a[new Date().getDate()%a.length];
   const t=at(0); let streak=0; for(let i=t?0:1;i<60&&at(i);i++) streak++;
   let gap=null; for(let i=0;i<60;i++) if(at(i)){ gap=i; break; }
@@ -2270,7 +2971,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IX „Die EU: effizient, effektiv und demokratisch?“ (15 Lektionen, 42 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Abels 2020 und den Empfehlungen Majone 1998, Moravcsik 2002, Follesdal/Hix 2006, Schmidt 2013, Folien vom 21.01. fehlen noch; Beispielfrage von Schwarz zum Demokratiedefizit als Probe-Essay, Fallwissen SAFE und Bürgerinitiative", "y": "Talib geht das Seminar Datum für Datum durch; damit sind alle Blöcke drin"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VIII „Europa als normative Macht?“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Niemann/Junne 2011 und den Empfehlungen Duchêne 1973, Bull 1982, Manners 2002, Diez 2005, Folien vom 14.01. fehlen noch; Fallwissen Todesstrafe, Abkommen mit Israel, SAFE", "y": "Talib geht das Seminar Datum für Datum durch und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VII „Die Erweiterung der EU“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 17.12., Lippert 2020 und den Empfehlungen Lippert 2020 (Beitritt, Austritt, Assoziierung), Schwarz 2014, Schimmelfennig 2023, Kaeding 2024; Beispielfrage von Schwarz zur EU-Erweiterung als Probe-Essay mit eigener Lektion Fallwissen; „So wird geprüft“ um die Klausurinfos vom 17.12. ergänzt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VI „Die wichtigsten Organe der EU und ihre Funktionen“ (16 Lektionen, 41 Karten, 32 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 10.12., Weidenfeld 2021 (Kap. 4–6) und der Empfehlung McCormick 2020 (Kap. 10–14); aktueller Fall im Probe-Essay: Mehrheit statt Veto in der Außenpolitik", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Muster „Prüfungen und Nachweise“, wartet auf Freigabe: eigener Block mit Kalenderblatt, Titel und Resttagen je Leistung, Erledigtes mit grünem Häkchen statt durchgestrichen (`leistBlock` in `plan.js`, Daten `APP.leist`, CSS `.leist` in `head.html`), auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“; Erledigt-Liste dafür gekürzt", "y": "Talib: Termine, Bibliotheksschein und Prüfungsleistungen gingen in den Listen unter"}];
+const BRUECKE=[{"d": "2026-12-28", "a": "alle", "w": "Letzter Abgleich aller Apps: Politik I und Wirtschaft II bekommen Paukzettel (27 Blätter), „Ausführlich“ als PDF je Sitzung und als Sammeldatei, Auftrag für NotebookLM, roten Faden mit Tempo bis zur Prüfung, Geräte-Abgleich, der zusammenführt, und den neuen Vorab-Check für offene Texte (`check.js`, ohne KI, Prognose nach Schlüsselwörtern; eigene Muster werden zu 90 bzw. 94 % erkannt, fremde zu 1 bis 2 %); Politik I dazu Abkürzungen zum Antippen, Diktieren in Firefox und Statistik je Hälfte; BiWi II dazu „Alles aufschreiben“; in allen Apps kein seitlicher Überlauf mehr bei 180 % Schrift. Verdrehte Aussagen nicht in Wirtschaft II, weil die Klausur keine Wahr/Falsch-Aussagen hat. IDs und Lernstände unverändert", "y": "Talib: alle Apps sollen können, was BiWi II kann, danach will er nur noch lernen; damit sind die wartenden Muster freigegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IX „Die EU: effizient, effektiv und demokratisch?“ (15 Lektionen, 42 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Abels 2020 und den Empfehlungen Majone 1998, Moravcsik 2002, Follesdal/Hix 2006, Schmidt 2013, Folien vom 21.01. fehlen noch; Beispielfrage von Schwarz zum Demokratiedefizit als Probe-Essay, Fallwissen SAFE und Bürgerinitiative", "y": "Talib geht das Seminar Datum für Datum durch; damit sind alle Blöcke drin"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VIII „Europa als normative Macht?“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) vorab aus Niemann/Junne 2011 und den Empfehlungen Duchêne 1973, Bull 1982, Manners 2002, Diez 2005, Folien vom 14.01. fehlen noch; Fallwissen Todesstrafe, Abkommen mit Israel, SAFE", "y": "Talib geht das Seminar Datum für Datum durch und hat die Texte schon vor der Sitzung geschickt"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VII „Die Erweiterung der EU“ (15 Lektionen, 43 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 17.12., Lippert 2020 und den Empfehlungen Lippert 2020 (Beitritt, Austritt, Assoziierung), Schwarz 2014, Schimmelfennig 2023, Kaeding 2024; Beispielfrage von Schwarz zur EU-Erweiterung als Probe-Essay mit eigener Lektion Fallwissen; „So wird geprüft“ um die Klausurinfos vom 17.12. ergänzt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block VI „Die wichtigsten Organe der EU und ihre Funktionen“ (16 Lektionen, 41 Karten, 32 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 10.12., Weidenfeld 2021 (Kap. 4–6) und der Empfehlung McCormick 2020 (Kap. 10–14); aktueller Fall im Probe-Essay: Mehrheit statt Veto in der Außenpolitik", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -2301,7 +3002,7 @@ const kreuzOf=n=>n? KREUZ.filter(x=>x.ch===n) : KREUZ.filter(x=>isReady(x.ch)&&c
 const kzStat=id=>(state.kreuz||{})[id];
 function kzPoints(item,ans,gs){ const right=item.s.filter((st,j)=>ans[j]===st[1]&&!(gs&&gs[j])).length; return right+(right===3?1:0); }
 function pickKreuz(n,k){
-  const pool=kreuzOf(n).slice(), out=[];
+  const S=n?null:kapSet(true), pool=kreuzOf(n).filter(x=>!S||S.has(x.ch)), out=[];
   while(out.length<Math.min(k,pool.length)){
     const w=pool.map(x=>{ const s=kzStat(x.id); return !s?5:(s.p<4?4:(Date.now()-s.t>3*864e5?2:1)); });
     let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<pool.length;i++){ r-=w[i]; if(r<=0) break; }
@@ -2474,8 +3175,10 @@ function bindRubric(r,pre,after){
 }
 const musterHTML=x=>`<p class="small muted">So könnte eine gute Antwort aussehen. Beispiele und Zusatzwissen darin gehen teils über die Folien hinaus.</p><div class="musterp">${x.m.map(p=>`<p>${p}</p>`).join("")}</div>`;
 const glHTML=x=>`<ol class="gl">${x.gl.map(g=>`<li>${g}</li>`).join("")}</ol>`;
+/* Roter Faden: gemischt nur Fragen aus Sitzungen, deren Theorie gelesen ist (die Probe-Essays nehmen weiter alles) */
+const begonnen=n=>{ const A=essaysOf(n); if(n) return A; const S=kapSet(true), B=A.filter(x=>S.has(x.ch)); return B.length?B:A; };
 function pickEssay(n,onlyLong){
-  let L=essaysOf(n); if(onlyLong&&L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
+  let L=onlyLong?essaysOf(n):begonnen(n); if(onlyLong&&L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
   const w=L.map(x=>{ const s=essayScore(x.id); return !s?4:(s.p<s.max*.75?3:1); });
   let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<L.length;i++){ r-=w[i]; if(r<=0) break; }
   return L[Math.min(i,L.length-1)];
@@ -2503,13 +3206,14 @@ function renderEssay(){
     attachDictation($("#et"));
     let t=null; $("#et").oninput=e=>{ state.drafts[x.id]=e.target.value; $("#ewc").textContent=wcLabel(e.target.value,x); clearTimeout(t); t=setTimeout(save,1200); };
     $("#eh").onclick=()=>{ E.help=!E.help; const y=window.scrollY; renderEssay(); window.scrollTo(0,y); };
-    $("#ed").onclick=()=>{ save(); E.phase="bewerten"; E.r=Object.assign({},(essayScore(x.id)||{}).r||{}); renderEssay(); window.scrollTo(0,0); };
+    $("#ed").onclick=()=>{ save(); E.phase="bewerten"; E.checks=Object.assign({},E.checks,ckPre(x,state.drafts[x.id]||"")); E.r=Object.assign({},(essayScore(x.id)||{}).r||{}); renderEssay(); window.scrollTo(0,0); };
     $("#en").onclick=()=>{ save(); const others=L.filter(y=>y.id!==x.id); openEssay(n, others.length?pick(others).id:x.id); };
   } else {
-    const pts=()=>x.k.filter((_,j)=>E.checks[j]).length;
+    const pts=()=>x.k.filter((_,j)=>E.checks[j]).length, R=ckRun(x,text), an=R.n>=8;
     $("#app").innerHTML=`${head}
+      ${ckHead(R,isSE(x)?SE_WORDS:0,x.kind==="lang")}
       <div class="block"><h3>Erwartungshorizont</h3><p class="small muted">Hake ab, was in deinem Text klar und fachlich richtig vorkommt.</p>
-        ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="q${j}" ${E.checks[j]?"checked":""}><span>${k}</span></label>`).join("")}
+        ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="q${j}" ${E.checks[j]?"checked":""}><span>${k}${an?ckNote(R.it[j]):""}</span></label>`).join("")}
         <p class="pts" id="ep">${pts()} von ${x.k.length}</p>
         <div class="row"><button class="btn" id="es">Speichern</button><button class="btn ghost" id="ecl">Von Claude bewerten lassen</button></div><div id="ecopy"></div></div>
       ${isSE(x)?rubricHTML(E.r=E.r||{},"er"):""}
@@ -2581,20 +3285,21 @@ function renderExam(){
       <div class="essay"><textarea id="xt" style="min-height:22rem" placeholder="Erst gliedern, dann schreiben …">${esc(e.text||"")}</textarea><p class="wc" id="xwc">${wcLabel(e.text,x)}</p></div>
       <div class="row" style="margin:8px 0 16px"><button class="btn" id="xg">Abgeben</button><button class="btn ghost small" id="xq">Abbrechen</button></div>`;
     $("#xt").oninput=ev=>{ e.text=ev.target.value; $("#xwc").textContent=wcLabel(e.text,x); examSave(); };
-    $("#xg").onclick=()=>{ const b=$("#xg"); if(examLeft()>0&&!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Wirklich abgeben?"; return; } e.used=Date.now()-e.start; e.phase="grade"; save(); renderExam(); window.scrollTo(0,0); };
+    $("#xg").onclick=()=>{ const b=$("#xg"); if(examLeft()>0&&!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Wirklich abgeben?"; return; } e.used=Date.now()-e.start; e.phase="grade"; e.checks=ckPre(x,e.text); save(); renderExam(); window.scrollTo(0,0); };
     $("#xq").onclick=()=>{ const b=$("#xq"); if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Wirklich abbrechen (Text geht verloren)"; return; } state.examRun=null; save(); renderExam(); };
     examTimer=setInterval(()=>{ const c=$("#clock"); if(!c||view!=="exam"){ clearInterval(examTimer); return; } const l=examLeft(); c.textContent=l>0?mmss(l):"Zeit um"; if(l<=0) c.style.color="var(--bad)"; },1000);
     return;
   }
-  const pts=()=>x.k.filter((_,j)=>e.checks[j]).length;
+  const pts=()=>x.k.filter((_,j)=>e.checks[j]).length, R=ckRun(x,e.text||""), an=R.n>=8;
   const usedMin=Math.max(1,Math.min(e.min,Math.round((e.used||0)/60000))), wpm=Math.round(wordCount(e.text)/usedMin*10)/10;
   const tempo=isSE(x)&&e.min>=60?(wordCount(e.text)>=SE_WORDS*.8?`Tempo passt: ${String(wpm).replace(".",",")} Wörter pro Minute.`:`Für etwa ${SE_WORDS} Wörter in 60 Minuten brauchst du im Schnitt gut 8 Wörter pro Minute, Planung eingerechnet. Du lagst bei ${String(wpm).replace(".",",")}. Die Prüfung schreibst du am PC: Übe Probe-Essays am iPad mit Tastatur.`):"";
   $("#app").innerHTML=`<p class="eyebrow">Probe-Essay · Bewertung · ${usedMin} von ${e.min} Minuten genutzt · ${wordCount(e.text)} Wörter</p>
     ${tempo?`<p class="small muted" style="margin:0 0 10px">${tempo}</p>`:""}
     <div class="block"><p style="margin:0"><b>${x.q}</b></p></div>
     <div class="block"><h3>Dein Essay</h3>${(e.text||"").trim()?`<p class="essaytext">${esc(e.text)}</p>`:`<p class="small muted" style="margin:0">Kein Text.</p>`}</div>
+    ${ckHead(R,isSE(x)?SE_WORDS:0,true)}
     <div class="block"><h3>Erwartungshorizont</h3><p class="small muted">Streng abhaken: nur, was wirklich im Text steht.</p>
-      ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="g${j}" ${e.checks[j]?"checked":""}><span>${k}</span></label>`).join("")}
+      ${x.k.map((k,j)=>`<label class="check"><input type="checkbox" id="g${j}" ${e.checks[j]?"checked":""}><span>${k}${an?ckNote(R.it[j]):""}</span></label>`).join("")}
       <p class="pts" id="gp">${pts()} von ${x.k.length}</p>
       <div class="row"><button class="btn ghost" id="gcl">Von Claude bewerten lassen</button></div><div id="gcopy"></div></div>
     ${isSE(x)?rubricHTML(e.r=e.r||{},"xr"):""}
@@ -2615,7 +3320,7 @@ function renderExam(){
    Ergebnis in state.outl[id] = {p, max, n, t}. Der Text kann als Anfang ins ganze Essay übernommen werden. */
 let outlineTimer=null;
 function pickOutline(n){
-  let L=essaysOf(n); if(L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
+  let L=begonnen(n); if(L.some(x=>x.kind==="lang")) L=L.filter(x=>x.kind==="lang");
   const o=state.outl||{}; return L.slice().sort((a,b)=>((o[a.id]||{}).t||0)-((o[b.id]||{}).t||0)||Math.random()-.5)[0];
 }
 function openOutline(n,id){ n=n||0; const x=id?ESSAYS.find(e=>e.id===id):pickOutline(n); cur.ol={n, id:x&&x.id, phase:"write", t0:Date.now(), text:"", checks:{}}; go("outline"); }
@@ -2656,6 +3361,64 @@ function renderOutline(){
   }
   bindCrumb(backFn);
 }
+
+/* ================= Vorab-Check für offene Texte (28.12., Politik I und Wirtschaft II) =================
+   Läuft ohne KI im Gerät: Je Punkt des Erwartungshorizonts sucht die App die Schlüsselwörter, die auch das Muster an dieser Stelle nutzt
+   (seltene Wörter zählen mehr, Wortendungen sind egal), und hakt gut gedeckte Punkte vor. Das ist eine Prognose: Sie erkennt Begriffe, nicht,
+   ob ein Satz fachlich stimmt. Alle Haken bleiben änderbar. Aufgabe x = {q, k:[…], m: Text oder Absätze}. Test: python3 tools/check-test.py */
+const CK_STOP=new Set("aber alle allem allen aller alles als also am an ander andere anderen anderer auch auf aus bei beide beiden beim bin bis bleibt da dabei dafür dagegen daher damit dann daran darauf daraus darf darin darüber das dass davon dazu dem den denen denn dennoch der deren des deshalb dessen die dies diese diesem diesen dieser dieses doch dort durch eben ein eine einem einen einer eines einige er erst es etwa etwas für ganz gar gegen genau gibt gut haben hat hatte hier hinter ich ihr ihre ihrem ihren ihrer ihres im immer in indem ins ist ja je jede jedem jeden jeder jedes jedoch kann kaum kein keine keinen keiner können könnte lassen lässt mal man mehr mehrere mehrerer mein meine mindestens mit muss müssen nach neben nicht nichts noch nur ob oder ohne sehr sein seine seinem seinen seiner seit sich sie sind so sogar solche soll sollen sollte sondern sonst sowie statt über um und uns unter viel viele vielen vom von vor war waren was weg weil weiter weitere welche welcher wenig wenn wer werden wie wieder will wird wo wurde wurden zu zum zur zwar zwei zwischen drei vier fünf eins zwei beispiel beispiele beispielen genannt nennt erklärt erläutert dargestellt korrekt richtig benannt begründet begründete begründeter eigene eigener eigenes position fazit einleitung punkt punkte merkmale mindestens knapp klar aufgabe frage aussage etwa jeweils wichtig form formen erste ersten zweite zweiten dritte weitere wirklich insgesamt außerdem zugleich schließlich and the of".split(" "));
+const ckNorm=s=>String(s||"").replace(/<[^>]+>/g," ").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+const CK_STOPN=new Set([...CK_STOP].map(ckNorm));
+const ckStem=w=>{ let s=w; if(s.length>5) s=s.replace(/(ungen|heiten|keiten|innen)$/,m=>m.slice(0,-2)).replace(/(ern|em|en|er|es|e|s|n)$/,""); return s; };
+const ckRaw=t=>String(t||"").replace(/<[^>]+>/g," ").match(/[\p{L}\d][\p{L}\d&-]*/gu)||[];
+/* Wörter eines Textes: Stamm → Wort, wie es dort steht */
+function ckWords(t){ const M=new Map(); for(const w of ckRaw(t)) for(const p of w.includes("-")?[w,...w.split("-")]:[w]){ const n=ckNorm(p).replace(/-/g,""); if(n.length<3&&!/^\d/.test(n)&&p!==p.toUpperCase()) continue; if(CK_STOPN.has(n)||n.length<2) continue; const s=ckStem(n); if(!M.has(s)) M.set(s,p); } return M; }
+/* Findet einen Stamm im Text, auch in Zusammensetzungen und mit anderer Endung */
+function ckHas(S,s){ if(S.has(s)) return true; if(s.length<5) return false; const kern=s.slice(0,Math.max(5,Math.ceil(s.length*.75))); for(const x of S.keys()) if(x.length>=5&&(x.startsWith(kern)||(s.length>=6&&x.includes(s))||(x.length>=6&&s.includes(x)))) return true; return false; }
+let CK_DF=null;
+/* Wie selten ist ein Wort? Gezählt über alle Aufgaben der App */
+function ckIdf(s){ if(!CK_DF){ CK_DF=new Map(); const D=ckAll(); for(const x of D) for(const w of ckWords([x.q,...x.k,...[].concat(x.m)].join(" ")).keys()) CK_DF.set(w,(CK_DF.get(w)||0)+1); CK_DF.n=D.length; } return Math.log((CK_DF.n+1)/((CK_DF.get(s)||0)+.5)); }
+const ckParas=x=>(Array.isArray(x.m)?x.m:String(x.m).split(/\n+/)).filter(p=>p.trim());
+/* Schlüsselwörter je Punkt: aus dem Punkt selbst und aus dem Absatz des Musters, der am besten dazu passt */
+const CK_KEY=new Map();
+function ckKeys(x){ if(CK_KEY.has(x)) return CK_KEY.get(x);
+  const Q=ckWords(x.q), P=ckParas(x).map(ckWords), M=ckWords(ckParas(x).join(" ")), pw=(s)=>ckHas(Q,s)?.35:1;
+  const own=x.k.map(k=>[...ckWords(k)].filter(([s])=>ckHas(M,s)).map(([s,w])=>({s,w,g:ckIdf(s)*pw(s)})));
+  const out=x.k.map((k,j)=>{ const K=own[j]; if(P.length<2) return K;
+    let b=0, bs=-1; P.forEach((p,i)=>{ const v=K.reduce((a,t)=>a+(ckHas(p,t.s)?t.g:0),0); if(v>bs){ bs=v; b=i; } });
+    const have=new Set(K.map(t=>t.s)), fremd=[...P[b]].filter(([s,w])=>!have.has(s)&&!ckHas(Q,s)&&(/^[A-ZÄÖÜ]/.test(w)||s.length>8)).map(([s,w])=>({s,w,g:ckIdf(s)*.4,x:true})).sort((a,c)=>c.g-a.g).slice(0,12);
+    return K.length<3?K.concat(fremd):K; });
+  CK_KEY.set(x,out); return out; }
+const CK_FAZIT=/\b(insgesamt|fazit|zusammenfassend|abschließend|im ergebnis|daher|deshalb|folglich|letztlich|alles in allem|meiner (ansicht|meinung)|aus meiner sicht|unterm strich|überzeug|halte ich|spricht mehr|\bich\b|\beher\b|\bsomit\b|\balso\b|\bbleibt\b|\bam ende\b|\bbesser\b|leitfrage)/i;
+const CK_GEGEN=/(\bjedoch\b|\ballerdings\b|\bdagegen\b|\bandererseits\b|\bzwar\b|\beinwand|\beinwände|\bkritik|\bdennoch\b|\btrotzdem\b|\bhingegen\b|\bgleichwohl\b|\bdem steht|\bgegen (diese|die|eine|den|das))/i;
+const CK_BSP=/(\bbeispiel|\bzum beispiel\b|\betwa\b|\bz\. ?b\.|\bso (hat|zeigt|wurde)|\b(19|20)\d\d\b)/i;
+/* Ergebnis je Punkt: r 2 = gut gedeckt, 1 = teilweise, 0 = nicht gefunden; found und miss zum Anzeigen */
+function ckRun(x,text){
+  const T=ckWords(text), abs=String(text||"").split(/\n+/).filter(p=>p.trim()), n=ckRaw(text).length;
+  const satz=String(text||"").match(/[^.!?\n]+[.!?]*/g)||[], anf=satz.slice(0,Math.max(3,Math.ceil(satz.length*.2))).join(" "), ende=satz.slice(-Math.max(2,Math.ceil(satz.length*.22))).join(" ");
+  const it=x.k.map((k,j)=>{
+    if(/^(begründetes |eigenes |abgewogenes )?(fazit|schluss|urteil|abschließend)|fazit mit|eigene (position|stellungnahme)/i.test(k)&&x.k.length>3){ const ok=n>60&&CK_FAZIT.test(ende); return {r:ok?2:0,found:[],miss:[],hint:ok?"Schluss mit Urteil erkannt":"kein deutlicher Schluss erkannt"}; }
+    if(/einleitung|problemstellung/i.test(k)&&x.k.length>3){ const Q=[...ckWords(x.q).keys()].filter(s=>ckIdf(s)>.8), h=Q.filter(s=>ckHas(ckWords(anf),s)).length, ok=n>60&&h>=Math.min(2,Q.length); return {r:ok?2:0,found:[],miss:[],hint:ok?"Einstieg greift die Frage auf":"Einstieg greift die Frage nicht auf"}; }
+    const K=ckKeys(x)[j]; if(!K.length) return {r:0,found:[],miss:[],hint:"kann die App nicht prüfen"};
+    const F=K.filter(t=>ckHas(T,t.s)), sum=K.reduce((a,t)=>a+t.g,0), v=sum?F.reduce((a,t)=>a+t.g,0)/sum:0, echt=F.filter(t=>t.g>.6).length;
+    /* Wenig Eigenes im Punkt („Mindestens zwei Kritikpunkte“): abgehakt wird nur bei sehr vielen Fachwörtern der passenden Musterstelle, sonst nur Fundstellen */
+    if(K.some(t=>t.x)){ const h=F.length; return {r:h>=6&&F.some(t=>!t.x&&t.g>.6)?2:h>=3?1:0, found:F.sort((a,b)=>b.g-a.g).map(t=>t.w).slice(0,4), miss:[]}; }
+    const mark=l=>l.filter(t=>!t.x).sort((a,b)=>b.g-a.g).map(t=>t.w);
+    return {r:v>=.62&&(echt>=2||K.length<3)?2:v>=.34&&echt?1:0, v, found:mark(F).slice(0,4), miss:mark(K.filter(t=>!F.includes(t))).slice(0,3)}; });
+  return {n,abs:abs.length,it,fazit:CK_FAZIT.test(ende),gegen:CK_GEGEN.test(text),bsp:CK_BSP.test(text)};
+}
+/* Haken vorbelegen (nur gut gedeckte Punkte) */
+const ckPre=(x,text)=>{ const c={}; if(ckRaw(text).length<8) return c; ckRun(x,text).it.forEach((i,j)=>{ if(i.r===2) c[j]=true; }); return c; };
+const ckNote=i=>{ const f=i.found.length?`gefunden: ${i.found.map(esc).join(", ")}`:"", m=i.miss.length?`fehlt: ${i.miss.map(esc).join(", ")}`:""; return `<small class="cknote ck${i.r}">${i.hint||[f,i.r<2?m:""].filter(Boolean).join(" · ")||"nichts Passendes gefunden"}</small>`; };
+/* Kopf über dem Erwartungshorizont. soll = Wortzahl der Prüfung (0 = keine Vorgabe); lang = Essay mit Aufbau */
+function ckHead(R,soll,lang){
+  if(R.n<8) return "";
+  const z=(ok,t)=>`<li class="${ok?"ok":""}">${t}</li>`, g=R.it.filter(i=>i.r===2).length, h=R.it.filter(i=>i.r===1).length;
+  return `<div class="block ckbox"><h3>Vorab-Check</h3><p style="margin:0">${g} von ${R.it.length} Punkten erkannt${h?`, ${h} teilweise`:""}.</p>
+    ${lang?`<ul class="ckl">${soll?z(R.n>=soll*.8&&R.n<=soll*1.4,`${R.n} Wörter, Ziel etwa ${soll}`):z(R.n>=250,`${R.n} Wörter`)}${z(R.abs>=4,R.abs===1?"1 Absatz, besser je Gedanke einer":`${R.abs} Absätze`)}${z(R.gegen,R.gegen?"Gegenargument erkannt":"kein Gegenargument erkannt")}${z(R.bsp,R.bsp?"Beispiel erkannt":"kein Beispiel erkannt")}${z(R.fazit,R.fazit?"Urteil am Schluss":"kein Urteil am Schluss erkannt")}</ul>`:""}
+    <p class="small muted" style="margin:8px 0 0">Die App sucht Schlüsselwörter und hakt Erkanntes vor. Ob ein Satz fachlich stimmt, prüfst du selbst oder Claude.</p></div>`;
+}
+const ckAll=()=>ESSAYS;
 
 /* ================= Alles aufschreiben (freies Abrufen) =================
    Forschung: Freies Abrufen mit anschließendem Abgleich gehört zu den wirksamsten Formen des Abrufübens
@@ -12238,7 +13001,7 @@ termsReady();
 })();
 initToken();
 render();
-syncFromRemote().then(changed=>{ if(changed&&!["essay","lesson","cards","kreuz","exam","recall","who","outline"].includes(view)) render(); });
+syncFromRemote().then(changed=>{ if(["schluessel","abgelaufen"].includes(syncStatus)) toast("Geräte-Abgleich klappt nicht. Mehr dazu unter Statistik."); if(changed&&!["essay","lesson","cards","kreuz","exam","recall","who","outline"].includes(view)) render(); });
 
 /* Offline-Modus: App-Dateien im Gerät zwischenspeichern (sw.js). Der Lernstand liegt sowieso im Gerät. */
 if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
@@ -12249,7 +13012,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="9829f5cf72de", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="66ce06d269e1", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

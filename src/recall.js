@@ -31,6 +31,7 @@ function qBlock(c,key,a,shown,first){
         <div class="row"><button class="btn small" data-show="${key}">Auswahl zeigen</button><button class="btn ghost small" data-q="${key}" data-k="-1">Weiß ich nicht</button></div>`}
     ${a!==undefined?feedback(c,a):""}</div>`;
 }
+const qSeenAny=()=>allQuestions().some(q=>lessonState(q.lid));
 /* Übungsmodus: fällige Verständnisfragen */
 function openRecall(list,n){ cur.mx=null; const L=list||qDue().slice(0,8); cur.rq={list:L, i:0, ans:undefined, shown:false, right:0, n:n||0}; go("recall"); }
 function renderRecall(){
@@ -49,7 +50,7 @@ function renderRecall(){
   const q=L[R.i], c=q.c, ch=chOf(q.n), a=R.ans, done=a!==undefined; if(!done) R.st0=qInfo(q.id); const st=R.st0;
   const ok=done&&a===c.a, why=done&&a>=0&&c.w&&c.w[a];
   qcRender({
-    eye:`${cur.mx?"Verständnisfrage":`Frage ${R.i+1} von ${L.length}`}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
+    eye:`${cur.mx?"Verständnisfrage · "+chLabel(q.n):`Frage ${R.i+1} von ${L.length}`}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
     ctx:`Sitzung ${ch.no} · ${q.lt}`, front:inl(c.q),
     phase:done?"done":R.shown?"open":"front", idk:true,
     opts:optOrder(c).map(k=>({k:String(k),l:c.o[k]})),

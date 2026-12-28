@@ -42,7 +42,7 @@ function termInline(s){ const m=s.match(TERM); return m? `<b>${inl(m[1])}:</b> $
 /* Beispielbox für Lektionen: links Label, rechts Inhalt */
 function bsp(title,rows){ return `<div class="bsp"><p class="bh">${title}</p><div class="dlist">${rows.map(([k,v])=>`<b>${k}</b><span>${v.split("\n").map(x=>x.startsWith("$")?`<div class="eq">${fx(x.replace(/^\$ ?/,""))}</div>`:inl(x)).join("<br>")}</span>`).join("")}</div></div>`; }
 /* Text kopieren, sonst zum Markieren anzeigen */
-async function copyText(text,holder){
-  try{ await navigator.clipboard.writeText(text); toast("Kopiert. In den Claude-Chat einfügen."); return true; }
+async function copyText(text,holder,ok="Kopiert. In den Claude-Chat einfügen."){
+  try{ await navigator.clipboard.writeText(text); toast(ok); return true; }
   catch(x){ const h=$(holder); if(h){ h.innerHTML=`<textarea class="copybox" readonly>${esc(text)}</textarea>`; const t=h.querySelector("textarea"); t.focus(); t.select(); } toast("Text markiert, jetzt kopieren"); return false; }
 }

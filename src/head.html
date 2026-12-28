@@ -67,7 +67,8 @@ button{cursor:pointer}
 .parts{display:grid;grid-template-columns:12fr 24fr 24fr;gap:4px;margin:10px 0 8px}
 .parts div{height:10px;border-radius:3px;background:var(--line)}
 .parts div.on{background:var(--accent)}
-.partlist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:.92rem}
+.partlist>*{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.partlist{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;font-size:.92rem}
 .partlist b{font-variant-numeric:tabular-nums}
 
 /* Aufgabenliste */
@@ -119,9 +120,10 @@ button{cursor:pointer}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px;margin:10px 0 4px}
 .week div{background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
 .weekl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:.75rem;color:var(--muted);text-align:center}
-.srow{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+.srow>span:first-child{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;min-width:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
 .srow:first-of-type{border-top:0}
-.srow.ch{grid-template-columns:1fr auto}
+.srow.ch{grid-template-columns:minmax(0,1fr) auto}
 .srow.ch .small{grid-column:1/-1;grid-row:2}
 .srow span{font-variant-numeric:tabular-nums}
 
@@ -142,7 +144,7 @@ nav button[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
 .chap.off .no,.chap.off .t{color:var(--muted)}
 .chap:disabled{cursor:default}
 .modes{display:flex;flex-direction:column}
-.mode{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.mode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .mode:first-child{border-top:0}
 .mode .t{font-weight:600}
 .mode .d{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
@@ -386,7 +388,7 @@ svg .fillB{fill:var(--accent-soft);opacity:.55;stroke:none}
 .switch button{background:transparent;border:0;padding:10px 6px;font-weight:600;color:var(--muted);line-height:1.25}
 .switch button small{display:block;font-weight:400;font-size:.75rem}
 .switch button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
-.erg{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;vertical-align:middle;margin-left:4px;white-space:nowrap}
+.erg{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;vertical-align:middle;margin-left:4px;white-space:normal}
 .lit{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;vertical-align:middle;margin-left:4px;white-space:nowrap}
 .litbox{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0}
 .litbox>b:first-child{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
@@ -493,11 +495,29 @@ svg .fillB{fill:var(--accent-soft);opacity:.55;stroke:none}
 @media (prefers-reduced-motion:reduce){.dictbtn.on{animation:none}}
 .dictlive{margin:8px 0 0;font-size:.92rem;color:var(--muted);font-style:italic}
 .dictlive.hint{font-style:normal}
+.dictlive p{margin:0 0 8px}.dictlive .row{margin:0 0 10px}
 /* Lernstand als Punkte (aus BiWi II) */
 .lvl{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle;position:relative;top:-1px}
 .lvl i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--muted) 28%,transparent)}
 .lvl i.on{background:var(--accent)}
 .lvnew{margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+/* Theorie mitnehmen (export.js) */
+.chaprow{display:grid;grid-template-columns:minmax(0,1fr) 30px;border-top:1px solid var(--line)}.chaprow:first-child{border-top:0}.chaprow .chap{border-top:0}
+.chapdl{display:flex;align-items:flex-start;justify-content:center;width:44px;min-height:44px;margin-left:-2px;padding:14px 0 0;background:none;border:0;color:var(--muted)}.chapdl svg{width:20px;height:20px}
+.allnlm{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-14px 0;padding:0;background:none;border:0;color:var(--muted);font:inherit;cursor:pointer}.allnlm svg{width:18px;height:18px}.allnlm:active{opacity:.5}@media (hover:hover){.allnlm:hover{color:var(--accent)}}
+.chapdl:active{opacity:.5}@media (hover:hover){.chapdl:hover{color:var(--accent)}}
+/* Vorab-Check für offene Texte (check.js) */
+.cknote{display:block;margin-top:3px;font-size:.84rem;color:var(--muted)}.cknote::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}.ck1::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.ck2::before{color:var(--good);background:currentColor}
+.ckl{list-style:none;margin:10px 0 0;padding:0}.ckl li{padding:4px 0 4px 26px;position:relative;color:var(--muted)}.ckl li::before{content:"○";position:absolute;left:3px}.ckl li.ok{color:var(--ink)}.ckl li.ok::before{content:"✓";color:var(--good);font-weight:700}
+
+/* Abkürzungen zum Antippen (glossary.js) */
+abbr.ab{text-decoration:underline dotted color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;-webkit-tap-highlight-color:transparent;border-radius:3px}
+abbr.ab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.abpop{position:absolute;z-index:60;padding:10px 12px;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.18),0 0 0 .5px var(--line);font-family:var(--sans,inherit);font-size:.92rem;line-height:1.4;animation:abin .14s ease-out}
+.abpop b{color:var(--accent)}.abpop span{display:block;margin-top:2px;color:var(--muted)}
+@keyframes abin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.abpop{animation:none}}
 </style>
 <style>
 /*__DESIGN__*/
