@@ -25,7 +25,7 @@ const CHAPTERS=[
   {n:101, c:"se", no:1, date:"29.10.", title:"Einführung: Begriff und Konzept des politischen Systems", teaser:"Korte/Fröhlich (2009): Politik und Regieren in Deutschland, Grundbegriffe, vier Zugänge der Regierungsforschung. Dazu Regierungssysteme, Regimetypen, politische Kultur, Policy-Zyklus."},
   {n:102, c:"se", no:2, date:"12.11.", title:"Politische Parteien und Wahlen", teaser:"Mielke (2013): Parteiensysteme, gesellschaftliche Konflikte und komplexe Wählermärkte."},
   {n:103, c:"se", no:3, date:"19.11.", title:"Regierung und Parlament", teaser:"Schuett-Wetschky (2005): Regierung, Parlament oder Parteien: Wer entscheidet, wer beschließt?"},
-  {n:104, c:"se", no:4, date:"26.11.", title:"Der Föderalismus", teaser:"Von Beyme/Busch (2023), Kapitel 9: Der Föderalismus."},
+  {n:104, c:"se", no:4, date:"26.11.", title:"Der Föderalismus", teaser:"Von Beyme/Busch (2023), Kapitel 10: Der Föderalismus."},
   {n:105, c:"se", no:5, date:"03.12.", title:"Deutschland in der Europäischen Union", teaser:"Schimmelfennig (2024): Deutschland in der EU, theoretische Annäherungen."},
   {n:106, c:"se", no:6, date:"10.12.", title:"Die wichtigsten Organe der EU und ihre Funktionen", teaser:"Weidenfeld (2021): Institutionelle Architektur der EU."},
   {n:107, c:"se", no:7, date:"17.12.", title:"Die Erweiterung der EU", teaser:"Lippert (2020): Die Erweiterungsgeschichte der Europäischen Union."},
