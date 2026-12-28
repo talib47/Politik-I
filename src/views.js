@@ -167,7 +167,7 @@ function seHowTo(){
     <p class="small muted" style="margin:0">Anleitungen zum Vertonen (Windows und Mac) sind im Verlaufsplan verlinkt. Für Gliederung, Folien und Sprechtext kannst du mich im Projekt-Chat fragen.</p></div>
   <div class="block">
     <h2>Wie schreibe ich das Essay bei Schwarz? <span class="erg">Ergänzung</span></h2>
-    <p class="small muted">Vorgaben aus dem Verlaufsplan: etwa 500 Wörter, 60 Minuten, eine von drei Fragen, vier Kriterien. Die Schritte darunter sind allgemeine Regeln, keine Vorgaben von Schwarz. Er verweist auf die Göttinger Handreichung „Einen wissenschaftlichen Essay schreiben“.</p>
+    <p class="small muted">Vorgaben aus dem Verlaufsplan: etwa 500 Wörter, 60 Minuten, eine von drei Fragen, vier Kriterien. Die Schritte darunter sind allgemeine Regeln, keine Vorgaben von Schwarz.</p>
     <ol class="gl">
       <li><b>Frage wählen</b> (5 Min.): alle drei lesen, die nehmen, zu der dir Autoren und ein Beispiel einfallen.</li>
       <li><b>Gliedern</b> (10 Min.): These, zwei bis drei Argumente mit Autor, ein Gegenargument, Fazit. 500 Wörter sind nur fünf bis sechs Absätze.</li>
@@ -175,7 +175,19 @@ function seHowTo(){
       <li><b>Hauptteil</b> (ca. 330 Wörter): je Absatz ein Argument. Begriff klären (Fachwissen), auf die Frage beziehen (Anwendung), begründen (Argumentation).</li>
       <li><b>Fazit</b> (ca. 80 Wörter): Frage direkt beantworten, Position begründen, Grenze nennen.</li>
       <li><b>Durchlesen</b> (5 Min.): Roter Faden? Jedes der vier Kriterien sichtbar?</li>
-    </ol></div>`;
+    </ol>
+    <h3>So soll der Text klingen</h3>
+    <p class="small muted">Aus der Handreichung, auf die Schwarz in Moodle verweist (Röckelein, Universität Göttingen, 2011). Sie gilt eigentlich für Essays von 3 bis 8 Seiten. Deckblatt, Literaturverzeichnis und Seitenränder sind hier weggelassen, Schwarz nennt sie für die Klausur nicht.</p>
+    <ul class="gl">
+      <li><b>Standpunkt zuerst:</b> Die Einleitung beantwortet die Frage schon kurz, der Hauptteil begründet sie.</li>
+      <li><b>Ein Absatz, ein Argument:</b> Der erste Satz sagt, worum es geht. Keine Zwischenüberschriften.</li>
+      <li><b>Autoren kurz im Satz nennen:</b> keine Fußnoten, wenige Zitate.</li>
+      <li><b>Schluss ohne Neues:</b> Das Fazit folgt aus dem Text und bringt kein weiteres Argument.</li>
+      <li><b>Kurz und aktiv:</b> kurze Sätze, lieber Verben als Substantive, wenige Adjektive.</li>
+      <li><b>Sachlich:</b> keine Umgangssprache, keine Witze, keine Polemik, keine Füllsätze.</li>
+      <li><b>„Ich“ selten, „wir“ und „uns“ nie.</b></li>
+      <li><b>Abkürzungen ausschreiben,</b> außer „d. h.“ und „z. B.“. Fremdwörter nur, wenn du sie sicher kennst.</li>
+    </ul></div>`;
 }
 /* Unklar markierte Lektionen auf der Startseite */
 function lessonRef(id){ for(const ch of courseChs()){ const i=(LESSONS[ch.n]||[]).findIndex(x=>x.id===id); if(i>=0) return {n:ch.n,i,t:LESSONS[ch.n][i].t,ch:"Sitzung "+ch.no}; } return null; }
