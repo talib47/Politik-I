@@ -40,18 +40,6 @@ function bindExamPlan(){
   if($("#exGo")) $("#exGo").onclick=()=>go("exam");
 }
 
-/* Prüfungen und Nachweise: je Leistung ein Kalenderblatt, Titel und Resttage; Erledigtes mit Häkchen statt durchgestrichen.
-   Steht auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“. Daten in APP.leist. */
-function leistBlock(){
-  const L=((APP.leist||{})[state.course]||[]).map(x=>({...x, ts:x.exam?examDateTs():x.d?new Date(x.d+"T00:00:00").getTime():null, ok1:x.done||!!(x.todo&&state.todo[x.todo])}));
-  if(!L.length) return "";
-  const M=["Jan","Feb","März","Apr","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
-  const row=x=>{ const D=x.ts?new Date(x.ts):null, n=x.ts?Math.round((x.ts-dayStart())/864e5):null;
-    const st=x.ok1?`<span class="chip l3">${x.ok||"erledigt"}</span>`:n==null?"":`<span class="chip${n>=0&&n<=14?" l2":""}">${n>1?`noch ${n} Tage`:n===1?"morgen":n===0?"heute":"vorbei"}</span>`;
-    return `<li class="${x.ok1?"on":""}"><span class="lb" aria-hidden="true">${x.ok1?`<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>`:`<b>${D.getDate()}</b><i>${M[D.getMonth()]}</i>`}</span>
-      <span class="lt"><b>${x.t}</b><span>${!x.ok1&&D?["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][D.getDay()]+" · ":""}${x.s}</span></span>${st}</li>`; };
-  return `<div class="block leist"><h2>Prüfungen und Nachweise</h2><ul>${L.map(row).join("")}</ul></div>`;
-}
 /* Schwachstellen aus allen Übungsformen der gewählten Veranstaltung */
 function weakData(){
   const cardsAll=allCards(0), byId=Object.fromEntries(cardsAll.map(c=>[c.id,c]));

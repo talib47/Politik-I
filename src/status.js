@@ -79,6 +79,36 @@ function weeklyAfter(L,cfg){
   return {list:out, unsure:true};
 }
 
+/* Countdown unter dem Titel der Startseite: große Zahl und ein Lineal vom Vorlesungsbeginn bis zur Prüfung.
+   Ein Strich je Tag, lange Striche alle 7 Tage vor dem Termin; vergangene Tage blass, heute hervorgehoben. Danach verschwindet er.
+   Je App: APP.count() = {ts, bis:"bis zur Klausur", ist:"ist Klausur"} oder null. */
+const COUNT_START=new Date(2026,9,14).getTime();
+const MON=["Jan","Feb","März","Apr","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
+function countdownBlock(){
+  const C=APP.count&&APP.count(); if(!C||!C.ts) return "";
+  const T=C.ts, d=Math.round((T-dayStart())/864e5); if(d<0) return "";
+  const n=Math.max(1,Math.round((T-COUNT_START)/864e5)), w=Math.floor(d/7), r=d%7;
+  const datum=new Date(T).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+  const rest=d===0?"Viel Erfolg!":w?`${w} ${w===1?"Woche":"Wochen"}${r?` und ${r} ${r===1?"Tag":"Tage"}`:""}`:"Endspurt";
+  let t=""; for(let i=0;i<=n;i++){ const left=n-i, c=left>d?"p":left===d?"h":"f", h=left===d?22:left%7===0?15:8;
+    t+=`<rect class="${c}" x="${i*4}" y="${22-h}" width="${left===d?3:1.6}" height="${h}" rx=".8"/>`; }
+  return `<div class="count" role="img" aria-label="${d===0?"Heute "+C.ist:`Noch ${d} ${d===1?"Tag":"Tage"} ${C.bis}, ${datum}`}">
+    <span class="cn${d===0?" wort":""}">${d===0?"Heute":d}</span>
+    <span class="ct"><b>${d===0?C.ist:`${d===1?"Tag":"Tage"} ${C.bis}`}</b><span>${datum}</span><span>${rest}</span></span>
+    <svg viewBox="0 0 ${n*4+3} 22" preserveAspectRatio="none" aria-hidden="true">${t}</svg></div>`;
+}
+/* Prüfungen und Nachweise: je Leistung ein Kalenderblatt, Titel und Resttage; Erledigtes mit Häkchen statt durchgestrichen.
+   Steht auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“.
+   Je App: APP.leist() = Liste aus {t Titel, s Text, ts oder d Datum, done belegt erledigt, todo Haken aus der Erledigt-Liste, ok Etikett, st eigenes Etikett, x Zusatzfeld}. */
+function leistBlock(titel){
+  const L=((APP.leist&&APP.leist())||[]).map(x=>({...x, ts:x.ts||(x.d?new Date(x.d+"T00:00:00").getTime():null), on:x.done||!!(x.todo&&state.todo[x.todo])}));
+  if(!L.length) return "";
+  const row=x=>{ const D=x.ts?new Date(x.ts):null, n=x.ts?Math.round((x.ts-dayStart())/864e5):null;
+    const st=x.on?`<span class="chip l3">${x.ok||"erledigt"}</span>`:n==null?"":`<span class="chip">${x.st||(n>1?`noch ${n} Tage`:n===1?"morgen":n===0?"heute":"vorbei")}</span>`;
+    return `<li class="${x.on?"on":""}"><span class="lb" aria-hidden="true">${x.on||!D?`<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>`:`<b>${D.getDate()}</b><i>${MON[D.getMonth()]}</i>`}</span>
+      <span class="lt"><b>${x.t}</b><span>${!x.on&&D?["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][D.getDay()]+" · ":""}${x.s}</span>${x.x||""}</span>${st}</li>`; };
+  return `<div class="block leist"><h2>${titel||"Prüfungen und Nachweise"}</h2><ul>${L.map(row).join("")}</ul></div>`;
+}
 /* auto:true = durch Unterlagen oder Talibs Angabe belegt, ohne etwas im Lernstand zu speichern */
 const tdOn=x=>!!state.todo[x.id]||!!x.auto;
 function todoBlock(){

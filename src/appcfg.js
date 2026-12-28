@@ -28,15 +28,12 @@ const APP={
   title:()=>cur.mx&&["recall","who","kreuz"].includes(view)?"Fragen":({cards:"Karten",recall:"Verständnisfragen",who:"Was gehört wohin?",kreuz:"Selbsttest",essay:"Essay",exam:"Probe-Essay",outline:"Gliederung",dump:"Alles aufschreiben"})[view]||"",
   exit:()=>go(TAB_OF[view]||"home")
  },
- /* Prüfungen und Nachweise, die zählen (leistBlock in plan.js): d = Datum, done = belegt erledigt, todo = Haken aus der Erledigt-Liste.
-    Frühere Erledigt-IDs vl-his, se-bib1, se-bib2, se-bib3, se-bibup, se-hisv nicht wiederverwenden. */
- leist:{
-  vl:[{t:"Essay zur Vorlesung", exam:true, s:"15–16 Uhr, PC-Hall. Angemeldet, unbenotet"}],
-  se:[
+ /* Frühere Erledigt-IDs vl-his, se-bib1, se-bib2, se-bib3, se-bibup, se-hisv nicht wiederverwenden. */
+ count:()=>state.course==="se"?{ts:examDateTs(),bis:"bis zur Essayklausur",ist:"ist Essayklausur"}:{ts:examDateTs(),bis:"bis zum Essay",ist:"ist Essay"},
+ leist:()=>state.course==="vl"?[{t:"Essay zur Vorlesung", ts:examDateTs(), s:"15–16 Uhr, PC-Hall. Angemeldet, unbenotet"}]:[
    {t:"Presseschau", d:"2027-01-20", s:"Abgabe bis 12 Uhr, MP4 und PDF. Termin wird noch bestätigt", todo:"se-presse", ok:"abgegeben"},
-   {t:"Essayklausur", exam:true, s:"8–10 Uhr, PC-Hall Essen, A-009"},
-   {t:"Bibliotheksschein", s:"In Moodle hochgeladen", done:true, ok:"abgegeben"}
-  ]},
+   {t:"Essayklausur", ts:examDateTs(), s:"8–10 Uhr, PC-Hall Essen, A-009"},
+   {t:"Bibliotheksschein", s:"In Moodle hochgeladen", done:true, ok:"abgegeben"}],
  todos:{
   vl:[
    {id:"vl-acemate", t:"Selbstlernphase: Fragen und Essay-Aufgabe auf Acemate", d:"22. und 29.10."},

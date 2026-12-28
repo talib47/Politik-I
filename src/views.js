@@ -76,6 +76,7 @@ function renderHome(){
   $("#app").innerHTML=`
     <p class="eyebrow">${C.eyebrow}</p>
     <h1>${C.title}</h1>
+    ${countdownBlock()}
     ${uploadsBlock()}
     ${ready?todayBlock():""}
     ${leistBlock()}

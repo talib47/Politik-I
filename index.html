@@ -28,18 +28,6 @@ html{font-size:calc(var(--base,100%) * var(--z,1))}
 .tag{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;vertical-align:middle;white-space:nowrap}
 .tag.core{color:var(--accent);border:1px solid var(--accent)}
 .tag.bg{color:var(--muted);border:1px dashed var(--line)}
-.leist ul{list-style:none;margin:0;padding:0}
-.leist li{display:grid;grid-template-columns:3.25rem minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:12px 0}
-.leist li+li{border-top:1px solid var(--line)} .leist li:last-child{padding-bottom:0}
-.leist .lb{display:grid;place-content:center;justify-items:center;height:3.5rem;border-radius:14px;background:var(--tint);color:var(--accent)}
-.leist .lb b{font:600 1.625rem/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
-.leist .lb i{font-style:normal;font-size:.75rem;font-weight:600;line-height:1.2;margin-top:3px}
-.leist .on .lb{background:color-mix(in srgb,var(--good) 13%,transparent);color:var(--good)}
-.leist .lb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.leist .lt{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere} .leist .lt b{font:600 1.125rem/1.25 var(--serif)}
-.leist .lt span{font-size:.8125rem;line-height:1.4;color:var(--muted)} .leist .chip{align-self:start;margin-top:4px;white-space:nowrap}
-.leist .chip.l2,.leist .chip:not(.l3){color:var(--accent);background:var(--tint)}
-@media (max-width:26rem){ .leist li{grid-template-columns:3.25rem minmax(0,1fr)} .leist .chip{grid-column:2;justify-self:start;margin-top:8px} }
 .cctx{margin:-4px 0 0;font-size:.82rem;color:var(--muted)}
 .cinfo{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .cinfo .cl{display:block}
@@ -796,6 +784,27 @@ body.fbon .etop{top:calc(52px + env(safe-area-inset-top,0px))}
 .upl .upl-sub{font-size:.8125rem;font-weight:600;color:var(--muted);margin:16px 0 6px}
 .upl .upl-how{margin:14px 0 0}
 .upl .upl-go{margin:12px 0 0;width:100%}
+
+/* Countdown unter dem Titel der Startseite, „Prüfungen und Nachweise“ (status.js) */
+.count{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:14px;align-items:center;margin:8px 0 24px}
+.count .cn{font:500 4.5rem/.8 var(--serif);letter-spacing:-.045em;color:var(--accent);font-variant-numeric:lining-nums tabular-nums;padding-top:.06em}
+.count .cn.wort{font-size:min(2.75rem,15vw);line-height:1;letter-spacing:-.02em}
+.count .ct{min-width:0;overflow-wrap:anywhere;display:grid;gap:2px;font-size:.875rem;line-height:1.35;color:var(--muted)}
+.count .ct b{font:600 1.1875rem/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.count svg{grid-column:1/-1;width:100%;height:22px;display:block}
+.count .p{fill:color-mix(in srgb,var(--muted) 30%,transparent)} .count .f{fill:color-mix(in srgb,var(--accent) 50%,transparent)} .count .h{fill:var(--accent)}
+.leist ul{list-style:none;margin:0;padding:0}
+.leist li{display:grid;grid-template-columns:3.25rem minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:12px 0}
+.leist li+li{border-top:1px solid var(--line)} .leist li:last-child{padding-bottom:0}
+.leist .lb{display:grid;place-content:center;justify-items:center;height:3.5rem;border-radius:14px;background:var(--tint);color:var(--accent)}
+.leist .lb b{font:600 1.625rem/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.leist .lb i{font-style:normal;font-size:.75rem;font-weight:600;line-height:1.2;margin-top:3px}
+.leist .on .lb{background:color-mix(in srgb,var(--good) 13%,transparent);color:var(--good)}
+.leist .lb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.leist .lt{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere} .leist .lt b{font:600 1.125rem/1.25 var(--serif)}
+.leist .lt span{font-size:.8125rem;line-height:1.4;color:var(--muted)} .leist .chip{align-self:start;margin-top:4px;white-space:nowrap}
+.leist .chip.l2,.leist .chip:not(.l3):not(.unk){color:var(--accent);background:var(--tint)}
+@media (max-width:26rem){ .leist li{grid-template-columns:3.25rem minmax(0,1fr)} .leist .chip{grid-column:2;justify-self:start;margin-top:8px} }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px)}</style>
 </head>
@@ -1173,6 +1182,7 @@ function renderHome(){
   $("#app").innerHTML=`
     <p class="eyebrow">${C.eyebrow}</p>
     <h1>${C.title}</h1>
+    ${countdownBlock()}
     ${uploadsBlock()}
     ${ready?todayBlock():""}
     ${leistBlock()}
@@ -2002,18 +2012,6 @@ function bindExamPlan(){
   if($("#exGo")) $("#exGo").onclick=()=>go("exam");
 }
 
-/* Prüfungen und Nachweise: je Leistung ein Kalenderblatt, Titel und Resttage; Erledigtes mit Häkchen statt durchgestrichen.
-   Steht auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“. Daten in APP.leist. */
-function leistBlock(){
-  const L=((APP.leist||{})[state.course]||[]).map(x=>({...x, ts:x.exam?examDateTs():x.d?new Date(x.d+"T00:00:00").getTime():null, ok1:x.done||!!(x.todo&&state.todo[x.todo])}));
-  if(!L.length) return "";
-  const M=["Jan","Feb","März","Apr","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
-  const row=x=>{ const D=x.ts?new Date(x.ts):null, n=x.ts?Math.round((x.ts-dayStart())/864e5):null;
-    const st=x.ok1?`<span class="chip l3">${x.ok||"erledigt"}</span>`:n==null?"":`<span class="chip${n>=0&&n<=14?" l2":""}">${n>1?`noch ${n} Tage`:n===1?"morgen":n===0?"heute":"vorbei"}</span>`;
-    return `<li class="${x.ok1?"on":""}"><span class="lb" aria-hidden="true">${x.ok1?`<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>`:`<b>${D.getDate()}</b><i>${M[D.getMonth()]}</i>`}</span>
-      <span class="lt"><b>${x.t}</b><span>${!x.ok1&&D?["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][D.getDay()]+" · ":""}${x.s}</span></span>${st}</li>`; };
-  return `<div class="block leist"><h2>Prüfungen und Nachweise</h2><ul>${L.map(row).join("")}</ul></div>`;
-}
 /* Schwachstellen aus allen Übungsformen der gewählten Veranstaltung */
 function weakData(){
   const cardsAll=allCards(0), byId=Object.fromEntries(cardsAll.map(c=>[c.id,c]));
@@ -2077,15 +2075,12 @@ const APP={
   title:()=>cur.mx&&["recall","who","kreuz"].includes(view)?"Fragen":({cards:"Karten",recall:"Verständnisfragen",who:"Was gehört wohin?",kreuz:"Selbsttest",essay:"Essay",exam:"Probe-Essay",outline:"Gliederung",dump:"Alles aufschreiben"})[view]||"",
   exit:()=>go(TAB_OF[view]||"home")
  },
- /* Prüfungen und Nachweise, die zählen (leistBlock in plan.js): d = Datum, done = belegt erledigt, todo = Haken aus der Erledigt-Liste.
-    Frühere Erledigt-IDs vl-his, se-bib1, se-bib2, se-bib3, se-bibup, se-hisv nicht wiederverwenden. */
- leist:{
-  vl:[{t:"Essay zur Vorlesung", exam:true, s:"15–16 Uhr, PC-Hall. Angemeldet, unbenotet"}],
-  se:[
+ /* Frühere Erledigt-IDs vl-his, se-bib1, se-bib2, se-bib3, se-bibup, se-hisv nicht wiederverwenden. */
+ count:()=>state.course==="se"?{ts:examDateTs(),bis:"bis zur Essayklausur",ist:"ist Essayklausur"}:{ts:examDateTs(),bis:"bis zum Essay",ist:"ist Essay"},
+ leist:()=>state.course==="vl"?[{t:"Essay zur Vorlesung", ts:examDateTs(), s:"15–16 Uhr, PC-Hall. Angemeldet, unbenotet"}]:[
    {t:"Presseschau", d:"2027-01-20", s:"Abgabe bis 12 Uhr, MP4 und PDF. Termin wird noch bestätigt", todo:"se-presse", ok:"abgegeben"},
-   {t:"Essayklausur", exam:true, s:"8–10 Uhr, PC-Hall Essen, A-009"},
-   {t:"Bibliotheksschein", s:"In Moodle hochgeladen", done:true, ok:"abgegeben"}
-  ]},
+   {t:"Essayklausur", ts:examDateTs(), s:"8–10 Uhr, PC-Hall Essen, A-009"},
+   {t:"Bibliotheksschein", s:"In Moodle hochgeladen", done:true, ok:"abgegeben"}],
  todos:{
   vl:[
    {id:"vl-acemate", t:"Selbstlernphase: Fragen und Essay-Aufgabe auf Acemate", d:"22. und 29.10."},
@@ -2114,7 +2109,7 @@ const APP={
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "Politik I", "w": "Muster „Prüfungen und Nachweise“, wartet auf Freigabe: eigener Block mit Kalenderblatt, Titel und Resttagen je Leistung, Erledigtes mit grünem Häkchen statt durchgestrichen (`leistBlock` in `plan.js`, Daten `APP.leist`, CSS `.leist` in `head.html`), auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“; Erledigt-Liste dafür gekürzt", "y": "Talib: Termine, Bibliotheksschein und Prüfungsleistungen gingen in den Listen unter"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block II: Folien vom 12.11. nachgetragen (2 Lektionen zu intermediärem System und vier Ansätzen des Wahlverhaltens, 12 Karten, 7 Fragen, 2 Selbsttests, 6 Zuordnungen, 4 Begriffe) und Probe-Essay zur Bundestagswahl 2025 mit Musteressay (se2-e5)", "y": "Talib geht das Seminar Datum für Datum durch; Wahlverhalten fehlte in Block II bisher ganz"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Muster „Prüfungen und Nachweise“, wartet auf Freigabe: eigener Block mit Kalenderblatt, Titel und Resttagen je Leistung, Erledigtes mit grünem Häkchen statt durchgestrichen (`leistBlock` in `plan.js`, Daten `APP.leist`, CSS `.leist` in `head.html`), auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“; Erledigt-Liste dafür gekürzt", "y": "Talib: Termine, Bibliotheksschein und Prüfungsleistungen gingen in den Listen unter"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -2182,6 +2177,36 @@ function weeklyAfter(L,cfg){
   return {list:out, unsure:true};
 }
 
+/* Countdown unter dem Titel der Startseite: große Zahl und ein Lineal vom Vorlesungsbeginn bis zur Prüfung.
+   Ein Strich je Tag, lange Striche alle 7 Tage vor dem Termin; vergangene Tage blass, heute hervorgehoben. Danach verschwindet er.
+   Je App: APP.count() = {ts, bis:"bis zur Klausur", ist:"ist Klausur"} oder null. */
+const COUNT_START=new Date(2026,9,14).getTime();
+const MON=["Jan","Feb","März","Apr","Mai","Juni","Juli","Aug","Sep","Okt","Nov","Dez"];
+function countdownBlock(){
+  const C=APP.count&&APP.count(); if(!C||!C.ts) return "";
+  const T=C.ts, d=Math.round((T-dayStart())/864e5); if(d<0) return "";
+  const n=Math.max(1,Math.round((T-COUNT_START)/864e5)), w=Math.floor(d/7), r=d%7;
+  const datum=new Date(T).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+  const rest=d===0?"Viel Erfolg!":w?`${w} ${w===1?"Woche":"Wochen"}${r?` und ${r} ${r===1?"Tag":"Tage"}`:""}`:"Endspurt";
+  let t=""; for(let i=0;i<=n;i++){ const left=n-i, c=left>d?"p":left===d?"h":"f", h=left===d?22:left%7===0?15:8;
+    t+=`<rect class="${c}" x="${i*4}" y="${22-h}" width="${left===d?3:1.6}" height="${h}" rx=".8"/>`; }
+  return `<div class="count" role="img" aria-label="${d===0?"Heute "+C.ist:`Noch ${d} ${d===1?"Tag":"Tage"} ${C.bis}, ${datum}`}">
+    <span class="cn${d===0?" wort":""}">${d===0?"Heute":d}</span>
+    <span class="ct"><b>${d===0?C.ist:`${d===1?"Tag":"Tage"} ${C.bis}`}</b><span>${datum}</span><span>${rest}</span></span>
+    <svg viewBox="0 0 ${n*4+3} 22" preserveAspectRatio="none" aria-hidden="true">${t}</svg></div>`;
+}
+/* Prüfungen und Nachweise: je Leistung ein Kalenderblatt, Titel und Resttage; Erledigtes mit Häkchen statt durchgestrichen.
+   Steht auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“.
+   Je App: APP.leist() = Liste aus {t Titel, s Text, ts oder d Datum, done belegt erledigt, todo Haken aus der Erledigt-Liste, ok Etikett, st eigenes Etikett, x Zusatzfeld}. */
+function leistBlock(titel){
+  const L=((APP.leist&&APP.leist())||[]).map(x=>({...x, ts:x.ts||(x.d?new Date(x.d+"T00:00:00").getTime():null), on:x.done||!!(x.todo&&state.todo[x.todo])}));
+  if(!L.length) return "";
+  const row=x=>{ const D=x.ts?new Date(x.ts):null, n=x.ts?Math.round((x.ts-dayStart())/864e5):null;
+    const st=x.on?`<span class="chip l3">${x.ok||"erledigt"}</span>`:n==null?"":`<span class="chip">${x.st||(n>1?`noch ${n} Tage`:n===1?"morgen":n===0?"heute":"vorbei")}</span>`;
+    return `<li class="${x.on?"on":""}"><span class="lb" aria-hidden="true">${x.on||!D?`<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>`:`<b>${D.getDate()}</b><i>${MON[D.getMonth()]}</i>`}</span>
+      <span class="lt"><b>${x.t}</b><span>${!x.on&&D?["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][D.getDay()]+" · ":""}${x.s}</span>${x.x||""}</span>${st}</li>`; };
+  return `<div class="block leist"><h2>${titel||"Prüfungen und Nachweise"}</h2><ul>${L.map(row).join("")}</ul></div>`;
+}
 /* auto:true = durch Unterlagen oder Talibs Angabe belegt, ohne etwas im Lernstand zu speichern */
 const tdOn=x=>!!state.todo[x.id]||!!x.auto;
 function todoBlock(){
@@ -2245,7 +2270,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-28", "a": "Politik I", "w": "Muster „Prüfungen und Nachweise“, wartet auf Freigabe: eigener Block mit Kalenderblatt, Titel und Resttagen je Leistung, Erledigtes mit grünem Häkchen statt durchgestrichen (`leistBlock` in `plan.js`, Daten `APP.leist`, CSS `.leist` in `head.html`), auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“; Erledigt-Liste dafür gekürzt", "y": "Talib: Termine, Bibliotheksschein und Prüfungsleistungen gingen in den Listen unter"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block II: Folien vom 12.11. nachgetragen (2 Lektionen zu intermediärem System und vier Ansätzen des Wahlverhaltens, 12 Karten, 7 Fragen, 2 Selbsttests, 6 Zuordnungen, 4 Begriffe) und Probe-Essay zur Bundestagswahl 2025 mit Musteressay (se2-e5)", "y": "Talib geht das Seminar Datum für Datum durch; Wahlverhalten fehlte in Block II bisher ganz"}];
+const BRUECKE=[{"d": "2026-12-28", "a": "alle", "w": "Countdown (Muster BiWi II) und „Prüfungen und Nachweise“ (Muster Politik I) in alle Apps übernommen; Code gemeinsam in `status.js` (W&G I: wortgleich in der `index.html`), CSS in `design.css`, Daten je App in `APP.count` und `APP.leist`; doppelte Punkte aus den Erledigt-Listen entfernt, Quiz-Stand in Ökonomisches Denken als Kalenderblätter", "y": "Talib hat beide Muster freigegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Muster „Prüfungen und Nachweise“, wartet auf Freigabe: eigener Block mit Kalenderblatt, Titel und Resttagen je Leistung, Erledigtes mit grünem Häkchen statt durchgestrichen (`leistBlock` in `plan.js`, Daten `APP.leist`, CSS `.leist` in `head.html`), auf der Startseite unter „Heute“ und in der Statistik über „Erledigt?“; Erledigt-Liste dafür gekürzt", "y": "Talib: Termine, Bibliotheksschein und Prüfungsleistungen gingen in den Listen unter"}, {"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -10004,7 +10029,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="13f7a033275c", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="ee4d37074e06", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
