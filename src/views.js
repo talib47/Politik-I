@@ -108,7 +108,7 @@ function examInfoBlock(){
   return `<div class="block"><h2>So wird geprüft</h2>
     <div class="klist">
       <b>Form</b><span><b>Essayklausur, 60 Minuten</b>, in Präsenz in der PC-Hall Essen (A-009), keine Hilfsmittel</span>
-      <b>Aufgabe</b><span>ein Essay von <b>etwa 500 Wörtern</b> zu <b>einer von drei Fragen</b>. Die Fragen kommen aus den Themen der wöchentlichen Präsentationen. Fünf Beispiele von Schwarz: drei in Block I, Lektion 1, dazu Erweiterung (Block VII) und Demokratiedefizit (Block IX, folgt).</span>
+      <b>Aufgabe</b><span>ein Essay von <b>etwa 500 Wörtern</b> zu <b>einer von drei Fragen</b>. Die Fragen kommen aus den Themen der wöchentlichen Präsentationen. Fünf Beispiele von Schwarz: drei in Block I, Lektion 1, dazu Erweiterung (Block VII) und Demokratiedefizit (Block IX).</span>
       <b>Bewertung</b><span>bestanden oder nicht bestanden. Vier Kriterien: Aufbau und Struktur, Argumentation (roter Faden, analytischer Rahmen), Fachwissen, Anwendung des fachspezifischen Wissens. Je Kriterium „gut“, „hinreichend“ oder „unzureichend“. Bestanden, wenn kein Kriterium unzureichend ist.</span>
       <b>Termin</b><span>${when}, 8–10 Uhr, 60 Minuten Schreibzeit. Nachschreiben: noch offen, angefragt ist der 04.03.2027</span>
       <b>Themen</b><span>Die <b>drei beliebtesten</b> der acht Blockthemen (II bis IX) werden Klausurthemen. Vorabstimmung in Moodle unter 17.12., endgültig abgestimmt wird in der Abschlusssitzung am 28.01. (Zoom). Die genauen Fragen gibt es erst am Klausurtag.</span>

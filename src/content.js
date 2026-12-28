@@ -30,7 +30,7 @@ const CHAPTERS=[
   {n:106, c:"se", no:6, date:"10.12.", title:"Die wichtigsten Organe der EU und ihre Funktionen", teaser:"Weidenfeld (2021): Institutionelle Architektur der EU."},
   {n:107, c:"se", no:7, date:"17.12.", title:"Die Erweiterung der EU", teaser:"Lippert (2020): Die Erweiterungsgeschichte der Europäischen Union."},
   {n:108, c:"se", no:8, date:"14.01.", title:"Europa als normative Macht?", teaser:"Zivilmacht, normative Macht, sanfter Hegemon: Niemann/Junne, Duchêne, Bull, Manners, Diez. Dazu zwei aktuelle Fälle."},
-  {n:109, c:"se", no:9, date:"21.01.", title:"Die EU: effizient, effektiv und demokratisch?", teaser:"Abels (2020): Legitimität, Legitimation und das Demokratiedefizit der EU."}
+  {n:109, c:"se", no:9, date:"21.01.", title:"Die EU: effizient, effektiv und demokratisch?", teaser:"Input, Output, Throughput und das Demokratiedefizit: Abels, Majone, Moravcsik, Follesdal/Hix, Schmidt. Dazu aktuelle Fälle."}
 ];
 const LESSONS={}, CARDS={}, ESSAYS=[], KREUZ=[];
 /* Kapitel einer Veranstaltung, und ob ein Kapitel schon Inhalte hat */
