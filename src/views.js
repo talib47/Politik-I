@@ -98,11 +98,11 @@ function examInfoBlock(){
     <div class="klist">
       <b>Form</b><span><b>Essay, 60 Minuten</b>, schriftlich am PC in der PC-Hall</span>
       <b>Bewertung</b><span>unbenotet, also nur bestehen</span>
-      <b>Termin</b><span>${when}. Zweittermin 04.03.2027, jeweils 14–15 Uhr</span>
-      <b>Anmeldung</b><span>über HIS in One</span>
+      <b>Termin</b><span>${when}, <b>15–16 Uhr</b> (HISinOne). Zweittermin laut Folie 04.03.2027, 14–15 Uhr</span>
+      <b>Anmeldung</b><span>erledigt, zugelassen im 1. Versuch. Abmelden geht bis 7 Tage vorher.</span>
       <b>Hilfen</b><span>Fragen und kurze Essay-Aufgabe auf Acemate (Moodle), Q&amp;A am 21.01.</span>
     </div>
-    <p class="small muted" style="margin:0">Quelle: Folie „Modulprüfung“ vom 15.10. Dort steht beim Termin „2026“, gemeint ist Februar 2027. In der Projektbeschreibung steht „Klausur“, die Folie gilt.</p></div>`;
+    <p class="small muted" style="margin:0">Quelle: Folie „Modulprüfung“ vom 15.10., Uhrzeit aus HISinOne (28.12.). Die Folie nennt 14–15 Uhr, verbindlich ist HISinOne. In der Projektbeschreibung steht „Klausur“, die Folie gilt.</p></div>`;
   return `<div class="block"><h2>So wird geprüft</h2>
     <div class="klist">
       <b>Form</b><span><b>Essayklausur, 60 Minuten</b>, in Präsenz in der PC-Hall Essen (A-009), keine Hilfsmittel</span>
@@ -116,7 +116,7 @@ function examInfoBlock(){
     <div class="klist">
       <b>Lektüre</b><span>Textgrundlage jeder Sitzung vorbereitend lesen</span>
       <b>Presseschau</b><span>etwa 10 Minuten, vertonte PPT als MP4 (siehe unten)</span>
-      <b>Bibliotheksschein</b><span>dreiteilig, empfohlen ist „Fachrecherche Politikwissenschaft“. Bestätigung als PDF bis <b>Fr 05.02.2027</b> in Moodle hochladen</span>
+      <b>Bibliotheksschein</b><span>dreiteilig, empfohlen ist „Fachrecherche Politikwissenschaft“. <b>Erledigt:</b> in Moodle abgegeben (Frist war Fr 05.02.2027)</span>
     </div></div>`;
 }
 function essayHowTo(){
@@ -136,7 +136,7 @@ function essayHowTo(){
 function seHowTo(){
   const open=Date.now()<new Date(2026,10,5).getTime();
   return `<div class="block"><h2>Presseschau (Studienleistung)</h2>
-    ${open?`<p class="small" style="margin:0 0 8px"><b>Thema wählen bis Mi 04.11., 23:59</b> in Moodle unter „Vergabe Presseschauen und Referate“.</p>`:`<p class="small"><b>Dein Termin: 09.1 Presseschau</b> zu Block IX „Die EU: effizient, effektiv und demokratisch?“ (Do 21.01., Textgrundlage Abels 2020). Abgabe <b>Mi 20.01., 12 Uhr</b>.</p>`}
+    ${open?`<p class="small" style="margin:0 0 8px"><b>Thema wählen bis Mi 04.11., 23:59</b> in Moodle unter „Vergabe Presseschauen und Referate“.</p>`:`<p class="small"><b>Dein Termin: 09.1 Presseschau</b> zu Block IX „Die EU: effizient, effektiv und demokratisch?“ (Do 21.01., Textgrundlage Abels 2020). Abgabe <b>Mi 20.01., 12 Uhr</b>.</p><p class="small muted">In HISinOne heißt die Presseschau „Vortrag“ (31.03.2027, ohne Uhrzeit). Das ist vermutlich nur ein Platzhalter, es zählt die Abgabe am 20.01. Der Termin 09.1 ist noch nicht bestätigt: Eine PDF nennt 04.1, die Rückfrage an Dr. Schwarz läuft.</p>`}
     <div class="klist">
       <b>Länge</b><span>nicht länger als 10 Minuten (ein Referat höchstens 25 Minuten)</span>
       <b>Inhalt</b><span>Presseberichte der <b>vergangenen Woche</b> zu seminarrelevanten Themen</span>

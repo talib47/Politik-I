@@ -1,8 +1,8 @@
 /* ================= Prüfungstermin, Plan für Probeprüfungen und Schwachstellen (aus Wirtschaft II) =================
    Termin je Veranstaltung in state.examDates (vl/se). Ohne Eintrag gilt der Termin aus den Unterlagen (nur angezeigt,
-   nicht gespeichert): Vorlesung 04.02.2027 laut Folie „Modulprüfung“. */
+   nicht gespeichert): beide am 04.02.2027; Vorlesung laut HISinOne 15–16 Uhr (Folie „Modulprüfung“: 14–15 Uhr, HISinOne ist verbindlich). */
 const EXAM_DEFAULT={vl:"2027-02-04", se:"2027-02-04"};
-const EXAM_SRC={vl:"Termin aus der Folie „Modulprüfung“.", se:"Termin aus dem Verlaufsplan (8–10 Uhr, PC-Hall Essen A-009)."};
+const EXAM_SRC={vl:"Termin laut HISinOne: 15–16 Uhr, elektronische Klausur in der PC Hall.", se:"Termin aus dem Verlaufsplan (8–10 Uhr, PC-Hall Essen A-009)."};
 const fmtDate=t=>{ const d=new Date(t); return ["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."; };
 const examDateStr=()=>(state.examDates||{})[state.course]||EXAM_DEFAULT[state.course]||null;
 const examDateTs=()=>{ const s=examDateStr(); if(!s) return null; const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d).getTime(); };

@@ -79,11 +79,13 @@ function weeklyAfter(L,cfg){
   return {list:out, unsure:true};
 }
 
+/* auto:true = durch Unterlagen oder Talibs Angabe belegt, ohne etwas im Lernstand zu speichern */
+const tdOn=x=>!!state.todo[x.id]||!!x.auto;
 function todoBlock(){
   const L=(APP.todos||{})[CK()]||[]; if(!L.length) return "";
-  const done=L.filter(x=>state.todo[x.id]).length;
+  const done=L.filter(tdOn).length;
   return `<div class="block"><h2>Erledigt? <span class="small muted" style="font-weight:400">${done} von ${L.length}</span></h2>
-    ${L.map(x=>`<label class="check todo${state.todo[x.id]?" on":""}"><input type="checkbox" data-todo="${x.id}" ${state.todo[x.id]?"checked":""}><span>${x.t}${x.d?`<span class="small muted"> · ${x.d}</span>`:""}</span></label>`).join("")}</div>`;
+    ${L.map(x=>`<label class="check todo${tdOn(x)?" on":""}"><input type="checkbox" data-todo="${x.id}" ${tdOn(x)?"checked":""} ${x.auto?"disabled":""}><span>${x.t}${x.d?`<span class="small muted"> · ${x.d}</span>`:""}</span></label>`).join("")}</div>`;
 }
 function bindTodo(){
   document.querySelectorAll("[data-todo]").forEach(c=>c.onchange=()=>{ const k=c.dataset.todo; if(c.checked) state.todo[k]=Date.now(); else delete state.todo[k]; save(); render(); });

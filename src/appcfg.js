@@ -31,7 +31,7 @@ const APP={
  todos:{
   vl:[
    {id:"vl-acemate", t:"Selbstlernphase: Fragen und Essay-Aufgabe auf Acemate", d:"22. und 29.10."},
-   {id:"vl-his", t:"Zur Prüfung in HIS in One angemeldet", d:"Frist im HIS prüfen"},
+   {id:"vl-his", t:"Zur Prüfung in HISinOne angemeldet", d:"zugelassen, Do 04.02., 15–16 Uhr", auto:true},
    {id:"vl-qa", t:"Q&A zur Prüfung", d:"21.01."}
   ],
   se:[
@@ -40,10 +40,11 @@ const APP={
    {id:"se-psam", t:"Presseschau: Artikel gesammelt und Folien gebaut", d:"13.–18.01."},
    {id:"se-presse", t:"Presseschau aufgenommen, MP4 auf Sciebo, Link und PDF per Mail", d:"Mi 20.01., 12 Uhr"},
    {id:"se-vote", t:"Über die Essaythemen abgestimmt (Link in Moodle unter 17.12.)", d:"Frist in Moodle prüfen"},
-   {id:"se-bib1", t:"Bibliotheksschein Teil 1"},
-   {id:"se-bib2", t:"Bibliotheksschein Teil 2"},
-   {id:"se-bib3", t:"Bibliotheksschein Teil 3: Fachrecherche Politikwissenschaft"},
-   {id:"se-bibup", t:"Bestätigung als PDF in Moodle hochgeladen", d:"bis Fr 05.02., 23:59"},
-   {id:"se-his", t:"Zur Prüfung in HIS in One angemeldet", d:"Frist im HIS prüfen"}
+   {id:"se-bib1", t:"Bibliotheksschein Teil 1", auto:true},
+   {id:"se-bib2", t:"Bibliotheksschein Teil 2", auto:true},
+   {id:"se-bib3", t:"Bibliotheksschein Teil 3: Fachrecherche Politikwissenschaft", auto:true},
+   {id:"se-bibup", t:"Bibliotheksschein in Moodle abgegeben", d:"erledigt, Stand 28.12.", auto:true},
+   {id:"se-hisv", t:"Presseschau in HISinOne angemeldet", d:"steht dort als „Vortrag“, zugelassen", auto:true},
+   {id:"se-his", t:"Essayklausur in HISinOne geprüft", d:"Status „zugelassen“ und Uhrzeit am 04.02."}
   ]}
 };

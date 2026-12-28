@@ -1183,11 +1183,11 @@ function examInfoBlock(){
     <div class="klist">
       <b>Form</b><span><b>Essay, 60 Minuten</b>, schriftlich am PC in der PC-Hall</span>
       <b>Bewertung</b><span>unbenotet, also nur bestehen</span>
-      <b>Termin</b><span>${when}. Zweittermin 04.03.2027, jeweils 14–15 Uhr</span>
-      <b>Anmeldung</b><span>über HIS in One</span>
+      <b>Termin</b><span>${when}, <b>15–16 Uhr</b> (HISinOne). Zweittermin laut Folie 04.03.2027, 14–15 Uhr</span>
+      <b>Anmeldung</b><span>erledigt, zugelassen im 1. Versuch. Abmelden geht bis 7 Tage vorher.</span>
       <b>Hilfen</b><span>Fragen und kurze Essay-Aufgabe auf Acemate (Moodle), Q&amp;A am 21.01.</span>
     </div>
-    <p class="small muted" style="margin:0">Quelle: Folie „Modulprüfung“ vom 15.10. Dort steht beim Termin „2026“, gemeint ist Februar 2027. In der Projektbeschreibung steht „Klausur“, die Folie gilt.</p></div>`;
+    <p class="small muted" style="margin:0">Quelle: Folie „Modulprüfung“ vom 15.10., Uhrzeit aus HISinOne (28.12.). Die Folie nennt 14–15 Uhr, verbindlich ist HISinOne. In der Projektbeschreibung steht „Klausur“, die Folie gilt.</p></div>`;
   return `<div class="block"><h2>So wird geprüft</h2>
     <div class="klist">
       <b>Form</b><span><b>Essayklausur, 60 Minuten</b>, in Präsenz in der PC-Hall Essen (A-009), keine Hilfsmittel</span>
@@ -1201,7 +1201,7 @@ function examInfoBlock(){
     <div class="klist">
       <b>Lektüre</b><span>Textgrundlage jeder Sitzung vorbereitend lesen</span>
       <b>Presseschau</b><span>etwa 10 Minuten, vertonte PPT als MP4 (siehe unten)</span>
-      <b>Bibliotheksschein</b><span>dreiteilig, empfohlen ist „Fachrecherche Politikwissenschaft“. Bestätigung als PDF bis <b>Fr 05.02.2027</b> in Moodle hochladen</span>
+      <b>Bibliotheksschein</b><span>dreiteilig, empfohlen ist „Fachrecherche Politikwissenschaft“. <b>Erledigt:</b> in Moodle abgegeben (Frist war Fr 05.02.2027)</span>
     </div></div>`;
 }
 function essayHowTo(){
@@ -1221,7 +1221,7 @@ function essayHowTo(){
 function seHowTo(){
   const open=Date.now()<new Date(2026,10,5).getTime();
   return `<div class="block"><h2>Presseschau (Studienleistung)</h2>
-    ${open?`<p class="small" style="margin:0 0 8px"><b>Thema wählen bis Mi 04.11., 23:59</b> in Moodle unter „Vergabe Presseschauen und Referate“.</p>`:`<p class="small"><b>Dein Termin: 09.1 Presseschau</b> zu Block IX „Die EU: effizient, effektiv und demokratisch?“ (Do 21.01., Textgrundlage Abels 2020). Abgabe <b>Mi 20.01., 12 Uhr</b>.</p>`}
+    ${open?`<p class="small" style="margin:0 0 8px"><b>Thema wählen bis Mi 04.11., 23:59</b> in Moodle unter „Vergabe Presseschauen und Referate“.</p>`:`<p class="small"><b>Dein Termin: 09.1 Presseschau</b> zu Block IX „Die EU: effizient, effektiv und demokratisch?“ (Do 21.01., Textgrundlage Abels 2020). Abgabe <b>Mi 20.01., 12 Uhr</b>.</p><p class="small muted">In HISinOne heißt die Presseschau „Vortrag“ (31.03.2027, ohne Uhrzeit). Das ist vermutlich nur ein Platzhalter, es zählt die Abgabe am 20.01. Der Termin 09.1 ist noch nicht bestätigt: Eine PDF nennt 04.1, die Rückfrage an Dr. Schwarz läuft.</p>`}
     <div class="klist">
       <b>Länge</b><span>nicht länger als 10 Minuten (ein Referat höchstens 25 Minuten)</span>
       <b>Inhalt</b><span>Presseberichte der <b>vergangenen Woche</b> zu seminarrelevanten Themen</span>
@@ -1949,9 +1949,9 @@ function todayBlock(){
 
 /* ================= Prüfungstermin, Plan für Probeprüfungen und Schwachstellen (aus Wirtschaft II) =================
    Termin je Veranstaltung in state.examDates (vl/se). Ohne Eintrag gilt der Termin aus den Unterlagen (nur angezeigt,
-   nicht gespeichert): Vorlesung 04.02.2027 laut Folie „Modulprüfung“. */
+   nicht gespeichert): beide am 04.02.2027; Vorlesung laut HISinOne 15–16 Uhr (Folie „Modulprüfung“: 14–15 Uhr, HISinOne ist verbindlich). */
 const EXAM_DEFAULT={vl:"2027-02-04", se:"2027-02-04"};
-const EXAM_SRC={vl:"Termin aus der Folie „Modulprüfung“.", se:"Termin aus dem Verlaufsplan (8–10 Uhr, PC-Hall Essen A-009)."};
+const EXAM_SRC={vl:"Termin laut HISinOne: 15–16 Uhr, elektronische Klausur in der PC Hall.", se:"Termin aus dem Verlaufsplan (8–10 Uhr, PC-Hall Essen A-009)."};
 const fmtDate=t=>{ const d=new Date(t); return ["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."; };
 const examDateStr=()=>(state.examDates||{})[state.course]||EXAM_DEFAULT[state.course]||null;
 const examDateTs=()=>{ const s=examDateStr(); if(!s) return null; const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d).getTime(); };
@@ -2055,7 +2055,7 @@ const APP={
  todos:{
   vl:[
    {id:"vl-acemate", t:"Selbstlernphase: Fragen und Essay-Aufgabe auf Acemate", d:"22. und 29.10."},
-   {id:"vl-his", t:"Zur Prüfung in HIS in One angemeldet", d:"Frist im HIS prüfen"},
+   {id:"vl-his", t:"Zur Prüfung in HISinOne angemeldet", d:"zugelassen, Do 04.02., 15–16 Uhr", auto:true},
    {id:"vl-qa", t:"Q&A zur Prüfung", d:"21.01."}
   ],
   se:[
@@ -2064,11 +2064,12 @@ const APP={
    {id:"se-psam", t:"Presseschau: Artikel gesammelt und Folien gebaut", d:"13.–18.01."},
    {id:"se-presse", t:"Presseschau aufgenommen, MP4 auf Sciebo, Link und PDF per Mail", d:"Mi 20.01., 12 Uhr"},
    {id:"se-vote", t:"Über die Essaythemen abgestimmt (Link in Moodle unter 17.12.)", d:"Frist in Moodle prüfen"},
-   {id:"se-bib1", t:"Bibliotheksschein Teil 1"},
-   {id:"se-bib2", t:"Bibliotheksschein Teil 2"},
-   {id:"se-bib3", t:"Bibliotheksschein Teil 3: Fachrecherche Politikwissenschaft"},
-   {id:"se-bibup", t:"Bestätigung als PDF in Moodle hochgeladen", d:"bis Fr 05.02., 23:59"},
-   {id:"se-his", t:"Zur Prüfung in HIS in One angemeldet", d:"Frist im HIS prüfen"}
+   {id:"se-bib1", t:"Bibliotheksschein Teil 1", auto:true},
+   {id:"se-bib2", t:"Bibliotheksschein Teil 2", auto:true},
+   {id:"se-bib3", t:"Bibliotheksschein Teil 3: Fachrecherche Politikwissenschaft", auto:true},
+   {id:"se-bibup", t:"Bibliotheksschein in Moodle abgegeben", d:"erledigt, Stand 28.12.", auto:true},
+   {id:"se-hisv", t:"Presseschau in HISinOne angemeldet", d:"steht dort als „Vortrag“, zugelassen", auto:true},
+   {id:"se-his", t:"Essayklausur in HISinOne geprüft", d:"Status „zugelassen“ und Uhrzeit am 04.02."}
   ]}
 };
 
@@ -2085,7 +2086,7 @@ const APP={
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block II: Folien vom 12.11. nachgetragen (2 Lektionen zu intermediärem System und vier Ansätzen des Wahlverhaltens, 12 Karten, 7 Fragen, 2 Selbsttests, 6 Zuordnungen, 4 Begriffe) und Probe-Essay zur Bundestagswahl 2025 mit Musteressay (se2-e5)", "y": "Talib geht das Seminar Datum für Datum durch; Wahlverhalten fehlte in Block II bisher ganz"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block I: Einführungsfolien vom 29.10. nachgetragen (1 Lektion, 6 Karten, 3 Fragen, 1 Selbsttest) und erste Beispiel-Klausurfrage von Schwarz als Probe-Essay mit Musteressay (se2-e4, Block II); Bewertungsfragen und Länge der Presseschau nach den Folien", "y": "Talib geht jetzt auch das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar: Block „Unterlagen“ nach Moodle-Screenshot berichtigt (je Block fehlen „Folien des Dozenten“, ab Block III auch Referat oder Presseschau; die Texte liegen schon im Projekt), Vorabstimmung der Essaythemen in der Erledigt-Liste", "y": "Talib hat den ganzen Seminarkurs als Screenshot geschickt; bisher galt fälschlich „Seminar ohne Folien“"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block II: Folien vom 12.11. nachgetragen (2 Lektionen zu intermediärem System und vier Ansätzen des Wahlverhaltens, 12 Karten, 7 Fragen, 2 Selbsttests, 6 Zuordnungen, 4 Begriffe) und Probe-Essay zur Bundestagswahl 2025 mit Musteressay (se2-e5)", "y": "Talib geht das Seminar Datum für Datum durch; Wahlverhalten fehlte in Block II bisher ganz"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block I: Einführungsfolien vom 29.10. nachgetragen (1 Lektion, 6 Karten, 3 Fragen, 1 Selbsttest) und erste Beispiel-Klausurfrage von Schwarz als Probe-Essay mit Musteressay (se2-e4, Block II); Bewertungsfragen und Länge der Presseschau nach den Folien", "y": "Talib geht jetzt auch das Seminar Datum für Datum durch"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -2153,11 +2154,13 @@ function weeklyAfter(L,cfg){
   return {list:out, unsure:true};
 }
 
+/* auto:true = durch Unterlagen oder Talibs Angabe belegt, ohne etwas im Lernstand zu speichern */
+const tdOn=x=>!!state.todo[x.id]||!!x.auto;
 function todoBlock(){
   const L=(APP.todos||{})[CK()]||[]; if(!L.length) return "";
-  const done=L.filter(x=>state.todo[x.id]).length;
+  const done=L.filter(tdOn).length;
   return `<div class="block"><h2>Erledigt? <span class="small muted" style="font-weight:400">${done} von ${L.length}</span></h2>
-    ${L.map(x=>`<label class="check todo${state.todo[x.id]?" on":""}"><input type="checkbox" data-todo="${x.id}" ${state.todo[x.id]?"checked":""}><span>${x.t}${x.d?`<span class="small muted"> · ${x.d}</span>`:""}</span></label>`).join("")}</div>`;
+    ${L.map(x=>`<label class="check todo${tdOn(x)?" on":""}"><input type="checkbox" data-todo="${x.id}" ${tdOn(x)?"checked":""} ${x.auto?"disabled":""}><span>${x.t}${x.d?`<span class="small muted"> · ${x.d}</span>`:""}</span></label>`).join("")}</div>`;
 }
 function bindTodo(){
   document.querySelectorAll("[data-todo]").forEach(c=>c.onchange=()=>{ const k=c.dataset.todo; if(c.checked) state.todo[k]=Date.now(); else delete state.todo[k]; save(); render(); });
@@ -2214,7 +2217,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block II: Folien vom 12.11. nachgetragen (2 Lektionen zu intermediärem System und vier Ansätzen des Wahlverhaltens, 12 Karten, 7 Fragen, 2 Selbsttests, 6 Zuordnungen, 4 Begriffe) und Probe-Essay zur Bundestagswahl 2025 mit Musteressay (se2-e5)", "y": "Talib geht das Seminar Datum für Datum durch; Wahlverhalten fehlte in Block II bisher ganz"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block I: Einführungsfolien vom 29.10. nachgetragen (1 Lektion, 6 Karten, 3 Fragen, 1 Selbsttest) und erste Beispiel-Klausurfrage von Schwarz als Probe-Essay mit Musteressay (se2-e4, Block II); Bewertungsfragen und Länge der Presseschau nach den Folien", "y": "Talib geht jetzt auch das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar: Block „Unterlagen“ nach Moodle-Screenshot berichtigt (je Block fehlen „Folien des Dozenten“, ab Block III auch Referat oder Presseschau; die Texte liegen schon im Projekt), Vorabstimmung der Essaythemen in der Erledigt-Liste", "y": "Talib hat den ganzen Seminarkurs als Screenshot geschickt; bisher galt fälschlich „Seminar ohne Folien“"}];
+const BRUECKE=[{"d": "2026-12-28", "a": "alle", "w": "Prüfungstermine aus HISinOne eingetragen (Politik-Vorlesung 04.02. 15–16 Uhr statt 14 Uhr, Sozialstruktur 11.02. 10:30, Makro 12.02. 12:30 mit 2. Termin 18.03., BiWi II 17.02. zwischen 10:00 und 18:30), Stichtag 31.01. abgelöst, Anmeldungen und Bibliotheksschein fest abgehakt, Probeklausuren Makro auf Sonntage gelegt", "y": "Talib hat die Belegungen aus HISinOne geschickt und den Bibliotheksschein in Moodle abgegeben"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block V „Deutschland in der Europäischen Union“ (13 Lektionen, 32 Karten, 29 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 03.12., Schimmelfennig 2024 und den Empfehlungen Axt/Milososki/Schwarz 2007, Bulmer 2020, Große Hüttmann 2024, Rudzio 2019; Beispielfrage 3 von Schwarz (Führungsmacht oder Koordinator) als Probe-Essay mit eigener Lektion Fallwissen zum EU-Haushalt", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block IV „Der Föderalismus“ (12 Lektionen, 29 Karten, 30 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 26.11., von Beyme/Busch 2023 Kap. 10 und den Empfehlungen Broschek 2016, Benz 2005, K.-A. Schwarz 2019, Schmidt 2016; Beispielfrage 2 von Schwarz (Social Media und Jugendschutz) als Probe-Essay mit eigener Lektion Fallwissen", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-28", "a": "Politik I", "w": "Seminar Block III „Regierung und Parlament“ (10 Lektionen, 29 Karten, 25 Fragen, 5 Selbsttests, 3 Probe-Essays mit Musteressay, 12 Zuordnungen, 10 Begriffe) aus Folien 19.11., Schuett-Wetschky 2005 und den Empfehlungen Schmidt 2016 (zwei Kapitel), von Beyme 2010, Decker 2018; aktueller Fall im Probe-Essay: Stromsteuer 2027", "y": "Talib geht das Seminar Datum für Datum durch"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block II: Folien vom 12.11. nachgetragen (2 Lektionen zu intermediärem System und vier Ansätzen des Wahlverhaltens, 12 Karten, 7 Fragen, 2 Selbsttests, 6 Zuordnungen, 4 Begriffe) und Probe-Essay zur Bundestagswahl 2025 mit Musteressay (se2-e5)", "y": "Talib geht das Seminar Datum für Datum durch; Wahlverhalten fehlte in Block II bisher ganz"}, {"d": "2026-12-27", "a": "Politik I", "w": "Seminar Block I: Einführungsfolien vom 29.10. nachgetragen (1 Lektion, 6 Karten, 3 Fragen, 1 Selbsttest) und erste Beispiel-Klausurfrage von Schwarz als Probe-Essay mit Musteressay (se2-e4, Block II); Bewertungsfragen und Länge der Presseschau nach den Folien", "y": "Talib geht jetzt auch das Seminar Datum für Datum durch"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -9973,7 +9976,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="e191749c2591", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="ec93da68572b", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }
