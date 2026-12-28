@@ -78,6 +78,7 @@ function renderHome(){
     <h1>${C.title}</h1>
     ${uploadsBlock()}
     ${ready?todayBlock():""}
+    ${leistBlock()}
     ${homeReview()}
     ${nx&&ready?`<div class="block"><p class="eyebrow">Als Nächstes · ${nx.label}</p><h2>${nx.title}</h2><button class="btn ghost" id="goNext">Weiter lernen</button></div>`:""}
     ${chs.length?`<p class="sect"><span>Sitzungen</span><span>${state.course==="vl"?"Folien nach jeder Sitzung":"Texte und Folien auf Moodle, asynchron"}</span></p><div class="block"><div class="tlist">${chs.map(chapRow).join("")}</div></div>`:""}
@@ -116,7 +117,6 @@ function examInfoBlock(){
     <div class="klist">
       <b>Lektüre</b><span>Textgrundlage jeder Sitzung vorbereitend lesen</span>
       <b>Presseschau</b><span>etwa 10 Minuten, vertonte PPT als MP4 (siehe unten)</span>
-      <b>Bibliotheksschein</b><span>dreiteilig, empfohlen ist „Fachrecherche Politikwissenschaft“. <b>Erledigt:</b> in Moodle abgegeben (Frist war Fr 05.02.2027)</span>
     </div></div>`;
 }
 function essayHowTo(){
@@ -501,6 +501,7 @@ function renderStats(){
         <div class="bw"><i style="height:${n?Math.max(4,Math.round(n/mx*100)):0}%"></i></div>
         <span class="wd">${wd[d.getDay()]}</span><span class="dt">${d.getDate()}.${d.getMonth()+1}.</span>
         <span class="n">${n||"–"}</span><span class="u">${n?(n===1?"Aktion":"Aktionen"):""}</span></div>`).join("")}</div>${motivLine()}</div>
+    ${leistBlock()}
     ${todoBlock()}
     ${examPlanBlock()}
     ${weakBlock()}
