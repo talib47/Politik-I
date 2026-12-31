@@ -430,6 +430,8 @@ function showLessonSheet(ref){ const x=LESSONS[ref.n][ref.i]; const el=document.
   const close=()=>{ el.remove(); document.removeEventListener("keydown",esc,true); }; const esc=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
   el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); }; el.onpointerdown=e=>e.stopPropagation();
   document.addEventListener("keydown",esc,true); enhanceLesson(el.querySelector(".lesson")); document.body.appendChild(el); el.querySelector(".lclose").focus(); }
+/* Klausurhinweis, Fundstelle (Folie, Seite, Empfehlung) oder Jahr, das sonst nicht auf der Karte steht: leise unten auf der Rückseite; die übrigen Kontextzeilen stehen nicht mehr auf der Karte */
+const cardQuelle=c=>{ const t=CARD_CTX[c.id]||""; const jahr=(t.match(/\d{4}/g)||[]).some(j=>!(c.f+c.b).includes(j)); return jahr||/Klausur|Fragenkatalog|Empfehlung|Folien? \d|(^|· )S\. \d/.test(t)?`<p class="quelle">${inl(t)}</p>`:""; };
 function renderCards(){
   const D=cur.deck, n=cur.cardCh;
   if(cur.ci>=D.length){
@@ -447,7 +449,7 @@ function renderCards(){
   $("#app").innerHTML=`
     <div class="row between ctop"><p class="eyebrow" style="margin:0">${(k=>[sess||k.lab!=="Karte"?`${k.lab} ${k.i+1} von ${k.n}`:"",cardWhere(c.id)].filter(Boolean).join(" · "))(cardCount())}${cur.free?" · freiwillig":isIntro(c)?` <span class="lvnew">neu · kennenlernen</span>`:isSeen(c.id)?lvlDots(b):(cur.introDone||{})[c.id]?"":` <span class="lvnew">neu</span>`}</p><span class="crt">${cur.hist.length?`<button class="cundo" id="cprev" aria-label="Eine Karte zurück" title="Eine Karte zurück"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Zurück</span></button>`:""}</span></div>
     <div class="swipewrap">
-    <div class="block card${cur.enter?" enter":""}" id="theCard" style="margin-top:8px" role="button" tabindex="0" aria-label="Karte umdrehen"><i class="tint" aria-hidden="true"></i><div class="front">${inl(c.f)}</div>${cur.flip?`${cur.typed.trim()?`<div class="typed"><span class="small muted">Deine Antwort</span><p>${esc(cur.typed)}</p></div>`:""}<div class="back cb">${cardBack(c)}</div>${cardInfoHTML(c.id)}${isIntro(c)&&lessonFor(c)?`<button class="more" id="cmore">Mehr dazu in der Lektion</button>`:""}`:""}</div></div>
+    <div class="block card${cur.enter?" enter":""}" id="theCard" style="margin-top:8px" role="button" tabindex="0" aria-label="Karte umdrehen"><i class="tint" aria-hidden="true"></i><div class="front">${inl(c.f)}</div>${cur.flip?`${cur.typed.trim()?`<div class="typed"><span class="small muted">Deine Antwort</span><p>${esc(cur.typed)}</p></div>`:""}<div class="back cb">${cardBack(c)}</div>${cardInfoHTML(c.id)}${cardQuelle(c)}${isIntro(c)&&lessonFor(c)?`<button class="more" id="cmore">Mehr dazu in der Lektion</button>`:""}`:""}</div></div>
     ${cur.flip&&isIntro(c)?`<div class="grade one"><button class="btn" id="yes">Weiter<span class="arr"> →</span></button></div>`:cur.flip?`<div class="grade"><button class="btn ghost" id="mid"><span class="arr">← </span>Nicht sicher</button><button class="btn" id="yes">Sicher<span class="arr"> →</span></button></div>`
       :`${cur.tyOpen||cur.typed?`<textarea id="cty" class="cty" rows="1" placeholder="Deine Antwort …" aria-label="Antwort tippen">${esc(cur.typed)}</textarea>`:""}
       <div class="row fliprow"><button class="btn" id="flip" style="flex:1">Antwort zeigen</button></div>`}`;
