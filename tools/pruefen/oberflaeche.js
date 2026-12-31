@@ -75,7 +75,7 @@ const MEASURE=()=>{
       const ctx=await b.newContext({viewport:c.vp, colorScheme:c.cs, deviceScaleFactor:1});
       const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push(m.text()); });
       await p.goto(URL); await p.waitForTimeout(350);
-      if(c.z) await p.evaluate(z=>document.documentElement.style.setProperty('--z',z),c.z);
+      if(c.z) await p.evaluate(z=>{ document.documentElement.style.setProperty('--z',z); document.documentElement.classList.toggle('gross',z>1.3); },c.z);
       try{ await p.evaluate(setup); }catch(e){ errs.push('setup '+e.message); }
       await p.waitForTimeout(250); if(after) await after(p); await p.waitForTimeout(350);
       const m=await p.evaluate(MEASURE); m.errs=errs; report[c.n+'/'+vn]=m;

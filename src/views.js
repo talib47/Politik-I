@@ -271,7 +271,7 @@ function enhanceLesson(root,x){
     if(head){
       const H=[...rows[0].cells].map(c=>c.textContent.trim());
       const body=rows.slice(1); if(!body.length) return;
-      const tight=rows.every(r=>[...r.cells].every(c=>c.textContent.trim().length<=18));
+      const tight=rows.every(r=>[...r.cells].every(c=>c.textContent.trim().length<=18))||H.length===2&&body.every(r=>r.cells[0].textContent.trim().length<=22);
       const tb=document.createElement("table"); tb.className="cmp"+(tight?" tight":"");
       tb.innerHTML=`<thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body.map(r=>{
         if(r.cells.length===1||r.cells[0].colSpan>1) return `<tr><th scope="row" colspan="${H.length}">${r.cells[0].innerHTML}</th></tr>`;
@@ -626,6 +626,9 @@ function ebnen(root){ const gross=document.documentElement.classList.contains("g
   root.querySelectorAll("table.kvq").forEach(t=>{ if(t.dataset.eb||!t.clientWidth) return; t.dataset.eb=1; const C=()=>[...t.querySelectorAll("td,th")].some(zu)||zu(t.parentElement);
     if(!C()) return; t.classList.add("frei"); if(!C()) return; t.classList.remove("frei");
     if([...t.rows].every(r=>r.cells.length<=2)&&!t.querySelector("th")) t.classList.add("stapel"); if(C()) t.classList.add("brich"); });
+  /* Gegenüberstellung breiter als ihr Platz: erst enger setzen, dann je Zeile untereinander */
+  root.querySelectorAll("table.cmp").forEach(t=>{ if(t.dataset.eb||!t.clientWidth) return; t.dataset.eb=1; const C=()=>t.offsetWidth>t.parentElement.clientWidth+1||zu(t.parentElement)||[...t.querySelectorAll("td,th")].some(zu);
+    if(!C()) return; t.classList.add("eng"); if(!C()) return; t.classList.remove("eng","tight"); t.classList.add("gestapelt"); });
   root.querySelectorAll("h1,h2,h3").forEach(e=>{ if(zu(e)) e.classList.add("schmal"); });
   root.querySelectorAll("h1,h2,h3,.front,.dlist>*,.klist>*,.mrows span,p,li").forEach(e=>{ if(zu(e)) e.classList.add("brich"); }); }
 new MutationObserver(M=>{ if(M.some(m=>m.addedNodes.length)) document.querySelectorAll("#app,.sheet").forEach(ebnen); }).observe(document.body,{childList:true,subtree:true});

@@ -1,5 +1,5 @@
-/* ===================== Ruhige Ansicht (Muster 31.12.2026, erst nur Politik I) =====================
-   Regeln stehen in CLAUDE.md unter Lernprinzip 11. Nach Freigabe zusammen mit fig.js in die anderen Apps übernehmen. */
+/* ===================== Ruhige Ansicht (31.12.2026, in allen Apps gleich) =====================
+   Regeln stehen in CLAUDE.md unter Lernprinzip 11. Was nur eine App braucht, steht in deren eigener CSS. */
 
 /* ---------- Farben mit fester Bedeutung: Bild und Beispiel ---------- */
 :root{--c2:#2C5F92;--c3:#1D7169;--c4:#8A5E0E;--c5:#6B4A8C;--kn:#6E6E78;--ki:#fff}
@@ -104,8 +104,8 @@ html:not(.gross) .sheet :is(p,li,td,th,h2,h3,b,span){-webkit-hyphens:manual;hyph
 .paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .paar>div{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--p) 10%,var(--surface));min-width:0}
 .paar>div:nth-child(1){--p:var(--accent)} .paar>div:nth-child(2){--p:var(--c2)}
-.paar b{display:block;color:var(--p);font-weight:650;margin-bottom:4px;text-wrap:balance}
-.paar b{overflow-wrap:normal}.paar>div>span{display:block;line-height:1.45}
+.paar>div>b{display:block;color:var(--p);font-weight:650;margin-bottom:4px;text-wrap:balance}
+.paar b{overflow-wrap:normal}.paar>div>span b{font-weight:650}.paar>div>span{display:block;line-height:1.45}
 .stapel.paar{grid-template-columns:1fr}
 @media (max-width:480px){.paar{grid-template-columns:1fr}}
 /* Beispiel immer grün, in Lektion und Karte gleich */
@@ -174,7 +174,8 @@ html:not(.gross) .sheet :is(p,li,td,th,h2,h3,b,span){-webkit-hyphens:manual;hyph
 .fb p+p{margin-top:.5em}.fb .leise{color:var(--muted)}
 .card .back .lang{font-size:.9375rem;color:var(--muted);margin:0 0 .35em}
 .card .back .nv{margin:14px 0 0;font-size:.9375rem;color:var(--muted)}.card .back .nv b{color:var(--ink);font-weight:600;margin-right:.25em}
-html.gross .paar b{overflow-wrap:anywhere;hyphens:auto}
+html.gross .paar b,html.gross .ls,html.gross .leise,html.gross .cmp th,html.gross .cmp td{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+html.gross .kzv>*{min-width:0}
 .paar>div>span::first-letter,.card .back .def::first-letter{text-transform:uppercase}
 @media (min-width:481px){.card .back .dlist.weit{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .card.qc .front{font-size:1.4375rem}.card.qc.cmp .front{font-size:1.1875rem}
@@ -196,3 +197,18 @@ html:not(.gross) #app :is(h1,h2,h3,.front,.kvq td,.kvq th,.dlist>b,.dlist>span,.
 .qb .btn.small{min-height:44px}
 .fgb{position:relative}.fgb::after{content:"";position:absolute;inset:-6px -8px}
 .lexwarn{color:var(--muted)}.lexwarn::before{content:"Achtung: ";color:var(--ink)}
+/* Formeln auf der Karte: eine ruhige Zeile, groß genug zum Lesen */
+.card .back .eq{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--fill);font-size:1rem}
+.card .back .def+.eq{margin-top:12px}.card .back .eq+.eq{margin-top:-4px}
+/* Wo der Text selbst Fettes enthält, ist die erste Spalte nicht zusätzlich fett */
+.cmp tbody th:has(b){font-weight:400}
+.tief>div>p:first-child{margin-top:0}
+/* Gegenüberstellung mit vielen Spalten (setzt ebnen): enger, sonst je Zeile untereinander */
+.cmp.eng{font-size:.9375rem}.cmp.eng th,.cmp.eng td{padding-right:9px}
+.cmp.gestapelt thead{display:none}
+.cmp.gestapelt,.cmp.gestapelt :is(tbody,tr,th,td){display:block;width:100%}
+.cmp.gestapelt tr{border-top:1px solid var(--line);padding:8px 0}.cmp.gestapelt tr:first-child{border-top:0}
+.cmp.gestapelt tbody :is(th,td){border:0;padding:3px 0}
+.cmp.gestapelt td::before,.cmp.gestapelt tbody th[data-l]::before{display:block;content:attr(data-l);color:var(--muted);font:500 .8125rem/1.35 var(--sans)}
+.card .back>.def+:is(p,ul,ol,.dlist,.klist,.eq,.paar){margin-top:12px}
+.card .back>.eq+:is(p,.dlist,.klist){margin-top:12px}

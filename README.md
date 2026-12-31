@@ -23,7 +23,7 @@ Grundgerüst und Lernformen aus Wirtschaft II übernommen und auf zwei Veranstal
 |---|---|
 | `head.html` | Kopf, Icons, Manifest, Bandfarbe Politik I (`--accent`, `--plate-top`, `--plate-bot`, `--numeral`), Grund-CSS und Politik-Klassen |
 | `design.css` | Gemeinsames Design aller Apps („Die Reihe“): Farben hell/dunkel, Newsreader-Titel, Platte „Heute“, Tableiste aus Glas mit Symbolen, Knopf „Aa“, Lernkarte mit Stapel. `build.py` setzt sie in `head.html` ein. Schrift in `fonts/` (SIL OFL) |
-| `ansicht.css` | Ruhige Ansicht (seit 31.12., erst nur Politik I): keine Trennung im Wort, feste Spalten, grüne Beispiele, Aufklapper `.tief`, Abbildungen `.fg`. Wird nach `design.css` eingesetzt |
+| `ansicht.css` | Ruhige Ansicht (seit 31.12., in allen Apps wortgleich): keine Trennung im Wort, feste Spalten, grüne Beispiele, Aufklapper `.tief`, Abbildungen `.fg`. Wird nach `design.css` eingesetzt |
 | `fig.js` | Baukasten für alle Abbildungen (`FG`, `fig("id")`, `fig("id",true)` für Karten), `tief(Titel, HTML)` für Vertiefung, `nbx` für feste Leerzeichen |
 | `kern.js` | Kernkarten je Sitzung (`KERN`), Bild auf der Kartenrückseite (`CARD_FIG`) |
 | `core.js` | Speicher (`localStorage`), Geräte-Abgleich über GitHub, Hilfsfunktionen |
