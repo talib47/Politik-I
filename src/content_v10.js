@@ -203,6 +203,7 @@ check:[
 <h3>Zum Einstieg: Bauchschmerzen nach dem Schulfest</h3>
 <ul><li>Zwei Geschwister essen <b>fast dasselbe</b>. Nur Ali isst Kartoffelsalat, nur Ali wird krank. Verdächtig ist der <b>Unterschied</b>.</li>
 <li>Drei Gäste essen <b>fast nur Verschiedenes</b>, alle werden krank. Alle hatten Kartoffelsalat. Verdächtig ist die <b>Gemeinsamkeit</b>.</li></ul>
+${fig("mscd")}
 <div class="merk"><b>Most Similar Cases Design (MSCD)</b><div class="mrows">
 <div><span class="ml">Fälle</span><span>möglichst <b>ähnlich</b></span></div>
 <div><span class="ml">Ergebnis (y)</span><span><b>verschieden</b></span></div>
@@ -232,38 +233,38 @@ check:[
 ];
 
 CARDS[10]=[
- {id:"v10-c01", f:"Polarisierung (neutral bestimmt)", b:"Was: Die Ränder sind stark besetzt, nicht die Mitte.\nBild: Trampeltier mit zwei Höckern\nGegenbild: Dromedar mit einem Höcker"},
- {id:"v10-c02", f:"Demokratisierende und demokratiegefährdende Polarisierung", b:"Demokratisierend: Unterschiede werden klar erkennbar\nGefährdend: Aus Kontroversen werden Feindschaften"},
- {id:"v10-c03", f:"Drei Arten von Polarisierung (Schwanholz)", b:"1. Kognitiv: Sachthemen\n2. Affektiv: Gefühle gegenüber Gruppen\n3. Wahrgenommen: Eindruck von Spaltung"},
- {id:"v10-c04", f:"Affektive Polarisierung", b:"Was: eigene Gruppe aufwerten, andere abwerten\nBeispiel: „Mit denen rede ich gar nicht erst.“"},
- {id:"v10-c05", f:"Ist Deutschland polarisiert? Mau und Merkel", b:"Mau u. a.: kein großer Kulturkampf, Gruppen liegen nah beieinander\nMerkel: ja, neue kulturelle Konfliktlinie"},
+ {id:"v10-c01", f:"Was heißt Polarisierung, ganz neutral?", b:"Viele stehen **an den Rändern**, wenige **in der Mitte**.\nBeispiel im Text: Trampeltier mit zwei Höckern, Gegenbild ist das Dromedar mit einem"},
+ {id:"v10-c02", f:"Wann hilft Polarisierung der Demokratie, wann schadet sie?", b:"Sie hilft: Unterschiede werden klar erkennbar.\nSie schadet: Aus Kontroversen werden Feindschaften.\nBeispiel: Zwei Parteien mit klaren Programmen (hilft), „Mit denen rede ich nicht“ (schadet)."},
+ {id:"v10-c03", f:"Drei Arten von Polarisierung (Schwanholz)", b:"1. Kognitiv: Wir sind uns in der Sache uneinig\n2. Affektiv: Wir mögen die andere Gruppe nicht\n3. Wahrgenommen: Wir glauben, gespalten zu sein"},
+ {id:"v10-c04", f:"Was ist affektive Polarisierung?", b:"Man wertet die **eigene Gruppe auf** und die **andere ab**. Es geht um Gefühle, nicht um Sachfragen.\nBeispiel: „Mit denen rede ich gar nicht erst.“"},
+ {id:"v10-c05", f:"Ist Deutschland polarisiert? Mau und Merkel", b:"Mau u. a.: kein großer Kulturkampf, die Gruppen liegen nah beieinander\nMerkel: ja, entlang einer neuen kulturellen Konfliktlinie"},
  {id:"v10-c06", f:"Kosmopoliten und Kommunitaristen (Merkel)", b:"Kosmopoliten: städtisch, akademisch, offen für Migration\nKommunitaristen: traditionsbewusst, national, für sozialen Schutz"},
- {id:"v10-c07", f:"Moralisierung (Merkel)", b:"Was: Die eigene Position gilt als moralisch überlegen.\nFolge: Gegner werden Feinde, Kompromisse unmöglich."},
- {id:"v10-c08", f:"Drei Verstärker von Polarisierung", b:"1. Parteiprogramme und populistische Parteien\n2. Ökonomische Ungleichheit\n3. Online-Medien (vor allem wahrgenommen)"},
- {id:"v10-c09", f:"Wahlsystem und Verfassungsgericht: Wirkung auf Polarisierung", b:"Wahlsystem: eher neutral\nVerfassungsgericht: kann abschwächen\nGrund: hohes Vertrauen in die Gerichte"},
- {id:"v10-c10", f:"Online-Medien und Polarisierung (Krämer)", b:"Wirkung: Die Gesellschaft wirkt gespaltener, als sie ist.\nUrsache: Extreme Positionen sind überrepräsentiert.\nSpäter möglich: Auch Einstellungen ändern sich."},
- {id:"v10-c11", f:"Schwanholz: der größte Gegner der Polarisierung", b:"Was: persönliche, respektvolle Begegnung\nWarum: Die andere Seite bekommt ein Gesicht."},
- {id:"v10-c12", f:"Local Open Public Space", b:"Was: öffentlicher Diskussionsraum vor Ort\nWozu: Gegengewicht zu großen Plattformen\nWer: Jarren u. a.\nOffen: Nehmen Jugendliche ihn an?"},
- {id:"v10-c13", f:"Kontroversitätskompetenz", b:"Was: Streitfragen aushalten, auch ohne eindeutige Antwort\nWo lernen: besonders in der Schule\nBeispiel: Debatte mit zugelosten Rollen"},
+ {id:"v10-c07", f:"Was richtet Moralisierung an? (Merkel)", b:"Die eigene Position gilt als **moralisch überlegen**. So werden Gegner zu **Feinden** und Kompromisse **unmöglich**.\nBeispiel: „Wer anders denkt, ist ein schlechter Mensch.“"},
+ {id:"v10-c08", f:"Drei Verstärker von Polarisierung", b:"1. Parteien: polarisierende Programme und Populismus\n2. Ungleichheit: große Unterschiede beim Einkommen\n3. Online-Medien: verstärken vor allem den Eindruck"},
+ {id:"v10-c09", f:"Wahlsystem und Verfassungsgericht: Wirken sie auf Polarisierung?", b:"Wahlsystem: eher neutral\nVerfassungsgericht: kann abschwächen, weil die Menschen ihm stark vertrauen"},
+ {id:"v10-c10", f:"Was machen Online-Medien mit Polarisierung? (Krämer)", b:"Extreme sind dort **überrepräsentiert**. Darum **wirkt** die Gesellschaft gespaltener, als sie ist. Später können sich auch die Einstellungen ändern.\nBeispiel: Zehn Leute schreiben tausend wütende Kommentare."},
+ {id:"v10-c11", f:"Was hilft am besten gegen Polarisierung? (Schwanholz)", b:"**Persönliche, respektvolle Begegnung.** Die andere Seite bekommt ein Gesicht.\nBeispiel: Beim Sport oder in der Schule trifft man Leute, denen man online nie zuhören würde."},
+ {id:"v10-c12", f:"Was ist ein Local Open Public Space? (Jarren u. a.)", b:"Ein **öffentlicher Raum zum Diskutieren vor Ort**, als Gegengewicht zu den großen Plattformen. Offen ist, ob Jugendliche ihn annehmen."},
+ {id:"v10-c13", f:"Was ist Kontroversitätskompetenz?", b:"**Streitfragen aushalten**, auch wenn es keine eindeutige Antwort gibt. Lernen kann man das besonders in der Schule.\nBeispiel: Debatte mit zugelosten Rollen"},
  {id:"v10-c14", f:"Drei Gründe für die Schule als Gegengewicht", b:"1. Schulpflicht: Sie erreicht alle.\n2. Begegnung ohne Bildschirm\n3. Ort, um Streiten zu üben"},
  {id:"v10-c15", f:"Was Demokratiebildung in der Schule braucht: vier Punkte", b:"1. Feste Verankerung statt Aktionen vor Wahlen\n2. Medienkompetenz\n3. Echte Mitbestimmung\n4. Zeit und gutes Material"},
- {id:"v10-c16", f:"Neutralität in der Schule (Schwanholz)", b:"Gegenüber Parteien: Der Staat bevorzugt keine.\nGegenüber Werten: keine Neutralität, sondern Eintreten für das Grundgesetz\nGrenze: keine Indoktrination"},
- {id:"v10-c17", f:"Tertium comparationis", b:"Was: gemeinsamer Maßstab des Vergleichs\nBeispiel: Äpfel und Birnen nach dem Preis vergleichen"},
- {id:"v10-c18", f:"Abhängige und unabhängige Variable", b:"Abhängig (y): soll erklärt werden\nUnabhängig (x): vermutete Ursache\nBeispiel: Arbeitslosigkeit (x) und Wahlerfolg (y)"},
- {id:"v10-c19", f:"Kontextvariablen", b:"Was: übrige Rahmenbedingungen\nWarum wichtig: Eine Ursache wirkt nicht überall gleich."},
- {id:"v10-c20", f:"Was ist ein „Fall“?", b:"Was: Grundeinheit des Vergleichs\nHängt ab von: der Forschungsfrage\nBeispiel: ein Land, eine Partei oder eine Entscheidung"},
- {id:"v10-c21", f:"Synchroner und diachroner Vergleich", b:"Synchron: gleicher Zeitraum\nDiachron: verschiedene Zeiten\nBeispiel im Text: Weimar und Bonn (diachron)"},
- {id:"v10-c22", f:"Vier Methoden nach Lijphart", b:"1. Experiment\n2. Statistische Methode (viele Fälle)\n3. Vergleichende Methode (wenige Fälle)\n4. Fallstudie (ein Fall)"},
- {id:"v10-c23", f:"Viele Fälle oder wenige?", b:"Viele: besser verallgemeinerbar, weniger genau\nWenige: genauer, schlechter verallgemeinerbar"},
- {id:"v10-c24", f:"Idealtyp und Realtyp", b:"Idealtyp: gedanklich zugespitzt, kommt nicht rein vor (Weber)\nRealtyp: wirklicher Fall als Muster\nBeispiel im Text: Großbritannien (Realtyp)"},
- {id:"v10-c25", f:"Fünf Typen von Fallstudien", b:"1. Repräsentativ: typisch\n2. Prototypisch: Vorläufer\n3. Abweichend: passt nicht zur Theorie\n4. Entscheidend: Härtetest\n5. Archetypisch: begründet eine Theorie"},
- {id:"v10-c26", f:"Entscheidender Fall (crucial case)", b:"Was: Härtetest für eine Theorie\nLeast likely: ungünstige Bedingungen\nMost likely: günstige Bedingungen\nBeispiel im Text: Michels und die SPD (least likely)"},
+ {id:"v10-c16", f:"Muss Schule neutral sein? (Schwanholz)", b:"Gegenüber **Parteien ja**, gegenüber den **Werten des Grundgesetzes nein**. Verboten ist Indoktrination.\nBeispiel: Keine Wahlempfehlung geben, aber Menschenwürde verteidigen."},
+ {id:"v10-c17", f:"Was ist das Tertium comparationis?", b:"Der **gemeinsame Maßstab**, ohne den man nicht vergleichen kann.\nBeispiel: Äpfel und Birnen nach dem Preis vergleichen"},
+ {id:"v10-c18", f:"Abhängige und unabhängige Variable", b:"Abhängig (y): was erklärt werden soll\nUnabhängig (x): die vermutete Ursache\nBeispiel: Arbeitslosigkeit (x) und Wahlerfolg (y)"},
+ {id:"v10-c19", f:"Was sind Kontextvariablen?", b:"Die **übrigen Rahmenbedingungen**. Sie zählen, weil eine Ursache nicht überall gleich wirkt.\nBeispiel: Arbeitslosigkeit wirkt anders, wenn der Sozialstaat stark ist."},
+ {id:"v10-c20", f:"Was ist ein „Fall“?", b:"Die **Einheit, die man vergleicht**. Was das ist, hängt von der Forschungsfrage ab.\nBeispiel: ein Land, eine Partei oder eine Entscheidung"},
+ {id:"v10-c21", f:"Synchroner und diachroner Vergleich", b:"Synchron: zur gleichen Zeit\nDiachron: zu verschiedenen Zeiten\nBeispiel im Text: Weimar und Bonn (diachron)"},
+ {id:"v10-c22", f:"Vier Methoden nach Lijphart", b:"1. Experiment\n2. Statistische Methode (viele Fälle)\n3. Vergleichende Methode (wenige Fälle)\n4. Fallstudie (ein Fall)\nBeispiel: Zu 2: Wahlbeteiligung in 100 Ländern. Zu 4: nur Polen, dafür ganz genau."},
+ {id:"v10-c23", f:"Viele Fälle oder wenige?", b:"Viele: besser zu verallgemeinern, aber ungenauer\nWenige: genauer, aber schlechter zu verallgemeinern\nBeispiel: Umfrage in 100 Schulen oder ein Jahr in einer Schule mitlaufen"},
+ {id:"v10-c24", f:"Idealtyp und Realtyp", b:"Idealtyp: gedanklich zugespitzt, kommt nicht rein vor (Weber)\nRealtyp: ein wirklicher Fall als Muster\nBeispiel im Text: Großbritannien (Realtyp)"},
+ {id:"v10-c25", f:"Fünf Typen von Fallstudien: Wofür steht der Fall?", b:"1. Repräsentativ: typisch für viele\n2. Prototypisch: Vorläufer\n3. Abweichend: passt nicht zur Theorie\n4. Entscheidend: Härtetest\n5. Archetypisch: begründet eine Theorie"},
+ {id:"v10-c26", f:"Was ist ein entscheidender Fall (crucial case)?", b:"Ein **Härtetest für eine Theorie**, unter ungünstigen (**least likely**) oder günstigen Bedingungen (**most likely**).\nBeispiel im Text: Michels und die SPD (least likely)"},
  {id:"v10-c27", f:"Stärken und Grenzen von Fallstudien", b:"Stärken: erklären genau, liefern neue Hypothesen\nGrenzen: kaum verallgemeinerbar, aufwendig, Gefahr von Ad-hoc-Erklärungen"},
- {id:"v10-c28", f:"Process Tracing", b:"Was: den Weg von der Ursache zur Wirkung Schritt für Schritt verfolgen\nWozu: Ursachen in einer Fallstudie finden"},
- {id:"v10-c29", f:"Most Similar Cases Design (MSCD)", b:"Fälle: ähnlich\nErgebnis: verschieden\nGesucht: der Unterschied\nBeispiel im Text: skandinavische Länder"},
- {id:"v10-c30", f:"Most Different Cases Design (MDCD)", b:"Fälle: verschieden\nErgebnis: gleich\nGesucht: die Gemeinsamkeit\nBeispiel im Text: Demokratisierung auf drei Kontinenten"},
- {id:"v10-c31", f:"Differenz- und Konkordanzmethode (Mill)", b:"Differenzmethode: gehört zum MSCD\nKonkordanzmethode: gehört zum MDCD"},
- {id:"v10-c32", f:"Selection bias", b:"Was: Verzerrung durch die Auswahl der Fälle\nTypisch: nur Fälle mit dem gesuchten Ergebnis\nAbhilfe: Prüffälle ohne das Ergebnis\nBeispiel: nur Länder mit Revolution untersuchen"}
+ {id:"v10-c28", f:"Was ist Process Tracing?", b:"Man verfolgt **Schritt für Schritt**, wie eine Ursache zur Wirkung führt.\nBeispiel: Vom ersten Protest über die Anhörung bis zum Gesetz."},
+ {id:"v10-c29", f:"Most Similar Cases Design (MSCD): Welche Fälle, was sucht man?", b:"**Ähnliche Fälle, verschiedenes Ergebnis.** Gesucht ist der **Unterschied**, der es erklärt.\nBeispiel im Text: skandinavische Länder"},
+ {id:"v10-c30", f:"Most Different Cases Design (MDCD): Welche Fälle, was sucht man?", b:"**Verschiedene Fälle, gleiches Ergebnis.** Gesucht ist die **Gemeinsamkeit**, die es erklärt.\nBeispiel im Text: Demokratisierung auf drei Kontinenten"},
+ {id:"v10-c31", f:"Differenz- und Konkordanzmethode (Mill)", b:"Differenzmethode: gehört zum MSCD, sucht den Unterschied\nKonkordanzmethode: gehört zum MDCD, sucht das Gemeinsame"},
+ {id:"v10-c32", f:"Was ist ein Selection bias?", b:"Eine **Verzerrung durch die Auswahl** der Fälle, typisch: nur Fälle **mit** dem gesuchten Ergebnis. Abhilfe sind Prüffälle **ohne** das Ergebnis.\nBeispiel: Wer nur erfolgreiche Gründer befragt, hält Mut für das Erfolgsrezept."}
 ];
 Object.assign(CARD_CTX,{
  "v10-c01":"Definition","v10-c02":"Leicht zu verwechseln","v10-c03":"Überblick","v10-c04":"Fachbegriff","v10-c05":"Streitfrage","v10-c06":"Zwei Pole","v10-c07":"Ursache","v10-c08":"Ursachen","v10-c09":"Ursachen","v10-c10":"Ursachen",

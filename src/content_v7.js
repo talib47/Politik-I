@@ -6,15 +6,6 @@ UPLOADS.push({c:"vl", ch:7, known:true, src:"Moodle-Screenshot (27.12.)", items:
  {k:"Folien", t:"EU 261210", ok:true}, {k:"Lektüre", t:"Grotz/Schroeder 2021, Kap. 3 und 5.3", ok:true}], added:"2026-12-27"});
 chOf(7).lit="Folien vom 10.12. zur EU. Dazu Grotz/Schroeder (2021, Kap. 3 und 5.3). Baut auf Sitzung 3 auf. Die Parteien-Kapitel der Bücher gehören zur Sitzung am 17.12.";
 
-const FIG_BET=(()=>{ const J=[1979,1984,1989,1994,1999,2004,2009,2014,2019,2024],
-  E=[61.99,58.98,58.41,56.67,49.51,45.47,42.97,42.61,50.66,50.97], D=[65.7,56.8,62.3,60,45.2,43,43.3,48.1,61.4,64.8];
-  const x=i=>38+i*32, y=v=>180-(v-40)*5.6, L=a=>a.map((v,i)=>`${x(i)} ${y(v).toFixed(1)}`).join(" ");
-  return `<svg viewBox="0 0 360 224" role="img" aria-label="Wahlbeteiligung bei Europawahlen 1979 bis 2024: Sie sank bis 2009 und 2014 und stieg danach wieder" style="width:100%;max-width:460px;display:block;margin:10px auto;font:11px var(--sans)">
-  <g style="stroke:var(--muted);stroke-width:.5;opacity:.5">${[40,50,60,70].map(v=>`<path d="M32 ${y(v)}H336"/>`).join("")}</g>
-  <g style="fill:var(--muted)">${[40,50,60,70].map(v=>`<text x="28" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("")}${J.map((j,i)=>i%3?"":`<text x="${x(i)}" y="198" text-anchor="middle">${j}</text>`).join("")}</g>
-  <polyline points="${L(E)}" style="fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 3"/><polyline points="${L(D)}" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
-  <g style="fill:var(--ink)"><text x="60" y="218">Deutschland</text><text x="200" y="218">EU-Durchschnitt</text></g><path d="M36 214H56" style="stroke:var(--accent);stroke-width:2.4"/><path d="M176 214H196" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 3"/></svg><p class="small muted" style="text-align:center;margin-top:0">Wahlbeteiligung in Prozent, Werte von Folie 24.</p>`; })();
-
 LESSONS[7]=[
 {id:"v7-1", t:"Die EU, ein System eigener Art", html:`
 <p class="small muted">Diese Sitzung baut auf Sitzung 3 auf. Organe und Europarecht findest du dort ausführlich, hier kommen die Folien vom 10.12. dazu.</p>
@@ -165,7 +156,7 @@ check:[
 ]},
 {id:"v7-7", t:"Wahlbeteiligung und „nationale Nebenwahlen“", html:`
 <p>Wie viele gehen hin? Die Kurve zeigt ein deutliches Muster.</p>
-${FIG_BET}
+${fig("euwahl")}
 <ul><li><b>1979 bis 2014:</b> Im EU-Durchschnitt sinkt die Beteiligung von rund 62 auf knapp 43&nbsp;%.</li>
 <li><b>Ab 2019:</b> Sie steigt wieder auf rund <b>51&nbsp;%</b>.</li>
 <li><b>Deutschland:</b> Tiefpunkt 2004 mit 43&nbsp;%, dann Anstieg bis <b>64,8&nbsp;%</b> im Jahr 2024.</li></ul>
@@ -210,29 +201,29 @@ check:[
 ];
 
 CARDS[7]=[
- {id:"v7-c01", f:"Warum ist die EU ein System „sui generis“?", b:"1. Besondere Geschichte (Vertiefung, Erweiterung)\n2. Besondere politische Architektur\n3. Kein staatliches Gewaltmonopol"},
- {id:"v7-c02", f:"Sechs Prinzipien der EU", b:"1. Subsidiarität\n2. Supranationalität\n3. Solidarität\n4. Rechtstreue\n5. Kompromissbereitschaft\n6. Degressive Proportionalität"},
- {id:"v7-c03", f:"Subsidiarität in der EU", b:"Was: Die EU regelt nur, was dort besser geht.\nFolge: Alles andere bleibt bei Staaten, Ländern oder Städten.\nBeispiel: Über Spielplätze entscheidet die Stadt, über Zölle die EU."},
+ {id:"v7-c01", f:"Warum ist die EU ein System „sui generis“?", b:"1. Besondere Geschichte (Vertiefung, Erweiterung)\n2. Besondere politische Architektur\n3. Kein staatliches Gewaltmonopol\nBeispiel: Ein Staat hat eine Armee, die EU nicht."},
+ {id:"v7-c02", f:"Sechs Prinzipien der EU", b:"1. Subsidiarität: so nah am Bürger wie möglich\n2. Supranationalität: gemeinsames Recht steht über den Staaten\n3. Solidarität\n4. Rechtstreue\n5. Kompromissbereitschaft\n6. Degressive Proportionalität: Kleine sind relativ stärker vertreten"},
+ {id:"v7-c03", f:"Was heißt Subsidiarität in der EU?", b:"Die EU regelt nur, **was sie besser kann**. Alles andere bleibt bei Staaten, Ländern oder Städten.\nBeispiel: Über Spielplätze entscheidet die Stadt, über Zölle die EU."},
  {id:"v7-c04", f:"Acht Schritte der Vertiefung", b:"1. EGKS (Schuman-Plan)\n2. Römische Verträge\n3. Fusionsvertrag\n4. Einheitliche Europäische Akte\n5. Maastricht\n6. Amsterdam\n7. Nizza\n8. Lissabon"},
  {id:"v7-c05", f:"Vier Freiheiten des Binnenmarkts", b:"1. Waren\n2. Personen\n3. Dienstleistungen\n4. Kapital"},
  {id:"v7-c06", f:"Freier Personenverkehr: Was gehört dazu?", b:"1. Niederlassungs- und Beschäftigungsfreiheit\n2. Keine Kontrollen an Binnengrenzen\n3. Anerkennung von Abschlüssen"},
  {id:"v7-c07", f:"Drei Erweiterungsrunden: 1973, 1995, 2004", b:"1973: Dänemark, Großbritannien, Irland (EU9)\n1995: Finnland, Österreich, Schweden (EU15)\n2004: zehn Staaten, vor allem Osteuropa (EU25)"},
- {id:"v7-c08", f:"Zweimal „EU27“: Was ist der Unterschied?", b:"2007: mit Bulgarien und Rumänien, Großbritannien noch dabei\n2020: mit Kroatien, ohne Großbritannien (Brexit)"},
+ {id:"v7-c08", f:"Zweimal „EU27“: Was ist der Unterschied?", b:"EU27 im Jahr 2007: neu dabei Bulgarien und Rumänien, Großbritannien noch drin\nEU27 seit 2020: Kroatien drin, Großbritannien draußen (Brexit)"},
  {id:"v7-c09", f:"Das politische Kopenhagener Kriterium", b:"1. Stabile Institutionen\n2. Demokratie und Rechtsstaat\n3. Menschenrechte\n4. Schutz von Minderheiten"},
  {id:"v7-c10", f:"Wer steht an der Spitze? (Dezember 2026)", b:"Europäischer Rat: António Costa\nKommission: Ursula von der Leyen\nParlament: Roberta Metsola\nRat der EU: Irland (Wechsel alle sechs Monate)"},
  {id:"v7-c11", f:"Die zwei größten Fraktionen im Europäischen Parlament", b:"EVP: Christdemokraten und Konservative, 188 Sitze\nS&D: Sozialdemokraten, 136 Sitze"},
- {id:"v7-c12", f:"Strukturelles und institutionelles Demokratiedefizit", b:"Strukturell: kein einheitliches Staatsvolk\nInstitutionell: Organe sichern Vertretung und Beteiligung nicht genug\nBeispiel: Parlament ohne Initiativrecht (institutionell)"},
- {id:"v7-c13", f:"Demokratiedefizit: das Dreieck der Vorlesung", b:"1. Legitimation\n2. Partizipation\n3. Repräsentation"},
- {id:"v7-c14", f:"Europawahl: gleiche und verschiedene Regeln", b:"Gleich: Verhältniswahl\nVerschieden: Wahlalter, Sperrklausel, Wahlpflicht, Zahl der Sitze"},
+ {id:"v7-c12", f:"Strukturelles und institutionelles Demokratiedefizit", b:"Strukturell: Es fehlt ein gemeinsames Staatsvolk.\nInstitutionell: Die Organe beteiligen die Bürger zu wenig.\nBeispiel: Parlament ohne Initiativrecht (institutionell)"},
+ {id:"v7-c13", f:"Demokratiedefizit: Welche drei Begriffe bilden das Dreieck der Vorlesung?", b:"1. Legitimation: Ist die Macht gerechtfertigt?\n2. Partizipation: Können Bürger mitmachen?\n3. Repräsentation: Werden sie vertreten?"},
+ {id:"v7-c14", f:"Europawahl: Was ist überall gleich, was verschieden?", b:"Gleich: Verhältniswahl\nVerschieden: Wahlalter, Sperrklausel, Wahlpflicht, Zahl der Sitze\nBeispiel: In Deutschland wählt man ab 16, in den meisten Staaten ab 18."},
  {id:"v7-c15", f:"Fünf Staaten mit Wahlpflicht bei der Europawahl", b:"1. Belgien\n2. Bulgarien\n3. Griechenland\n4. Luxemburg\n5. Zypern"},
- {id:"v7-c16", f:"Warum hat Deutschland bei Europawahlen keine Sperrklausel?", b:"Wer: Bundesverfassungsgericht (2011 und danach)\nWarum: Das Europäische Parlament arbeitet anders als der Bundestag.\nFolge: 2024 zogen 15 deutsche Parteien ein."},
+ {id:"v7-c16", f:"Warum hat Deutschland bei Europawahlen keine Sperrklausel?", b:"Das **Bundesverfassungsgericht** hat sie gekippt (2011 und danach): Das Europäische Parlament muss **keine Regierung stützen** wie der Bundestag.\nBeispiel im Text: 2024 zogen 15 deutsche Parteien ein."},
  {id:"v7-c17", f:"Wahlbeteiligung bei Europawahlen: der Verlauf", b:"1979: rund 62 %\n2014: Tiefpunkt, knapp 43 %\n2024: rund 51 % (Deutschland 64,8 %)"},
- {id:"v7-c18", f:"„Nationale Nebenwahlen“ (second-order elections)", b:"Was: Europawahlen gelten als weniger wichtig und sind von Innenpolitik geprägt.\nWer: Reif und Schmitt (1980)\nUrteil der Folie: zutreffend, erklärt aber nicht alles"},
- {id:"v7-c19", f:"Drei Merkmale von Nebenwahlen im Ergebnis", b:"1. Geringere Wahlbeteiligung\n2. Verluste der Regierungsparteien\n3. Bessere Chancen für kleine Parteien"},
+ {id:"v7-c18", f:"Was sind „nationale Nebenwahlen“? (Reif/Schmitt 1980)", b:"Europawahlen gelten als **weniger wichtig** und werden von der **Innenpolitik** geprägt. Laut Folie zutreffend, erklärt aber nicht alles.\nBeispiel: Viele geben der eigenen Regierung einen Denkzettel, statt über Europa abzustimmen."},
+ {id:"v7-c19", f:"Woran erkennt man Nebenwahlen im Ergebnis? Drei Merkmale", b:"1. Weniger Menschen gehen hin\n2. Regierungsparteien verlieren\n3. Kleine Parteien haben bessere Chancen"},
  {id:"v7-c20", f:"Drei Ziele des Vertrags von Lissabon", b:"1. Mehr Demokratie\n2. Mehr Transparenz\n3. Mehr Effektivität"},
- {id:"v7-c21", f:"Lissabon: Was sollte die EU demokratischer machen?", b:"1. Stärkeres Europäisches Parlament\n2. Mehr Mitsprache nationaler Parlamente\n3. Europäische Bürgerinitiative\n4. Doppelte Mehrheit"},
- {id:"v7-c22", f:"Europäische Bürgerinitiative: die Regeln", b:"Start: 7 Bürger aus 7 EU-Ländern\nHürde: 1 Million Unterschriften\nFolge: Die Kommission muss sich damit befassen.\nBeispiel im Text: „Right2Water“"},
- {id:"v7-c23", f:"Europäischer Bürgerbeauftragter", b:"Aufgabe: untersucht Beschwerden über Missstände in EU-Organen\nWahl: durch das Europäische Parlament\nZiel: einvernehmliche Lösung"},
+ {id:"v7-c21", f:"Lissabon: Was sollte die EU demokratischer machen?", b:"1. Stärkeres Europäisches Parlament\n2. Mehr Mitsprache nationaler Parlamente\n3. Europäische Bürgerinitiative\n4. Doppelte Mehrheit\nBeispiel: Zu 3: Eine Million Unterschriften bringen ein Thema auf den Tisch der Kommission."},
+ {id:"v7-c22", f:"Wie funktioniert die Europäische Bürgerinitiative?", b:"**7 Bürger aus 7 Ländern** starten sie, **1 Million** Unterschriften sind nötig. Dann muss sich die **Kommission damit befassen**, mehr nicht.\nBeispiel im Text: „Right2Water“"},
+ {id:"v7-c23", f:"Was macht der Europäische Bürgerbeauftragte?", b:"Er prüft **Beschwerden über EU-Organe** und sucht eine einvernehmliche Lösung. Das Parlament wählt ihn.\nBeispiel: Die Kommission rückt ein Dokument nicht heraus, eine Bürgerin beschwert sich."},
  {id:"v7-c24", f:"Vier Herausforderungen der EU", b:"1. EU-Skepsis und Austritt (Brexit)\n2. Rechtspopulismus und Rechtsextremismus\n3. Krieg gegen die Ukraine\n4. Bürokratie und schwache Wirtschaft"}
 ];
 Object.assign(CARD_CTX,{

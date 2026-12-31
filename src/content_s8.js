@@ -11,26 +11,6 @@ UPLOADS.push({c:"se", ch:108, known:true, src:"Moodle-Screenshot (27.12.) und Ve
  {k:"Empfehlung", t:"Manners 2002", ok:true}, {k:"Empfehlung", t:"Diez 2005", ok:true}], added:"2026-12-28"});
 chOf(108).lit="Textgrundlage: Niemann/Junne (2011), Europa als normative Macht?, S. 103–131. Empfehlungen (alle englisch): Duchêne (1973), The European Community and the Uncertainties of Interdependence; Bull (1982), Civilian Power Europe; Manners (2002), Normative Power Europe; Diez (2005), Constructing the Self and Changing Others. Die Folien der Sitzung am 14.01. kommen danach dazu.";
 
-const FIG_DEBATTE=`<svg viewBox="0 0 360 150" role="img" aria-label="Zeitstrahl: 1972 Duchêne Zivilmacht, 1982 Bull Militär fehlt, 2002 Manners normative Macht, 2005 Diez Blick in den Spiegel, 2011 Niemann und Junne nachprüfen" style="width:100%;max-width:420px;display:block;margin:10px auto;font:12px var(--sans)">
-  <line x1="14" y1="75" x2="346" y2="75" style="stroke:var(--accent);stroke-width:2"/>
-  <g style="fill:var(--accent)"><circle cx="40" cy="75" r="5"/><circle cx="110" cy="75" r="5"/><circle cx="180" cy="75" r="5"/><circle cx="242" cy="75" r="5"/><circle cx="304" cy="75" r="5"/></g>
-  <text x="40" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">Duchêne</text><text x="40" y="46" text-anchor="middle" style="fill:var(--ink)">Zivilmacht</text><text x="40" y="62" text-anchor="middle" style="fill:var(--muted)">1972</text>
-  <text x="110" y="96" text-anchor="middle" style="fill:var(--muted)">1982</text><text x="110" y="112" text-anchor="middle" style="fill:var(--ink);font-weight:600">Bull</text><text x="110" y="128" text-anchor="middle" style="fill:var(--ink)">Militär fehlt</text>
-  <text x="180" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">Manners</text><text x="180" y="46" text-anchor="middle" style="fill:var(--ink)">normative Macht</text><text x="180" y="62" text-anchor="middle" style="fill:var(--muted)">2002</text>
-  <text x="242" y="96" text-anchor="middle" style="fill:var(--muted)">2005</text><text x="242" y="112" text-anchor="middle" style="fill:var(--ink);font-weight:600">Diez</text><text x="242" y="128" text-anchor="middle" style="fill:var(--ink)">wer redet so?</text>
-  <text x="304" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">Niemann/Junne</text><text x="304" y="46" text-anchor="middle" style="fill:var(--ink)">nachprüfen</text><text x="304" y="62" text-anchor="middle" style="fill:var(--muted)">2011</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Eigene Skizze: fünf Stimmen in einer Debatte</p>`;
-
-const FIG_HEGEMON=`<svg viewBox="0 0 360 212" role="img" aria-label="Vier Felder: links überwiegend soft power, rechts überwiegend hard power, oben Beziehung auf Augenhöhe, unten ungleiche Beziehung. Oben links normative Macht. Unten links sanfter Hegemon. Unten rechts normativer Hegemon, strategischer normativer Hegemon und Realist Power" style="width:100%;max-width:420px;display:block;margin:10px auto;font:12px var(--sans)">
-  <text x="134" y="14" text-anchor="middle" style="fill:var(--muted)">eher soft power</text><text x="278" y="14" text-anchor="middle" style="fill:var(--muted)">eher hard power</text>
-  <text x="4" y="58" style="fill:var(--muted)">gleich</text><text x="4" y="72" style="fill:var(--muted)">stark</text><text x="4" y="148" style="fill:var(--muted)">ungleich</text>
-  <rect x="64" y="24" width="140" height="80" style="fill:var(--accent)"/><g style="fill:none;stroke:var(--accent);stroke-width:1.5"><rect x="208" y="24" width="144" height="80" stroke-dasharray="4 4"/><rect x="64" y="108" width="140" height="98"/><rect x="208" y="108" width="144" height="98"/></g>
-  <text x="134" y="60" text-anchor="middle" style="fill:var(--accent-ink);font-weight:600">Normative Macht</text><text x="134" y="78" text-anchor="middle" style="fill:var(--accent-ink)">Normen zählen</text>
-  <text x="280" y="68" text-anchor="middle" style="fill:var(--muted)">kein Typ im Text</text>
-  <text x="134" y="152" text-anchor="middle" style="fill:var(--ink);font-weight:600">Sanfter Hegemon</text><text x="134" y="170" text-anchor="middle" style="fill:var(--ink)">prägt Normen</text>
-  <text x="280" y="130" text-anchor="middle" style="fill:var(--ink);font-weight:600">Normativer Hegemon</text><text x="280" y="156" text-anchor="middle" style="fill:var(--ink);font-weight:600">Strategischer</text><text x="280" y="170" text-anchor="middle" style="fill:var(--ink)">Normen als Tarnung</text><text x="280" y="196" text-anchor="middle" style="fill:var(--ink);font-weight:600">Realist Power</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Eigene Skizze nach Tabelle 4-2 (S. 114)</p>`;
-
 LESSONS[108]=[
 {id:"se8-1", t:"Worum es geht: Vorbild, Händler oder Großmacht?", html:`
 <p class="small muted">Die Sitzung ist erst am 14.01. Grundlage ist der Text von Niemann und Junne (2011). Die Folien von Schwarz kommen später dazu.</p>
@@ -39,7 +19,7 @@ LESSONS[108]=[
 <div><span class="ml">Militärmacht</span><span>wirkt durch Zwang und Waffen</span></div>
 <div><span class="ml">Zivilmacht</span><span>wirkt durch Handel, Verträge und Diplomatie</span></div>
 <div><span class="ml">Normative Macht</span><span>prägt, was in der Welt als <b>normal</b> gilt</span></div></div></div>
-${FIG_DEBATTE}
+${fig("debatte")}
 <h3>Was Niemann und Junne stört (S. 103)</h3>
 <ul><li>Über das Konzept wird viel geredet, aber <b>zu wenig nachgeprüft</b>.</li>
 <li>Die Debatte ist <b>zu wenig selbstkritisch</b>.</li></ul>
@@ -161,7 +141,7 @@ check:[
 <ol class="gl"><li><b>Normativität:</b> Wie gut besteht die EU die drei Prüffragen?</li>
 <li><b>Symmetrie:</b> Verhandeln beide auf Augenhöhe?</li>
 <li><b>Mittel:</b> eher <b>Soft Power</b> (Anziehung, Argumente) oder eher <b>Hard Power</b> (Drohung, Sanktion, Gewalt)? Dazwischen liegen Anreize.</li></ol>
-${FIG_HEGEMON}
+${fig("hegemon")}
 <div class="merk"><b>Fünf Typen (S. 114)</b><div class="mrows">
 <div><span class="ml">Normative Macht</span><span>Normen wichtig, Augenhöhe, Soft Power</span></div>
 <div><span class="ml">Sanfter Hegemon</span><span>prägt Normen, ist überlegen, nutzt Soft Power</span></div>
@@ -352,49 +332,49 @@ check:[
 ];
 
 CARDS[108]=[
- {id:"se8-c01", f:"Militärmacht, Zivilmacht, normative Macht: Wodurch wirken sie?", b:"Militärmacht: Zwang und Waffen\nZivilmacht: Handel, Verträge, Diplomatie\nNormative Macht: prägt, was als normal gilt"},
+ {id:"se8-c01", f:"Militärmacht, Zivilmacht, normative Macht: Wodurch wirken sie?", b:"1. Militärmacht: Zwang und Waffen\n2. Zivilmacht: Handel, Verträge, Diplomatie\n3. Normative Macht: prägt, was als normal gilt\nBeispiel: Panzer, Handelsabkommen, Ächtung der Todesstrafe"},
  {id:"se8-c02", f:"Wer steht in der Debatte wofür? (Duchêne, Bull, Manners, Diez)", b:"Duchêne 1972: Zivilmacht\nBull 1982: ohne Militär ein Widerspruch\nManners 2002: normative Macht\nDiez 2005: Was bewirkt diese Rede?"},
- {id:"se8-c03", f:"Zivilmacht Europa nach Duchêne", b:"Lage: Atommächte blockieren sich, Militär verliert an Wert.\nStärke: Wirtschaft, nicht Waffen\nZiel: Konflikte mit Regeln und gemeinsamer Verantwortung lösen\nBeispiel: ein Handelsvertrag statt einer Drohung"},
- {id:"se8-c04", f:"Bulls Kernkritik an der Zivilmacht", b:"These: ein Widerspruch in sich\nGrund: Wirtschaftskraft wirkt nur, solange Militärmächte stillhalten.\nRat: mehr eigene Verteidigung für Westeuropa"},
+ {id:"se8-c03", f:"Was heißt „Zivilmacht Europa“? (Duchêne)", b:"Europa ist stark durch **Wirtschaft, nicht durch Waffen**. Es löst Konflikte mit **Regeln und gemeinsamer Verantwortung**. Möglich ist das, weil sich die Atommächte blockieren.\nBeispiel: ein Handelsvertrag statt einer Drohung"},
+ {id:"se8-c04", f:"Was kritisiert Bull an der Zivilmacht?", b:"Sie sei ein **Widerspruch in sich**: Wirtschaft zählt nur, solange **Militärmächte stillhalten**. Er rät Westeuropa zu mehr eigener Verteidigung.\nBeispiel: Ein Laden läuft nur, solange jemand für Sicherheit sorgt."},
  {id:"se8-c05", f:"Die vier Merkmale der Zivilmacht nach Karen Smith", b:"1. zivile Mittel\n2. zivile Ziele\n3. Soft Power beim Einsatz\n4. demokratische Kontrolle der Außenpolitik"},
- {id:"se8-c06", f:"Soft Power und Hard Power", b:"Soft Power: anziehen und überzeugen\nHard Power: drohen, bestrafen, Gewalt\nDazwischen: Anreize setzen\nBeispiel: begeistern ist soft, mit einer Sechs drohen ist hard."},
- {id:"se8-c07", f:"Militär für die EU: Was sagen die zwei Lager zur Zivilmacht?", b:"Stärkt: Auf die Ziele kommt es an (Stavridis, Larson).\nSchwächt: Das klare Profil geht verloren (K. Smith, Zielonka)."},
- {id:"se8-c08", f:"Zivilisierende Macht", b:"Ziele: zivil\nMittel: zivil und militärisch\nArt: Soft und Hard Power\nBeispiel: Soldaten sichern einen Friedensvertrag ab."},
- {id:"se8-c09", f:"Was ist ein Idealtyp?", b:"Was: gedachte Reinform\nWozu: Maßstab für die Wirklichkeit\nGrenze: kommt so nie genau vor"},
- {id:"se8-c10", f:"Normative Macht nach Manners", b:"Was: bestimmen können, was in der Weltpolitik als normal gilt\nWodurch: Ideen und Normen, nicht Zwang\nBeispiel: Rauchen im Lehrerzimmer gilt heute als undenkbar."},
+ {id:"se8-c06", f:"Soft Power und Hard Power", b:"Soft Power: anziehen und überzeugen\nHard Power: drohen, bestrafen, Gewalt\nBeispiel: Begeistern ist soft, mit einer Sechs drohen ist hard. Dazwischen liegen Anreize."},
+ {id:"se8-c07", f:"Schadet Militär der Zivilmacht EU? Zwei Lager", b:"Nein: Auf die Ziele kommt es an (Stavridis, Larson).\nJa: Das klare Profil geht verloren (K. Smith, Zielonka)."},
+ {id:"se8-c08", f:"Was ist eine zivilisierende Macht?", b:"Sie verfolgt **zivile Ziele**, notfalls auch mit **militärischen Mitteln**, also Soft und Hard Power.\nBeispiel: Soldaten sichern einen Friedensvertrag ab."},
+ {id:"se8-c09", f:"Was ist ein Idealtyp?", b:"Eine **gedachte Reinform**. Sie kommt so **nie vor**, dient aber als **Maßstab** für die Wirklichkeit.\nBeispiel: Kein Kreis an der Tafel ist perfekt, trotzdem weiß man, was ein Kreis ist."},
+ {id:"se8-c10", f:"Was ist normative Macht? (Manners)", b:"Die Fähigkeit zu bestimmen, **was in der Weltpolitik als normal gilt**, durch **Ideen und Normen**, nicht durch Zwang.\nBeispiel: Rauchen im Lehrerzimmer gilt heute als undenkbar."},
  {id:"se8-c11", f:"Die fünf Hauptnormen der EU nach Manners", b:"1. Frieden\n2. Freiheit\n3. Demokratie\n4. Rechtsstaatlichkeit\n5. Menschenrechte"},
  {id:"se8-c12", f:"Die vier Nebennormen der EU nach Manners", b:"1. soziale Solidarität\n2. Antidiskriminierung\n3. nachhaltige Entwicklung\n4. gute Regierungsführung"},
- {id:"se8-c13", f:"Drei Gründe, warum gerade die EU normative Macht haben soll", b:"1. Geschichte: Antwort auf den Krieg\n2. Hybrid: teils überstaatlich, teils zwischenstaatlich\n3. Verträge: Werte stehen im Recht"},
- {id:"se8-c14", f:"Drei Behauptungen in Manners’ These: Sein, Handeln, Sollen", b:"Sein: Die EU ist ein Normenveränderer.\nHandeln: Sie verhält sich so.\nSollen: Sie sollte ihre Normen verbreiten."},
- {id:"se8-c15", f:"Zivilmacht und normative Macht: Unterschied und Gemeinsamkeit", b:"Zivilmacht: greifbare Mittel, eher bewahrend\nNormative Macht: Ideen, eher verändernd\nGemeinsam: vor allem Soft Power"},
- {id:"se8-c16", f:"Eurozentrismus (Kritik von Bicchi)", b:"Was: eigene Normen für universell halten\nFolge: Die EU überträgt ihre Lösungen auf andere.\nBeispiel: regionale Zusammenschlüsse überall nach EU-Muster empfehlen"},
+ {id:"se8-c13", f:"Drei Gründe, warum gerade die EU normative Macht haben soll", b:"1. Geschichte: Antwort auf den Krieg\n2. Hybrid: teils überstaatlich, teils zwischenstaatlich\n3. Verträge: Werte stehen im Recht\nBeispiel: Zu 3: Artikel 2 des EU-Vertrags zählt die Werte auf."},
+ {id:"se8-c14", f:"Manners’ These: drei Behauptungen über die EU", b:"1. Sein: Sie ist ein Normenveränderer\n2. Handeln: Sie verhält sich auch so\n3. Sollen: Sie sollte ihre Normen verbreiten"},
+ {id:"se8-c15", f:"Zivilmacht und normative Macht", b:"Zivilmacht: greifbare Mittel wie Handel, eher bewahrend\nNormative Macht: Ideen, eher verändernd\nMerke: Gemeinsam ist beiden die Soft Power."},
+ {id:"se8-c16", f:"Was heißt Eurozentrismus? (Bicchi)", b:"Man hält die **eigenen Normen für universell** und überträgt **eigene Lösungen auf andere**.\nBeispiel: Die EU empfiehlt überall regionale Zusammenschlüsse nach ihrem Muster."},
  {id:"se8-c17", f:"Was kritisiert Sjursen an der Debatte?", b:"1. Forschung klingt wie das Selbstlob der EU.\n2. Werte können Interessen verdecken.\n3. Klare Prüfkriterien fehlen."},
- {id:"se8-c18", f:"Realistische Kritik von Hyde-Price", b:"These: Die EU ist ein Werkzeug ihrer mächtigen Mitglieder.\nWirkung: gemeinsame Vorherrschaft in der Nachbarschaft\nNormen: werden den östlichen Nachbarn aufgedrängt"},
- {id:"se8-c19", f:"EUtopie (Nicolaïdis und Howse)", b:"Was: Die EU wirbt außen für ein Ideal, das sie innen verfehlt.\nForderung: sich zuerst selbst daran halten\nBeispiel: Pünktlichkeit fordern und selbst zu spät kommen"},
- {id:"se8-c20", f:"Die drei Prüffragen für normative Macht (Niemann/Junne)", b:"1. Wirkung: Ändern sich Normen durch die EU?\n2. Motiv: Norm oder Eigeninteresse?\n3. Umgang: zuhören oder Einheitslösung?"},
- {id:"se8-c21", f:"Prüffrage Wirkung: Woran sieht man Normenwandel?", b:"Spuren: Reden, Gesetze, Lehrpläne, Umfragen\nVorsicht: Ein Gesetz kann nur für die EU gemacht sein.\nZweiter Schritt: War es die EU oder jemand anderes?"},
- {id:"se8-c22", f:"Prüffrage Motiv: Drei Hinweise auf ein echtes normatives Anliegen", b:"1. Die Norm steht im Zentrum der Beziehung.\n2. Sie kostet die EU etwas.\n3. Es gibt keine doppelten Standards."},
- {id:"se8-c23", f:"Inklusivität und Reflexivität", b:"Inklusivität: Betroffene Staaten reden mit.\nReflexivität: Die EU prüft Folgen und passt sich an.\nBeispiel Inklusivität: Die Klasse stimmt über neue Regeln mit ab."},
+ {id:"se8-c18", f:"Was sagt Hyde-Price zur EU als normativer Macht?", b:"Die EU ist ein **Werkzeug ihrer mächtigen Mitglieder**. In der Nachbarschaft übt sie **gemeinsame Vorherrschaft** aus und drängt ihre Normen auf."},
+ {id:"se8-c19", f:"Was meint „EUtopie“? (Nicolaïdis/Howse)", b:"Die EU **wirbt außen für ein Ideal**, das sie **innen verfehlt**. Sie soll sich zuerst selbst daran halten.\nBeispiel: Pünktlichkeit fordern und selbst zu spät kommen"},
+ {id:"se8-c20", f:"Die drei Prüffragen für normative Macht (Niemann/Junne)", b:"1. Wirkung: Ändern sich Normen durch die EU?\n2. Motiv: Norm oder Eigeninteresse?\n3. Umgang: zuhören oder Einheitslösung?\nBeispiel: Zu 2: Schützt die EU das Klima aus Überzeugung oder ihre Industrie?"},
+ {id:"se8-c21", f:"Prüffrage Wirkung: Woran sieht man, dass sich Normen ändern?", b:"An **Reden, Gesetzen, Lehrplänen, Umfragen**. Dann fragt man: War es wirklich **die EU**? Vorsicht: Manches Gesetz ist nur für die EU gemacht."},
+ {id:"se8-c22", f:"Prüffrage Motiv: Drei Hinweise auf ein echtes normatives Anliegen", b:"1. Die Norm steht im Zentrum der Beziehung.\n2. Sie kostet die EU etwas.\n3. Es gibt keine doppelten Standards.\nBeispiel: Zu 3: Sie rügt auch Partner, die ihr wichtig sind."},
+ {id:"se8-c23", f:"Inklusivität und Reflexivität", b:"Inklusivität: Betroffene Staaten reden mit.\nReflexivität: Die EU prüft Folgen und passt sich an.\nBeispiel: Die Klasse stimmt über neue Regeln mit ab (inklusiv). Nach vier Wochen fragt man, ob sie taugen (reflexiv)."},
  {id:"se8-c24", f:"Drei Kriterien für die Idealtypen der Macht", b:"1. Normativität\n2. Symmetrie: Augenhöhe oder Übermacht?\n3. Mittel: Soft oder Hard Power?"},
- {id:"se8-c25", f:"Hegemon", b:"Was: klar überlegener Akteur\nWirkung: begrenzt, was andere durchsetzen können\nMittel: oft reichen Anziehung und Anerkennung"},
- {id:"se8-c26", f:"Sanfter, normativer und strategischer Hegemon", b:"Sanft: prägt Normen mit Soft Power\nNormativ: meint Normen ernst, nutzt Hard Power\nStrategisch: Normen nur als Tarnung für Interessen"},
- {id:"se8-c27", f:"Fall Bosnien-Herzegowina: Wie schneidet die EU ab?", b:"Wirkung: Frieden als Norm, aber nicht nur durch die EU\nUmgang: wenig Mitsprache\nMittel: überwiegend hart"},
- {id:"se8-c28", f:"Fall Moldau: Wie schneidet die EU ab?", b:"Wirkung: langsamer Wandel, vor allem durch die EU\nMotiv: zentrale Normen, aber doppelte Standards bei Korruption\nMittel: Mischung, meist Anreize"},
- {id:"se8-c29", f:"Gesamtergebnis der zwei Fallstudien", b:"Ergebnis: eher Hegemon als normative Macht\nGrund: keine Augenhöhe, mittlere Normativität\nTyp: Mischformen, kein Idealtyp passt genau"},
- {id:"se8-c30", f:"„Nabelschau“: Was werfen Niemann und Junne der Debatte vor?", b:"Politik: Reden gelten oft den Wählern zu Hause.\nForschung: Fast nur Europäer reden mit.\nFolge: wenig kritischer Abstand"},
- {id:"se8-c31", f:"Wie beeinflussen die USA das Bild der EU?", b:"Von außen: EU als Teil des Westens\nBild: guter Polizist, böser Polizist\nFolge: Schaden für Normen trifft beide"},
+ {id:"se8-c25", f:"Was ist ein Hegemon?", b:"Ein **klar überlegener** Akteur, der **begrenzt, was andere durchsetzen** können. Oft reichen Anziehung und Anerkennung, Zwang ist nicht nötig.\nBeispiel: Der beliebteste Schüler gibt den Ton an, ohne zu drohen."},
+ {id:"se8-c26", f:"Drei Arten von Hegemon: Wie wirken sie?", b:"1. Sanft: prägt Normen mit Soft Power\n2. Normativ: meint Normen ernst, nutzt Hard Power\n3. Strategisch: Normen sind nur Tarnung für Interessen"},
+ {id:"se8-c27", f:"Fall Bosnien-Herzegowina: Ist die EU dort normative Macht?", b:"Eher nicht. Frieden gilt zwar als Norm, aber **nicht nur wegen der EU**. Bosnien redet **wenig mit**, die Mittel sind **überwiegend hart**."},
+ {id:"se8-c28", f:"Fall Moldau: Ist die EU dort normative Macht?", b:"Teilweise. Der Wandel ist **langsam**, kommt aber **vor allem durch die EU**. Es gibt **doppelte Standards** bei Korruption, genutzt werden meist **Anreize**."},
+ {id:"se8-c29", f:"Gesamtergebnis der zwei Fallstudien (Niemann/Junne)", b:"Die EU ist **eher Hegemon als normative Macht**, weil die **Augenhöhe fehlt**. Kein Idealtyp passt genau, es sind Mischformen."},
+ {id:"se8-c30", f:"Was meinen Niemann und Junne mit „Nabelschau“?", b:"Europa **redet vor allem über sich selbst**: Politiker für die Wähler zu Hause, Forscher fast nur unter Europäern. So fehlt **kritischer Abstand**."},
+ {id:"se8-c31", f:"Wie beeinflussen die USA das Bild der EU?", b:"Von außen gelten beide als **„der Westen“**, wie **guter und böser Polizist**. Verletzen die USA Normen, schadet das auch der EU."},
  {id:"se8-c32", f:"Wer konkurriert mit der EU als normative Macht?", b:"Weltbank, IWF, WTO: harte Auflagen\nChina: Geld ohne Einmischung\nMalaysia: Vorbild für Ghana\nDazu: islamistische und populistische Bewegungen"},
- {id:"se8-c33", f:"Wo wirkt die EU normativ stark, wo schwach?", b:"Stark: Länder, die beitreten wollen\nSpürbar: Türkei, teils Marokko und Tunesien\nSchwach: Naher Osten, die meisten Länder Afrikas, Asien, Lateinamerika"},
- {id:"se8-c34", f:"Was zeigt das Beispiel Nigeria?", b:"Papier: Demokratie und Menschenrechte\nAlltag: Öl zählt mehr.\nProblem: kaum Druckmittel, weil Hilfsgelder unwichtig sind"},
- {id:"se8-c35", f:"Fazit von Niemann und Junne", b:"Leitbild: wertvoll\nNachbarschaft: „soft hegemony“ durch Anziehung\nWelt: Anspruch größer als die Wirkung"},
- {id:"se8-c36", f:"Duchêne: drei Wege für Europa", b:"Supermacht: kein Konsens, würde spalten\nNeutralität: für eine große Wirtschaft unrealistisch\nGemeinsames Handeln: der richtige Weg"},
- {id:"se8-c37", f:"Beziehungen zwischen Staaten „domestizieren“ (Duchêne)", b:"Was: nach außen gelten Regeln wie im Inland\nWie: Verträge und gemeinsame Verantwortung\nBeispiel: Streit vor Gericht statt auf dem Schlachtfeld"},
+ {id:"se8-c33", f:"Wo wirkt die EU normativ stark, wo schwach?", b:"Stark: Länder, die beitreten wollen, spürbar auch in der Türkei\nSchwach: Naher Osten, die meisten Länder Afrikas, Asien, Lateinamerika"},
+ {id:"se8-c34", f:"Was zeigt das Beispiel Nigeria?", b:"Auf dem **Papier** zählen Demokratie und Menschenrechte, im **Alltag zählt Öl**. Druck machen kann die EU kaum, weil Hilfsgelder dort unwichtig sind."},
+ {id:"se8-c35", f:"Fazit von Niemann und Junne", b:"Das **Leitbild ist wertvoll**. In der Nachbarschaft wirkt die EU als **sanfter Hegemon**, weltweit ist der **Anspruch größer als die Wirkung**."},
+ {id:"se8-c36", f:"Welche drei Wege sah Duchêne für Europa?", b:"1. Supermacht: kein Konsens, würde spalten\n2. Neutralität: für eine große Wirtschaft unrealistisch\n3. Gemeinsames Handeln: der richtige Weg"},
+ {id:"se8-c37", f:"Was heißt, Beziehungen zwischen Staaten zu „domestizieren“? (Duchêne)", b:"**Zwischen Staaten gelten Regeln wie im Inland**, durch Verträge und gemeinsame Verantwortung.\nBeispiel: Streit vor Gericht statt auf dem Schlachtfeld"},
  {id:"se8-c38", f:"Bulls drei Gründe für eine eigene europäische Verteidigung", b:"1. andere Interessen als die USA\n2. Bedrohung durch die Sowjetunion\n3. Selbstachtung statt Abhängigkeit"},
- {id:"se8-c39", f:"Sechs Wege, wie sich Normen verbreiten (Manners)", b:"1. Ansteckung\n2. Information\n3. Verfahren (z. B. Beitritt)\n4. Übertragung (Handel, Geld)\n5. Präsenz vor Ort\n6. kultureller Filter"},
- {id:"se8-c40", f:"Todesstrafe: Warum ist das für Manners normative Macht?", b:"Vorteil: kein materieller Nutzen für die EU\nGegner: auch Partner wie USA und Japan\nErfolg: vor allem bei Beitrittsländern"},
- {id:"se8-c41", f:"Othering (Diez)", b:"Was: sich selbst über ein Gegenbild bestimmen\nVier Formen: Bedrohung, unterlegen, Regelbrecher, einfach anders\nBei der EU: meist Regelbrecher\nBeispiel: „Bei uns ist es ordentlich“ heißt auch: bei anderen nicht."},
- {id:"se8-c42", f:"Was fordert Diez von der EU?", b:"Forderung: Reflexivität, also eigene Maßstäbe auf sich selbst anwenden\nGrund: Sonst wird sie selbstgerecht.\nWarnung: In den USA überlagerte Militär die Normen."},
- {id:"se8-c43", f:"Fallwissen: Was zeigen Todesstrafe und Israel-Abkommen?", b:"Todesstrafe: Norm ohne Eigennutz, 131 Ja-Stimmen in der UNO\nIsrael-Abkommen: Menschenrechtsklausel, aber keine Mehrheit für Handelsstrafen\nLehre: Schwierig wird es, wenn Interessen und 27 Staaten mitspielen."}
+ {id:"se8-c39", f:"Sechs Wege, wie sich Normen verbreiten (Manners)", b:"1. Ansteckung\n2. Information\n3. Verfahren (z. B. Beitritt)\n4. Übertragung (Handel, Geld)\n5. Präsenz vor Ort\n6. kultureller Filter\nBeispiel: Zu 3: Wer beitreten will, muss die Todesstrafe abschaffen."},
+ {id:"se8-c40", f:"Warum gilt die Todesstrafe als Beleg für normative Macht? (Manners)", b:"Die EU kämpft dagegen, obwohl sie **keinen materiellen Nutzen** hat, sogar gegen **Partner wie USA und Japan**. Erfolg hat sie vor allem bei Beitrittsländern."},
+ {id:"se8-c41", f:"Was ist Othering? (Diez)", b:"Sich selbst durch ein **Gegenbild** bestimmen. Andere gelten als bedrohlich, unterlegen, Regelbrecher oder einfach anders. Bei der EU sind sie meist **Regelbrecher**.\nBeispiel: „Bei uns ist es ordentlich“ heißt auch: bei anderen nicht."},
+ {id:"se8-c42", f:"Was fordert Diez von der EU?", b:"**Reflexivität**: Sie soll ihre Maßstäbe **auf sich selbst anwenden**, sonst wird sie selbstgerecht. Warnung USA: Dort überlagerte das Militär die Normen."},
+ {id:"se8-c43", f:"Fallwissen: Was zeigen Todesstrafe und Israel-Abkommen?", b:"Todesstrafe: Norm ohne Eigennutz, 131 Ja-Stimmen in der UNO\nIsrael-Abkommen: Menschenrechtsklausel, aber keine Mehrheit für Handelsstrafen\nMerke: Schwierig wird es, wenn Interessen und 27 Staaten mitspielen."}
 ];
 Object.assign(CARD_CTX,{"se8-c01":"S. 103–106","se8-c02":"S. 103–108","se8-c03":"S. 103 f.","se8-c04":"S. 104","se8-c05":"S. 104","se8-c06":"S. 104, 113","se8-c07":"S. 105","se8-c08":"S. 105 f.","se8-c09":"S. 105, 112","se8-c10":"S. 106","se8-c11":"S. 107","se8-c12":"S. 107","se8-c13":"S. 106","se8-c14":"S. 107","se8-c15":"S. 107","se8-c16":"S. 107, 112","se8-c17":"S. 107 f.","se8-c18":"S. 108","se8-c19":"S. 108","se8-c20":"S. 108 f.","se8-c21":"S. 109 f.","se8-c22":"S. 110 f.","se8-c23":"S. 112","se8-c24":"S. 113","se8-c25":"S. 114","se8-c26":"S. 114","se8-c27":"S. 115–120","se8-c28":"S. 116–120","se8-c29":"S. 119 f.","se8-c30":"S. 121 f.","se8-c31":"S. 122 f.","se8-c32":"S. 123–125","se8-c33":"S. 125 f.","se8-c34":"S. 126","se8-c35":"S. 127 f.",
  "se8-c36":"Empfehlung · Duchêne 1973","se8-c37":"Empfehlung · Duchêne 1973, S. 19 f.","se8-c38":"Empfehlung · Bull 1982, S. 152–156","se8-c39":"Empfehlung · Manners 2002, S. 244 f.","se8-c40":"Empfehlung · Manners 2002, S. 252 f.","se8-c41":"Empfehlung · Diez 2005, S. 628 f.","se8-c42":"Empfehlung · Diez 2005, S. 635 f.","se8-c43":"Ergänzung · Fallwissen"});

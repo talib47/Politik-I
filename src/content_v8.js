@@ -7,15 +7,6 @@ UPLOADS.push({c:"vl", ch:8, known:true, src:"Moodle-Screenshot (27.12.)", items:
  {k:"Lektüre", t:"von Beyme/Busch 2023, Kap. 4 und 5", ok:true}, {k:"Lektüre", t:"Schmidt 2022, Kap. II und III", ok:true}], added:"2026-12-27"});
 chOf(8).lit="Lektüre: Grotz/Schroeder (2021, Kap. 5 und 6), Schmidt (2022, Kap. II und III), von Beyme/Busch (2023, Kap. 4 und 5). Parteien kommen im Seminar in Block II noch einmal vor.";
 
-const FIG_WB=(()=>{ const J=[1949,1953,1957,1961,1965,1969,1972,1976,1980,1983,1987,1990,1994,1998,2002,2005,2009,2013,2017,2021,2025],
-  W=[78.5,86,87.8,87.7,86.8,86.7,91.1,90.7,88.6,89.1,84.3,77.8,79,82.2,79.1,77.7,70.8,71.5,76.2,76.4,82.5];
-  const x=j=>36+(j-1949)*3.95, y=v=>170-(v-65)*5;
-  return `<svg viewBox="0 0 360 196" role="img" aria-label="Wahlbeteiligung bei Bundestagswahlen: Höchststand 1972 mit 91,1 Prozent, Tiefpunkt 2009 mit 70,8 Prozent, 2025 wieder 82,5 Prozent" style="width:100%;max-width:460px;display:block;margin:10px auto;font:11px var(--sans)">
-  <g style="stroke:var(--muted);stroke-width:.5;opacity:.5">${[70,80,90].map(v=>`<path d="M32 ${y(v)}H342"/>`).join("")}</g>
-  <g style="fill:var(--muted)">${[70,80,90].map(v=>`<text x="28" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("")}${[1949,1972,1990,2009,2025].map(j=>`<text x="${x(j)}" y="188" text-anchor="middle">${j}</text>`).join("")}</g>
-  <polyline points="${J.map((j,i)=>`${x(j).toFixed(1)} ${y(W[i]).toFixed(1)}`).join(" ")}" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
-  <g style="fill:var(--ink);font-weight:700" text-anchor="middle"><text x="${x(1972)}" y="${y(91.1)-8}">91,1</text><text x="${x(2009)}" y="${y(70.8)+16}">70,8</text><text x="${x(2025)-4}" y="${y(82.5)-8}">82,5</text></g></svg><p class="small muted" style="text-align:center;margin-top:0">Wahlbeteiligung bei Bundestagswahlen in Prozent (Folie 44).</p>`; })();
-
 LESSONS[8]=[
 {id:"v8-1", t:"Was ist eine Partei?", html:`
 <p>Ein Sportverein, Greenpeace und die SPD sind alle freiwillige Zusammenschlüsse. Was macht nur die SPD zur Partei? Sie tritt zu <b>Wahlen</b> an und will selbst <b>Ämter</b> besetzen.</p>
@@ -271,7 +262,7 @@ check:[
   w:{1:"Die Volksparteien verlieren eher Mitglieder.",2:"Die Briefwahl hat andere Gründe, etwa Bequemlichkeit oder die Pandemie."}}
 ]},
 {id:"v8-12", t:"Wer wählt, wer nicht, und warum?", html:`
-${FIG_WB}
+${fig("btwahl")}
 <p>Höchststand <b>1972</b>, Tiefpunkt <b>2009</b>, 2025 wieder <b>82,5&nbsp;%</b>. Bei Landtags- und Europawahlen gehen meist weniger Menschen wählen.</p>
 <h3>Gründe für Nichtwahl 2021 (Folie 45)</h3>
 <ul><li>„Politiker machen doch, was sie wollen“: <b>65&nbsp;%</b></li><li>kein überzeugender Politiker: 56&nbsp;%</li><li>keine Partei setzt sich für meine Themen ein: 47&nbsp;%</li></ul>
@@ -299,43 +290,43 @@ check:[
 ];
 
 CARDS[8]=[
- {id:"v8-c01", f:"Elektoraler Parteibegriff (Sartori)", b:"Was: Parteien treten zu Wahlen an, um Kandidaten in Ämter zu bringen.\nAbgrenzung: Verbände und Bewegungen tun das nicht."},
- {id:"v8-c02", f:"Parteidefinition: Weber, Michels, Duverger", b:"Weber: Organisation, die Macht erwerben will\nMichels: kämpfende Organisation mit Taktik\nDuverger: Vertretung von Kollektivinteressen"},
+ {id:"v8-c01", f:"Was unterscheidet Parteien von Verbänden? (Sartori)", b:"Parteien **treten zu Wahlen an**, um Kandidaten **in Ämter** zu bringen. Verbände und Bewegungen tun das nicht.\nBeispiel: Greenpeace kämpft für Umweltschutz, steht aber nicht auf dem Stimmzettel."},
+ {id:"v8-c02", f:"Was ist eine Partei? Drei Sichtweisen", b:"1. Weber: eine Organisation, die Macht erwerben will\n2. Michels: eine kämpfende Organisation mit Taktik\n3. Duverger: eine Vertretung gemeinsamer Interessen"},
  {id:"v8-c03", f:"Vier Eigenschaften von Parteien (Wiesendahl)", b:"1. Streben nach Macht\n2. Gemeinsame Gesinnung\n3. Freiwillige Mitarbeit\n4. Vermittlung zwischen Gesellschaft und Staat"},
- {id:"v8-c04", f:"Drei Ziele von Parteien (Strøm)", b:"Vote seeking: Stimmen\nOffice seeking: Ämter\nPolicy seeking: Inhalte"},
+ {id:"v8-c04", f:"Drei Ziele von Parteien (Strøm)", b:"1. Vote seeking: Stimmen\n2. Office seeking: Ämter\n3. Policy seeking: Inhalte\nBeispiel: Eine Partei verzichtet auf ein Ministerium, bekommt dafür ihr Klimagesetz: policy vor office."},
  {id:"v8-c05", f:"Drei Komponenten einer Partei", b:"1. Elektoral (Wähler)\n2. Organisatorisch (Mitglieder)\n3. Programmatisch (Ideen)"},
- {id:"v8-c06", f:"Vier Grundfunktionen von Parteien", b:"1. Interessenrepräsentation\n2. Politische Gestaltung\n3. Integration\n4. Elitenrekrutierung"},
+ {id:"v8-c06", f:"Vier Grundfunktionen von Parteien", b:"1. Interessen vertreten\n2. Politik gestalten\n3. Bürger integrieren\n4. Personal finden (Elitenrekrutierung)\nBeispiel: Die Partei stellt eine Kandidatin für den Stadtrat auf (Nr. 4)."},
  {id:"v8-c07", f:"Fünf Konfliktlinien und ihre Parteien", b:"Staat gegen Kirche: FDP, CDU/CSU\nArbeit gegen Kapital: SPD\nReform gegen Revolution: Die Linke\nMaterialismus gegen Postmaterialismus: Grüne\nOffene gegen geschlossene Gesellschaft: AfD"},
- {id:"v8-c08", f:"Postmaterialismus", b:"Was: Selbstverwirklichung, Umwelt und Gleichstellung zählen mehr als Wohlstand und Sicherheit.\nPartei: vor allem die Grünen"},
- {id:"v8-c09", f:"Zwei Achsen des Parteienwettbewerbs", b:"Wirtschaftspolitisch: Staat oder Markt\nGesellschaftspolitisch: offen oder konservativ\nBeispiel im Text: FDP wirtschaftlich rechts, gesellschaftlich eher links"},
- {id:"v8-c10", f:"Honoratiorenpartei und Massenpartei", b:"Honoratioren: wenige Angesehene, kaum Mitglieder\nMasse: viele Mitglieder aus einer Gruppe, feste Ideologie"},
- {id:"v8-c11", f:"Volkspartei (Catch-all-Partei)", b:"Was: spricht Wähler aus allen Schichten an\nPreis: Die Ideologie wird schwächer.\nBeispiel im Text: CDU, CSU, SPD"},
- {id:"v8-c12", f:"Kartellpartei", b:"Was: eng mit dem Staat verflochten\nMacht: bei Fraktion und Regierung, nicht bei der Basis"},
- {id:"v8-c13", f:"Parteiensystem (Sartori)", b:"Was: alle Parteien und ihre Beziehungen im Wettbewerb\nAbgrenzung: nicht die einzelne Partei, sondern das Zusammenspiel"},
- {id:"v8-c14", f:"Fünf numerische Kriterien eines Parteiensystems", b:"1. Format\n2. Fragmentierung\n3. Symmetrie\n4. Volatilität\n5. Regionalisierung"},
- {id:"v8-c15", f:"Polarisierung und Segmentierung", b:"Polarisierung: inhaltlicher Abstand der Parteien\nSegmentierung: Welche möglichen Koalitionen sind realistisch?"},
- {id:"v8-c16", f:"Format und Fragmentierung", b:"Format: Zahl der Parteien\nFragmentierung: Zersplitterung, zählt auch die Größe\nBeispiel: Zwei große und vier winzige Parteien: hohes Format, geringe Fragmentierung"},
+ {id:"v8-c08", f:"Was heißt Postmaterialismus?", b:"**Selbstverwirklichung, Umwelt, Gleichstellung** zählen mehr als Wohlstand und Sicherheit. Passt vor allem zu den Grünen.\nBeispiel: Lieber eine Vier-Tage-Woche als mehr Gehalt."},
+ {id:"v8-c09", f:"Zwei Achsen des Parteienwettbewerbs", b:"Wirtschaftlich: mehr Staat oder mehr Markt\nGesellschaftlich: offen oder konservativ\nBeispiel im Text: FDP wirtschaftlich rechts, gesellschaftlich eher links"},
+ {id:"v8-c10", f:"Honoratiorenpartei und Massenpartei", b:"Honoratiorenpartei: wenige Angesehene, kaum Mitglieder\nMassenpartei: viele Mitglieder aus einer Gruppe, feste Ideologie\nBeispiel: Die SPD der Arbeiterbewegung war eine Massenpartei."},
+ {id:"v8-c11", f:"Was ist eine Volkspartei (Catch-all-Partei)?", b:"Sie will Wähler **aus allen Schichten**. Der Preis: Ihre **Ideologie wird schwächer**.\nBeispiel im Text: CDU, CSU, SPD"},
+ {id:"v8-c12", f:"Was ist eine Kartellpartei?", b:"Sie ist **eng mit dem Staat verflochten**. Die Macht liegt bei Fraktion und Regierung, **nicht bei der Basis**.\nBeispiel: Staatliches Geld zählt mehr als Mitgliedsbeiträge."},
+ {id:"v8-c13", f:"Was ist ein Parteiensystem? (Sartori)", b:"**Alle Parteien zusammen** und wie sie **miteinander konkurrieren**, nicht die einzelne Partei.\nBeispiel: Wie beim Fußball: nicht der Verein, sondern die Liga."},
+ {id:"v8-c14", f:"Fünf Zahlen beschreiben ein Parteiensystem: Welche?", b:"1. Format: Wie viele Parteien?\n2. Fragmentierung: Wie zersplittert?\n3. Symmetrie: Wie groß ist der Abstand der beiden größten?\n4. Volatilität: Wie viele Wähler wechseln?\n5. Regionalisierung: Wie verschieden sind die Regionen?"},
+ {id:"v8-c15", f:"Polarisierung und Segmentierung", b:"Polarisierung: Wie weit liegen die Parteien inhaltlich auseinander?\nSegmentierung: Wer schließt eine Koalition mit wem aus?\nBeispiel: Keine Partei will mit einer bestimmten anderen regieren: hohe Segmentierung."},
+ {id:"v8-c16", f:"Format und Fragmentierung", b:"Format: Zahl der Parteien\nFragmentierung: Zersplitterung, die Größe zählt mit\nBeispiel: Zwei große und vier winzige Parteien: hohes Format, geringe Fragmentierung"},
  {id:"v8-c17", f:"Vier Phasen des deutschen Parteiensystems", b:"1. 1945–1953: zersplittert\n2. 1953–1983: Zweieinhalb-Parteiensystem\n3. 1983–2005: zwei Lager\n4. Seit 2005: Vielparteiensystem"},
  {id:"v8-c18", f:"Mitglieder der großen Parteien: der Trend", b:"1970er: SPD über 1 Million\n2021: SPD rund 394.000, CDU rund 384.000\nGegentrend: Grüne wachsen"},
  {id:"v8-c19", f:"Vier Gründe, warum Parteien Mitglieder brauchen", b:"1. Beiträge\n2. Werbung im Alltag und Wahlkampf\n3. Themen aus der Gesellschaft\n4. Personal für Ämter"},
- {id:"v8-c20", f:"Drei Grundfunktionen von Wahlen", b:"1. Repräsentation\n2. Legitimation und Kontrolle\n3. Integration"},
- {id:"v8-c21", f:"Mehrheitswahl und Verhältniswahl: Ziel und Folge", b:"Mehrheitswahl: klare Mehrheiten, wenige Parteien\nVerhältniswahl: genaues Abbild, viele Parteien und Koalitionen"},
- {id:"v8-c22", f:"Zwei Maßstäbe für Wahlsysteme", b:"Gerechtigkeit: Verhältniswahl erfüllt sie besser\nFunktionalität: Mehrheitswahl erfüllt sie besser"},
+ {id:"v8-c20", f:"Drei Grundfunktionen von Wahlen", b:"1. Repräsentation: Vertreter bestimmen\n2. Legitimation und Kontrolle: Macht geben und nehmen\n3. Integration: Bürger einbinden"},
+ {id:"v8-c21", f:"Mehrheitswahl und Verhältniswahl", b:"Mehrheitswahl: klare Mehrheiten, wenige Parteien\nVerhältniswahl: genaues Abbild, viele Parteien, Koalitionen\nBeispiel: 10 % der Stimmen im ganzen Land bringen in Deutschland rund 10 % der Sitze, in Großbritannien manchmal fast keine."},
+ {id:"v8-c22", f:"Zwei Maßstäbe für Wahlsysteme: Wer schneidet wo besser ab?", b:"Gerechtigkeit: die Verhältniswahl\nFunktionalität: die Mehrheitswahl"},
  {id:"v8-c23", f:"Wahlverfahren: Deutschland, Großbritannien, Frankreich", b:"Deutschland: personalisierte Verhältniswahl\nGroßbritannien: relative Mehrheitswahl\nFrankreich: absolute Mehrheitswahl"},
- {id:"v8-c24", f:"Erststimme und Zweitstimme", b:"Erststimme: Person im Wahlkreis\nZweitstimme: Landesliste, bestimmt die Stärke der Partei"},
+ {id:"v8-c24", f:"Erststimme und Zweitstimme", b:"Erststimme: eine Person im Wahlkreis\nZweitstimme: die Liste einer Partei, sie bestimmt deren Stärke im Bundestag"},
  {id:"v8-c25", f:"Relative und absolute Mehrheit", b:"Relativ: mehr Stimmen als jeder andere\nAbsolut: mehr als die Hälfte\nBeispiel: 40 zu 35 zu 25 ist nur eine relative Mehrheit"},
  {id:"v8-c26", f:"Drei Verfahren der Sitzverteilung", b:"D’Hondt: teilen durch 1, 2, 3 …, Höchstzahlen\nHare/Niemeyer: Anteil, dann größte Reste\nSainte-Laguë/Schepers: teilen und runden (Bundestag)"},
- {id:"v8-c27", f:"Überhangmandat (bis zur Reform 2023)", b:"Was: mehr gewonnene Wahlkreise, als nach Zweitstimmen zustehen\nFolge: Ausgleich für andere, Bundestag wächst\nBeispiel im Text: 736 statt 598 Sitze (2021)"},
- {id:"v8-c28", f:"Wahlrechtsreform 2023: drei Punkte", b:"1. Feste Größe von 630 Sitzen\n2. Zweitstimmendeckung\n3. Keine Überhang- und Ausgleichsmandate mehr"},
- {id:"v8-c29", f:"Grundmandatsklausel", b:"Was: Drei gewonnene Wahlkreise ersetzen die Fünfprozenthürde.\nReform 2023: sollte wegfallen\nKarlsruhe 2024: Streichung gekippt, Klausel gilt vorerst weiter"},
+ {id:"v8-c27", f:"Was war ein Überhangmandat (bis 2023)?", b:"Eine Partei **gewann mehr Wahlkreise**, als ihr nach Zweitstimmen zustanden. Die anderen bekamen **Ausgleich**, der Bundestag wuchs.\nBeispiel im Text: 736 statt 598 Sitze (2021)"},
+ {id:"v8-c28", f:"Wahlrechtsreform 2023: Was ist neu? Drei Punkte", b:"1. Immer 630 Sitze\n2. Ein Wahlkreissieg zählt nur, wenn die Zweitstimmen reichen (Zweitstimmendeckung)\n3. Keine Überhang- und Ausgleichsmandate mehr"},
+ {id:"v8-c29", f:"Was ist die Grundmandatsklausel?", b:"**Drei gewonnene Wahlkreise** ersetzen die Fünfprozenthürde. 2023 sollte sie wegfallen, **Karlsruhe** hat das 2024 gestoppt.\nBeispiel: 2021 kam Die Linke mit 4,9 %, aber drei Wahlkreisen in den Bundestag."},
  {id:"v8-c30", f:"Kommunalwahlen: Was ist anders als beim Bundestag?", b:"1. Keine Sperrklausel\n2. EU-Bürger dürfen wählen\n3. Bürgermeister wird direkt gewählt"},
- {id:"v8-c31", f:"Deskriptive und substanzielle Repräsentation", b:"Deskriptiv: Abbild der Gesellschaft\nSubstanziell: Handeln im Interesse anderer (Pitkin)\nBeispiel: Mehr Frauen im Bundestag (deskriptiv), ein Gesetz für Alleinerziehende (substanziell)"},
+ {id:"v8-c31", f:"Deskriptive und substanzielle Repräsentation", b:"Deskriptiv: Das Parlament sieht aus wie die Gesellschaft.\nSubstanziell: Das Parlament handelt im Interesse der Leute (Pitkin).\nBeispiel: Mehr Frauen im Bundestag (deskriptiv), ein Gesetz für Alleinerziehende (substanziell)"},
  {id:"v8-c32", f:"Zwei Folgen mangelnder Repräsentation", b:"1. Abkehr von der Wahlurne\n2. Wahl an den politischen Rändern"},
  {id:"v8-c33", f:"Wahlbeteiligung bei Bundestagswahlen: drei Zahlen", b:"1972: 91,1 % (Höchststand)\n2009: 70,8 % (Tiefpunkt)\n2025: 82,5 %"},
- {id:"v8-c34", f:"Vier Typen von Nichtwählern", b:"1. Unecht (verhindert)\n2. Abwägend (Wahl erscheint unwichtig)\n3. Unzufrieden (kein passendes Angebot)\n4. Politikfern (kein Interesse)"},
- {id:"v8-c35", f:"Wovon hängt die Wahlbeteiligung ab?", b:"Ursache: Ausstattung mit Ressourcen\nHöher: mehr Bildung, mehr Kaufkraft\nNiedriger: Arbeitslosigkeit"},
- {id:"v8-c36", f:"Wahlentscheidung: langfristige und kurzfristige Faktoren", b:"Langfristig: soziale Lage, Konfession, Parteiidentifikation\nKurzfristig: Kandidaten, Streitfragen, Kompetenz"},
- {id:"v8-c37", f:"Wahlpflicht: Argument dafür und dagegen", b:"Dafür: höhere Beteiligung, auch von Ärmeren\nDagegen: Bevormundung, Gefahr der Protestwahl\nAlternative: Feld „Enthaltung“ auf dem Stimmzettel"}
+ {id:"v8-c34", f:"Vier Typen von Nichtwählern", b:"1. Unecht: verhindert, etwa krank\n2. Abwägend: Diese Wahl erscheint unwichtig\n3. Unzufrieden: kein passendes Angebot\n4. Politikfern: kein Interesse"},
+ {id:"v8-c35", f:"Wovon hängt die Wahlbeteiligung ab?", b:"Von den **Ressourcen** der Menschen: Mehr **Bildung und Kaufkraft** heben sie, **Arbeitslosigkeit** senkt sie.\nBeispiel: In reichen Stadtteilen gehen oft viel mehr Leute wählen als in armen."},
+ {id:"v8-c36", f:"Wahlentscheidung: Was wirkt lange, was kurz?", b:"Langfristig: soziale Lage, Konfession, Bindung an eine Partei\nKurzfristig: Kandidaten, Streitfragen, Kompetenz\nBeispiel: „Bei uns wählt man SPD“ (lang), „Die Kandidatin überzeugt mich“ (kurz)"},
+ {id:"v8-c37", f:"Wahlpflicht: ein Argument dafür, eines dagegen", b:"Dafür: höhere Beteiligung, auch von Ärmeren\nDagegen: Bevormundung, mehr Protestwahl\nBeispiel: Ein Ausweg wäre das Feld „Enthaltung“ auf dem Stimmzettel."}
 ];
 Object.assign(CARD_CTX,{
  "v8-c01":"Was ist eine Partei?","v8-c02":"Drei Klassiker","v8-c03":"Was ist eine Partei?","v8-c04":"Was wollen Parteien?","v8-c05":"Aufbau","v8-c06":"Aufgaben","v8-c07":"Entstehung","v8-c08":"Fachbegriff","v8-c09":"Links und rechts",

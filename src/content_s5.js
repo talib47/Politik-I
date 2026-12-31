@@ -11,15 +11,6 @@ UPLOADS.push({c:"se", ch:105, known:true, src:"Moodle-Screenshot (27.12.) und Ve
  {k:"Empfehlung", t:"Bulmer 2020", ok:true}, {k:"Empfehlung", t:"Große Hüttmann 2024", ok:true}, {k:"Empfehlung", t:"Rudzio 2019", ok:true}], added:"2026-12-28"});
 chOf(105).lit="Folien „V. Deutschland in der Europäischen Union“ (03.12.). Textgrundlage: Schimmelfennig (2024), S. 539–553. Empfehlungen: Axt/Milososki/Schwarz (2007), Bulmer (2020), Große Hüttmann (2024), Rudzio (2019), Kapitel 13. Alle als PDF im Moodle-Kurs.";
 
-const FIG_EUROP=`<svg viewBox="0 0 360 190" role="img" aria-label="Zwei Richtungen: Deutschland prägt Regeln der EU, das heißt uploading. Die EU verändert Deutschland, das heißt downloading" style="width:100%;max-width:420px;display:block;margin:10px auto;font:12px var(--sans)">
-  <defs><marker id="s5pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
-  <rect x="110" y="8" width="140" height="34" rx="6" style="fill:var(--accent)"/><text x="180" y="30" text-anchor="middle" style="fill:var(--accent-ink);font-weight:600">EU-Ebene</text>
-  <rect x="110" y="148" width="140" height="34" rx="6" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><text x="180" y="170" text-anchor="middle" style="fill:var(--ink);font-weight:600">Deutschland</text>
-  <g style="stroke:var(--accent);stroke-width:2"><line x1="140" y1="144" x2="140" y2="48" marker-end="url(#s5pf)"/><line x1="220" y1="46" x2="220" y2="142" marker-end="url(#s5pf)"/></g>
-  <text x="130" y="88" text-anchor="end" style="fill:var(--ink);font-weight:600">Uploading</text><text x="130" y="105" text-anchor="end" style="fill:var(--muted)">Regeln mitprägen</text>
-  <text x="230" y="88" style="fill:var(--ink);font-weight:600">Downloading</text><text x="230" y="105" style="fill:var(--muted)">Regeln umsetzen</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Eigene Skizze nach Axt u. a. 2007</p>`;
-
 LESSONS[105]=[
 {id:"se5-1", t:"Folien: Vom Kriegsende zur Montanunion", html:`
 <p>Zwei Nachbarn haben sich jahrelang bekämpft, immer mit Werkzeug aus dem eigenen Keller. Dann schlägt einer vor: Wir legen die Werkstatt zusammen, und ein Dritter hat den Schlüssel. Genau das ist der Schuman-Plan, nur mit Kohle und Stahl.</p>
@@ -73,7 +64,7 @@ check:[
 <p>Du ziehst in eine WG. Erst einigt ihr euch auf Regeln, dann verändern die Regeln deinen eigenen Alltag. Der erste Schritt ist <b>Integration</b>, der zweite <b>Europäisierung</b>.</p>
 <h3>Definition auf Folie 14</h3>
 <p>Europäisierung ist die <b>Rückwirkung</b> der europäischen Integration auf den Nationalstaat.</p>
-${FIG_EUROP}
+${fig("europ")}
 <h3>Vier Merkmale der Mitgliedseuropäisierung</h3>
 <div class="merk"><b>Tabelle nach Axt, Milososki und Schwarz (2007)</b><div class="mrows">
 <div><span class="ml">Rolle des Staates</span><span><b>Produzent und Konsument</b> zugleich</span></div>
@@ -318,37 +309,37 @@ check:[
 ];
 
 CARDS[105]=[
- {id:"se5-c01", f:"Schuman-Plan 1950: Was, wozu, wohin?", b:"Was: Kohle und Stahl unter einer gemeinsamen Hohen Behörde\nWozu: Krieg zwischen Frankreich und Deutschland verhindern\nWohin: erste Etappe zur europäischen Föderation"},
- {id:"se5-c02", f:"Inter-national und supranational: Was ist der Unterschied?", b:"Inter-national: Staaten arbeiten zusammen, bleiben Herr im Haus\nSupranational: Eine Behörde steht über den Staaten\nBeispiel: Europarat (inter-national), Hohe Behörde der EGKS (supranational)"},
+ {id:"se5-c01", f:"Was wollte der Schuman-Plan 1950?", b:"**Kohle und Stahl** unter eine **gemeinsame Hohe Behörde** stellen, damit Frankreich und Deutschland **nie wieder Krieg** führen. Gedacht als erste Etappe zur europäischen Föderation.\nBeispiel: Wer seinen Stahl gemeinsam verwaltet, kann nicht heimlich Panzer bauen."},
+ {id:"se5-c02", f:"Inter-national und supranational", b:"Inter-national: Staaten arbeiten zusammen und bleiben Herr im Haus.\nSupranational: Eine Behörde steht über den Staaten.\nBeispiel: Europarat (inter-national), Hohe Behörde der EGKS (supranational)"},
  {id:"se5-c03", f:"Die sechs Gründungsstaaten der EGKS", b:"Belgien\nNiederlande\nLuxemburg\nFrankreich\nDeutschland\nItalien"},
- {id:"se5-c04", f:"Vertiefung und Erweiterung: Was ist jeweils das Gegenstück?", b:"Vertiefung (mehr Zuständigkeiten): Desintegration\nErweiterung (mehr Mitglieder): Austritt\nBeispiel: Brexit"},
- {id:"se5-c05", f:"Europäisierung: Definition auf der Folie", b:"Rückwirkung europäischer Integration auf den Nationalstaat\nAbgrenzung: Integration baut Europa, Europäisierung verändert die Staaten\nBeispiel: Der Bundestag richtet einen EU-Ausschuss ein."},
- {id:"se5-c06", f:"Vier Merkmale der Mitgliedseuropäisierung", b:"Rolle: Produzent und Konsument\nRichtung: two-way street\nMechanismen: direkt bis indirekt\nErgebnis: stetiger Wandel"},
- {id:"se5-c07", f:"Uploading und Downloading", b:"Uploading: Ein Staat bringt eigene Modelle auf die EU-Ebene.\nDownloading: Der Staat setzt EU-Vorgaben um.\nBeispiel Uploading: Die EZB folgt dem Muster der Bundesbank.\nBeispiel Downloading: Ein Bundesgesetz setzt eine Richtlinie um."},
- {id:"se5-c08", f:"Art. 23 GG: Was regeln Absatz 2 und Absatz 4?", b:"Abs. 2: Bundestag und Länder wirken mit, die Regierung informiert früh und umfassend.\nAbs. 4: Der Bundesrat ist zu beteiligen, soweit er es auch im Inland wäre."},
+ {id:"se5-c04", f:"Vertiefung und Erweiterung: Was ist jeweils das Gegenteil?", b:"Vertiefung (mehr Aufgaben): Gegenteil Desintegration\nErweiterung (mehr Mitglieder): Gegenteil Austritt\nBeispiel: Brexit (Austritt)"},
+ {id:"se5-c05", f:"Was heißt Europäisierung?", b:"Die EU **wirkt auf die Staaten zurück** und verändert sie. Integration baut Europa, **Europäisierung verändert die Mitglieder**.\nBeispiel: Der Bundestag richtet einen EU-Ausschuss ein."},
+ {id:"se5-c06", f:"Vier Merkmale der Mitgliedseuropäisierung", b:"1. Rolle: Der Staat prägt mit und setzt um\n2. Richtung: two-way street, also hin und zurück\n3. Mechanismen: von direkt bis indirekt\n4. Ergebnis: Der Wandel hört nie auf"},
+ {id:"se5-c07", f:"Uploading und Downloading", b:"Uploading: Ein Staat bringt eigene Ideen auf die EU-Ebene.\nDownloading: Ein Staat setzt EU-Vorgaben um.\nBeispiel: Die EZB folgt dem Muster der Bundesbank (Up). Ein Bundesgesetz setzt eine Richtlinie um (Down)."},
+ {id:"se5-c08", f:"Art. 23 GG: Was regeln Absatz 2 und Absatz 4?", b:"Absatz 2: Bundestag und Länder wirken mit, die Regierung informiert sie früh.\nAbsatz 4: Der Bundesrat wird beteiligt, soweit er es auch im Inland wäre."},
  {id:"se5-c09", f:"Art. 12 EUV: vier Aufgaben nationaler Parlamente", b:"1. Entwürfe erhalten\n2. Subsidiarität überwachen\n3. Bei Vertragsänderungen mitwirken\n4. Mit anderen Parlamenten zusammenarbeiten"},
- {id:"se5-c10", f:"COSAC", b:"Was: Konferenz der EU-Ausschüsse der Parlamente\nSeit: 1989, zweimal im Jahr\nWozu: Kontakte und Subsidiarität\nGrenze: Beschlüsse sind unverbindlich"},
- {id:"se5-c11", f:"Büros in Brüssel: Bundestag und Länder", b:"Bundestag: beschlossen 2005, eröffnet 2007, „Horchposten“\nLänder: ab 1985, NRW 1986\nWozu: früh informiert sein, Netzwerke knüpfen"},
- {id:"se5-c12", f:"Länder in der EU: Sturm gegen Grünhage", b:"Sturm: in der Defensive, mehr Politikverflechtung\nGrünhage: umfassend beteiligt, eigene Instrumente\nLösung: weniger Selbstbestimmung, mehr Mitbestimmung"},
+ {id:"se5-c10", f:"Was ist die COSAC?", b:"Das Treffen der **EU-Ausschüsse aller Parlamente**, zweimal im Jahr seit 1989. Sie tauschen sich aus, ihre Beschlüsse sind **unverbindlich**."},
+ {id:"se5-c11", f:"Warum haben Bundestag und Länder Büros in Brüssel?", b:"Als **„Horchposten“**: früh informiert sein, Netzwerke knüpfen. Die Länder begannen **1985** (NRW 1986), der Bundestag erst **2007**.\nBeispiel: NRW erfährt von einem Stahlgesetz, bevor es auf dem Tisch liegt."},
+ {id:"se5-c12", f:"Sind die Länder in der EU Verlierer? Zwei Meinungen", b:"Sturm: Ja, sie sind in der Defensive und stärker verflochten.\nGrünhage: Nein, sie sind umfassend beteiligt und haben eigene Instrumente.\nMerke: Beides stimmt: weniger Selbstbestimmung, mehr Mitbestimmung."},
  {id:"se5-c13", f:"Fazit von Schwarz zur Europäisierung: drei Punkte", b:"1. Deutschland ist umfassend europäisiert.\n2. Bundestag und Landtage gelten oft als Verlierer.\n3. Leitbild: umfassende Parlamentarisierung der EU"},
- {id:"se5-c14", f:"Schimmelfennig: Warum ist „Hegemon“ der falsche Begriff?", b:"1. Er braucht ständig Zusätze wie „widerwillig“.\n2. Deutsche Macht ist je nach Feld verschieden.\n3. Oft ist unklar, ob Deutschland führen kann oder will."},
- {id:"se5-c15", f:"Liberaler Intergouvernementalismus: drei Schritte", b:"1. Interessen entstehen in der Gesellschaft.\n2. Regierungen verhandeln darüber.\n3. Verhandlungsmacht entscheidet.\nBeispiel: Autoindustrie drängt, Regierung vertritt sie in Brüssel, andere brauchen Deutschlands Ja."},
- {id:"se5-c16", f:"Vier Ziele deutscher Europapolitik (Schimmelfennig)", b:"1. Binnenmarkt vertiefen und erweitern\n2. Freier Welthandel\n3. Kleiner EU-Haushalt\n4. Stabile Währung ohne gemeinsame Haftung"},
- {id:"se5-c17", f:"Asymmetrische Interdependenz: Woher kommt Verhandlungsmacht?", b:"Geringe Verwundbarkeit: Ich komme eher allein zurecht.\nHohe Unverzichtbarkeit: Ohne mich geht es nicht.\nBeispiel: Eurobonds ohne Deutschland wären nutzlos."},
- {id:"se5-c18", f:"Status-quo-Macht: Wann bremst Deutschland, wann rettet es?", b:"Bremst: wenn andere mehr Integration wollen\nRettet: wenn die EU zu zerfallen droht\nGrund: Es profitiert vom jetzigen Zustand.\nBeispiel: Nein zu Eurobonds, Ja zum Corona-Fonds"},
- {id:"se5-c19", f:"„The German vote“", b:"Was: Deutschland enthält sich im Rat.\nUrsache: Streit zwischen Ministerien oder Koalitionspartnern\nFolge: weniger Einfluss trotz großer Macht"},
- {id:"se5-c20", f:"In welchen zwei Feldern ist Deutschlands Macht gering (Schimmelfennig)?", b:"Steuern: Niedrigsteuerländer blockieren mit Veto\nAsyl: seit 2015 selbst verwundbar"},
- {id:"se5-c21", f:"Reluctant hegemon (Bulmer/Paterson)", b:"Was: eine zögerliche Führungsmacht\nDafür: Eurokrise, eigene Regeln durchgesetzt\nDagegen: Flüchtlingsquoten 2015 gescheitert\nBremse: Streit im eigenen Land"},
- {id:"se5-c22", f:"Drei Phasen deutscher Europapolitik (Bulmer)", b:"Bis 1990: Musterknabe\nNach 1990: spricht offener von Interessen\nAb 2009: in die Führung gedrängt"},
- {id:"se5-c23", f:"Leitbild nach Schneider: Welche zwei Seiten?", b:"Ziel: Wohin soll Europa gehen?\nDeutung: Wie verstehen wir die Lage?\nBeispiel: „Vereinigte Staaten von Europa“"},
+ {id:"se5-c14", f:"Schimmelfennig: Warum ist „Hegemon“ der falsche Begriff?", b:"1. Er braucht ständig Zusätze wie „widerwillig“.\n2. Deutsche Macht ist je nach Feld verschieden.\n3. Oft ist unklar, ob Deutschland führen kann oder will.\nBeispiel: „Ziviler Hegemon“, „widerwilliger Hegemon“: Das Wort passt nie allein."},
+ {id:"se5-c15", f:"Liberaler Intergouvernementalismus: Wie entsteht EU-Politik? Drei Schritte", b:"1. Gruppen im Land drängen ihre Regierung\n2. Regierungen verhandeln miteinander\n3. Wer mehr Verhandlungsmacht hat, setzt sich durch\nBeispiel: Die Autoindustrie drängt, die Regierung vertritt sie in Brüssel, andere brauchen Deutschlands Ja."},
+ {id:"se5-c16", f:"Vier Ziele deutscher Europapolitik (Schimmelfennig)", b:"1. Binnenmarkt vertiefen und erweitern\n2. Freier Welthandel\n3. Kleiner EU-Haushalt\n4. Stabile Währung ohne gemeinsame Haftung\nBeispiel: Zu 3: Deutschland zahlt am meisten ein und will darum sparen."},
+ {id:"se5-c17", f:"Woher kommt Verhandlungsmacht in der EU? (asymmetrische Interdependenz)", b:"1. Geringe Verwundbarkeit: Ich komme allein zurecht\n2. Hohe Unverzichtbarkeit: Ohne mich geht es nicht\nBeispiel: Eurobonds ohne Deutschland wären nutzlos."},
+ {id:"se5-c18", f:"Status-quo-Macht: Wann bremst Deutschland, wann rettet es?", b:"Bremst: wenn andere mehr Integration wollen\nRettet: wenn die EU zu zerfallen droht\nBeispiel: Nein zu Eurobonds, Ja zum Corona-Fonds"},
+ {id:"se5-c19", f:"Was ist „the German vote“?", b:"Deutschland **enthält sich im Rat**, weil sich **Ministerien oder Koalitionspartner streiten**. So verliert es Einfluss, obwohl es mächtig ist.\nBeispiel: Zwei Koalitionspartner wollen Gegensätzliches, also hebt niemand die Hand."},
+ {id:"se5-c20", f:"Wo ist Deutschlands Macht in der EU gering? (Schimmelfennig)", b:"Steuern: Niedrigsteuerländer blockieren mit ihrem Veto.\nAsyl: Seit 2015 ist Deutschland selbst verwundbar."},
+ {id:"se5-c21", f:"Was ist ein „reluctant hegemon“? (Bulmer/Paterson)", b:"Eine **zögerliche Führungsmacht**: stark genug zum Führen, aber durch **Streit im eigenen Land** gebremst.\nBeispiel im Text: Eurokrise: eigene Regeln durchgesetzt. Flüchtlingsquoten 2015: gescheitert."},
+ {id:"se5-c22", f:"Drei Phasen deutscher Europapolitik (Bulmer)", b:"1. Bis 1990: Musterknabe\n2. Nach 1990: spricht offener von eigenen Interessen\n3. Ab 2009: wird in die Führung gedrängt"},
+ {id:"se5-c23", f:"Welche zwei Seiten hat ein Leitbild? (Schneider)", b:"Ziel: Wohin soll Europa gehen?\nDeutung: Wie verstehen wir die Lage?\nBeispiel: „Vereinigte Staaten von Europa“ ist ein Ziel und sagt zugleich, dass Europa zusammengehört."},
  {id:"se5-c24", f:"Leitbilder im Wandel: vier Stationen", b:"Ab 1950er: Vereinigte Staaten von Europa\n1990er: Subsidiarität, Staatenverbund\nEurokrise: Stabilitätsunion\nAb 2022: geopolitisches Europa"},
- {id:"se5-c25", f:"Ordoliberalismus", b:"Was: Der Staat setzt den Rahmen, darin herrscht Wettbewerb.\nDazu: stabile Preise, keine Kartelle\nIn der EU: Regeln für Schulden und Wettbewerb\nBeispiel: Der Schiedsrichter setzt Regeln durch, spielt aber nicht mit."},
- {id:"se5-c26", f:"Vier Stufen der Europäisierung (Radaelli)", b:"Retrenchment (−): Gegenreaktion\nInertia (0): keine Änderung\nAbsorption (+): Anpassung, Kern bleibt\nTransformation (++): grundlegender Wandel"},
- {id:"se5-c27", f:"Europäisierung von Policy, Polity und Politics: je ein Beispiel", b:"Policy: neue Umweltregeln\nPolity: EU-Ausschuss im Bundestag\nPolitics: neue Wege, Entscheidungen auszuhandeln"},
- {id:"se5-c28", f:"Goodness of fit", b:"Was: Wie gut passt die EU-Vorgabe zur nationalen Regel?\nFolge: Je schlechter, desto mehr Druck zur Anpassung\nGrenze: gilt nur bei klaren Vorgaben"},
- {id:"se5-c29", f:"Rudzio: Wer verliert durch die EU, wer behält Einfluss?", b:"Verlierer: Bundestag, Bundesrat, Landtage, Bundesbank, Verfassungsgericht\nBehält Einfluss: die Bundesregierung im Rat"},
- {id:"se5-c30", f:"Lissabon-Urteil 2009: Welche zwei Kontrollen?", b:"Ultra vires: Überschreitet die EU ihre Befugnisse?\nIdentität: Bleibt der Kern des Grundgesetzes gewahrt?"},
- {id:"se5-c31", f:"Wie viele deutsche Gesetze gehen auf die EU zurück?", b:"Herzog 2007: 84 % (umstritten)\nTöller: etwa 40 % der Gesetze des Bundestages\nMerke: Es kommt darauf an, was man zählt."},
+ {id:"se5-c25", f:"Was ist Ordoliberalismus?", b:"Der Staat **setzt die Regeln**, darin herrscht **Wettbewerb**: stabile Preise, keine Kartelle. In der EU zeigt sich das in Schulden- und Wettbewerbsregeln.\nBeispiel: Der Schiedsrichter setzt Regeln durch, spielt aber nicht mit."},
+ {id:"se5-c26", f:"Wie stark verändert die EU einen Staat? Vier Stufen (Radaelli)", b:"1. Retrenchment (−): Der Staat wehrt sich\n2. Inertia (0): Nichts ändert sich\n3. Absorption (+): Er passt sich an, der Kern bleibt\n4. Transformation (++): Er wandelt sich grundlegend"},
+ {id:"se5-c27", f:"Europäisierung von Policy, Polity und Politics: je ein Beispiel", b:"1. Policy: neue Umweltregeln\n2. Polity: ein EU-Ausschuss im Bundestag\n3. Politics: neue Wege, etwas auszuhandeln"},
+ {id:"se5-c28", f:"Was heißt „goodness of fit“?", b:"Wie gut passt eine EU-Vorgabe zur nationalen Regel? **Je schlechter sie passt, desto größer der Druck** zur Anpassung. Das gilt nur bei klaren Vorgaben.\nBeispiel: Ein Stecker, der nicht passt, zwingt zum Umbau."},
+ {id:"se5-c29", f:"Rudzio: Wer verliert durch die EU, wer behält Einfluss?", b:"Verlierer: Bundestag, Bundesrat, Landtage, Bundesbank, Verfassungsgericht\nBehält Einfluss: die Bundesregierung, denn sie sitzt im Rat"},
+ {id:"se5-c30", f:"Lissabon-Urteil 2009: Was prüft Karlsruhe bei der EU?", b:"Ultra vires: Überschreitet die EU ihre Befugnisse?\nIdentität: Bleibt der Kern des Grundgesetzes gewahrt?"},
+ {id:"se5-c31", f:"Wie viele deutsche Gesetze gehen auf die EU zurück?", b:"Es kommt darauf an, **was man zählt**: Herzog nannte 2007 **84 %** (umstritten), Töller kommt auf **etwa 40 %** der Gesetze des Bundestages."},
  {id:"se5-c32", f:"EU-Haushalt 2028–2034: Wer will was (Stand Dezember 2026)?", b:"Kommission: knapp 2 Billionen Euro\nCosta: etwa 1,78 Billionen\nDeutschland: weniger, keine neuen gemeinsamen Schulden\nStand: auf Januar 2027 verschoben"}
 ];
 Object.assign(CARD_CTX,{"se5-c01":"Folien 5–7","se5-c02":"Folien 5 und 9","se5-c03":"Folie 8","se5-c04":"Folien 12 und 13","se5-c05":"Folie 14","se5-c06":"Folie 14","se5-c08":"Folie 16","se5-c09":"Folie 17","se5-c10":"Folie 20","se5-c11":"Folien 18 und 19","se5-c12":"Folie 15","se5-c13":"Folie 21","se5-c14":"S. 540–542","se5-c15":"S. 542–544","se5-c16":"S. 544–546","se5-c17":"S. 544, 550","se5-c18":"S. 549–552","se5-c19":"S. 548","se5-c20":"S. 550 f.",

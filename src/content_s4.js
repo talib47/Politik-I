@@ -10,16 +10,6 @@ UPLOADS.push({c:"se", ch:104, known:true, src:"Moodle-Screenshot (27.12.) und Ve
  {k:"Empfehlung", t:"Benz 2005", ok:true}, {k:"Empfehlung", t:"Schwarz 2019", ok:true}, {k:"Empfehlung", t:"Schmidt 2016", ok:true}], added:"2026-12-28"});
 chOf(104).lit="Folien „IV. Der Föderalismus“ (26.11.). Textgrundlage: von Beyme/Busch (2023), Kapitel 10, S. 349–386. Empfehlungen: Broschek (2016), Benz (2005), Kyrill-A. Schwarz (2019), Schmidt (2016). Alle als PDF im Moodle-Kurs.";
 
-const FIG_FORMEN=`<svg viewBox="0 0 360 206" role="img" aria-label="Formen nach Sturm und Winkelmann: links Staatenbund, in der Mitte Bundesstaat, rechts Einheitsstaat. Links zählt Vielfalt, rechts Einheitlichkeit" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <text x="8" y="14" style="fill:var(--muted)">Vielfalt</text><text x="352" y="14" text-anchor="end" style="fill:var(--muted)">Einheitlichkeit</text>
-  <rect x="86" y="28" width="172" height="28" rx="4" style="fill:var(--accent)"/><text x="172" y="47" text-anchor="middle" style="fill:var(--accent-ink);font-weight:600">Bundesstaat</text>
-  <text x="42" y="47" text-anchor="middle" style="fill:var(--ink)">Staatenbund</text><text x="308" y="47" text-anchor="middle" style="fill:var(--ink)">Einheitsstaat</text>
-  <g style="stroke:var(--muted);stroke-width:1.5"><line x1="10" y1="84" x2="350" y2="84"/><line x1="86" y1="62" x2="86" y2="100"/><line x1="258" y1="62" x2="258" y2="100"/></g>
-  <text x="92" y="76" style="fill:var(--ink)">dual</text><text x="252" y="76" text-anchor="end" style="fill:var(--ink)">unitarisch</text><text x="308" y="104" text-anchor="middle" style="fill:var(--muted)">auch dezentral</text>
-  <g style="fill:none;stroke:var(--accent);stroke-width:1.5"><rect x="50" y="116" width="150" height="24" rx="4"/><rect x="100" y="146" width="150" height="24" rx="4"/><rect x="150" y="176" width="150" height="24" rx="4"/></g>
-  <text x="125" y="132" text-anchor="middle" style="fill:var(--ink)">Wettbewerb</text><text x="175" y="162" text-anchor="middle" style="fill:var(--ink)">Kooperation</text><text x="225" y="192" text-anchor="middle" style="fill:var(--ink)">Politikverflechtung</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Vereinfacht nach Sturm/Winkelmann 2024, S. 12 (Folie 4)</p>`;
-
 LESSONS[104]=[
 {id:"se4-1", t:"Folien: Bundesstaat, Staatenbund, Einheitsstaat", html:`
 <p>In Bayern beginnen die Sommerferien Ende Juli oder Anfang August, in anderen Ländern oft schon im Juni. In Frankreich entscheidet so etwas ein Ministerium in Paris. Dahinter stecken zwei Bauarten des Staates.</p>
@@ -27,7 +17,7 @@ LESSONS[104]=[
 <ul><li><b>Art. 20 Abs. 1:</b> Deutschland ist ein demokratischer und sozialer <b>Bundesstaat</b>.</li>
 <li><b>Art. 79 Abs. 3:</b> die <b>Ewigkeitsgarantie</b>. Zwei Dinge darf keine Mehrheit abschaffen: die <b>Gliederung in Länder</b> und ihre <b>grundsätzliche Mitwirkung</b> an der Gesetzgebung.</li></ul>
 <h3>Drei Formen auf einer Linie</h3>
-${FIG_FORMEN}
+${fig("formen")}
 <ul><li><b>Links</b> stehen Eigenständigkeit und Vielfalt als oberste Ziele.</li>
 <li><b>Rechts</b> stehen Integration und einheitliche Lebensverhältnisse.</li>
 <li>Der <b>Bundesstaat</b> liegt dazwischen und reicht selbst von <b>dual</b> (getrennte Aufgaben) bis <b>unitarisch</b> (möglichst einheitlich).</li></ul>
@@ -307,33 +297,33 @@ check:[
 ];
 
 CARDS[104]=[
- {id:"se4-c01", f:"Was schützt die Ewigkeitsgarantie am Föderalismus (Art. 79 Abs. 3 GG)?", b:"1. Gliederung in Länder\n2. Grundsätzliche Mitwirkung der Länder an der Gesetzgebung\nNicht: Zahl und Grenzen der Länder"},
- {id:"se4-c02", f:"Staatenbund, Bundesstaat, Einheitsstaat: Wer ist souverän?", b:"Staatenbund: die Glieder\nBundesstaat: beide Ebenen\nEinheitsstaat: das Zentrum"},
- {id:"se4-c03", f:"Die drei Leitbilder des Föderalismus", b:"Kooperativ: gemeinsam absprechen\nPolitikverflechtung: gemeinsam entscheiden müssen\nWettbewerb: selbst entscheiden und vergleichen\nBeispiel: Lehrpläne abstimmen, Küstenschutz gemeinsam bezahlen, um Lehrkräfte konkurrieren"},
+ {id:"se4-c01", f:"Was schützt die Ewigkeitsgarantie am Föderalismus (Art. 79 Abs. 3 GG)?", b:"Dass es **Länder gibt** und dass sie **an Gesetzen mitwirken**. Nicht geschützt sind **Zahl und Grenzen** der Länder.\nBeispiel: Berlin und Brandenburg dürften fusionieren, alle Länder abschaffen dürfte man nicht."},
+ {id:"se4-c02", f:"Staatenbund, Bundesstaat, Einheitsstaat: Wer ist souverän?", b:"1. Staatenbund: die einzelnen Staaten\n2. Bundesstaat: beide Ebenen\n3. Einheitsstaat: die Zentrale\nBeispiel: Deutschland (Bundesstaat), Frankreich (Einheitsstaat)"},
+ {id:"se4-c03", f:"Die drei Leitbilder des Föderalismus", b:"1. Kooperation: sich absprechen\n2. Politikverflechtung: gemeinsam entscheiden müssen\n3. Wettbewerb: selbst entscheiden, sich vergleichen\nBeispiel: Lehrpläne abstimmen, Küstenschutz gemeinsam bezahlen, um Lehrkräfte konkurrieren"},
  {id:"se4-c04", f:"Welche Föderalismusreformen kamen wann?", b:"1969: Politikverflechtung\n1994: Anpassung nach der Einheit\n2006: Entflechtung\n2009: Schuldenbremse\n2017: Finanzausgleich, mehr Bund"},
  {id:"se4-c05", f:"Zufriedenheit mit der Demokratie 2025 nach Ebene", b:"Deutschland: 44 %\nBundesland: 53 %\nStadt oder Gemeinde: 59 %\nMuster: je näher, desto zufriedener"},
- {id:"se4-c06", f:"Fazit von Schwarz zum Föderalismus", b:"Wandel: ständig, von Kooperation zu Verflechtung und zurück\nLeistung: löst Probleme mittelfristig gut\nOffen: Globalisierung und europäische Integration"},
- {id:"se4-c07", f:"Politikverflechtungsfalle (Scharpf 1985): Welche zwei Teile?", b:"1. Erzeugt Entscheidungen, die ineffizient sind und nicht zum Problem passen\n2. Kann ihre eigenen Regeln nicht ändern\nBeispiel: Alle haben ein Veto, auch gegen die Abschaffung des Vetos."},
- {id:"se4-c08", f:"Vier Einwände gegen die Theorie der Politikverflechtung", b:"1. Akteure lernen dazu.\n2. Zu viel Blick auf Geld\n3. Verflechtung löste auch Probleme.\n4. Schwache Ergebnisse gibt es auch ohne sie."},
- {id:"se4-c09", f:"Pseudoföderalismus im Kaiserreich", b:"Was: Bundesstaat unter Vorherrschaft Preußens\nZahlen: 65 % der Fläche, 62 % der Bevölkerung\nFolge: kein Bund unter Gleichen"},
- {id:"se4-c10", f:"Senat oder Bundesrat: Wer wollte 1948/49 was?", b:"Senat: SPD und FDP\nBundesrat: CDU/CSU, DP, Zentrum\nKompromiss: Bundesrat mit gestaffelten Stimmen"},
- {id:"se4-c11", f:"Was fehlt dem Bundesrat zu einem Parlament?", b:"Freiheit: Mitglieder sind weisungsgebunden.\nDebatte: Streit wird vorher geklärt.\nKontrolle: keine Untersuchungsausschüsse, kein Misstrauensvotum"},
- {id:"se4-c12", f:"Parteienbundesstaat", b:"Was: Bund und Länder streiten oft als Parteien.\nFolge: Die Opposition kann über den Bundesrat bremsen.\nVorteil: Parteien finden meist einen Konsens.\nBeispiel: Eine Landeskoalition enthält sich, weil ihre Partner im Bund Gegner sind."},
- {id:"se4-c13", f:"Anteil der Zustimmungsgesetze: früher und später", b:"Nach 1969: etwa 55 %\n19. Wahlperiode (2017–2021): etwa 37 %\nGrund: auch die Föderalismusreform 2006"},
- {id:"se4-c14", f:"Funktionale Aufgabenteilung in Deutschland", b:"Bund: Gesetze und Steuern\nLänder und Gemeinden: Verwaltung und Investitionen\nGegenmodell: dual, jede Ebene macht ihre Themen ganz\nBeispiel: Das BAföG regelt der Bund, bewilligt wird es von Ämtern vor Ort."},
+ {id:"se4-c06", f:"Welches Fazit zieht Schwarz zum Föderalismus?", b:"Er **wandelt sich ständig** und löst Probleme **mittelfristig gut**. Offen ist, wie er mit Globalisierung und europäischer Integration umgeht."},
+ {id:"se4-c07", f:"Was ist die Politikverflechtungsfalle? (Scharpf 1985)", b:"Gemeinsames Entscheiden bringt **schlechte Lösungen** und kann seine **eigenen Regeln nicht ändern**. Darum kommt man nicht heraus.\nBeispiel: Alle haben ein Veto, auch gegen die Abschaffung des Vetos."},
+ {id:"se4-c08", f:"Vier Einwände gegen die Theorie der Politikverflechtung", b:"1. Akteure lernen dazu.\n2. Zu viel Blick auf Geld\n3. Verflechtung löste auch Probleme.\n4. Schwache Ergebnisse gibt es auch ohne sie.\nBeispiel: Zu 3: Trotz vieler Mitspieler gelang der Finanzausgleich für den Osten."},
+ {id:"se4-c09", f:"Was war der Pseudoföderalismus im Kaiserreich?", b:"Ein Bundesstaat, den **Preußen beherrschte**: 65 % der Fläche, 62 % der Bevölkerung. Also **kein Bund unter Gleichen**."},
+ {id:"se4-c10", f:"Senat oder Bundesrat: Wer wollte 1948/49 was?", b:"Senat: SPD und FDP\nBundesrat: CDU/CSU, DP, Zentrum\nMerke: Der Kompromiss war ein Bundesrat mit gestaffelten Stimmen."},
+ {id:"se4-c11", f:"Was fehlt dem Bundesrat zu einem richtigen Parlament?", b:"1. Freie Mitglieder: Sie stimmen nach Weisung\n2. Echte Debatte: Der Streit ist vorher geklärt\n3. Kontrolle: Er kann keine Regierung stürzen"},
+ {id:"se4-c12", f:"Was ist ein Parteienbundesstaat?", b:"Hinter dem Streit von Bund und Ländern stehen oft **Parteien**. Die Opposition im Bund kann über den **Bundesrat bremsen**, meist findet man aber einen Konsens.\nBeispiel: Eine Landeskoalition enthält sich, weil ihre Partner im Bund Gegner sind."},
+ {id:"se4-c13", f:"Wie viele Gesetze brauchen die Zustimmung des Bundesrates?", b:"Nach 1969 etwa **55 %**, 2017 bis 2021 nur noch etwa **37 %**. Ein Grund ist die **Föderalismusreform 2006**."},
+ {id:"se4-c14", f:"Wer macht in Deutschland was? Funktionale Aufgabenteilung", b:"Bund: macht Gesetze und Steuern\nLänder und Gemeinden: führen aus und investieren\nBeispiel: Das BAföG regelt der Bund, bewilligt wird es von Ämtern vor Ort. Im dualen Modell machte jede Ebene ihre Themen ganz."},
  {id:"se4-c15", f:"Die drei Gemeinschaftsaufgaben von 1969", b:"1. Hochschulbau (2006 gestrichen)\n2. Regionale Wirtschaftsstruktur\n3. Agrarstruktur und Küstenschutz"},
- {id:"se4-c16", f:"Finanzausgleich: vor und seit 2020", b:"Vorher: Länder zahlen direkt an Länder.\nSeit 2020: Zu- und Abschläge bei der Umsatzsteuer\nUmfang 2020: 14,8 Milliarden Euro"},
- {id:"se4-c17", f:"Finanzkraftausgleich 2020: größte Abschläge und Zuschläge", b:"Abschläge: Bayern, Baden-Württemberg, Hessen\nZuschläge: Berlin, Sachsen, Sachsen-Anhalt"},
- {id:"se4-c18", f:"Mehr Steuerautonomie für Länder: Was spricht dafür, was dagegen?", b:"Dafür: Anreiz zu sparen, klare Verantwortung\nDagegen: Reiche Länder senken Steuern und werden reicher, arme werden ärmer."},
- {id:"se4-c19", f:"Warum stärkte die deutsche Einheit am Ende den Bund?", b:"Ursache: große Unterschiede, Westländer hielten Geld zurück\nFolge: Der Bund zahlte und bestimmte mit."},
- {id:"se4-c20", f:"Art. 23 GG und doppelte Politikverflechtung", b:"Was: Der Bundesrat wirkt in EU-Fragen mit (seit 1992).\nGegenleistung für: Zustimmung zu Maastricht\nFolge: Verflechtung in Deutschland und in Europa"},
- {id:"se4-c21", f:"Föderalismusreform I (2006): vier Ergebnisse", b:"1. Weniger Zustimmungsgesetze\n2. Rahmengesetzgebung abgeschafft\n3. Abweichungsrechte für Länder\n4. Strafvollzug und Beamtenrecht bei den Ländern"},
- {id:"se4-c22", f:"Föderalstaat und Einheitsstaat: Worin liegt der Unterschied (Broschek)?", b:"Föderalstaat: Souveränität geteilt\nEinheitsstaat: Souveränität nur delegiert\nNicht: wie zentral regiert wird\nBeispiel: Großbritannien ist Einheitsstaat und stark dezentral."},
- {id:"se4-c23", f:"Self rule und shared rule (Elazar)", b:"Self rule: Jede Ebene handelt in eigenen Bereichen.\nShared rule: Beide entscheiden gemeinsam.\nBeispiel self rule: Schulgesetz NRW\nBeispiel shared rule: Zustimmungsgesetz im Bundesrat"},
- {id:"se4-c24", f:"Warum scheiterte die Reform 2004 (Benz)? Drei Gründe", b:"1. Leitidee Entflechtung: Nullsummenspiel\n2. Schlechte Organisation\n3. Schwache Doppelspitze"},
- {id:"se4-c25", f:"Arguing und Bargaining", b:"Arguing: mit Gründen überzeugen, öffentlich\nBargaining: Vorteile tauschen, hinter verschlossenen Türen"},
- {id:"se4-c26", f:"Drei Wege zum unitarischen Bundesstaat (K.-A. Schwarz)", b:"1. Gesetzgebung: Der Bund schöpft alles aus.\n2. Verwaltung: weniger Spielraum\n3. Selbstkoordination: Länder gleichen sich an.\nBeispiel: Kultusministerkonferenz"},
- {id:"se4-c27", f:"Exekutivföderalismus: Wer gewinnt, wer verliert?", b:"Gewinner: Landesregierungen (über den Bundesrat)\nVerlierer: Landtage\nTausch: Selbstbestimmung gegen Mitbestimmung"},
+ {id:"se4-c16", f:"Finanzausgleich: vor und seit 2020", b:"Bis 2019: Reiche Länder zahlen direkt an ärmere.\nSeit 2020: Die Umsatzsteuer wird mit Zu- und Abschlägen verteilt.\nBeispiel im Text: 14,8 Milliarden Euro im Jahr 2020"},
+ {id:"se4-c17", f:"Finanzkraftausgleich 2020: Wer gibt am meisten, wer bekommt am meisten?", b:"Geben: Bayern, Baden-Württemberg, Hessen\nBekommen: Berlin, Sachsen, Sachsen-Anhalt"},
+ {id:"se4-c18", f:"Sollen Länder selbst Steuern festlegen? Pro und Contra", b:"Dafür: Anreiz zu sparen, klare Verantwortung\nDagegen: Reiche Länder senken Steuern und werden reicher, arme ärmer"},
+ {id:"se4-c19", f:"Warum stärkte die deutsche Einheit am Ende den Bund?", b:"Der Osten brauchte Geld, die **Westländer hielten es zurück**. Also **zahlte der Bund** und bestimmte dafür mit."},
+ {id:"se4-c20", f:"Was ist doppelte Politikverflechtung (Art. 23 GG)?", b:"Der **Bundesrat** redet seit 1992 in **EU-Fragen** mit, als Gegenleistung für sein Ja zu Maastricht. Verflochten ist man jetzt **in Deutschland und in Europa**.\nBeispiel: Vor einer Abstimmung in Brüssel muss sich Berlin mit den Ländern einigen."},
+ {id:"se4-c21", f:"Föderalismusreform I (2006): vier Ergebnisse", b:"1. Weniger Zustimmungsgesetze\n2. Rahmengesetzgebung abgeschafft\n3. Abweichungsrechte für Länder\n4. Strafvollzug und Beamtenrecht bei den Ländern\nBeispiel: Zu 3: Länder dürfen beim Naturschutz vom Bundesgesetz abweichen."},
+ {id:"se4-c22", f:"Föderalstaat und Einheitsstaat (Broschek)", b:"Föderalstaat: Die Souveränität ist geteilt.\nEinheitsstaat: Die Zentrale verleiht Rechte nur.\nBeispiel: Großbritannien ist Einheitsstaat und trotzdem stark dezentral."},
+ {id:"se4-c23", f:"Self rule und shared rule (Elazar)", b:"Self rule: Jede Ebene entscheidet ihre Themen allein.\nShared rule: Beide entscheiden gemeinsam.\nBeispiel: Schulgesetz NRW (self), Zustimmungsgesetz im Bundesrat (shared)"},
+ {id:"se4-c24", f:"Warum scheiterte die Föderalismusreform 2004? Drei Gründe (Benz)", b:"1. Entflechtung als Nullsummenspiel: Was einer gewinnt, verliert der andere\n2. Schlechte Organisation\n3. Schwache Doppelspitze"},
+ {id:"se4-c25", f:"Arguing und Bargaining", b:"Arguing: mit Gründen überzeugen, öffentlich\nBargaining: Vorteile tauschen, hinter verschlossenen Türen\nBeispiel: „Das ist gerechter, weil …“ (Arguing), „Stimmst du hier zu, helfe ich dir dort“ (Bargaining)"},
+ {id:"se4-c26", f:"Wie wird ein Bundesstaat unitarisch? Drei Wege (K.-A. Schwarz)", b:"1. Der Bund schöpft seine Gesetzgebung voll aus\n2. Die Länder haben beim Verwalten wenig Spielraum\n3. Die Länder gleichen sich freiwillig an\nBeispiel: Die Kultusministerkonferenz einigt sich auf gemeinsame Abiturregeln (Nr. 3)."},
+ {id:"se4-c27", f:"Exekutivföderalismus: Wer gewinnt, wer verliert?", b:"Gewinner: die Landesregierungen, sie sitzen im Bundesrat\nVerlierer: die Landtage\nMerke: Getauscht wurde Selbstbestimmung gegen Mitbestimmung."},
  {id:"se4-c28", f:"Jugendmedienschutz: Welche Ebene hat welche Regel?", b:"Bund: Jugendschutzgesetz\nLänder: Jugendmedienschutz-Staatsvertrag\nEU: Digital Services Act"},
  {id:"se4-c29", f:"Altersgrenzen für Social Media: Wer schlägt welche vor (Stand Dezember 2026)?", b:"13: Bundesregierung (Eckpunkte)\n14: elf Länder\n15: EU-Kommission (KIDS Act)\n16: Australien, gilt schon"}
 ];

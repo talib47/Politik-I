@@ -20,7 +20,7 @@ function chapterProgress(n){
   const L=LESSONS[n]||[], K=CARDS[n]||[], X=kreuzOf(n), W=essaysOf(n);
   if(!L.length) return null;
   const l=L.filter(x=>lessonState(x.id)).length/L.length;
-  const k=K.length? K.filter(x=>cardBox(x.id)>=3).length/K.length : 1;
+  const Kk=K.filter(isKern), kk=Kk.length?Kk:K, k=kk.length? kk.filter(x=>cardBox(x.id)>=3).length/kk.length : 1;
   const x=X.length? X.filter(i=>(kzStat(i.id)||{}).best===4).length/X.length : 1;
   const w=W.length? W.filter(i=>essayScore(i.id)).length/W.length : 1;
   const parts=[[l,.3,1],[k,.3,K.length],[x,.2,X.length],[w,.2,W.length]].filter(p=>p[2]);
@@ -209,14 +209,14 @@ function renderChapter(){
     <h1>${ch.title}</h1>
     ${ch.lit?`<p class="small muted">${ch.lit}</p>`:""}
     <div class="block"><div class="modes">
-      <button class="mode" id="mL"><span class="t">Theorie</span><span class="n">${nl}/${L.length}</span><span class="d">${L.length} kurze Lektionen. Zu jeder erst selbst überlegen, dann die Auswahl.</span></button>
-      ${K.length?`<button class="mode" id="mK"><span class="t">Karten</span><span class="n">${dueCards(n).length} fällig · ${K.filter(x=>!isSeen(x.id)).length} neu</span><span class="d">Begriffe, Autoren, Aufzählungen. Erst antworten, dann aufdecken und wischen: rechts sicher, links nicht sicher.</span></button>`:""}
-      ${Q.length?`<button class="mode" id="mQ"><span class="t">Verständnisfragen</span><span class="n">${qd} fällig</span><span class="d">Die Fragen aus den Lektionen, mit wachsendem Abstand wiederholt.</span></button>`:""}
-      ${WH.length?`<button class="mode" id="mW2"><span class="t">Was gehört wohin?</span><span class="n">${WH.filter(x=>(state.who||{})[x.id]&&state.who[x.id].last).length}/${WH.length}</span><span class="d">Aussagen dem richtigen Autor, Regimetyp oder Teilregime zuordnen.</span></button>`:""}
-      ${X.length?`<button class="mode" id="mX"><span class="t">Selbsttest</span><span class="n">${nx}/${X.length} fehlerfrei</span><span class="d">Je drei Aussagen, wahr oder falsch. Prüft, ob du die Begriffe sauber auseinanderhältst.</span></button>`:""}
-      ${nl?`<button class="mode" id="mD"><span class="t">Alles aufschreiben</span><span class="n">${(state.dump||{})[n]?state.dump[n].p+"/"+state.dump[n].max:"neu"}</span><span class="d">5 Minuten aus dem Gedächtnis aufschreiben, was du zu dieser Sitzung weißt. Danach mit den Kernpunkten abgleichen.</span></button>`:""}
-      ${W.length?`<button class="mode" id="mO"><span class="t">Gliederung in 10 Minuten</span><span class="n">${W.filter(x=>(state.outl||{})[x.id]).length}/${W.length}</span><span class="d">Prüfungsfrage lesen, nur die Gliederung schreiben, mit dem Vorschlag abgleichen.</span></button>
-      <button class="mode" id="mW"><span class="t">Essay schreiben</span><span class="n">${nw}/${W.length}</span><span class="d">Ganze Antwort schreiben, am Erwartungshorizont abhaken, Musteressay lesen.</span></button>`:""}
+      <button class="mode" id="mL"><span class="t">Theorie</span><span class="n">${nl}/${L.length}</span></button>
+      ${K.length?`<button class="mode" id="mK"><span class="t">Karten</span><span class="n">${dueCards(n).length} fällig</span><span class="d">Noch neu: ${kernOffen(n).length} Kernkarten, ${K.filter(x=>!isSeen(x.id)&&!isKern(x)).length} zur Vertiefung. Kernkarten kommen zuerst.</span></button>`:""}
+      ${Q.length?`<button class="mode" id="mQ"><span class="t">Verständnisfragen</span><span class="n">${qd} fällig</span></button>`:""}
+      ${WH.length?`<button class="mode" id="mW2"><span class="t">Was gehört wohin?</span><span class="n">${WH.filter(x=>(state.who||{})[x.id]&&state.who[x.id].last).length}/${WH.length}</span></button>`:""}
+      ${X.length?`<button class="mode" id="mX"><span class="t">Selbsttest</span><span class="n">${nx}/${X.length} fehlerfrei</span></button>`:""}
+      ${nl?`<button class="mode" id="mD"><span class="t">Alles aufschreiben</span><span class="n">${(state.dump||{})[n]?state.dump[n].p+"/"+state.dump[n].max:"neu"}</span></button>`:""}
+      ${W.length?`<button class="mode" id="mO"><span class="t">Gliederung in 10 Minuten</span><span class="n">${W.filter(x=>(state.outl||{})[x.id]).length}/${W.length}</span></button>
+      <button class="mode" id="mW"><span class="t">Essay schreiben</span><span class="n">${nw}/${W.length}</span></button>`:""}
     </div></div>
     <div class="block"><h3>Lektionen</h3><div class="tlist">${L.map((x,i)=>{ const s=lessonState(x.id);
       return `<button class="titem" data-i="${i}"><span class="t">${i+1}. ${x.t}</span>${isUnclear(x.id)?`<span class="chip unk">unklar</span>`:`<span class="chip ${s?(s.ok?"l3":"l2"):""}">${s?(s.ok?"sicher":"gelesen"):"offen"}</span>`}</button>`;}).join("")}</div></div>
@@ -237,7 +237,29 @@ function renderChapter(){
 function openLesson(n,i){ cur.ch=n; cur.li=i; cur.ans={}; cur.shown={}; go("lesson"); }
 /* Tabellen in Lektionen aufbereiten: Begriffspaare ohne Kopfzeile werden Liste (Begriff fett),
    Tabellen mit Kopfzeile werden Gegenüberstellung, die auf dem Handy gestapelt wird */
-function enhanceLesson(root){
+/* Lektüre und Ergänzung zugeklappt (31.12.): Das Auge trifft zuerst nur den Kern. Fragt „Kurz prüfen“ nach etwas aus dem Kasten,
+   bleibt er offen, damit keine Frage etwas Ungelesenes verlangt. */
+function foldBoxes(root,x){
+  const low=t=>t.toLowerCase(), words=t=>new Set(low(t).match(/[a-zäöüß]{7,}/g)||[]);
+  const kern=root.cloneNode(true); kern.querySelectorAll(".litbox,.ergbox").forEach(b=>b.remove()); const kt=low(kern.textContent);
+  root.querySelectorAll(".litbox,.ergbox").forEach(b=>{
+    /* ein Beispiel hilft sofort: grün und offen statt zugeklappt */
+    const h0=b.querySelector(":scope>b:first-child"); if(h0&&/^((Lektüre|Ergänzung)[:,]? )?Beispiel/.test(h0.textContent.trim())&&b.textContent.length<620){ h0.textContent=h0.textContent.trim().replace(/^(Lektüre|Ergänzung)[:,]? /,""); b.className="merk bspk"; return; }
+    const lit=b.classList.contains("litbox"), h=b.querySelector(":scope>b:first-child"), art=lit?"Lektüre":"Ergänzung";
+    let t=h?h.textContent.trim():""; if(h) h.remove(); t=t.replace(/^(Lektüre|Ergänzung|Empfehlung)( zu(r|m|n)?( den)? )?[:,]?\s*/,m=>/ zu/.test(m)?"Zu "+m.replace(/^.* zu(r|m|n)?/,(q,r)=>r?"zu"+r:"").replace(/^zu/,"").trim()+" ":""); t=t.trim()||(lit?"Aus der Lektüre":"Gut zu wissen"); t=t[0].toUpperCase()+t.slice(1);
+    const bt=low(b.textContent), offen=!!x&&x.check.some(c=>[...words(c.o[c.a]+" "+c.q)].filter(w=>bt.includes(w.slice(0,9))&&!kt.includes(w.slice(0,9))).length>=2);
+    const d=document.createElement("details"); d.className="tief"; d.open=offen; const s=document.createElement("summary"), i=document.createElement("div");
+    s.innerHTML=`<span class="tt"></span><span class="ta">${art}</span>`; s.querySelector(".tt").textContent=t; i.append(...b.childNodes); d.append(s,i); b.replaceWith(d); }); }
+function enhanceLesson(root,x){
+  foldBoxes(root,x);
+  root.querySelectorAll("p.small.muted").forEach(p=>{ const m=p.textContent.match(/^Für deinen GL-Unterricht: ?/); if(!m||p.closest(".tief")) return; const d=document.createElement("details"); d.className="tief"; d.innerHTML=`<summary><span class="tt">Für deinen GL-Unterricht</span><span class="ta"></span></summary><div><p>${p.innerHTML.slice(p.innerHTML.indexOf(":")+1).trim()}</p></div>`; p.replaceWith(d); });
+  root.querySelectorAll(".merk").forEach(m=>{ const b=m.querySelector(":scope>b:first-child"), t=b?b.textContent.trim():""; if(/^Beispiel/.test(t)) m.classList.add("bspk"); else if(/^(Das bleibt hängen|Kernsatz|Merksatz|Kurz gesagt)$/.test(t)) m.classList.add("kern"); });
+  /* Tabelle mit Zwischenüberschriften über die ganze Breite: je Abschnitt eine Liste */
+  root.querySelectorAll("table.kvq").forEach(t=>{ const R=[...t.rows]; if(!R.length||!R.some(r=>r.cells.length===1)||!R.every(r=>r.cells.length<=2)) return;
+    const w=document.createElement("div"); w.className="abschn"; let d=null;
+    R.forEach(r=>{ if(r.cells.length===1){ const p=document.createElement("p"); p.className="dh"; p.innerHTML=r.cells[0].innerHTML; w.append(p); d=null; return; }
+      if(!d){ d=document.createElement("div"); d.className="dlist"; w.append(d); } const b=document.createElement("b"), s=document.createElement("span"); b.innerHTML=r.cells[0].innerHTML; s.innerHTML=r.cells[1].innerHTML; d.append(b,s); });
+    t.replaceWith(w); });
   root.querySelectorAll("table.kvq").forEach(t=>{
     const rows=[...t.rows]; if(!rows.length) return;
     const head=rows[0].querySelectorAll("th").length===rows[0].cells.length && rows[0].cells.length>1;
@@ -253,7 +275,7 @@ function enhanceLesson(root){
       const tb=document.createElement("table"); tb.className="cmp"+(tight?" tight":"");
       tb.innerHTML=`<thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body.map(r=>{
         if(r.cells.length===1||r.cells[0].colSpan>1) return `<tr><th scope="row" colspan="${H.length}">${r.cells[0].innerHTML}</th></tr>`;
-        const c=[...r.cells]; return `<tr><th scope="row">${c[0].innerHTML}</th>${c.slice(1).map((x,j)=>`<td data-l="${esc(H[j+1]||"")}"><span>${x.innerHTML}</span></td>`).join("")}</tr>`; }).join("")}</tbody>`;
+        const c=[...r.cells]; return `<tr><th scope="row"${H[0]?` data-l="${esc(H[0])}"`:""}>${c[0].innerHTML}</th>${c.slice(1).map((x,j)=>`<td data-l="${esc(H[j+1]||"")}"><span>${x.innerHTML}</span></td>`).join("")}</tr>`; }).join("")}</tbody>`;
       t.replaceWith(tb);
     }
   });
@@ -264,15 +286,15 @@ function renderLesson(){
   $("#app").innerHTML=`${backTo(chLabel(n))}
     <p class="eyebrow">${chLabel(n)} · Lektion ${cur.li+1} von ${L.length}</p>
     <article class="block lesson"><h1>${x.t}</h1>${x.html}</article>
+    <div class="block"><h3>Kurz prüfen</h3>${x.check.map((c,j)=>qBlock(c,j,cur.ans[j],(cur.shown||{})[j],j===0)).join("")}</div>
     <div class="block unc">${isUnclear(x.id)
       ?`<span class="small" style="flex:1;min-width:12rem"><b>Als unklar markiert.</b> Den Prompt kannst du in Claude einfügen.</span><button class="btn ghost small" id="uncCopy">Prompt nochmal kopieren</button><button class="btn small" id="uncOk">Jetzt verstanden</button>`
-      :`<span class="small muted" style="flex:1;min-width:12rem">Etwas unklar? Markiert die Lektion und kopiert einen fertigen Prompt für Claude.</span><button class="btn ghost small" id="uncSet">Verstehe ich nicht</button>`}<div id="uncBox" style="width:100%"></div></div>
-    <div class="block"><h3>Kurz prüfen</h3>${x.check.map((c,j)=>qBlock(c,j,cur.ans[j],(cur.shown||{})[j],j===0)).join("")}</div>
+      :`<button class="qlink" id="uncSet">Verstehe ich nicht, Frage für Claude kopieren</button>`}<div id="uncBox" style="width:100%"></div></div>
     <div class="lnav">
       ${cur.li>0?`<button class="btn ghost" id="prev">← Vorherige</button>`:"<span></span>"}
       ${allAns&&inSess?sessBtn():allAns?(cur.li<L.length-1?`<button class="btn" id="next">Nächste Lektion →</button>`:`<button class="btn" id="fin">Zur Übersicht</button>`):`<span class="small muted">Beantworte die Fragen, dann geht es weiter.</span>`}
     </div>`;
-  enhanceLesson($("article.lesson"));
+  enhanceLesson($("article.lesson"),x);
   bindCrumb(()=>go("chapter"));
   const keep=f=>{ const y=window.scrollY; f(); renderLesson(); window.scrollTo(0,y); };
   document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>keep(()=>{ cur.shown[+b.dataset.show]=true; }));
@@ -291,11 +313,10 @@ function renderLesson(){
 }
 /* Rückmeldung zu Verständnisfragen: warum diese Wahl falsch ist, was richtig ist */
 function feedback(c,a){
-  const right=`<b>Richtig</b><span>${inl(c.o[c.a])}</span>`;
-  if(a===c.a) return `<div class="fb good"><p class="fh">Richtig.</p><p style="margin:0">${inl(c.ex)}</p></div>`;
-  if(a===-1) return `<div class="fb idk"><p class="fh">Kein Problem, die Frage kommt morgen noch einmal.</p><div class="dlist">${right}<b>Warum</b><span>${inl(c.ex)}</span></div></div>`;
+  if(a===c.a) return `<div class="fb good"><p class="fh">Richtig</p><p>${inl(c.ex)}</p></div>`;
+  if(a===-1) return `<div class="fb idk"><p class="fh">Kommt morgen noch einmal</p><p>${inl(c.ex)}</p></div>`;
   const why=c.w&&c.w[a];
-  return `<div class="fb bad"><p class="fh">Nicht ganz.</p><div class="dlist">${why?`<b>Warum nicht</b><span>${inl(why)}</span>`:""}${right}<b>${why?"Der Unterschied":"Warum"}</b><span>${inl(c.ex)}</span></div></div>`;
+  return `<div class="fb bad"><p class="fh">Nicht ganz</p>${why?`<p>${inl(why)}</p>`:""}<p${why?' class="leise"':""}>${inl(c.ex)}</p></div>`;
 }
 /* „Verstehe ich nicht“: Markierung und fertiger Prompt für Claude */
 const isUnclear=id=>!!(state.unclear||{})[id];
@@ -329,8 +350,23 @@ function toRich(c){
   return lines.map(l=>EXRE.test(l)||/^\d+[.)] /.test(l)||/^[-•] /.test(l)||/^([^:=⇒]{1,42}): (.+)$/.test(l)&&!/[.!?]$/.test(l.split(":")[0])&&!/,\s/.test(l.split(":")[0])?l:"- "+l).join("\n");
 }
 /* Beispiele heben sich von Aufzählungen ab: eigener Absatz mit Etikett, damit „drei Merkmale + Beispiel“ nicht wie vier Merkmale wirkt */
-const EXRE=/^(Beispiele?|Bsp\.|z\. ?B\.)(\s+[^:]{1,24})?:?\s+/i;
-function exHTML(l){ const m=l.match(EXRE), lab=(m[1]+(m[2]||"")).replace(/^Bsp\.$/i,"Beispiel").replace(/^z\. ?B\.$/i,"Beispiel"); return `<div class="cb-ex"><span class="exl">${inl(lab)}</span><span>${inl(l.slice(m[0].length))}</span></div>`; }
+const EXRE=/^(Beispiele?|Bsp\.|z\. ?B\.|Merke)(\s+[^:]{1,24})?:?\s+/i;
+function exHTML(l){ const m=l.match(EXRE), lab=(m[1]+(m[2]||"")).replace(/^Bsp\.$/i,"Beispiel").replace(/^z\. ?B\.$/i,"Beispiel"); return `<div class="cb-ex${m[1]==="Merke"?" mk":""}"><span class="exl">${inl(lab)}</span><span>${inl(l.slice(m[0].length))}</span></div>`; }
+/* Kartenrückseite (31.12.): ein Satz ist eine Definition und steht groß, zwei Begriffe stehen nebeneinander, Listen bleiben Listen,
+   ein Bild ersetzt die Liste, die es zeigt. Darunter höchstens ein Beispiel (grün). */
+function cardBack(c){ const up=s=>s.replace(/^(\**)([a-zäöü])/,(m,a,b)=>a+b.toUpperCase()), punkt=s=>/[.!?“]$/.test(s)?s:s+".";
+  /* Begriff: ein Satz, ein Beispiel, darunter leise die typische Verwechslung */
+  if(c.t){ const x=c.t, rev=c.id.startsWith("br-"); return `${x.lang?`<p class="lang">${inl(x.lang)}</p>`:""}<p class="def">${rev?`<b>${inl(x.s)}</b>`:inl(punkt(up(x.bed)))}</p>${exHTML("Beispiel: "+x.bsp)}${x.falle?`<p class="nv"><b>Achtung</b> ${inl(x.falle)}</p>`:""}`; }
+  /* Eine Aussage ist eine Definition, auch wenn ein Doppelpunkt darin steht */
+  const L=String(c.b||"").split("\n").map(s=>s.trim()).filter(Boolean), ex=L.filter(l=>EXRE.test(l)), S=L.filter(l=>!EXRE.test(l));
+  if(!c.rich&&S.length===1&&!/^[-•|$]|^\d+[.)] /.test(S[0])&&!(typeof CARD_FIG!=="undefined"&&CARD_FIG[c.id])) return `<p class="def">${inl(S[0])}</p>${ex.map(exHTML).join("")}`;
+  const d=document.createElement("div"); d.innerHTML=richText(c.rich||toRich(c)); const id=typeof CARD_FIG!=="undefined"&&CARD_FIG[c.id];
+  if(id){ [...d.children].forEach(x=>{ if(!x.matches(".cb-ex,p")) x.remove(); }); d.insertAdjacentHTML("afterbegin",fig(id,true)); }
+  const K=[...d.children].filter(x=>!x.matches(".cb-ex,.fg"));
+  if(K.length===1&&K[0].tagName==="P") K[0].className="def";
+  else if(K[0]&&K[0].tagName==="P") K[0].classList.add("def");
+  d.querySelectorAll(".dlist").forEach(l=>{ const E=[...l.children], len=t=>Math.max(...E.filter(e=>(e.tagName==="B")===t).map(e=>e.textContent.length)); if(len(true)>20&&len(false)<46) l.classList.add("weit"); if(l.children.length!==4) return; const [a,b,x,y]=l.children; const p=document.createElement("div"); p.className="paar"; [[a,b],[x,y]].forEach(z=>{ const t=document.createElement("div"); t.append(...z); p.append(t); }); l.replaceWith(p); });
+  return d.innerHTML; }
 /* Lernstand als fünf kleine Punkte statt „Stufe x von 5“ (aus BiWi II) */
 const lvlDots=b=>`<span class="lvl" role="img" aria-label="Sitzt ${b} von 5" title="Sitzt ${b} von 5">${[1,2,3,4,5].map(k=>`<i class="${k<=b?"on":""}"></i>`).join("")}</span>`;
 const DECK_NAME={b:"Begriffe", br:"Begriffe umgekehrt"};
@@ -341,6 +377,7 @@ function allCards(n){
   if(n) return CARDS[n]||[];
   return courseChs().flatMap(c=>CARDS[c.n]||[]).concat(allCards("b"),allCards("br"));
 }
+const cardWhere=id=>{ const n=cardChapter(id), ch=n&&chOf(n); return ch?chLabel(n):""; };
 function chapterOfCard(id){ for(const ch of CHAPTERS) if((CARDS[ch.n]||[]).some(x=>x.id===id)) return "Sitzung "+ch.no+" · "+ch.title; return ""; }
 const INTERVAL=[0,0,1,3,7,16];   // Tage bis zur nächsten Abfrage je Fach; Fach 5 erneut gewusst: 35 Tage
 const dayStart=(t=Date.now())=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
@@ -351,7 +388,7 @@ const isDue=id=>isSeen(id) && ((state.due||{})[id]||0)<=Date.now();
    Wer eine Sitzung nur über die Karten begonnen hat, bekommt alles daraus. */
 const kapHalb=n=>{ const L=LESSONS[n]||[], g=L.filter(x=>lessonState(x.id)).length; return g>0&&g<L.length; };
 const isRead=c=>{ const r=lessonFor(c); return !r||!!lessonState(LESSONS[r.n][r.i].id); };
-const freshCards=n=>{ const F=allCards(n).filter(x=>!isSeen(x.id)); return kapHalb(n)&&!DECK_NAME[n]?F.filter(isRead):F; };
+const freshCards=n=>{ const F=allCards(n).filter(x=>!isSeen(x.id)); return (kapHalb(n)&&!DECK_NAME[n]?F.filter(isRead):F).sort((a,b)=>isKern(b)-isKern(a)); };
 function kapSet(voll){ return new Set(courseChs().filter((ch,i)=>isReady(ch.n)&&(i===0||LESSONS[ch.n].some(x=>lessonState(x.id))||(CARDS[ch.n]||[]).filter(x=>isSeen(x.id)).length>=3)&&(!voll||!kapHalb(ch.n))).map(ch=>ch.n)); }
 const kapPos=n=>{ const i=CHAPTERS.findIndex(c=>c.n===n); return i<0?999:i; };
 let CARD_CH=null;
@@ -392,7 +429,7 @@ function showLessonSheet(ref){ const x=LESSONS[ref.n][ref.i]; const el=document.
   el.innerHTML=`<div class="sheetin lsheet"><div class="row between"><p class="eyebrow">aus der Lektion</p><button class="btn ghost lclose" aria-label="Schließen">Schließen</button></div><article class="lesson"><h2>${x.t}</h2>${h}</article></div>`;
   const close=()=>{ el.remove(); document.removeEventListener("keydown",esc,true); }; const esc=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } };
   el.onclick=e=>{ if(e.target===el||e.target.closest(".lclose")) close(); }; el.onpointerdown=e=>e.stopPropagation();
-  document.addEventListener("keydown",esc,true); document.body.appendChild(el); el.querySelector(".lclose").focus(); }
+  document.addEventListener("keydown",esc,true); enhanceLesson(el.querySelector(".lesson")); document.body.appendChild(el); el.querySelector(".lclose").focus(); }
 function renderCards(){
   const D=cur.deck, n=cur.cardCh;
   if(cur.ci>=D.length){
@@ -408,9 +445,9 @@ function renderCards(){
   const c=D[cur.ci], b=cardBox(c.id);
   const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   $("#app").innerHTML=`
-    <div class="row between ctop"><p class="eyebrow" style="margin:0">${(k=>`${k.lab} ${k.i+1} von ${k.n}`)(cardCount())}${cur.free?" · freiwillig":isIntro(c)?` <span class="lvnew">neu · kennenlernen</span>`:isSeen(c.id)?lvlDots(b):(cur.introDone||{})[c.id]?"":` <span class="lvnew">neu</span>`}</p><span class="crt">${cur.hist.length?`<button class="cundo" id="cprev" aria-label="Eine Karte zurück" title="Eine Karte zurück"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Zurück</span></button>`:""}</span></div>
+    <div class="row between ctop"><p class="eyebrow" style="margin:0">${(k=>[sess||k.lab!=="Karte"?`${k.lab} ${k.i+1} von ${k.n}`:"",cardWhere(c.id)].filter(Boolean).join(" · "))(cardCount())}${cur.free?" · freiwillig":isIntro(c)?` <span class="lvnew">neu · kennenlernen</span>`:isSeen(c.id)?lvlDots(b):(cur.introDone||{})[c.id]?"":` <span class="lvnew">neu</span>`}</p><span class="crt">${cur.hist.length?`<button class="cundo" id="cprev" aria-label="Eine Karte zurück" title="Eine Karte zurück"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Zurück</span></button>`:""}</span></div>
     <div class="swipewrap">
-    <div class="block card${cur.enter?" enter":""}" id="theCard" style="margin-top:8px" role="button" tabindex="0" aria-label="Karte umdrehen"><i class="tint" aria-hidden="true"></i><p class="cctx">${inl(CARD_CTX[c.id]||chapterOfCard(c.id))}</p><div class="front">${inl(c.f)}</div>${cur.flip?`${cur.typed.trim()?`<div class="typed"><span class="small muted">Deine Antwort</span><p>${esc(cur.typed)}</p></div>`:""}<div class="back cb">${richText(c.rich||toRich(c))}</div>${cardInfoHTML(c.id)}${isIntro(c)&&lessonFor(c)?`<button class="more" id="cmore">Mehr dazu in der Lektion</button>`:""}`:""}</div></div>
+    <div class="block card${cur.enter?" enter":""}" id="theCard" style="margin-top:8px" role="button" tabindex="0" aria-label="Karte umdrehen"><i class="tint" aria-hidden="true"></i><div class="front">${inl(c.f)}</div>${cur.flip?`${cur.typed.trim()?`<div class="typed"><span class="small muted">Deine Antwort</span><p>${esc(cur.typed)}</p></div>`:""}<div class="back cb">${cardBack(c)}</div>${cardInfoHTML(c.id)}${isIntro(c)&&lessonFor(c)?`<button class="more" id="cmore">Mehr dazu in der Lektion</button>`:""}`:""}</div></div>
     ${cur.flip&&isIntro(c)?`<div class="grade one"><button class="btn" id="yes">Weiter<span class="arr"> →</span></button></div>`:cur.flip?`<div class="grade"><button class="btn ghost" id="mid"><span class="arr">← </span>Nicht sicher</button><button class="btn" id="yes">Sicher<span class="arr"> →</span></button></div>`
       :`${cur.tyOpen||cur.typed?`<textarea id="cty" class="cty" rows="1" placeholder="Deine Antwort …" aria-label="Antwort tippen">${esc(cur.typed)}</textarea>`:""}
       <div class="row fliprow"><button class="btn" id="flip" style="flex:1">Antwort zeigen</button></div>`}`;
@@ -489,20 +526,20 @@ function renderPractice(){
   }
   const Sv=kapSet(true), vollN=[...Sv], KR=kreuzOf(0).filter(x=>Sv.has(x.ch)), W=essaysOf(0), WH=whoOf(0).filter(x=>Sv.has(x.ch)), T=allCards("b");
   $("#app").innerHTML=`<p class="eyebrow">${C.eyebrow}</p><h1>Üben</h1>
-    <p class="muted">${vollN.length?`Gemischt aus den Sitzungen, deren Theorie du durch hast (${vollN.map(n=>chOf(n).no).join(", ")}).`:"Gemischte Aufgaben kommen dazu, sobald du die Theorie einer Sitzung durch hast."} Gemischt heißt: Du musst jedes Mal erst erkennen, worum es geht. Das trainiert genau das Unterscheiden ähnlicher Begriffe, das die Prüfung verlangt.</p>
+    <p class="muted">${vollN.length?`Gemischt aus Sitzung ${vollN.map(n=>chOf(n).no).join(", ")}.`:"Gemischte Aufgaben kommen dazu, sobald du die Theorie einer Sitzung durch hast."}</p>
     <p class="sect"><span>Wiederholen</span><span></span></p>
     <div class="block"><div class="modes">
-      <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Alle Karten und Begriffe, die heute dran sind. Neue Karten lernst du in der jeweiligen Sitzung.</span></button>
-      <button class="mode" id="pQ"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Erst selbst überlegen, dann die Auswahl. Falsche Fragen kommen morgen wieder.</span></button>
-      ${WH.length?`<button class="mode" id="pW"><span class="t">Was gehört wohin?</span><span class="n">${WH.length} Aussagen</span><span class="d">${state.course==="se"?"Autoren, Zugänge der Regierungsforschung, Regierungssysteme, Policy-Phasen. Verwechseltes kommt öfter.":"Autoren, Regimetypen, Teilregime, Polity/Politics/Policy. Verwechseltes kommt öfter."}</span></button>`:""}
-      ${T.length?`<button class="mode" id="pB"><span class="t">Begriffe und Abkürzungen</span><span class="n">${T.length} Begriffe</span><span class="d">In beide Richtungen, dazu das Lexikon mit Beispiel und typischer Verwechslung.</span></button>`:""}
-      <button class="mode" id="pKr"><span class="t">Selbsttest gemischt</span><span class="n">${KR.length?`${KR.filter(x=>(kzStat(x.id)||{}).best===4).length}/${KR.length} fehlerfrei`:"erst Theorie lesen"}</span><span class="d">Fünf Aufgaben mit je drei Aussagen, bevorzugt neue und solche mit Fehlern.</span></button>
+      <button class="mode" id="pK"><span class="t">Fällige Karten</span><span class="n">${dueCards(0).length} fällig</span><span class="d">Karten und Begriffe, die heute dran sind.</span></button>
+      <button class="mode" id="pQ"><span class="t">Verständnisfragen</span><span class="n">${qDue().length} fällig</span><span class="d">Aus den Lektionen. Falsches kommt morgen wieder.</span></button>
+      ${WH.length?`<button class="mode" id="pW"><span class="t">Was gehört wohin?</span><span class="n">${WH.length} Aussagen</span><span class="d">Aussagen zuordnen: Autoren, Typen, Phasen.</span></button>`:""}
+      ${T.length?`<button class="mode" id="pB"><span class="t">Begriffe und Abkürzungen</span><span class="n">${T.length} Begriffe</span><span class="d">Karten in beide Richtungen und das Lexikon.</span></button>`:""}
+      <button class="mode" id="pKr"><span class="t">Selbsttest gemischt</span><span class="n">${KR.length?`${KR.filter(x=>(kzStat(x.id)||{}).best===4).length}/${KR.length} fehlerfrei`:"erst Theorie lesen"}</span><span class="d">Fünf Aufgaben, je drei Aussagen: wahr oder falsch.</span></button>
     </div></div>
     ${W.length?`<p class="sect"><span>Im Prüfungsformat</span><span>${state.course==="se"?"Essay, ca. 500 Wörter, 60 Min.":"Essay, 60 Min."}</span></p>
     <div class="block"><div class="modes">
-      <button class="mode" id="pD"><span class="t">Alles aufschreiben</span><span class="n">${Object.keys(state.dump||{}).filter(k=>chOf(+k)&&chOf(+k).c===state.course).length}/${ready.length}</span><span class="d">Eine Sitzung, 5 Minuten, alles aus dem Gedächtnis. Trainiert genau das, was der Essay verlangt: Wissen ohne Hilfen ordnen.</span></button>
-      <button class="mode" id="pO"><span class="t">Gliederung in 10 Minuten</span><span class="n">${W.filter(x=>(state.outl||{})[x.id]).length}/${W.length}</span><span class="d">Die wichtigste Essay-Fähigkeit: Frage zerlegen und eine tragfähige Gliederung bauen.</span></button>
-      <button class="mode" id="pW2"><span class="t">Essay-Fragen schreiben</span><span class="n">${W.filter(x=>essayScore(x.id)).length}/${W.length}</span><span class="d">Eine Frage, mit oder ohne Gliederungshilfe. Danach Erwartungshorizont und Musteressay.</span></button>
+      <button class="mode" id="pD"><span class="t">Alles aufschreiben</span><span class="n">${Object.keys(state.dump||{}).filter(k=>chOf(+k)&&chOf(+k).c===state.course).length}/${ready.length}</span><span class="d">5 Minuten aus dem Gedächtnis, danach abgleichen.</span></button>
+      <button class="mode" id="pO"><span class="t">Gliederung in 10 Minuten</span><span class="n">${W.filter(x=>(state.outl||{})[x.id]).length}/${W.length}</span><span class="d">Frage zerlegen, Aufbau planen.</span></button>
+      <button class="mode" id="pW2"><span class="t">Essay-Fragen schreiben</span><span class="n">${W.filter(x=>essayScore(x.id)).length}/${W.length}</span><span class="d">Mit oder ohne Hilfe, danach Musteressay.</span></button>
       <button class="mode" id="pX"><span class="t">Probe-Essay, 60 Minuten</span><span class="n">${state.examRun?"läuft":(state.exams||[]).filter(e=>(e.c||"vl")===state.course).length+"×"}</span><span class="d">${state.course==="se"?"Wie am 04.02.: drei Fragen, eine wählen, 60 Minuten, keine Hilfen. Danach nach den vier Kriterien bewerten.":"Wie am Prüfungstag: eine Frage, Timer, keine Hilfen. Danach selbst oder von Claude bewerten lassen."}</span></button>
     </div></div>`:""}`;
   $("#pK").onclick=()=>openCards(0);
@@ -574,3 +611,22 @@ function buzz(){ const cd=$("#theCard"); if(!cd||cd.classList.contains("buzz")) 
   /* Nach einem Wisch oder Tipp kein zusätzlicher Klick auf etwas darunter */
   document.addEventListener("click",e=>{ if(window.__noClick&&Date.now()-window.__noClick<400){ e.stopPropagation(); e.preventDefault(); } },true);
 })();
+
+/* ================= Ebene Zeilen (31.12.) =================
+   Nach jedem Zeichnen, vor dem Anzeigen: Abkürzungen kleben an ihrer Zahl (nbx), und Listen, in denen ein Begriff nicht ganz in
+   seine Spalte passt, stellen den Begriff über die Erklärung (.stapel), statt das Wort zu trennen. */
+function ebnen(root){ const gross=document.documentElement.classList.contains("gross");
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while(n=w.nextNode()){ const v=n.nodeValue; if(v.length>3&&/[\d.\u00ad-]/.test(v)&&!n.parentElement.closest("textarea,script")){ const z=nbx(gross?v:v.replace(/\u00ad/g,"")); if(z!==v) n.nodeValue=z; } }
+  if(gross) return;
+  const zu=e=>e&&e.clientWidth>0&&e.scrollWidth>e.clientWidth+1;
+  root.querySelectorAll(".dlist,.klist,.paar,.mrows>div").forEach(l=>{ if(l.classList.contains("stapel")) return;
+    const T=l.matches(".mrows>div")?[l.firstElementChild]:l.matches(".paar")?[...l.querySelectorAll("b,span")]:[...l.children].filter(e=>e.tagName==="B");
+    if(T.some(zu)||l.matches(".mrows>div")&&[...l.children].some(zu)) (l.matches(".mrows>div")?[...l.parentElement.children]:[l]).forEach(e=>e.classList.add("stapel")); });
+  /* Tabellen: erst freie Spaltenbreite, dann bei zwei Spalten untereinander, erst zuletzt trennen */
+  root.querySelectorAll("table.kvq").forEach(t=>{ if(t.dataset.eb||!t.clientWidth) return; t.dataset.eb=1; const C=()=>[...t.querySelectorAll("td,th")].some(zu)||zu(t.parentElement);
+    if(!C()) return; t.classList.add("frei"); if(!C()) return; t.classList.remove("frei");
+    if([...t.rows].every(r=>r.cells.length<=2)&&!t.querySelector("th")) t.classList.add("stapel"); if(C()) t.classList.add("brich"); });
+  root.querySelectorAll("h1,h2,h3").forEach(e=>{ if(zu(e)) e.classList.add("schmal"); });
+  root.querySelectorAll("h1,h2,h3,.front,.dlist>*,.klist>*,.mrows span,p,li").forEach(e=>{ if(zu(e)) e.classList.add("brich"); }); }
+new MutationObserver(M=>{ if(M.some(m=>m.addedNodes.length)) document.querySelectorAll("#app,.sheet").forEach(ebnen); }).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("toggle",e=>{ if(e.target.open) ebnen(e.target); },true);

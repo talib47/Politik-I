@@ -15,7 +15,7 @@ function nlmText(n){
     `Erkläre auf Deutsch, einfach, mit aktuellen Beispielen. Nenne Autoren und Begriffe genau, stelle Positionen gegenüber und übe mit mir, wie ich daraus ein Argument baue. Frag mich zwischendurch ab. Nutze nur die Quelle.`;
 }
 const umlFrei=s=>s.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const lessonHTML=x=>{ let h=nb(x.html); if(typeof figSVG==="function") h=h.replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true)); return h; };
+const lessonHTML=x=>{ let h=nb(x.html).replace(/<details class="tief">/g,'<details class="tief" open>'); if(typeof figSVG==="function") h=h.replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true)); return h; };
 const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10.2M7.8 10.8l4.2 4.2 4.2-4.2M5 19.2h14"/></svg>';
 /* Dieselbe Liste auf der Kapitelseite und im Blatt auf der Startseite */
 const exportList=n=>`<div class="tlist takeaway">

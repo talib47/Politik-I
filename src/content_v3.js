@@ -7,15 +7,6 @@ UPLOADS.push({c:"vl", ch:3, known:true, src:"Moodle-Screenshot (27.12.), keine F
  {k:"Lektüre", t:"Grotz/Schroeder 2021, Kap. 3", ok:true}, {k:"Lektüre", t:"Schmidt 2022, Kap. VIII", ok:true}], added:"2026-12-27"});
 chOf(3).lit="Gastvortrag ohne Folien. Grundlage: Grotz/Schroeder (2021, Kap. 3) und Schmidt (2022, Kap. VIII). Moodle nennt bei Schmidt Kapitel VII, gemeint ist das EU-Kapitel VIII.";
 
-const FIG_EU=`<svg viewBox="0 0 360 292" role="img" aria-label="Gesetzgebung der EU: Die Kommission schlägt vor, Rat und Parlament entscheiden gemeinsam" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <defs><marker id="euA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" style="fill:var(--muted)"/></marker></defs>
-  <g style="fill:none;stroke:var(--accent);stroke-width:1.4"><rect x="100" y="8" width="160" height="40" rx="8"/><rect x="100" y="78" width="160" height="40" rx="8"/><rect x="14" y="152" width="150" height="46" rx="8"/><rect x="196" y="152" width="150" height="46" rx="8"/></g>
-  <g text-anchor="middle" style="fill:var(--ink)"><g style="font-weight:700"><text x="180" y="25">Europäischer Rat</text><text x="180" y="95">Kommission</text><text x="89" y="171">Rat (Ministerrat)</text><text x="271" y="171">Parlament</text></g>
-  <g style="fill:var(--muted);font-size:11px"><text x="180" y="40">gibt Ziele vor</text><text x="180" y="110">schlägt Gesetze vor</text><text x="89" y="187">vertritt die Staaten</text><text x="271" y="187">vertritt die Bürger</text><text x="180" y="222">entscheiden gemeinsam</text></g></g>
-  <g style="stroke:var(--muted);stroke-width:1.3;fill:none" marker-end="url(#euA)"><path d="M180 48V76" marker-end="url(#euA)"/><path d="M145 118 98 150" marker-end="url(#euA)"/><path d="M215 118 262 150" marker-end="url(#euA)"/><path d="M89 262V200" marker-end="url(#euA)"/><path d="M271 262V200" marker-end="url(#euA)"/></g>
-  <g text-anchor="middle" style="fill:var(--muted)"><text x="89" y="278">nationale Regierungen</text><text x="271" y="278">Europawahl</text></g>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Vereinfacht nach Grotz/Schroeder 2021, S. 67.</p>`;
-
 LESSONS[3]=[
 {id:"v3-1", t:"Was ist die EU? Kein Staat, aber mehr als ein Bund", html:`
 <p class="small muted">Zu dieser Sitzung gibt es keine Folien. Grundlage sind Grotz/Schroeder (Kap. 3) und Schmidt (Kap. VIII).</p>
@@ -95,7 +86,7 @@ check:[
 ]},
 {id:"v3-4", t:"Die Organe: Wer macht was?", html:`
 <p>Fünf Organe solltest du sicher unterscheiden können. Drei davon machen die Gesetze.</p>
-${FIG_EU}
+${fig("euorgane")}
 <table class="kvq"><tr><th colspan="2">Die fünf wichtigsten Organe</th></tr>
 <tr><td><b>Europäischer Rat</b></td><td>Staats- und Regierungschefs. Gibt Impulse und Ziele vor, macht <b>keine</b> Gesetze.</td></tr>
 <tr><td><b>Rat der EU (Ministerrat)</b></td><td>Fachminister der Mitgliedstaaten. Entscheidet über Gesetze, meist zusammen mit dem Parlament.</td></tr>
@@ -173,30 +164,30 @@ check:[
 ];
 
 CARDS[3]=[
- {id:"v3-c01", f:"Warum ist die EU kein Staat?", b:"Gewaltmonopol: fehlt (weder Militär noch Polizei)\nSteuern: darf sie nicht erheben\nVerwaltung: kein eigener Unterbau"},
- {id:"v3-c02", f:"Staatenverbund", b:"Wer: Bundesverfassungsgericht\nWas: mehr als ein Staatenbund, weniger als ein Bundesstaat"},
- {id:"v3-c03", f:"Supranational und intergouvernemental", b:"Supranational: überstaatliche Organe entscheiden verbindlich\nIntergouvernemental: Regierungen entscheiden miteinander\nBeispiel: Kommission (supranational), Europäischer Rat (intergouvernemental)"},
- {id:"v3-c04", f:"Vertiefung und Erweiterung", b:"Vertiefung: mehr Zuständigkeiten für die EU\nErweiterung: mehr Mitgliedstaaten\nBeispiel im Text: Maastricht 1992 (Vertiefung), Osterweiterung 2004 (Erweiterung)"},
- {id:"v3-c05", f:"Womit begann die Integration 1951?", b:"Was: Europäische Gemeinschaft für Kohle und Stahl (EGKS)\nWer: sechs Staaten, Idee von Monnet und Schuman\nWozu: Frieden und Wohlstand"},
- {id:"v3-c06", f:"Maastricht und Lissabon: Was brachten die Verträge?", b:"Maastricht (1992): Gründung der EU, Weg zum Euro\nLissabon (2009): heutige Grundlage, stärkeres Parlament, verbindliche Grundrechtecharta"},
+ {id:"v3-c01", f:"Warum ist die EU kein Staat?", b:"Ihr fehlt das **Gewaltmonopol**. Sie hat weder Militär noch Polizei, darf **keine Steuern** erheben und hat keine eigene Verwaltung vor Ort.\nBeispiel: Setzt ein Land EU-Recht nicht um, kommt keine EU-Polizei, sondern eine Klage."},
+ {id:"v3-c02", f:"Was ist ein Staatenverbund?", b:"**Mehr als ein Staatenbund, weniger als ein Bundesstaat.** So nennt das Bundesverfassungsgericht die EU."},
+ {id:"v3-c03", f:"Supranational und intergouvernemental", b:"Supranational: Überstaatliche Organe entscheiden verbindlich.\nIntergouvernemental: Regierungen verhandeln miteinander.\nBeispiel: Kommission (supranational), Europäischer Rat (intergouvernemental)"},
+ {id:"v3-c04", f:"Vertiefung und Erweiterung", b:"Vertiefung: Die EU bekommt mehr Aufgaben.\nErweiterung: Die EU bekommt mehr Mitglieder.\nBeispiel im Text: Maastricht 1992 (Vertiefung), Osterweiterung 2004 (Erweiterung)"},
+ {id:"v3-c05", f:"Womit begann die europäische Integration 1951?", b:"Mit der **Europäischen Gemeinschaft für Kohle und Stahl** (EGKS): sechs Staaten, Idee von Monnet und Schuman. Ziel war **Frieden und Wohlstand**.\nBeispiel: Wer Kohle und Stahl gemeinsam verwaltet, kann nicht heimlich aufrüsten."},
+ {id:"v3-c06", f:"Was brachten Maastricht und Lissabon?", b:"Maastricht (1992): Gründung der EU, Weg zum Euro\nLissabon (2009): stärkeres Parlament, Grundrechtecharta, heutige Grundlage"},
  {id:"v3-c07", f:"Drei Kopenhagener Kriterien", b:"1. Demokratie und Rechtsstaat\n2. Funktionierende Marktwirtschaft\n3. Übernahme des gesamten EU-Rechts (acquis communautaire)"},
- {id:"v3-c08", f:"Primärrecht und Sekundärrecht", b:"Primärrecht: die Verträge (EUV, AEUV, Grundrechtecharta), wie eine Verfassung\nSekundärrecht: Beschlüsse der Organe, wie einfache Gesetze"},
- {id:"v3-c09", f:"Verordnung und Richtlinie", b:"Verordnung: gilt sofort in allen Staaten\nRichtlinie: muss erst in nationales Recht umgesetzt werden\nEselsbrücke: Die Richtlinie gibt nur die Richtung vor."},
- {id:"v3-c10", f:"Prinzip der begrenzten Einzelermächtigung", b:"Was: Die EU darf nur tun, was ihr die Verträge zuweisen.\nFolge: Neue Aufgaben brauchen die Zustimmung aller Mitgliedstaaten."},
- {id:"v3-c11", f:"Drei Arten von EU-Zuständigkeit mit Beispiel", b:"Ausschließlich: Zollunion, Währung der Euro-Länder\nGeteilt: Umwelt, Landwirtschaft\nUnterstützend: Bildung, Kultur"},
- {id:"v3-c12", f:"Vertragsverletzungsverfahren", b:"Wer: die Kommission klagt vor dem EuGH\nWann: ein Staat setzt EU-Recht nicht oder falsch um\nFolge: hohe Strafzahlungen möglich\nBeispiel im Text: deutsche Düngeregeln 2020"},
- {id:"v3-c13", f:"Europäischer Rat, Rat der EU, Europarat", b:"Europäischer Rat: Staats- und Regierungschefs, gibt Ziele vor\nRat der EU: Fachminister, entscheidet über Gesetze\nEuroparat: gehört nicht zur EU"},
- {id:"v3-c14", f:"Drei Aufgaben der Europäischen Kommission", b:"1. Gesetze vorschlagen (alleiniges Initiativrecht)\n2. EU-Recht überwachen\n3. Haushalt umsetzen"},
- {id:"v3-c15", f:"Europäisches Parlament: Was darf es, was fehlt?", b:"Darf: Gesetze und Haushalt mitentscheiden, Kommission bestätigen und abwählen (Zweidrittelmehrheit)\nFehlt: Initiativrecht"},
- {id:"v3-c16", f:"Doppelte Mehrheit im Rat der EU", b:"Staaten: 55 %\nBevölkerung: 65 %\nSperrminorität: mindestens vier Staaten"},
- {id:"v3-c17", f:"Aufgabe des Europäischen Gerichtshofs", b:"Aufgabe: legt EU-Recht einheitlich und verbindlich aus\nWirkung: trieb die Integration durch seine Urteile voran\nBeispiel im Text: „Costa/ENEL“ (1964)"},
- {id:"v3-c18", f:"„Zwei Volkssouveränitäten“ in der EU", b:"Unionsbürger: vertreten im Parlament\nBürger der Mitgliedstaaten: vertreten durch ihre Regierungen im Rat"},
- {id:"v3-c19", f:"Degressive Proportionalität", b:"Was: Große Staaten haben mehr Sitze, aber weniger pro Einwohner.\nWozu: Ausgleich zwischen Gleichheit der Staaten und der Bürger\nBeispiel im Text: Deutschland 96 Sitze, Malta 6"},
- {id:"v3-c20", f:"Vier Argumente für ein Demokratiedefizit der EU", b:"1. Parlament ohne Initiativrecht\n2. Ungleiches Stimmgewicht\n3. Mächtige Organe nicht direkt gewählt\n4. Kein europäischer Demos"},
- {id:"v3-c21", f:"Demokratie in der EU: Urteil von Grotz/Schroeder und von Schmidt", b:"Grotz/Schroeder: Mehrebenen-Demokratie mit Abstrichen\nSchmidt: strukturelles Demokratiedefizit"},
+ {id:"v3-c08", f:"Primärrecht und Sekundärrecht", b:"Primärrecht: die Verträge, wie eine Verfassung\nSekundärrecht: Beschlüsse der Organe, wie einfache Gesetze\nBeispiel: EU-Vertrag (primär), Datenschutz-Grundverordnung (sekundär)"},
+ {id:"v3-c09", f:"Verordnung und Richtlinie", b:"Verordnung: gilt sofort in allen Staaten\nRichtlinie: Jeder Staat macht erst ein eigenes Gesetz daraus\nBeispiel: Die Datenschutz-Grundverordnung galt ohne eigenes deutsches Gesetz. Die Richtlinie gibt nur die Richtung vor."},
+ {id:"v3-c10", f:"Was heißt „begrenzte Einzelermächtigung“?", b:"Die EU darf **nur tun, was ihr die Verträge zuweisen**. Neue Aufgaben brauchen die Zustimmung aller Staaten.\nBeispiel: Die EU kann nicht einfach das deutsche Abitur ändern."},
+ {id:"v3-c11", f:"Drei Arten von EU-Zuständigkeit", b:"1. Ausschließlich: nur die EU, etwa Zölle und Euro\n2. Geteilt: EU und Staaten, etwa Umwelt\n3. Unterstützend: Staaten entscheiden, EU hilft, etwa Bildung\nBeispiel: Erasmus wird von der EU gefördert, der Lehrplan bleibt Ländersache."},
+ {id:"v3-c12", f:"Was passiert, wenn ein Staat EU-Recht missachtet?", b:"Die **Kommission klagt vor dem EuGH** (Vertragsverletzungsverfahren). Es drohen hohe Strafzahlungen.\nBeispiel im Text: deutsche Düngeregeln 2020"},
+ {id:"v3-c13", f:"Europäischer Rat, Rat der EU, Europarat", b:"1. Europäischer Rat: Staats- und Regierungschefs, geben Ziele vor\n2. Rat der EU: Fachminister, entscheiden über Gesetze\n3. Europarat: gehört nicht zur EU\nBeispiel: Der Europarat trägt den Gerichtshof für Menschenrechte in Straßburg."},
+ {id:"v3-c14", f:"Drei Aufgaben der Europäischen Kommission", b:"1. Gesetze vorschlagen (alleiniges Initiativrecht)\n2. EU-Recht überwachen\n3. Haushalt umsetzen\nBeispiel: Verstößt ein Staat gegen EU-Recht, mahnt ihn die Kommission ab (Nr. 2)."},
+ {id:"v3-c15", f:"Was darf das Europäische Parlament, was nicht?", b:"Darf: über Gesetze und Haushalt mitentscheiden, die Kommission bestätigen und abwählen\nDarf nicht: selbst Gesetze vorschlagen (kein Initiativrecht)"},
+ {id:"v3-c16", f:"Doppelte Mehrheit im Rat der EU: Welche zwei Zahlen?", b:"**55 %** der Staaten, die **65 %** der Bevölkerung vertreten. Zum Blockieren braucht es **mindestens vier Staaten**.\nBeispiel: Drei große Staaten allein können nichts verhindern."},
+ {id:"v3-c17", f:"Was macht der Europäische Gerichtshof?", b:"Er legt EU-Recht **verbindlich und einheitlich** aus. Mit seinen Urteilen trieb er die Integration voran.\nBeispiel im Text: „Costa/ENEL“ (1964)"},
+ {id:"v3-c18", f:"„Zwei Volkssouveränitäten“ in der EU: Wer wird wo vertreten?", b:"Als Unionsbürger: im Europäischen Parlament\nAls Bürger eines Staates: durch die eigene Regierung im Rat\nBeispiel: Du wählst in der Europawahl das Parlament und in der Bundestagswahl indirekt den deutschen Minister im Rat."},
+ {id:"v3-c19", f:"Was ist degressive Proportionalität?", b:"Große Staaten bekommen **mehr Sitze, aber weniger pro Einwohner**. So werden Staaten und Bürger zugleich berücksichtigt.\nBeispiel im Text: Deutschland 96 Sitze, Malta 6"},
+ {id:"v3-c20", f:"Vier Argumente für ein Demokratiedefizit der EU", b:"1. Parlament ohne Initiativrecht\n2. Ungleiches Stimmgewicht\n3. Mächtige Organe nicht direkt gewählt\n4. Kein europäischer Demos\nBeispiel: Eine Stimme in Malta wiegt mehr als eine in Deutschland (Nr. 2)."},
+ {id:"v3-c21", f:"Wie demokratisch ist die EU? Zwei Urteile", b:"Grotz/Schroeder: eine Mehrebenen-Demokratie mit Abstrichen\nSchmidt: ein strukturelles Demokratiedefizit"},
  {id:"v3-c22", f:"Integrationsgewinner und Integrationsverlierer (Schmidt)", b:"Gewinner: Kommission, EuGH, EZB, Bundesregierung\nVerlierer: Bundestag, Bundesrat, Länder, Kommunen, Bundesbank"},
  {id:"v3-c23", f:"Stark und schwach europäisierte Politikfelder", b:"Stark: Geldpolitik, Wettbewerb, Außenhandel, Agrar\nSchwach: Rente, Krankenversicherung, Löhne, Verteidigung"},
- {id:"v3-c24", f:"„Souveränitätsgewinn durch Souveränitätsverzicht“", b:"Was: Deutschland gibt Rechte ab und bestimmt dafür europäische Regeln mit.\nWer: Haftendorn, zitiert bei Grotz/Schroeder"}
+ {id:"v3-c24", f:"„Souveränitätsgewinn durch Souveränitätsverzicht“: Wie geht das?", b:"Deutschland **gibt Rechte ab** und **bestimmt dafür in ganz Europa mit** (Haftendorn, zitiert bei Grotz/Schroeder).\nBeispiel: Allein könnte Deutschland keine Regeln für den ganzen Binnenmarkt setzen."}
 ];
 Object.assign(CARD_CTX,{
  "v3-c01":"Was ist die EU?","v3-c02":"Was ist die EU?","v3-c03":"Zwei Prinzipien","v3-c04":"Integration","v3-c05":"Anfänge","v3-c06":"Verträge","v3-c07":"Beitritt",

@@ -2,47 +2,11 @@
    Textgrundlage (Kern, unmarkiert): Korte/Fröhlich (2009), Kap. 1 „Politisches System und Regierungsforschung“, S. 9–24.
    Literaturempfehlungen (als Empfehlung markiert, litbox/lit): Croissant (2010), Lauth (2010), Pickel/Pickel (2016), Schneider/Janning (2006).
    Darüber hinaus: erg/ergbox. IDs se1-… nie umbenennen. */
-const EMPF=t=>`<p class="small muted" style="margin:0 0 10px">Grundlage: ${t}. Literaturempfehlung zur Vertiefung, keine Textgrundlage.</p>`;
+const EMPF=t=>`<p class="small muted quelle">Empfehlung: ${t}</p>`;
 UPLOADS.push({c:"se", ch:101, known:true, src:"Moodle-Screenshot (27.12.) und Verlaufsplan", items:[
  {k:"Textgrundlage", t:"Korte/Fröhlich 2009", ok:true}, {k:"Empfehlung", t:"Croissant 2010", ok:true}, {k:"Empfehlung", t:"Lauth 2010", ok:true},
  {k:"Empfehlung", t:"Pickel/Pickel 2016", ok:true}, {k:"Empfehlung", t:"Schneider/Janning 2006", ok:true}, {k:"Material", t:"Verlaufsplan", ok:true}, {k:"Folien", t:"Folien des Dozenten", ok:false}]});
 chOf(101).lit="Textgrundlage: Korte/Fröhlich (2009), Kap. 1. Empfehlungen: Croissant (2010), Lauth (2010), Pickel/Pickel (2016), Schneider/Janning (2006). Alle als PDF im Moodle-Kurs.";
-
-const FIG_ZUGAENGE=`<svg viewBox="0 0 360 200" role="img" aria-label="Vier Zugänge der Regierungsforschung" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <rect x="120" y="78" width="120" height="44" rx="10" style="fill:var(--surface);stroke:var(--ink)"/>
-  <text x="180" y="96" text-anchor="middle" style="fill:var(--ink);font-weight:600">Regieren in</text>
-  <text x="180" y="112" text-anchor="middle" style="fill:var(--ink);font-weight:600">Deutschland</text>
-  <rect x="6" y="8" width="150" height="54" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="81" y="28" text-anchor="middle" style="fill:var(--ink);font-weight:600">Struktur (polity)</text>
-  <text x="81" y="46" text-anchor="middle" style="fill:var(--muted)">Institutionen, Ordnung</text>
-  <rect x="204" y="8" width="150" height="54" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="279" y="28" text-anchor="middle" style="fill:var(--ink);font-weight:600">Prozess (politics)</text>
-  <text x="279" y="46" text-anchor="middle" style="fill:var(--muted)">Politikmanagement</text>
-  <rect x="6" y="138" width="150" height="54" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="81" y="158" text-anchor="middle" style="fill:var(--ink);font-weight:600">Inhalte (policy)</text>
-  <text x="81" y="176" text-anchor="middle" style="fill:var(--muted)">Politikfelder</text>
-  <rect x="204" y="138" width="150" height="54" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="279" y="158" text-anchor="middle" style="fill:var(--ink);font-weight:600">Kommunikation</text>
-  <text x="279" y="176" text-anchor="middle" style="fill:var(--muted)">Medien, Aufmerksamkeit</text>
-  <path d="M120 80 L150 62 M240 80 L210 62 M120 120 L150 138 M240 120 L210 138" style="stroke:var(--ink);stroke-width:1.5"/>
-</svg>`;
-const FIG_ZYKLUS=`<svg viewBox="0 0 360 230" role="img" aria-label="Policy-Zyklus" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <rect x="105" y="6" width="150" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="180" y="23" text-anchor="middle" style="fill:var(--ink);font-weight:600">1 Problemdefinition</text>
-  <text x="180" y="38" text-anchor="middle" style="fill:var(--muted)">Thematisierung</text>
-  <rect x="226" y="72" width="128" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="290" y="96" text-anchor="middle" style="fill:var(--ink);font-weight:600">2 Agenda-Setting</text>
-  <rect x="226" y="146" width="128" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="290" y="163" text-anchor="middle" style="fill:var(--ink);font-weight:600">3 Programm-</text>
-  <text x="290" y="178" text-anchor="middle" style="fill:var(--ink);font-weight:600">formulierung</text>
-  <rect x="105" y="184" width="150" height="40" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="180" y="208" text-anchor="middle" style="fill:var(--ink);font-weight:600">4 Implementation</text>
-  <rect x="6" y="110" width="128" height="40" rx="8" style="fill:var(--surface);stroke:var(--ink);stroke-dasharray:4 3"/>
-  <text x="70" y="127" text-anchor="middle" style="fill:var(--ink);font-weight:600">Evaluation</text>
-  <text x="70" y="142" text-anchor="middle" style="fill:var(--muted)">neu oder Ende</text>
-  <path d="M255 34 Q290 46 290 70 M290 112 V144 M256 192 Q262 202 255 204 M105 204 Q70 196 70 152 M70 108 Q72 40 103 30" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>
-  <path d="M286 64 l4 7 4 -7z M286 138 l4 7 4 -7z M99 26 l6 4 -6 4z" style="fill:var(--ink)"/>
-</svg>`;
 
 LESSONS[101]=[
 {id:"se1-1", t:"Worum es in der Regierungsforschung geht", html:`
@@ -161,7 +125,7 @@ check:[
 ]},
 {id:"se1-5", t:"Vier Zugänge: Struktur und Prozess", html:`
 <p>Nach Schuppert (2003) haben sich vier systematische Zugänge zur Analyse des politischen Systems herausgebildet:</p>
-${FIG_ZUGAENGE}
+${fig("zugaenge")}
 <h3>1. Struktur: ordnungspolitische und institutionelle Ansätze (polity)</h3>
 <ul><li>In den <b>1960er Jahren</b> wollten <b>Hennis</b>, Guilleaume und Ellwein der Regierungslehre (bis dahin Verfassungs- und Demokratielehre) neuen Schwung geben: mehr Blick auf das <b>Regierungshandeln</b>.</li>
 <li>Hennis fragte: <b>Welche Aufgaben muss der Leistungsstaat zwingend erfüllen?</b> Er kritisierte die einseitige Ausrichtung des Fachs auf Willensbildung und Partizipation.</li>
@@ -215,16 +179,16 @@ check:[
 <tr><td>Auflösungsrecht</td><td>Regierung kann Parlament auflösen</td><td>keins</td></tr>
 <tr><td>Fraktionsdisziplin</td><td>stark</td><td>gering</td></tr></table>
 <p>Nur das Primärmerkmal definiert den Typ. Die übrigen Zeilen sind <b>supplementäre</b> (sekundäre) Merkmale: Sie prägen einen Typ, definieren ihn aber nicht.</p>
-<ul><li>Mischtypen gibt es bei Steffani nicht.</li>
+<p>Das Parlament hat im Parlamentarismus vor allem eine <b>Wahlfunktion</b>, im Präsidentialismus vor allem Gesetzgebungs- und Kontrollfunktion.</p>
+${tief("Weitere Unterschiede und Kritik an Steffani",`<ul><li>Mischtypen gibt es bei Steffani nicht.</li>
 <li>Typisch, aber nicht definierend: Parlamentarische Systeme haben meist eine <b>doppelköpfige Exekutive</b> (Staatsoberhaupt und Premier), präsidentielle eine <b>geschlossene</b>: Der Präsident ist Staatsoberhaupt und Regierungschef zugleich (Kaltefleiter).</li>
 <li>Gewaltenteilung: Im Präsidentialismus stehen Parlament und Regierung <b>unverbunden nebeneinander</b>. Im Parlamentarismus wird sie überlagert von <b>Regierungsmehrheit gegen Opposition</b>.</li>
-<li>Parlamente haben im Parlamentarismus vor allem <b>Wahlfunktion</b>, im Präsidentialismus vor allem Gesetzgebungs- und Kontrollfunktion.</li>
-<li><b>Kritik:</b> Das Kriterium der Abberufbarkeit ist nicht genau genug, und wie der Regierungschef ins Amt kommt, bleibt offen (Decker). Die Eindeutigkeit wird zur Rigidität: Die Schweiz müsste als präsidentiell gelten.</li></ul>
+<li><b>Kritik:</b> Das Kriterium der Abberufbarkeit ist nicht genau genug, und wie der Regierungschef ins Amt kommt, bleibt offen (Decker). Die Eindeutigkeit wird zur Rigidität: Die Schweiz müsste als präsidentiell gelten.</li></ul>`)}
 <h3>Semi-Präsidentialismus (Duverger 1980)</h3>
 <p>Drei Merkmale: (1) direkt gewählter Präsident, (2) mit beträchtlichen Befugnissen, (3) daneben Premier und Regierung, die vom <b>Vertrauen des Parlaments</b> abhängen. Die Regierung ist also <b>doppelt abhängig</b>: von Parlament und Präsident.</p>
-<ul><li>Kein bloßer Mischtyp, sondern ein Typ <b>eigener Art</b> (sui generis) mit eigener Systemlogik.</li>
+${tief("Drei Spielarten und Kritik an Duverger",`<ul><li>Kein bloßer Mischtyp, sondern ein Typ <b>eigener Art</b> (sui generis) mit eigener Systemlogik.</li>
 <li>In der Praxis drei Spielarten: sehr mächtiger Präsident (Frankreich seit 1958), ausbalanciert (Finnland, Weimar), vor allem repräsentativer Präsident (Österreich, Irland, Island).</li>
-<li>Kritik: Was „beträchtliche Befugnisse“ sind, bleibt unscharf.</li></ul>
+<li>Kritik: Was „beträchtliche Befugnisse“ sind, bleibt unscharf.</li></ul>`)}
 <h3>Shugart/Carey (1992): fünf Typen</h3>
 <p>Zwei Kriterien: die <b>Autorität des Präsidenten über das Kabinett</b> und die <b>Trennung von Parlament und Kabinett</b>. Die Typen 2 und 3 differenzieren Duvergers Semi-Präsidentialismus aus.</p>
 <table class="kvq">
@@ -246,7 +210,7 @@ check:[
 ]},
 {id:"se1-8", t:"Demokratietypen und Vetospieler", html:`${EMPF("Croissant (2010), Abschnitte 3 und 4, S. 126–136")}
 <h3>Lijphart: Mehrheits- und Konsensdemokratie</h3>
-<p><b>Mehrheitsdemokratie</b> (Westminster) konzentriert Macht und lässt Mehrheiten freie Bahn. <b>Konsensdemokratie</b> zielt auf Inklusion und Machtteilung, mit hohen Entscheidungshürden. Beides sind Idealtypen. Lijphart (1984, 1999) misst das in 36 Ländern an zehn Merkmalen. Entgegen seiner Annahme, alle hingen zusammen, ergab die Faktorenanalyse zwei Dimensionen:</p>
+<p><b>Mehrheitsdemokratie</b> (Westminster) konzentriert Macht und lässt Mehrheiten freie Bahn. <b>Konsensdemokratie</b> zielt auf Inklusion und Machtteilung, mit hohen Entscheidungshürden. Beides sind Idealtypen. Lijphart misst zehn Merkmale in 36 Ländern. Sie ordnen sich in zwei Dimensionen:</p>
 <table class="kvq"><tr><th colspan="2">Exekutive-Parteien-Dimension</th></tr>
 <tr><td>Parteiensystem</td><td>Vielparteien- oder Zweiparteiensystem</td></tr>
 <tr><td>Kabinette</td><td>Koalitionen oder Alleinregierung</td></tr>
@@ -263,16 +227,16 @@ check:[
 <ul><li><b>Deutschland</b> ist in beiden Dimensionen konsensual: eine <b>föderale Konsensdemokratie</b>, in Lijpharts Tabelle neben Schweiz, Belgien, Niederlanden.</li>
 <li>Nächst an den Idealtypen: Großbritannien und Neuseeland (Mehrheit), Schweiz (Konsens).</li>
 <li>Der Demokratietyp liegt <b>quer zum Regierungssystem</b>: Großbritannien und Deutschland sind beide parlamentarisch, aber gegensätzliche Demokratietypen.</li>
-<li>Lijphart hält Konsensdemokratien für „kinder and gentler“ und empfiehlt sie gespaltenen Gesellschaften und jungen Demokratien.</li>
-<li><b>Kritik</b> (fünf Punkte): (1) Konsistenzannahme nicht begründet, institutionelle und Verhaltensvariablen vermischt. (2) Der Zusammenhang in der zweiten Dimension ist weniger eindeutig (Taagepera). (3) Indikatoren teils nicht valide, etwa Kabinettsdauer als Maß für Exekutivdominanz. (4) Befunde stark von der Fallauswahl abhängig. (5) Das Loblied auf die Konsensdemokratie ist fraglich, weil diese Gruppe fast nur reiche Länder enthält.</li></ul>
+<li>Lijphart hält Konsensdemokratien für „kinder and gentler“ und empfiehlt sie gespaltenen Gesellschaften und jungen Demokratien.</li></ul>
+${tief("Fünf Kritikpunkte an Lijphart",`<ol><li>Konsistenzannahme nicht begründet, institutionelle und Verhaltensvariablen vermischt.</li><li>Der Zusammenhang in der zweiten Dimension ist weniger eindeutig (Taagepera).</li><li>Indikatoren teils nicht valide, etwa Kabinettsdauer als Maß für Exekutivdominanz.</li><li>Befunde stark von der Fallauswahl abhängig.</li><li>Das Loblied auf die Konsensdemokratie ist fraglich, weil diese Gruppe fast nur reiche Länder enthält.</li></ol>`)}
 <h3>Tsebelis: Vetospieler</h3>
 <p><b>Vetospieler</b> sind Akteure, deren Zustimmung für einen Politikwechsel nötig ist.</p>
 <table class="kvq"><tr><td><b>Institutionelle</b></td><td>Einspruchsrecht steht in der Verfassung, etwa zweite Kammer oder Präsident</td></tr>
 <tr><td><b>Parteipolitische</b></td><td>entstehen im politischen Prozess, etwa Koalitionsparteien</td></tr></table>
 <p>Das Potenzial für Politikwechsel hängt von <b>Zahl</b>, programmatischer Nähe (<b>Kongruenz</b>) und Geschlossenheit (<b>Kohäsion</b>) der Vetospieler ab. Politikwechsel wird wahrscheinlicher, je <b>weniger</b> Vetospieler es gibt und je <b>näher</b> sie sich programmatisch sind. <b>Absorptionsregel:</b> Spieler mit gleicher Position zählen nur als einer, Spieler, deren Position zwischen zwei anderen liegt, werden nicht gezählt. Entscheidend ist darum vor allem der Abstand der beiden am weitesten entfernten Spieler.</p>
-<p class="small muted">Wie die Kohäsion wirkt, beschreibt Croissant nicht einheitlich: S. 133 nennt hohe Kohäsion günstig für Wechsel, S. 134 sieht in starker Fraktionsdisziplin eher den Erhalt des Status quo.</p>
+${tief("Kohäsion: Croissant ist nicht einheitlich",`<p>Wie die Kohäsion wirkt, beschreibt Croissant nicht einheitlich: S. 133 nennt hohe Kohäsion günstig für Wechsel, S. 134 sieht in starker Fraktionsdisziplin eher den Erhalt des Status quo.</p>`)}
 <p>Damit lässt sich erklären, warum Reformen in Großbritannien oder Neuseeland größer ausfallen als in <b>Deutschland und der Schweiz</b> (Kaiser 2002). Kaiser (1997) verbindet beide Ansätze: Mehrheits- und Konsensdemokratie bilden ein <b>Netz von Vetopunkten</b>. Je dichter es ist, desto schwerer ist Wandel.</p>
-<p><b>Kritik:</b> Akteure mit faktischer Blockademacht (Unternehmer, Gewerkschaften, Verbände) fallen ebenso durch das Raster wie Verfassungsgerichte, Notenbanken oder direkte Demokratie. Tsebelis unterstellt feste Präferenzen und reine Policy-Ziele. Parteien wollen aber auch Ämter und Stimmen (office- und vote-seeking).</p>`,
+${tief("Kritik an Tsebelis",`<p>Akteure mit faktischer Blockademacht (Unternehmer, Gewerkschaften, Verbände) fallen ebenso durch das Raster wie Verfassungsgerichte, Notenbanken oder direkte Demokratie. Tsebelis unterstellt feste Präferenzen und reine Policy-Ziele. Parteien wollen aber auch Ämter und Stimmen (office- und vote-seeking).</p>`)}`,
 check:[
  {q:"Wie ordnet Lijphart Deutschland ein?", o:["Unitarische Mehrheitsdemokratie","Föderale Mehrheitsdemokratie","Föderale Konsensdemokratie","Unitarische Konsensdemokratie"], a:2, ex:"In Lijpharts Tabelle steht die BRD in beiden Dimensionen auf der konsensualen Seite, neben Belgien, den Niederlanden und der Schweiz. Gründe sind etwa Koalitionen, Verhältniswahl, Föderalismus, ein starker Bundesrat und ein starkes Verfassungsgericht.",
   w:{0:"Das wäre vor allem Großbritannien: Alleinregierung, Mehrheitswahl, zentralistisch.",1:"Das sind etwa die USA oder Kanada: föderal, aber in der Exekutive-Parteien-Dimension majoritär.",3:"Das sind Länder wie Schweden oder Dänemark: konsensual bei Parteien und Kabinetten, aber unitarisch."}},
@@ -287,18 +251,17 @@ check:[
 <ul><li><b>Herrschaft</b> nach Max Weber: die Chance, für einen Befehl bestimmten Inhalts bei angebbaren Personen Gehorsam zu finden.</li>
 <li><b>Herrschaftsform</b> und <b>Regime</b> werden synonym verwendet: Zugang zur Herrschaft, Machtbeziehungen der Eliten, Verhältnis zu den Beherrschten (Merkel).</li>
 <li>Davon zu trennen ist das <b>Regierungssystem</b>: institutionelle Muster innerhalb eines Regimetyps. Parlamentarisch und präsidentiell sind beides Demokratien.</li>
-<li>Voraussetzung jedes Regimes ist ein <b>Staat mit Gewaltmonopol</b>. Ist die Staatlichkeit schwach, spricht Lauth von defizitären Regimen.</li>
-<li>Untertypen: Neben regulären Subtypen (etwa Regierungssystemen) gibt es <b>verminderte Subtypen</b> (diminished subtypes). Ein Merkmal ist nur eingeschränkt vorhanden, etwa in der defekten Demokratie (Schweiz ohne Frauenwahlrecht bis 1971). <b>Hybride Regime</b> mischen Merkmale verschiedener Typen. Sie als eigenen Regimetyp zu fassen, hält Lauth für wenig plausibel.</li></ul>
+<li>Voraussetzung jedes Regimes ist ein <b>Staat mit Gewaltmonopol</b>. Ist die Staatlichkeit schwach, spricht Lauth von defizitären Regimen.</li></ul>
+${tief("Verminderte Subtypen und hybride Regime",`<p>Neben regulären Subtypen (etwa Regierungssystemen) gibt es <b>verminderte Subtypen</b> (diminished subtypes). Ein Merkmal ist nur eingeschränkt vorhanden, etwa in der defekten Demokratie (Schweiz ohne Frauenwahlrecht bis 1971). <b>Hybride Regime</b> mischen Merkmale verschiedener Typen. Sie als eigenen Regimetyp zu fassen, hält Lauth für wenig plausibel.</p>`)}
 <h3>Realtypus oder Idealtypus</h3>
 <p>Ein <b>Realtypus</b> nimmt einen historischen Fall als Muster (etwa NS-Deutschland für Totalitarismus). Problem: Welches Jahr gilt? Und Widersprüche im Fall werden Teil des Typs. Lauth bevorzugt den <b>Idealtypus</b> (Max Weber): Eine Leitidee wird anhand der Empirie zugespitzt entfaltet und durch logische Deduktion ergänzt. Der reale Fall muss nicht deckungsgleich sein. Ganz unabhängig vom historischen Kontext ist aber auch der Idealtypus nie.</p>
-<h3>Demokratie kategorial bestimmen</h3>
-<table class="kvq"><tr><td><b>Fraenkel</b></td><td>vier Ebenen: Legitimation, Gesellschaftsstruktur, Regierungssystem, Rechtssystem. Lauths Einwand: Eine pluralistische Gesellschaft ist Voraussetzung, nicht Merkmal der Demokratie.</td></tr>
+${tief("Woran erkennt man Demokratie? Fraenkel, Merkel, Lauth",`<table class="kvq"><tr><td><b>Fraenkel</b></td><td>vier Ebenen: Legitimation, Gesellschaftsstruktur, Regierungssystem, Rechtssystem. Lauths Einwand: Eine pluralistische Gesellschaft ist Voraussetzung, nicht Merkmal der Demokratie.</td></tr>
 <tr><td><b>Merkel</b></td><td>sechs Ebenen, hervorgehoben Herrschaftszugang und Herrschaftsweise</td></tr>
-<tr><td><b>Lauth</b></td><td>fünf Institutionen: Entscheidungsverfahren (Wahlen), öffentliche Kommunikation, intermediäre Vermittlung, Regelsetzung und -anwendung, Rechtsgarantie</td></tr></table>
+<tr><td><b>Lauth</b></td><td>fünf Institutionen: Entscheidungsverfahren (Wahlen), öffentliche Kommunikation, intermediäre Vermittlung, Regelsetzung und -anwendung, Rechtsgarantie</td></tr></table>`)}
 <h3>Totalitär und autoritär</h3>
 <ul><li>Gemeinsam ist allen Totalitarismustheorien die <b>Ideologie</b> mit Wahrheitsanspruch, Freund-Feind-Denken und dem Anspruch, die <b>gesamte Gesellschaft</b> umzuformen. <b>Arendt</b> betont den Terror, <b>Friedrich/Brzezinski</b> den technischen Charakter (sechs Merkmale, etwa Massenpartei, Geheimpolizei, Nachrichtenmonopol).</li>
-<li>Autoritäre Regime nach <b>Linz</b>: begrenzter Pluralismus, Mentalitäten statt Ideologie, kaum Mobilisierung. Lauth zweifelt, ob Mobilisierung trennscharf ist.</li>
-<li><b>Merkel</b> unterscheidet neun autoritäre Subtypen, vor allem nach der Legitimation, dazu nach den Herrschaftsinhabern (Führer, Partei, Militär, Klerus, Monarch). Beispiele: Militärregime, theokratische, sultanistische Regime. Auch Linz nennt neun Subtypen, die Lauth aber skeptisch sieht.</li></ul>
+<li>Autoritäre Regime nach <b>Linz</b>: begrenzter Pluralismus, Mentalitäten statt Ideologie, kaum Mobilisierung. Lauth zweifelt, ob Mobilisierung trennscharf ist.</li></ul>
+${tief("Neun autoritäre Subtypen (Merkel, Linz)",`<p><b>Merkel</b> unterscheidet neun autoritäre Subtypen, vor allem nach der Legitimation, dazu nach den Herrschaftsinhabern (Führer, Partei, Militär, Klerus, Monarch). Beispiele: Militärregime, theokratische, sultanistische Regime. Auch Linz nennt neun Subtypen, die Lauth aber skeptisch sieht.</p>`)}
 <div class="merk"><b>Drei Dimensionen für alle drei Regime</b><div class="mrows">
 <div><span class="ml">Totalitär</span><span>politische Freiheit, politische Gleichheit, politische und rechtliche Kontrolle: nicht gegeben</span></div>
 <div><span class="ml">Autoritär</span><span>alle drei nur partiell gegeben</span></div>
@@ -319,7 +282,6 @@ check:[
 ]},
 {id:"se1-10", t:"Politische Kultur", html:`${EMPF("Pickel/Pickel (2016), S. 541–556")}
 <p><b>Politische Kultur</b> ist die subjektive Seite der Politik: die auf politische Objekte gerichteten <b>Einstellungen und Wertorientierungen</b> der Bürger, als Kollektiv betrachtet. Der Begriff ist <b>analytisch, nicht wertend</b>. Jedes Land hat eine politische Kultur, die Frage ist nur, welche.</p>
-<p class="small muted">Max Kaase spottete 1983, den Begriff zu fassen sei, als wolle man einen Pudding an die Wand nageln. Diese Skepsis gilt heute als weitgehend überwunden.</p>
 <div class="merk"><b>Kernannahme</b>Ein System ist stabil, wenn politische <b>Kultur und Struktur zueinander passen</b> (Kongruenz). Demokratische Institutionen brauchen eine demokratische Kultur. Faustregel nach Diamond: mindestens 75 Prozent Demokraten, keine größere Gruppe von etwa 15 Prozent dagegen.</div>
 <h3>Almond und Verba: The Civic Culture (1963)</h3>
 <p>Umfrage 1959 in fünf Ländern: USA, Großbritannien, Italien, Bundesrepublik, Mexiko. Gefragt wird nach vier Objekten (System als Ganzes, Input, Output, eigene Rolle) und drei Arten der Orientierung (kognitiv, affektiv, bewertend). Daraus entstehen drei Grundtypen, alle als Idealtypen gedacht:</p>
@@ -337,7 +299,7 @@ check:[
 <ul><li>Drei Objekte: <b>politische Gemeinschaft</b>, <b>Regime</b> (die Rollen, etwa das Amt des Bundespräsidenten), <b>Autoritäten</b> (die Personen).</li>
 <li><b>Spezifische</b> Unterstützung: Zufriedenheit mit Outputs und Amtsträgern (wie Lipsets Effektivität).</li>
 <li><b>Diffuse</b> Unterstützung: Zustimmung um ihrer selbst willen (wie Lipsets Legitimität), unterteilt in Legitimität und Vertrauen.</li></ul>
-<p><b>Fuchs</b> ordnet hierarchisch: Werte der Demokratie, dann Struktur, dann Performanz. Befund: kaum Legitimitätskrise im Westen. Hohe Zustimmung zur Demokratie (70 bis 90 Prozent), aber wenig Vertrauen in Politiker und Parteien (10 bis 20 Prozent).</p>`,
+${tief("Fuchs: Gibt es eine Legitimitätskrise?",`<p><b>Fuchs</b> ordnet hierarchisch: Werte der Demokratie, dann Struktur, dann Performanz. Befund: kaum Legitimitätskrise im Westen. Hohe Zustimmung zur Demokratie (70 bis 90 Prozent), aber wenig Vertrauen in Politiker und Parteien (10 bis 20 Prozent).</p>`)}`,
 check:[
  {q:"Was ist nach Almond/Verba das Vorbild für Demokratien?", o:["Die reine Participant Culture","Die Civic Culture als Mischtyp","Die reine Subject Culture"], a:1, ex:"Starke Beteiligung allein reicht nicht. Untertanenelemente sorgen für Folgebereitschaft und damit für Regierbarkeit.",
   w:{0:"Überraschend nicht: Die reine Participant Culture wird nicht zum Vorbild.",2:"Der Untertanenkultur allein fehlt die Beteiligung. Sie ist nur ein Element der Civic Culture."}},
@@ -348,14 +310,13 @@ check:[
 ]},
 {id:"se1-11", t:"Der Policy-Zyklus", html:`${EMPF("Schneider/Janning (2006), Abschnitt 2.1, S. 48–64")}
 <p>Gegenstand der Politikfeldanalyse ist die <b>inhaltliche Dimension</b>: Gesetze, Verordnungen, Programme, Einzelentscheidungen. Ausgangspunkt ist Eastons Input-Output-Schema. Daraus entsteht der <b>Policy-Zyklus</b>.</p>
-${FIG_ZYKLUS}
+${fig("zyklus")}
 <h3>1. Problemdefinition und Agenda-Setting</h3>
 <ul><li>Ein Problem ist eine <b>Diskrepanz zwischen Ist und Soll</b> (Sjöblom). Es hat zwei Komponenten: <b>Norm und Faktizität</b>.</li>
 <li>Es muss von Akteuren <b>wahrgenommen</b> werden. Umweltschäden gab es lange, bevor sie ein politisches Problem wurden.</li>
-<li>Akteure handeln nur, wenn sie eine Änderung für denkbar halten, Mittel haben und Risiko eingehen. Probleme können auch verdrängt oder bewusst konserviert werden.</li>
-<li>Aufmerksamkeit ist <b>knapp</b>: Themen konkurrieren um die Agenda. Ob sich ein Thema durchsetzt, hängt auch von ihm selbst ab: Klarheit, gesellschaftliche Relevanz, Dringlichkeit, Komplexität, Neuheit, Wertgeladenheit.</li>
-<li>Themenkarrieren: innerhalb der Regierung, von außen über Gruppen und Öffentlichkeit, beides verknüpft, oder durch <b>internationale Politikdiffusion</b>.</li>
+<li>Aufmerksamkeit ist <b>knapp</b>: Themen konkurrieren um die Agenda.</li>
 <li>Ereignisse öffnen ein <b>policy window</b> (Kingdon): ein kurzes Gelegenheitsfenster. Wer es verpasst, muss warten. Was nie auf die Agenda kommt, ist eine <b>Nichtentscheidung</b> (Bachrach/Baratz).</li></ul>
+${tief("Welche Themen setzen sich durch?",`<ul><li>Es hängt auch vom Thema ab: Klarheit, gesellschaftliche Relevanz, Dringlichkeit, Komplexität, Neuheit, Wertgeladenheit.</li><li>Akteure handeln nur, wenn sie eine Änderung für denkbar halten, Mittel haben und Risiko eingehen. Probleme können auch verdrängt oder bewusst konserviert werden.</li><li>Themenkarrieren: innerhalb der Regierung, von außen über Gruppen und Öffentlichkeit, beides verknüpft, oder durch <b>internationale Politikdiffusion</b>.</li></ul>`)}
 <h3>2. Programmformulierung</h3>
 <ul><li>Ein Programm legt Ziele, Adressaten, Träger und Mittel fest, meist als Gesetz oder Verordnung.</li>
 <li>Kriterien: <b>effektiv</b> (löst das Problem), <b>effizient</b> (mit möglichst wenig Mitteln).</li>
@@ -367,7 +328,7 @@ ${FIG_ZYKLUS}
 <tr><td><b>Regulativ</b></td><td>direkte Verhaltenssteuerung, hoher Kontrollaufwand, ruft Widerstand hervor</td></tr>
 <tr><td><b>Anreiz</b></td><td>motiviert positiv, wirkt indirekt, Mitnahmeeffekte</td></tr>
 <tr><td><b>Leistung</b></td><td>sichert ein Angebot, nicht dessen Nutzung, teuer</td></tr></table>
-<p>Je mehr Stellen beteiligt sind, desto geringer die Chance auf Umsetzung (Pressman/Wildavsky). Sind die Adressaten private Akteure, braucht es Kooperation. Droht der Staat nur zu regulieren, regeln Verbände manchmal selbst: <b>private Interessenregierung</b> (Streeck/Schmitter).</p>
+${tief("Woran scheitert die Umsetzung?",`<p>Je mehr Stellen beteiligt sind, desto geringer die Chance auf Umsetzung (Pressman/Wildavsky). Sind die Adressaten private Akteure, braucht es Kooperation. Droht der Staat nur zu regulieren, regeln Verbände manchmal selbst: <b>private Interessenregierung</b> (Streeck/Schmitter).</p>`)}
 <h3>Evaluation und Terminierung</h3>
 <p>Wirkt das Programm (Impact-Analyse)? Ist es effizient? Danach wird es fortgesetzt, verändert oder beendet (<b>Terminierung</b>). Die Autoren sehen darin eine <b>Rückkopplung</b>, keine eigene Phase.</p>
 <div class="merk"><b>Kritik und Wert</b>Die Phasen überlappen, laufen parallel und auf mehreren Ebenen. Die legalistische Sicht auf den Gesetzgeber vernachlässigt Akteure vor Ort. Der Zyklus ist <b>kein Kausalmodell</b>, erklärt nicht, was den Prozess antreibt, und vernachlässigt Akteure und Lernen. Als <b>Heuristik</b> ist er aber unbestritten nützlich.</div>`,
@@ -409,50 +370,50 @@ check:[
 ];
 
 CARDS[101]=[
- {id:"se1-c01", f:"Politikmanagement (Korte/Fröhlich)", b:"Was: verbindet die **Steuerbarkeit** des politischen Systems mit der **Steuerungsfähigkeit** der wichtigen Akteure\nDabei: Sach- und Machtfragen sind immer verwoben"},
- {id:"se1-c02", f:"Kernthese von Korte/Fröhlich", b:"These: Der politische Prozess wird zunehmend **exekutivlastig**.\nFolge: Die Regierung steht im Mittelpunkt; keine Verfassungskunde, sondern die Funktionsweise des Regierens."},
- {id:"se1-c03", f:"Was ergänzt die formale Institutionenkunde? (vier Punkte)", b:"- informelle Entscheidungsprozesse\n- politische Kommunikation\n- personalisierte Regierungsstile\n- Strategien"},
- {id:"se1-c04", f:"Deutschland: Typ des Regierungssystems", b:"Typ: repräsentatives, freiheitliches, **parlamentarisches** Regierungssystem\nGrund: Der Bundestag wählt den Kanzler und kann ihn durch das konstruktive Misstrauensvotum abberufen (Steffani 1979)."},
+ {id:"se1-c01", f:"Was ist Politikmanagement? (Korte/Fröhlich)", b:"Es verbindet die **Steuerbarkeit** des Systems (lässt es sich lenken?) mit der **Steuerungsfähigkeit** der Akteure (können sie lenken?). Sach- und Machtfragen hängen dabei immer zusammen.\nBeispiel: Eine Ministerin hat eine gute Reform (Sache), braucht aber zuerst die Mehrheit (Macht)."},
+ {id:"se1-c02", f:"Kernthese von Korte/Fröhlich: Wer steht im Mittelpunkt der Politik?", b:"Die **Regierung**. Der politische Prozess wird zunehmend **exekutivlastig**.\nBeispiel: In der Krise verhandelt der Kanzler, das Parlament stimmt danach zu."},
+ {id:"se1-c03", f:"Was sieht man nicht, wenn man nur die Institutionen kennt? Vier Dinge (Korte/Fröhlich)", b:"1. Informelle Absprachen\n2. Politische Kommunikation\n3. Persönliche Regierungsstile\n4. Strategien\nBeispiel: Kein Artikel im Grundgesetz erwähnt den Koalitionsausschuss."},
+ {id:"se1-c04", f:"Warum ist Deutschland ein parlamentarisches Regierungssystem?", b:"Der Bundestag **wählt** den Kanzler und kann ihn **abberufen**, durch das konstruktive Misstrauensvotum (Steffani 1979).\nBeispiel: 1982 ersetzte der Bundestag Schmidt durch Kohl, ohne Neuwahl."},
  {id:"se1-c05", f:"Art. 20 GG, die „Verfassung in Kurzform“: vier Strukturprinzipien", b:"1. Demokratie\n2. Bundesstaat\n3. Rechtsstaat\n4. Sozialstaat"},
- {id:"se1-c06", f:"Freiheitliche demokratische Grundordnung (SRP-Urteil 1952): sieben Elemente", b:"- Menschenrechte\n- Volkssouveränität\n- Gewaltenteilung\n- Verantwortlichkeit der Regierung\n- Gesetzmäßigkeit der Verwaltung\n- Unabhängigkeit der Gerichte\n- Mehrparteienprinzip, Chancengleichheit, Recht auf Opposition"},
- {id:"se1-c07", f:"Lückenlose Legitimationskette", b:"Kette: Volk wählt Parlament, Parlament wählt Regierungschef\nFolge: Jede hoheitliche Entscheidung lässt sich auf den Willen des Volkes zurückführen (Dicke 2000).\nBeispiel: Ein Erlass des Schulministeriums führt über Ministerpräsident, Landtag und Landtagswahl auf die Bürger zurück."},
- {id:"se1-c08", f:"Darstellungspolitik vs. Entscheidungspolitik", b:"Was: medienvermittelt, symbolisch, inszeniert / Verfahren, Gesetzgebung\nRegeln: Wettbewerb der medialen Öffentlichkeit / weitgehend unabhängig von Medien, Routine\nBeispiel: Pressekonferenz zum Schulpaket (Darstellung), Beratung im Ausschuss (Entscheidung)"},
- {id:"se1-c09", f:"Governance (Korte/Fröhlich): Was ist das?", b:"Was: Art und Weise des Steuerns und Koordinierens\nWozu: Interdependenzen zwischen staatlichen und nichtstaatlichen Akteuren managen"},
- {id:"se1-c41", f:"Governance: vier Formen (Korte/Fröhlich)", b:"Hierarchie\nNetzwerk\nVerhandlung\nWettbewerb\nBeispiel: Land, Kommune, Träger und Schule handeln den Ganztag gemeinsam aus (Verhandlung, Netzwerk)."},
- {id:"se1-c10", f:"Polity, Politics, Policy: Ausrichtung (Lauth/Wagner)", b:"Polity: institutionenorientiert\nPolitics: inputorientiert\nPolicy: outputorientiert\nBeispiel: Schulgesetz (Polity), Elternproteste (Politics), Programm für mehr Ganztagsplätze (Policy)"},
- {id:"se1-c11", f:"Politische Macht nach Korte/Fröhlich", b:"- kein Attribut einzelner Akteure, angewiesen auf andere\n- nicht statisch, nicht aus Positionen ableitbar\n- muss täglich erarbeitet werden („Machtjongleur“)\n- vor allem über Kommunikation gesichert"},
- {id:"se1-c12", f:"Bezugsgrößen von Macht (Pfetsch)", b:"Besitzgröße: Potenziale\nBeziehungsgröße: sozialpsychologische Beziehungen\nRelationale Größe: Vergleich relativer Positionen"},
- {id:"se1-c13", f:"Enges vs. weites politisches System", b:"Umfang: Verfassungsorgane / dazu Parteien, Verbände, gesellschaftliche Konstellationen\nBlick: formal / auch ökonomische, soziale, kommunikative Bedingungen"},
- {id:"se1-c14", f:"Regieren (Korte/Fröhlich)", b:"Was: Herbeiführung und Durchsetzung gesellschaftlich verbindlicher Entscheidungen\nMischung aus: Koordination und Steuerung, Leitung und Entscheidung, Durchsetzung"},
- {id:"se1-c15", f:"Regierung, Regierungshandeln, Regierungssteuerung", b:"Regierung: Exekutive, also Regierungschef und Kabinett\nRegierungshandeln: Tun und Lassen der Regierung\nRegierungssteuerung: strategisches Handeln für materielle Politikziele"},
- {id:"se1-c16", f:"Vier Zugänge der Regierungsforschung (Schuppert)", b:"1. Struktur (polity): institutionelle Ansätze\n2. Prozess (politics): Politikmanagement, Governance\n3. Inhalte (policy): Politikfelder\n4. Kommunikation: Medien, Aufmerksamkeitsmanagement"},
- {id:"se1-c17", f:"Struktureller Zugang der 1960er (Hennis)", b:"Leitfrage: Welche Aufgaben hat der Leistungsstaat zwingend zu erfüllen?\nSchwächen: keine Operationalisierung, keine empirischen Methoden, Akteure und soziale Voraussetzungen ausgeblendet."},
+ {id:"se1-c06", f:"Freiheitliche demokratische Grundordnung: sieben Elemente (SRP-Urteil 1952)", b:"1. Menschenrechte\n2. Volkssouveränität\n3. Gewaltenteilung\n4. Verantwortlichkeit der Regierung\n5. Gesetzmäßigkeit der Verwaltung\n6. Unabhängige Gerichte\n7. Mehrere Parteien mit gleichen Chancen und Recht auf Opposition"},
+ {id:"se1-c07", f:"Was ist die lückenlose Legitimationskette?", b:"Jede staatliche Entscheidung lässt sich **bis zum Volk zurückverfolgen**: Volk wählt Parlament, Parlament wählt Regierung (Dicke 2000).\nBeispiel: Erlass des Schulministeriums, Ministerpräsident, Landtag, Landtagswahl, Bürger."},
+ {id:"se1-c08", f:"Darstellungspolitik und Entscheidungspolitik", b:"Darstellung: Politik für die Medien, symbolisch und inszeniert\nEntscheidung: Arbeit in Verfahren, Routine, kaum Kameras\nBeispiel: Pressekonferenz zum Schulpaket (Darstellung), Beratung im Ausschuss (Entscheidung)"},
+ {id:"se1-c09", f:"Was ist Governance? (Korte/Fröhlich)", b:"Eine Art zu **steuern und zu koordinieren**, bei der **staatliche und nichtstaatliche Akteure** voneinander abhängen.\nBeispiel: Für den Klimaschutz braucht die Stadt Vermieter, Stadtwerke und Verkehrsbetriebe."},
+ {id:"se1-c41", f:"Governance: vier Formen (Korte/Fröhlich)", b:"1. Hierarchie: von oben anordnen\n2. Netzwerk: vertraut zusammenarbeiten\n3. Verhandlung: Kompromiss suchen\n4. Wettbewerb: sich vergleichen\nBeispiel: Land, Kommune, Träger und Schule handeln den Ganztag gemeinsam aus (Verhandlung, Netzwerk)."},
+ {id:"se1-c10", f:"Polity, Politics, Policy: Worauf schaut man jeweils? (Lauth/Wagner)", b:"1. Polity: auf die Institutionen\n2. Politics: auf den Input\n3. Policy: auf den Output\nBeispiel: Schulgesetz (Polity), Elternproteste (Politics), Programm für mehr Ganztagsplätze (Policy)"},
+ {id:"se1-c11", f:"Was sagen Korte/Fröhlich über politische Macht?", b:"Macht **besitzt man nicht**, man muss sie sich **täglich erarbeiten**, vor allem durch **Kommunikation**. Ein Amt allein reicht nicht („Machtjongleur“).\nBeispiel: Ein Kanzler ohne Rückhalt in der Fraktion ist im Amt, aber schwach."},
+ {id:"se1-c12", f:"Drei Arten, Macht zu verstehen (Pfetsch)", b:"1. Besitzgröße: Was habe ich?\n2. Beziehungsgröße: Wer hört auf mich?\n3. Relationale Größe: Wie stark bin ich im Vergleich?\nBeispiel: Geld und Truppen (1), Vertrauen der Partner (2), stärker als der Nachbar (3)"},
+ {id:"se1-c13", f:"Enger und weiter Begriff des politischen Systems", b:"Eng: die Verfassungsorgane, rein formal\nWeit: dazu Parteien, Verbände, Medien und die Lage der Gesellschaft\nBeispiel: Bundestag (eng), Gewerkschaft (nur weit)"},
+ {id:"se1-c14", f:"Was ist Regieren? (Korte/Fröhlich)", b:"**Verbindliche Entscheidungen** für die Gesellschaft **herbeiführen und durchsetzen**. Dazu gehören Koordinieren, Steuern, Leiten.\nBeispiel: Eine Ministerin holt alle an den Tisch, entscheidet und lässt umsetzen."},
+ {id:"se1-c15", f:"Regierung, Regierungshandeln, Regierungssteuerung", b:"1. Regierung: Wer? Chef und Kabinett\n2. Regierungshandeln: Was tun oder lassen sie?\n3. Regierungssteuerung: Mit welcher Strategie wollen sie Ziele erreichen?"},
+ {id:"se1-c16", f:"Vier Zugänge der Regierungsforschung (Schuppert)", b:"1. Struktur: Institutionen (polity)\n2. Prozess: Politikmanagement (politics)\n3. Inhalte: Politikfelder (policy)\n4. Kommunikation: Medien und Aufmerksamkeit"},
+ {id:"se1-c17", f:"Was fragte Hennis in den 1960ern, und was fehlte ihm?", b:"Er fragte: **Welche Aufgaben muss der Staat zwingend erfüllen?** Es fehlten empirische **Methoden** und der Blick auf die **Akteure**."},
  {id:"se1-c18", f:"Systemtheorie in der Regierungsforschung: Leitfragen", b:"1. Auf welche Einflüsse reagiert das Entscheidungszentrum?\n2. Welche Interessen greift das System auf?\n3. Welche Rückwirkungen haben Entscheidungen?"},
- {id:"se1-c42", f:"Kritik an der Systemtheorie in der Regierungsforschung", b:"Sie listet nur Faktoren auf.\nDie Sinnfrage stellt sie nicht."},
- {id:"se1-c19", f:"Innerer vs. äußerer Souveränitätsverlust", b:"Ursache: mehr Mitspieler im Inneren / europäische Integration, Globalisierung\nFolge: verhandeln, moderieren, koordinieren / Kooperation in Netzwerken und Verhandlungssystemen\nBeispiel: Für viele Gesetze braucht der Bund den Bundesrat (innen); den Leitzins bestimmt die EZB (außen)."},
- {id:"se1-c20", f:"Mischcharakter nach Lehmbruch: Welche zwei Muster prägen den Regierungsalltag?", b:"Konkurrenzdemokratisch: Parteienwettbewerb\nKonkordanzdemokratisch: Aushandeln im Bundesstaat\nBeispiel: Im Wahlkampf streiten Union und SPD, danach einigen sich Bund und Länder im Vermittlungsausschuss."},
- {id:"se1-c21", f:"Leitfragen der Politikfeldanalyse", b:"1. Was tun und lassen Regierungen?\n2. Wie organisieren sie ihre Tätigkeiten?\n3. Welche Folgen hat das für Form, Prozess und Inhalt der Politik?"},
- {id:"se1-c22", f:"Kommunikative Macht vs. Medienmacht", b:"Kommunikative Macht: braucht der Akteur, um Mehrheiten zu sichern und Sach- und Machtfragen zu verbinden.\nMedienmacht: oft eine „als-ob-Macht“, wirkt, weil alle sie unterstellen."},
- {id:"se1-c23", f:"Direkte vs. indirekte Medieneinflüsse", b:"Direkt: Agenda-Setting, Stimmungen verstärken, politisches Marketing\nIndirekt: Politik passt sich Selektions- und Präsentationslogik an, Folge „politics without policy“"},
- {id:"se1-c24", f:"Steffani: Was unterscheidet Primär- und Supplementärmerkmale?", b:"Primär: definiert den Typ, nämlich die politische Abberufbarkeit der Regierung durch das Parlament\nSupplementär: prägt den Typ nur"},
- {id:"se1-c43", f:"Steffani: vier Supplementärmerkmale des parlamentarischen Systems", b:"Amt und Mandat vereinbar\nRücktrittspflicht der ganzen Regierung\nAuflösungsrecht\nStarke Fraktionsdisziplin"},
- {id:"se1-c25", f:"Semi-Präsidentialismus nach Duverger", b:"1. direkt gewählter Präsident\n2. mit beträchtlichen Befugnissen\n3. Premier und Regierung abhängig vom Vertrauen des Parlaments"},
+ {id:"se1-c42", f:"Was kritisiert man an der Systemtheorie? (Regierungsforschung)", b:"Sie **listet nur Faktoren auf** und fragt nicht nach dem **Sinn** des Regierens."},
+ {id:"se1-c19", f:"Souveränitätsverlust des Staates: innen und außen", b:"Innen: Viele reden mit, die Regierung muss verhandeln und moderieren.\nAußen: EU und Globalisierung, der Staat muss kooperieren.\nBeispiel: Viele Gesetze brauchen den Bundesrat (innen), den Leitzins bestimmt die EZB (außen)."},
+ {id:"se1-c20", f:"Welche zwei Muster mischen sich in Deutschland? (Lehmbruch)", b:"Konkurrenzdemokratie: Parteien kämpfen gegeneinander.\nKonkordanzdemokratie: Bund und Länder handeln aus.\nBeispiel: Im Wahlkampf streiten Union und SPD, danach einigen sich alle im Vermittlungsausschuss."},
+ {id:"se1-c21", f:"Leitfragen der Politikfeldanalyse", b:"1. Was tun und lassen Regierungen?\n2. Wie tun sie es?\n3. Was bewirkt es?\nBeispiel: Tempolimit: Gibt es eines? Wie wurde es beschlossen? Sinken die Unfälle?"},
+ {id:"se1-c22", f:"Kommunikative Macht und Medienmacht", b:"Kommunikative Macht: Politiker überzeugen und sichern so Mehrheiten.\nMedienmacht: Sie wirkt oft nur, weil alle an sie glauben („als-ob-Macht“).\nBeispiel: Ein Minister tritt zurück, weil er Schlagzeilen fürchtet, bevor sie erscheinen."},
+ {id:"se1-c23", f:"Direkte und indirekte Medieneinflüsse", b:"Direkt: Medien setzen Themen und verstärken Stimmungen.\nIndirekt: Die Politik passt sich den Medien an („politics without policy“).\nBeispiel: Eine Rede wird so gekürzt, dass ein Satz für die Nachrichten bleibt (indirekt)."},
+ {id:"se1-c24", f:"Primäres und supplementäre Merkmale (Steffani)", b:"Primär: Es bestimmt den Typ. Kann das Parlament die Regierung abberufen?\nSupplementär: Sie prägen den Typ nur, etwa Fraktionsdisziplin."},
+ {id:"se1-c43", f:"Steffani: vier Supplementärmerkmale des parlamentarischen Systems", b:"1. Amt und Mandat vereinbar\n2. Die ganze Regierung tritt zurück\n3. Das Parlament kann aufgelöst werden\n4. Starke Fraktionsdisziplin"},
+ {id:"se1-c25", f:"Semi-Präsidentialismus: drei Merkmale (Duverger)", b:"1. Präsident direkt gewählt\n2. Er hat beträchtliche Befugnisse\n3. Premier und Regierung brauchen das Vertrauen des Parlaments\nBeispiel: Frankreich"},
  {id:"se1-c26", f:"Shugart/Carey: fünf Typen mit Beispiel", b:"Präsidentiell: USA\nPräsident-parlamentarisch: Russland\nPremier-präsidentiell: Frankreich\nParlamentarisch: Großbritannien\nVersammlungsunabhängig: Schweiz"},
- {id:"se1-c27", f:"Linz: Gefahren des Präsidentialismus", b:"1. Rigidität bei divided government\n2. zwei konkurrierende demokratische Legitimationen\n3. Winner-takes-all fördert Kooperationsfeindlichkeit\nNeuere Forschung relativiert das."},
- {id:"se1-c28", f:"Lijphart: zwei Dimensionen", b:"Exekutive-Parteien: Parteiensystem, Kabinette, Exekutivdominanz, Wahlsystem, Verbände\nFöderalismus-Unitarismus: Staatsaufbau, zweite Kammer, Verfassungsrigidität, judicial review, Zentralbank"},
- {id:"se1-c29", f:"Deutschland bei Lijphart", b:"Typ: **föderale Konsensdemokratie**, konsensual in beiden Dimensionen\nAber: Der Demokratietyp liegt quer zum Regierungssystem.\nBeispiel im Text: UK und Deutschland sind beide parlamentarisch, aber gegensätzlich."},
- {id:"se1-c30", f:"Vetospieler nach Tsebelis", b:"Was: Akteure, deren Zustimmung für einen Politikwechsel nötig ist\nInstitutionell: in der Verfassung (z. B. zweite Kammer)\nParteipolitisch: im Prozess (z. B. Koalitionspartner)"},
- {id:"se1-c31", f:"Wann ist Politikwechsel wahrscheinlich? (Tsebelis)", b:"- wenige Vetospieler\n- geringe programmatische Distanz (Kongruenz)\n- Auch ihre Geschlossenheit (Kohäsion) zählt."},
- {id:"se1-c44", f:"Absorptionsregel (Tsebelis)", b:"Entscheidend ist der Abstand der am weitesten entfernten Vetospieler.\nBeispiel: Ein Koalitionspartner, der inhaltlich zwischen den beiden anderen liegt, engt den Spielraum nicht weiter ein."},
- {id:"se1-c32", f:"Realtypus vs. Idealtypus", b:"Bildung: historischer Fall als Muster / Leitidee zugespitzt entfaltet (Weber)\nProblem: Zeitpunkt, Widersprüche des Falls / Fall muss nicht deckungsgleich sein"},
- {id:"se1-c33", f:"Politische Kultur (Pickel/Pickel)", b:"Was: die auf politische Objekte gerichteten Einstellungen und Wertorientierungen der Bürger, als Kollektiv\nZugang: analytisch, nicht wertend\nStabilität: durch Kongruenz von Kultur und Struktur"},
- {id:"se1-c34", f:"Almond/Verba: Typen politischer Kultur", b:"Parochial: kein Bezug zum System\nSubject: bewertet Outputs, sieht sich nicht als Akteur\nParticipant: Wissen und Beteiligung\nCivic Culture: Mischtyp, Vorbild für Demokratien\nBeispiel: Wer über Busausfälle schimpft, aber nie wählt oder sich beteiligt, denkt wie ein Subject."},
- {id:"se1-c35", f:"Lipsets Raster", b:"A: legitim und effektiv, stabil\nB: legitim, nicht effektiv, Effektivitätskrise\nC: effektiv, nicht legitim, instabil\nD: weder noch, Zusammenbruch droht\nBeispiel im Text: BRD nach 1945 von C nach A"},
- {id:"se1-c36", f:"Diffuse Unterstützung vs. spezifische Unterstützung", b:"Bezug: System um seiner selbst willen / Outputs und Amtsträger\nEntspricht bei Lipset: Legitimität / Effektivität\nStabilität: langfristig / schwankt kurzfristig"},
- {id:"se1-c37", f:"Phasen des Policy-Zyklus", b:"1. Problemdefinition und Agenda-Setting\n2. Programmformulierung\n3. Implementation\nDazu Evaluation und Terminierung als Rückkopplung."},
- {id:"se1-c38", f:"Programmtypen nach Mayntz", b:"Regulativ: direkte Steuerung, Widerstand, hoher Kontrollaufwand\nAnreiz: positiv, indirekt, Mitnahmeeffekte\nLeistung: Angebot gesichert, Nutzung nicht, teuer\nBeispiel: Rauchverbot (regulativ), Kaufprämie für E-Autos (Anreiz), kostenloses Schulobst (Leistung)"},
- {id:"se1-c39", f:"Akteurstypen nach Scharpf", b:"Individuen\nHandlungsaggregate: gleichgerichtet ohne Organisation\nKollektive Akteure: koordiniert, Beteiligte handeln selbst\nKorporative Akteure: eigene Organisation handelt stellvertretend"},
- {id:"se1-c40", f:"Lowi: Policy bestimmt Politics", b:"Wie: Regulative, distributive und redistributive Politik erzeugen unterschiedliche Konfliktarenen.\nWovon abhängig: wie sie die Interessen von Gruppen berühren\nBeispiel: Höhere Steuern für Reiche zugunsten Ärmerer (redistributiv) lösen mehr Streit aus als Geld für alle Schulen (distributiv)."}
+ {id:"se1-c27", f:"Drei Gefahren des Präsidentialismus (Linz)", b:"1. Rigidität: Bei divided government blockieren sich Präsident und Parlament\n2. Doppelte Legitimation: Beide sind gewählt und berufen sich auf das Volk\n3. Winner-takes-all: Der Sieger bekommt alles, das hemmt Zusammenarbeit\nBeispiel: Haushaltsstreit in den USA legt Behörden still. Neuere Forschung sieht die Gefahr weniger stark."},
+ {id:"se1-c28", f:"Lijpharts zwei Dimensionen: Welche Frage steckt dahinter?", b:"Exekutive-Parteien: Regiert eine Partei allein oder viele zusammen?\nFöderal-unitarisch: Entscheidet die Zentrale allein, oder bremsen Länder, Gericht, Zentralbank?"},
+ {id:"se1-c29", f:"Wo steht Deutschland bei Lijphart?", b:"Es ist eine **föderale Konsensdemokratie**, in **beiden Dimensionen** auf Konsens angelegt. Das sagt nichts über parlamentarisch oder präsidentiell.\nBeispiel im Text: UK und Deutschland sind beide parlamentarisch, aber gegensätzlich."},
+ {id:"se1-c30", f:"Was ist ein Vetospieler? (Tsebelis)", b:"Ein Akteur, **ohne dessen Zustimmung sich nichts ändert**. Er steht in der **Verfassung** (institutionell) oder entsteht durch **Parteien** (parteipolitisch).\nBeispiel: Bundesrat (institutionell), Koalitionspartner (parteipolitisch)"},
+ {id:"se1-c31", f:"Wann ist Politikwechsel wahrscheinlich? (Tsebelis)", b:"1. Es gibt wenige Vetospieler\n2. Sie liegen inhaltlich nah beieinander (Kongruenz)\n3. Sie sind in sich nicht zu geschlossen (Kohäsion)\nBeispiel: Eine Partei regiert allein ohne zweite Kammer: Wechsel ist leicht."},
+ {id:"se1-c44", f:"Was besagt die Absorptionsregel? (Tsebelis)", b:"Es zählen nur die **am weitesten voneinander entfernten** Vetospieler. Wer dazwischen liegt, ändert nichts.\nBeispiel: Ein Koalitionspartner zwischen den beiden anderen engt den Spielraum nicht weiter ein."},
+ {id:"se1-c32", f:"Realtypus und Idealtypus", b:"Realtypus: Ein echter Fall wird zum Muster.\nIdealtypus (Weber): Eine Leitidee wird gedanklich zugespitzt.\nBeispiel: „Westminster“ in Großbritannien (Realtypus), „reine Bürokratie“ (Idealtypus)"},
+ {id:"se1-c33", f:"Was ist politische Kultur? (Pickel/Pickel)", b:"Die **Einstellungen und Werte** der Bürger gegenüber der Politik, als **Gruppe** betrachtet und ohne Wertung. Stabil ist ein System, wenn **Kultur und Struktur zusammenpassen** (Kongruenz).\nBeispiel: Demokratische Regeln, aber kaum Demokraten: Das trägt nicht lange."},
+ {id:"se1-c34", f:"Vier Typen politischer Kultur (Almond/Verba)", b:"1. Parochial: Politik geht mich nichts an\n2. Subject: Ich beurteile, was herauskommt, mache aber nicht mit\n3. Participant: Ich weiß Bescheid und mache mit\n4. Civic Culture: die Mischung, gut für Demokratien\nBeispiel: Wer über Busausfälle schimpft, aber nie wählt, denkt wie ein Subject."},
+ {id:"se1-c35", f:"Lipsets Raster: legitim, effektiv, beides oder nichts?", b:"1. Legitim und effektiv: stabil\n2. Nur legitim: Effektivitätskrise\n3. Nur effektiv: instabil\n4. Weder noch: Zusammenbruch droht\nBeispiel im Text: Die BRD nach 1945 wurde erst effektiv, dann auch legitim (von C nach A)"},
+ {id:"se1-c36", f:"Diffuse und spezifische Unterstützung", b:"Diffus: gilt dem System selbst, hält lange (wie Legitimität bei Lipset)\nSpezifisch: gilt Leistungen und Amtsträgern, schwankt (wie Effektivität)\nBeispiel: „Demokratie ist gut“ (diffus), „Der Kanzler ist schlecht“ (spezifisch)"},
+ {id:"se1-c37", f:"Der Policy-Zyklus: Nenne die Phasen der Reihe nach.", b:"1. Problemdefinition und Agenda-Setting\n2. Programmformulierung\n3. Implementation\n4. Evaluation, dann neu oder Ende (Terminierung)"},
+ {id:"se1-c38", f:"Drei Programmtypen: Verbieten, locken, anbieten (Mayntz)", b:"1. Regulativ: vorschreiben, braucht viel Kontrolle\n2. Anreiz: belohnen, mit Mitnahmeeffekten\n3. Leistung: anbieten, teuer, nicht jeder nutzt es\nBeispiel: Rauchverbot, Kaufprämie für E-Autos, kostenloses Schulobst"},
+ {id:"se1-c39", f:"Vier Akteurstypen (Scharpf): vom Einzelnen zur Organisation", b:"1. Individuum\n2. Handlungsaggregat: viele tun dasselbe, ohne Absprache\n3. Kollektiver Akteur: viele sprechen sich ab\n4. Korporativer Akteur: eine Organisation handelt für alle\nBeispiel: Käufer, die ein Produkt meiden (Aggregat), Bürgerinitiative (kollektiv), Ministerium (korporativ)"},
+ {id:"se1-c40", f:"Was meint Lowi mit „Policy bestimmt Politics“?", b:"Der **Inhalt** entscheidet, **wie heftig gestritten** wird. Jeder Typ hat seine eigene Konfliktarena, Umverteilen macht mehr Ärger als Verteilen.\nBeispiel: Höhere Steuern für Reiche zugunsten Ärmerer (redistributiv) lösen mehr Streit aus als Geld für alle Schulen (distributiv)."}
 ];
 Object.assign(CARD_CTX,{
  "se1-c40":"Wie Politikinhalte den Konflikt prägen (Empfehlung)",
@@ -466,7 +427,6 @@ Object.assign(CARD_CTX,{
  "se1-c32":"Empfehlung Lauth","se1-c33":"Empfehlung Pickel/Pickel","se1-c34":"Empfehlung Pickel/Pickel","se1-c35":"Empfehlung Pickel/Pickel","se1-c36":"Empfehlung Pickel/Pickel",
  "se1-c37":"Empfehlung Schneider/Janning","se1-c38":"Empfehlung Schneider/Janning","se1-c39":"Empfehlung Schneider/Janning"});
 Object.assign(CARD_INFO,{
- "se1-c01":"Management: von lateinisch manus (Hand) und agere (handeln).",
  "se1-c04":"Konstruktives Misstrauensvotum: Der Bundestag kann den Kanzler nur abwählen, indem er zugleich einen Nachfolger wählt (Art. 67 GG).",
  "se1-c06":"SRP: Sozialistische Reichspartei, 1952 als Nachfolgeorganisation der NSDAP verboten.",
  "se1-c20":"Gerhard Lehmbruch: deutscher Politikwissenschaftler, prägte den Begriff Verhandlungsdemokratie.",

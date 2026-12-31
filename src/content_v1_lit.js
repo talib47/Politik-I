@@ -29,6 +29,7 @@ check:[
 ]},
 {id:"v1-10", t:"Regierung, Regime, Staat, Regierungssystem", html:`
 <p>${LIT("Merkel 2013, Lauth 2015")} Vier Begriffe, die oft verwechselt werden. Merkel ordnet sie nach ihrer Reichweite und Dauer.</p>
+${fig("staat")}
 <table class="kvq">
 <tr><td><b>Regierung</b></td><td>Der engste Begriff: Regierungschef und Kabinett. Lenkt die Entscheidungen, in Demokratien auf Zeit gewählt und abwählbar.</td></tr>
 <tr><td><b>Regime</b></td><td>Formelle und informelle Organisation der Herrschaft: Wer hat Zugang zur Macht, wie verhalten sich Herrschende und Beherrschte? Die Regeln des Regimes unterscheiden Demokratie und Autokratie. Dauerhafter als eine Regierung.</td></tr>
@@ -126,6 +127,7 @@ check:[
 <tr><td><b>Militärregime</b></td><td>8,8 Jahre, Streit, ob man in die Kasernen zurückkehrt oder härter durchgreift</td></tr></table>
 <p>Merkel kritisiert die personalistische Kategorie als Restkategorie, in der sehr verschiedene Herrscher landen.</p>
 <h3>Drei-Säulen-Modell (WZB, Gerschewski et al. 2013)</h3>
+${fig("saeulen")}
 <div class="merk"><b>Drei Säulen autokratischer Herrschaft</b><div class="mrows">
 <div><span class="ml">Legitimation</span><span>normativ-ideologisch (wie diffuse support) und leistungsbezogen (wie specific support). Weil Heilsversprechen und Realität auseinanderklaffen, sind Diktaturen besonders auf ihre Leistungsbilanz angewiesen.</span></div>
 <div><span class="ml">Repression</span><span>weich (Versammlungs-, Meinungs-, Pressefreiheit einschränken) oder hart (Leib und Leben). Allein trägt sie nicht: Steigt Repression, sinkt Legitimation.</span></div>
@@ -144,32 +146,32 @@ check:[
 chOf(1).teaser="Politikbegriff, politisches System (Easton, Almond/Powell), Regierung, Regime, Staat, Demokratie und Autokratie, Typologien, drei Demokratiemodelle, Embedded Democracy, Autokratietypen. Folien plus Lektüre der Selbstlernphase.";
 
 CARDS[1].push(
- {id:"v1-c27", f:"MINK-Schema (Patzelt)", b:"Macht\nIdeologie\nNormen\nKommunikation"},
- {id:"v1-c28", f:"Macht nach Max Weber", b:"Die Chance, in einer sozialen Beziehung den eigenen Willen auch gegen Widerstreben durchzusetzen, gleich worauf diese Chance beruht.\nBeispiel: Die Lehrkraft setzt die neue Sitzordnung durch, obwohl die Klasse protestiert."},
- {id:"v1-c29", f:"Drei Schwächen des Alltagsdenkens (Patzelt)", b:"1. unreflektiert selektiv\n2. unreflektiert perspektivisch\n3. selbstverständlich"},
- {id:"v1-c30", f:"Empirische vs. normative Aussagen", b:"Arten: Beschreibung, Zusammenhang, Erklärung, Prognose / Werturteil, Handlungsanweisung\nPrüfung: wahr oder falsch / normativ brauchbar oder unbrauchbar"},
- {id:"v1-c31", f:"AGIL-Schema (Parsons)", b:"A: Adaptation (Anpassung)\nG: Goal Attainment (Zielerreichung, Aufgabe der Politik)\nI: Integration (Zusammenhalt)\nL: Latent Pattern Maintenance (Werterhalt)"},
- {id:"v1-c32", f:"Specific vs. diffuse support (Easton)", b:"Gilt: Leistungen und Amtsträgern / dem System als Ganzem\nGrundlage: Zufriedenheit mit Outputs / Werte, Normen, Verfahren\nBeispiel: Wer über die Bundesregierung schimpft, aber Wahlen weiter für den richtigen Weg hält, entzieht nur specific support."},
- {id:"v1-c33", f:"Withinputs (Easton)", b:"Forderungen, die im politischen System selbst entstehen, etwa bei den Entscheidungsträgern, und dort bearbeitet werden.\nBeispiel: Ein Ministerium arbeitet von sich aus ein Gesetz aus, ohne dass es von außen gefordert wurde."},
- {id:"v1-c34", f:"Responsivität und Legitimität (Patzelt)", b:"Responsivität: Fähigkeit eines Systems, Input aufzunehmen und darauf zu reagieren\nLegitimität: Herrschaft gilt in der Gesellschaft aufrichtig als rechtens"},
- {id:"v1-c35", f:"Regierung, Regime, Staat (Merkel)", b:"Regierung: Regierungschef und Kabinett, auf Zeit\nRegime: Regeln des Zugangs zur Macht und der Beziehung zu den Beherrschten\nStaat: dauerhafte Herrschaftsstruktur mit Zwangsmitteln, überdauert Regimewechsel\nBeispiel: 2021 wechselte die Bundesregierung, Regime und Staat blieben dieselben."},
- {id:"v1-c36", f:"Drei-Elemente-Lehre (Jellinek 1900)", b:"Staatsgebiet\nStaatsvolk\nStaatsgewalt"},
- {id:"v1-c37", f:"Autonome vs. heteronome Normen (Kelsen)", b:"Regime: Demokratie / Autokratie\nVerhältnis: Normautoren und Normadressaten sind dieselben / fallen auseinander\nBeispiel: Die Klasse stimmt ihre Klassenregeln selbst ab (autonom) oder bekommt sie von der Schulleitung vorgegeben (heteronom)."},
- {id:"v1-c38", f:"Linz: autoritär vs. totalitär", b:"Pluralismus: begrenzt / Monismus\nLegitimation: Mentalitäten / umfassende Weltanschauung\nMobilisierung: demobilisiert / Dauermobilisierung"},
- {id:"v1-c39", f:"Dichotomie, Dreiteilung, Gradualismus", b:"Dichotomie: Demokratie oder Autokratie (Kelsen, Przeworski)\nDreiteilung: mit hybriden Regimen (Freedom House, Polity IV)\nGradualismus: Kontinuum zwischen idealer Demokratie und Totalitarismus"},
- {id:"v1-c40", f:"Das Schwellenproblem (Merkel): Worum geht es?", b:"Kernfrage: Wo genau hört Demokratie auf?\nKonkret: Wie weit darf sie bei Wahlen, Rechten, Kontrolle vom Ideal abweichen? Dürfen Stärken Schwächen ausgleichen?\nStand: theoretisch nicht exakt gelöst"},
- {id:"v1-c41", f:"Verminderter Subtyp vs. hybrides Regime (Lauth)", b:"Verminderter Subtyp: alle Merkmale eines Regimetyps, einige eingeschränkt (z. B. defekte Demokratie)\nHybrides Regime: Merkmale verschiedener Regimetypen gemischt"},
- {id:"v1-c42", f:"Idealtyp vs. Realtyp", b:"Realtyp: ein echter Fall dient als Muster\nIdealtyp (Weber): gedanklich zugespitzte Leitidee, muss mit keinem Fall genau übereinstimmen"},
- {id:"v1-c43", f:"Patzelts vier Leitvariablen (nach Hättich)", b:"Herrschaftsstruktur: monistisch / gewaltenteilend\nWillensbildung: monopolisiert / konkurrierend\nGestaltungsanspruch: unbegrenzt / begrenzt\nOffenheit: geschlossen / offen"},
- {id:"v1-c44", f:"Fünf Formen der Gewaltenteilung (Patzelt)", b:"1. sozial (Zugang zu Ämtern)\n2. dezisiv (Konkurrenz, Pluralismus)\n3. vertikal (Ebenen, Subsidiarität)\n4. horizontal (Regierung, Parlament, Gerichte)\n5. temporal (Ämter auf Zeit)"},
- {id:"v1-c45", f:"Drei Demokratiemodelle (Merkel)", b:"Minimalistisch: Wahlen sind die Demokratie (Schumpeter)\nMittel/prozedural: plus Rechtsstaat und Gewaltenkontrolle (Embedded Democracy)\nMaximalistisch: plus Output, faire Verteilung (Meyer, Heller)"},
- {id:"v1-c46", f:"Demokratie bei Przeworski", b:"„Organisierte Unsicherheit“: Die Verfahrensregeln stehen vorher fest, das Ergebnis ist offen.\nBeispiel: Vor der Klassensprecherwahl steht fest, wie gewählt wird, aber nicht, wer gewinnt."},
- {id:"v1-c47", f:"Vier Typen defekter Demokratie (Merkel)", b:"Exklusiv: Gruppen ohne Wahlrecht (A)\nIlliberal: Rechtsstaat und Freiheitsrechte beschädigt (C)\nDelegativ: Exekutive umgeht Parlament und Justiz (D)\nEnklaven: Vetomächte entziehen Politikbereiche (E)"},
- {id:"v1-c48", f:"Geddes: drei Autokratietypen und ihre Lebensdauer", b:"Einparteienregime: knapp 23 Jahre\nPersonalistische Regime: 15,1 Jahre\nMilitärregime: 8,8 Jahre"},
- {id:"v1-c49", f:"Drei-Säulen-Modell autokratischer Herrschaft", b:"1. Legitimation (ideologisch und leistungsbezogen)\n2. Repression (weich und hart)\n3. Kooptation (Eliten einbinden)\nBeispiel: Kritische Unternehmer bekommen lukrative Staatsaufträge und halten still (Kooptation)."},
- {id:"v1-c50", f:"Elektoraler Autoritarismus", b:"Was: Autokratie mit semipluralistischen, manipulierten Wahlen\nErgebnis: meist gewinnt der Amtsinhaber, ein Rest Unsicherheit bleibt\nVerbreitung: heute häufigster Autokratietyp (Schedler)\nBeispiel: Es wird gewählt, aber ernsthafte Gegenkandidaten werden vorher ausgeschlossen."},
- {id:"v1-c51", f:"Reguläre vs. verminderte Subtypen", b:"Regulär: fügen Merkmale hinzu, etwa parlamentarisch oder präsidentiell\nVermindert: alle Merkmale, einige nur eingeschränkt, also defekte Demokratie (Schweiz bis zum Frauenwahlrecht 1971)"},
- {id:"v1-c52", f:"Steuerungsskepsis", b:"Wer: Merkel zu Luhmann\nGrund: Wirtschaft, Recht und Wissenschaft folgen eigenen Codes, die Politik steht nicht über ihnen\nFolge: politische Steuerung erzeugt oft unbeabsichtigte Effekte\nBeispiel: Eine Mietpreisbremse soll Wohnen billiger machen, kann aber dazu führen, dass weniger gebaut wird."}
+ {id:"v1-c27", f:"Wofür steht MINK? (Patzelt)", b:"1. Macht: Wer kann sich durchsetzen?\n2. Ideologie: Welche Weltsicht steht dahinter?\n3. Normen: Welche Regeln gelten?\n4. Kommunikation: Wie wird darüber geredet?\nBeispiel: Handyverbot: Die Schulleitung kann es durchsetzen (M), hält Handys für schädlich (I), nutzt die Schulordnung (N), schreibt einen Elternbrief (K)."},
+ {id:"v1-c28", f:"Was ist Macht? (Max Weber)", b:"Die **Chance**, in einer **sozialen Beziehung** den eigenen Willen **auch gegen Widerstreben** durchzusetzen, egal worauf sie beruht.\nBeispiel: Die Lehrkraft setzt die neue Sitzordnung durch, obwohl die Klasse protestiert."},
+ {id:"v1-c29", f:"Drei Schwächen des Alltagsdenkens (Patzelt)", b:"1. Unreflektiert selektiv: Ich bemerke nur einen Teil\n2. Unreflektiert perspektivisch: Ich sehe alles von meinem Standort\n3. Selbstverständlich: Ich zweifle nicht an meinem Weltbild\nBeispiel: „In meiner Klasse mag niemand Politik, also ist die Jugend unpolitisch.“"},
+ {id:"v1-c30", f:"Empirische und normative Aussagen", b:"Empirisch: sagt, was ist. Prüfbar: wahr oder falsch.\nNormativ: sagt, was sein soll. Nicht wahr oder falsch, nur gut oder schlecht begründet.\nBeispiel: „82,5 % haben 2025 gewählt“ (empirisch). „Wählen sollte Pflicht sein“ (normativ)."},
+ {id:"v1-c31", f:"AGIL: Welche vier Aufgaben muss jedes System erfüllen? (Parsons)", b:"1. Adaptation: sich an die Umwelt anpassen\n2. Goal Attainment: Ziele erreichen, das ist Aufgabe der Politik\n3. Integration: zusammenhalten\n4. Latent Pattern Maintenance: Werte erhalten"},
+ {id:"v1-c32", f:"Specific und diffuse support (Easton)", b:"Specific support: Zufriedenheit mit Leistungen und Amtsträgern\nDiffuse support: Bindung an das System als Ganzes\nBeispiel: Wer über die Regierung schimpft, aber Wahlen für richtig hält, entzieht nur specific support."},
+ {id:"v1-c33", f:"Was sind Withinputs? (Easton)", b:"Forderungen, die **im politischen System selbst** entstehen, nicht in der Gesellschaft.\nBeispiel: Ein Ministerium schlägt von sich aus ein Gesetz vor."},
+ {id:"v1-c34", f:"Responsivität und Legitimität (Patzelt)", b:"Responsivität: Das System nimmt Wünsche auf und reagiert.\nLegitimität: Die Menschen halten die Herrschaft aufrichtig für rechtens.\nBeispiel: Die Stadt baut nach Protesten den Radweg (Responsivität). Darum vertrauen ihr mehr Bürger (Legitimität)."},
+ {id:"v1-c35", f:"Regierung, Regime, Staat: Was wechselt am schnellsten?", b:"1. Regierung: Chef und Kabinett, auf Zeit\n2. Regime: die Regeln, wer an die Macht kommt\n3. Staat: die dauerhafte Struktur mit Zwangsmitteln\nBeispiel: 2021 wechselte die Bundesregierung, Regime und Staat blieben."},
+ {id:"v1-c36", f:"Welche drei Elemente braucht ein Staat? (Jellinek 1900)", b:"1. Staatsgebiet\n2. Staatsvolk\n3. Staatsgewalt\nBeispiel: Ein Volk ohne eigenes Gebiet und ohne eigene Regierung ist nach Jellinek kein Staat."},
+ {id:"v1-c37", f:"Autonome und heteronome Normen (Kelsen)", b:"Autonom: Normautoren und Normadressaten sind dieselben (Demokratie).\nHeteronom: Die einen machen die Regeln, die anderen müssen folgen (Autokratie).\nBeispiel: Die Klasse beschließt ihre Regeln selbst (autonom) oder bekommt sie vorgesetzt (heteronom)."},
+ {id:"v1-c38", f:"Autoritär und totalitär: drei Unterschiede (Linz)", b:"Autoritär: begrenzter Pluralismus, Mentalitäten, Bürger sollen stillhalten (demobilisiert)\nTotalitär: Monismus, eine Weltanschauung für alles, Bürger werden dauernd mobilisiert\nBeispiel: Spanien unter Franco (autoritär), NS-Deutschland (totalitär)"},
+ {id:"v1-c39", f:"Wie viele Schubladen für Regime? Drei Antworten", b:"1. Zwei (Dichotomie): Demokratie oder Autokratie\n2. Drei (Dreiteilung): dazu hybride Regime\n3. Stufenlos (Gradualismus): eine Skala von ideal bis totalitär\nBeispiel: Freedom House teilt in frei, teilweise frei und nicht frei: Dreiteilung."},
+ {id:"v1-c40", f:"Was ist das Schwellenproblem? (Merkel)", b:"Niemand kann genau sagen, **wo Demokratie aufhört**. Wie viel Abweichung ist erlaubt, und gleichen Stärken Schwächen aus?\nBeispiel: Ein Land hat freie Wahlen, aber eine gegängelte Presse. Noch Demokratie?"},
+ {id:"v1-c41", f:"Verminderter Subtyp und hybrides Regime (Lauth)", b:"Verminderter Subtyp: ein Typ mit Mängeln, etwa defekte Demokratie\nHybrides Regime: eine Mischung aus zwei Typen\nBeispiel: Fahrrad mit plattem Reifen (Subtyp), E-Bike zwischen Rad und Mofa (hybrid)."},
+ {id:"v1-c42", f:"Idealtyp und Realtyp", b:"Idealtyp (Weber): gedanklich zugespitzt, kommt so nicht rein vor\nRealtyp: ein echter Fall als Muster\nBeispiel: „Die perfekte Demokratie“ (Idealtyp), Großbritannien als Muster für das parlamentarische System (Realtyp)."},
+ {id:"v1-c43", f:"Patzelts vier Leitvariablen: Nenne je beide Pole.", b:"1. Herrschaftsstruktur: monistisch oder gewaltenteilend\n2. Willensbildung: monopolisiert oder konkurrierend\n3. Gestaltungsanspruch: unbegrenzt oder begrenzt\n4. Offenheit: geschlossen oder offen"},
+ {id:"v1-c44", f:"Fünf Formen der Gewaltenteilung (Patzelt)", b:"1. Sozial: Ämter stehen allen offen\n2. Dezisiv: Parteien und Verbände konkurrieren\n3. Vertikal: Bund, Länder, Kommunen\n4. Horizontal: Regierung, Parlament, Gerichte\n5. Temporal: Ämter nur auf Zeit"},
+ {id:"v1-c45", f:"Drei Demokratiemodelle: Was gehört dazu? (Merkel)", b:"1. Minimal: freie Wahlen genügen (Schumpeter)\n2. Mittel: dazu Rechtsstaat und Kontrolle (Embedded Democracy)\n3. Maximal: dazu faire Verteilung (Meyer, Heller)\nBeispiel: Kinderarmut ist nur im dritten Modell ein Demokratieproblem."},
+ {id:"v1-c46", f:"Was meint Przeworski mit „organisierter Unsicherheit“?", b:"Die **Regeln stehen fest**, das **Ergebnis ist offen**.\nBeispiel: Vor der Klassensprecherwahl ist klar, wie gewählt wird, aber nicht, wer gewinnt."},
+ {id:"v1-c47", f:"Vier Typen defekter Demokratie (Merkel): Was ist jeweils beschädigt?", b:"1. Exklusiv: Gruppen dürfen nicht wählen\n2. Illiberal: Rechtsstaat und Freiheitsrechte\n3. Delegativ: Der Präsident umgeht Parlament und Justiz\n4. Enklave: Militär oder Konzerne entscheiden mit\nBeispiel im Text: Südafrika zur Zeit der Apartheid (exklusiv)"},
+ {id:"v1-c48", f:"Welche Autokratie hält am längsten? (Geddes)", b:"1. Einparteienregime: knapp 23 Jahre\n2. Personalistisch: 15,1 Jahre\n3. Militärregime: 8,8 Jahre\nBeispiel: In einer Partei gibt es Verfahren für Streit und Nachfolge, beim Einzelherrscher nicht."},
+ {id:"v1-c49", f:"Drei Säulen: Was hält Autokratien stabil?", b:"1. Legitimation: Ideologie oder Leistung überzeugt\n2. Repression: Gegner werden unterdrückt\n3. Kooptation: Eliten werden eingebunden\nBeispiel: Kritische Unternehmer bekommen Staatsaufträge und halten still (Kooptation)."},
+ {id:"v1-c50", f:"Was ist elektoraler Autoritarismus?", b:"Eine Autokratie, die **wählen lässt, aber manipuliert** (semipluralistisch). Meist gewinnt der Amtsinhaber. Heute der häufigste Autokratietyp (Schedler).\nBeispiel: Ernsthafte Gegenkandidaten werden vor der Wahl ausgeschlossen."},
+ {id:"v1-c51", f:"Reguläre und verminderte Subtypen", b:"Regulär: volle Demokratie, genauer beschrieben, etwa parlamentarisch\nVermindert: Demokratie mit Mängeln\nBeispiel im Text: Schweiz bis zum Frauenwahlrecht 1971 (vermindert)"},
+ {id:"v1-c52", f:"Was heißt Steuerungsskepsis? (Merkel zu Luhmann)", b:"Politik kann Wirtschaft oder Recht **nicht einfach lenken**, weil diese eigenen Regeln folgen. Oft entstehen **ungewollte Nebenwirkungen**.\nBeispiel: Eine Mietpreisbremse soll Wohnen billiger machen, kann aber den Neubau bremsen."}
 );
 Object.assign(CARD_CTX,{
  "v1-c51":"Grauzone in Subtypen ordnen (Lektüre)","v1-c52":"Grenzen politischer Steuerung (Lektüre)",
@@ -186,7 +188,7 @@ Object.assign(CARD_INFO,{
  "v1-c44":"Dezisiv: von lateinisch decidere, entscheiden.\nSubsidiarität: Aufgaben möglichst auf der unteren Ebene erledigen.",
  "v1-c45":"Schumpeter: österreichischer Ökonom, „Kapitalismus, Sozialismus und Demokratie“ (1942).",
  "v1-c49":"Entwickelt am WZB, dem Wissenschaftszentrum Berlin, an dem auch Merkel forschte.",
- "v1-c50":"Elektoral: auf Wahlen bezogen."});
+ });
 
 KREUZ.push(
  {id:"v1-x08", ch:1, stem:"Zu Patzelts Wissenschaftsverständnis gilt:", s:[

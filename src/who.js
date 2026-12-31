@@ -36,8 +36,8 @@ function renderWho(){
     front:S.quote?"„"+inl(x.t)+"“":inl(x.t), phase:done?"done":"open",
     opts:o.map(k=>({k,l:C[k]})), hint:S.tip,
     ok:!done?undefined:ok,
-    verdict:!done?null:ok?{t:"Richtig.",s:[C[x.s]]}:{t:"Falsch.",s:[`Du: ${C[W.a]}`,`Richtig: ${C[x.s]}`]},
-    why:done?`<p>${inl(x.ex)}</p>${!ok&&S.why&&S.why[W.a]?`<p><b>${C[W.a]}:</b> ${inl(S.why[W.a])}</p>`:""}`:"",
+    verdict:!done?null:ok?{t:"Richtig: "+C[x.s],s:[]}:{t:"Nicht ganz",s:[C[x.s]]},   /* beim Zuordnen gehört die Kategorie zur Antwort */
+    why:done?`<p>${inl(x.ex)}</p>${!ok&&S.why&&S.why[W.a]?`<p class="leise">Deine Wahl „${C[W.a]}“: ${inl(S.why[W.a])}</p>`:""}`:"",
     next:cur.mx||W.i<L.length-1?"Weiter":"Auswertung",
     pick:k=>{ if(W.a!==null) return; W.a=k; const good=k===x.s; if(good) W.right++;
       const h=state.who[x.id]||{n:0,r:0}; h.n++; if(good) h.r++; h.last=good; if(!good) h.conf=k; state.who[x.id]=h; logDay(); save(); renderWho(); if(!good) buzz(); },

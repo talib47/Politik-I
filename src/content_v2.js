@@ -10,15 +10,6 @@ UPLOADS.push({c:"vl", ch:2, known:true, src:"Moodle-Screenshot (27.12.)", items:
  {k:"Lektüre", t:"Grotz/Schroeder 2021, Kap. 2", ok:true}, {k:"Lektüre", t:"von Beyme/Busch 2023, Kap. 2", ok:true}, {k:"Lektüre", t:"Schmidt 2022, Kap. I", ok:true}], added:"2026-12-27"});
 chOf(2).lit="Lektüre: Lijphart (2012), Steffani (1979), Grotz/Schroeder (2021, Kap. 2), von Beyme/Busch (2023, Kap. 2), Schmidt (2022, Kap. I). Die Kapitel zu Föderalismus und Kommunen kommen in Sitzung 4.";
 
-const FIG_LANDKARTE=(()=>{ const X=v=>180+v*72, Y=v=>140-v*50;
-  const P=[["UK",1.1,1.05,1],["SWE",-.8,1.05,1],["GER",-.8,-2.4,1],["USA",.65,-2.2,1],["NZ",.45,1.7],["CH",-1.7,-1.45],["FRA",.85,.2],["AUT",-.45,-1.05],["CAN",1,-1.7],["ITA",-1.1,.4]];
-  return `<svg viewBox="0 0 360 300" role="img" aria-label="Landkarte der Demokratien nach Lijphart: links Konsensus, rechts Mehrheit, oben Einheitsstaat, unten Bundesstaat" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <line x1="30" y1="140" x2="330" y2="140" style="stroke:var(--muted);stroke-width:1.2"/><line x1="180" y1="30" x2="180" y2="278" style="stroke:var(--muted);stroke-width:1.2"/>
-  <text x="180" y="20" text-anchor="middle" style="fill:var(--muted)">Einheitsstaat</text><text x="180" y="294" text-anchor="middle" style="fill:var(--muted)">Bundesstaat</text>
-  <text x="30" y="156" style="fill:var(--muted)">Konsensus</text><text x="330" y="156" text-anchor="end" style="fill:var(--muted)">Mehrheit</text>
-  ${P.map(([n,x,y,b])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${b?5.5:3.5}" style="fill:${b?"var(--accent)":"var(--muted)"}"/><text x="${X(x)+8}" y="${Y(y)+4}" style="fill:${b?"var(--ink)":"var(--muted)"};font-weight:${b?700:400}">${n}</text>`).join("")}
-</svg><p class="small muted" style="text-align:center;margin-top:0">Nach Lijphart 2012, S. 244 (Folie 10), Lage gerundet. Fett: auf der Folie rot eingekreist.</p>`; })();
-
 LESSONS[2]=[
 {id:"v2-1", t:"Lijphart: Macht konzentrieren oder streuen?", html:`
 <p>In Sitzung 1 ging es darum, Demokratien von Autokratien zu trennen. Jetzt geht es um Unterschiede <i>zwischen</i> Demokratien. <b>Arend Lijphart</b> untersucht sie in <b>„Patterns of Democracy“</b> (2012).</p>
@@ -76,7 +67,7 @@ check:[
 ]},
 {id:"v2-3", t:"Die Landkarte: vier Typen, Ergebnisse, Kritik", html:`
 <p>Legt man beide Dimensionen übereinander, entsteht die <b>„Landkarte der Demokratien“</b> mit vier Feldern (Folien 10 und 12).</p>
-${FIG_LANDKARTE}
+${fig("landkarte")}
 <table class="kvq"><tr><th colspan="2">Vier Typen mit Beispiel</th></tr>
 <tr><td>Konsensus, einheitsstaatlich</td><td>nordische Staaten, z. B. Schweden</td></tr>
 <tr><td>Konsensus, föderalistisch</td><td>Deutschland</td></tr>
@@ -111,6 +102,7 @@ check:[
 <div class="merk"><b>Primäres Merkmal</b><div class="mrows">
 <div><span class="ml">parlamentarisch</span><span>Das Parlament kann die Regierung aus politischen Gründen abberufen.</span></div>
 <div><span class="ml">präsidentiell</span><span>Politische Abberufung ist nicht möglich, höchstens eine verfassungsrechtliche.</span></div></div></div>
+${fig("steffani")}
 <h3>Supplementäre Merkmale (Folie 16)</h3>
 <table class="kvq"><tr><th>parlamentarisch</th><th>präsidentiell</th></tr>
 <tr><td>Regierungsamt und Mandat vereinbar</td><td>Inkompatibilität: beides zusammen ist verboten</td></tr>
@@ -252,34 +244,34 @@ check:[
 ];
 
 CARDS[2]=[
- {id:"v2-c01", f:"Worum geht es in Lijpharts „Patterns of Democracy“ (2012)?", b:"Frage: Wie unterscheiden sich Demokratien, und wie hängt das mit Leistung und Partizipation zusammen?\nKern: Machtstreuung gegen Machtkonzentration"},
- {id:"v2-c02", f:"Lijphart: Wie viele Fälle, Variablen und Dimensionen?", b:"Fälle: 36 etablierte Demokratien\nVariablen: zehn\nDimensionen: zwei (Exekutive-Parteien und föderal-unitarisch)"},
- {id:"v2-c03", f:"Wer soll regieren, wenn das Volk uneins ist? Mehrheits- und Konsensusmodell", b:"Mehrheitsmodell: die Mehrheit\nKonsensusmodell: so viele wie möglich\nBeispiel: Klassenrat stimmt sofort ab (Mehrheit) oder verhandelt, bis fast alle zustimmen (Konsensus)."},
- {id:"v2-c04", f:"Die fünf Merkmale der Exekutive-Parteien-Dimension", b:"1. Regierung: Koalition oder eine Partei\n2. Exekutive und Legislative: Gleichgewicht oder Dominanz\n3. Parteiensystem\n4. Wahlsystem\n5. Interessengruppen"},
- {id:"v2-c05", f:"Die fünf Merkmale der föderal-unitarischen Dimension", b:"1. Bundesstaat oder Zentralstaat\n2. Zwei Kammern oder eine\n3. Verfassung schwer oder leicht änderbar\n4. Richterliche Überprüfung ja oder nein\n5. Zentralbank autonom oder abhängig"},
- {id:"v2-c06", f:"Korporatismus und Pluralismus bei Lijphart", b:"Korporatismus: Spitzenverbände stimmen sich mit der Regierung ab (Konsensus)\nPluralismus: viele Verbände konkurrieren frei (Mehrheit)"},
+ {id:"v2-c01", f:"Was untersucht Lijphart in „Patterns of Democracy“ (2012)?", b:"Wie sich Demokratien unterscheiden: Wird Macht **gebündelt oder gestreut**, und was ist besser?\nBeispiel: Großbritannien bündelt Macht bei einer Partei, die Schweiz verteilt sie auf viele."},
+ {id:"v2-c02", f:"Lijphart in Zahlen: Fälle, Variablen, Dimensionen", b:"**36** Demokratien, **zehn** Variablen, **zwei** Dimensionen: Exekutive-Parteien und föderal-unitarisch."},
+ {id:"v2-c03", f:"Wer regiert, wenn sich das Volk uneins ist? (Lijphart)", b:"Mehrheitsmodell: die Mehrheit\nKonsensusmodell: so viele wie möglich\nBeispiel: Der Klassenrat stimmt sofort ab (Mehrheit) oder verhandelt, bis fast alle zustimmen (Konsensus)."},
+ {id:"v2-c04", f:"Die fünf Merkmale der Exekutive-Parteien-Dimension", b:"1. Regierung: Koalition oder eine Partei\n2. Exekutive und Legislative: Gleichgewicht oder Dominanz\n3. Parteiensystem\n4. Wahlsystem\n5. Interessengruppen\nBeispiel: Regiert eine Partei allein (Mehrheit) oder ein breites Bündnis (Konsensus)?"},
+ {id:"v2-c05", f:"Die fünf Merkmale der föderal-unitarischen Dimension", b:"1. Bundesstaat oder Zentralstaat\n2. Zwei Kammern oder eine\n3. Verfassung schwer oder leicht änderbar\n4. Richterliche Überprüfung ja oder nein\n5. Zentralbank autonom oder abhängig\nBeispiel: Deutschland: Bundesstaat, Bundesrat, starkes Verfassungsgericht, also klar föderal."},
+ {id:"v2-c06", f:"Korporatismus und Pluralismus (Lijphart)", b:"Korporatismus: Spitzenverbände stimmen sich mit der Regierung ab.\nPluralismus: Viele Verbände konkurrieren frei.\nBeispiel: Regierung, Gewerkschaften und Arbeitgeber am runden Tisch (Korporatismus)."},
  {id:"v2-c07", f:"Landkarte der Demokratien: vier Typen mit Beispiel", b:"Konsensus, einheitsstaatlich: Schweden\nKonsensus, föderalistisch: Deutschland\nMehrheit, einheitsstaatlich: Großbritannien\nMehrheit, föderal: USA"},
- {id:"v2-c08", f:"Lijpharts drei Ergebnisse", b:"1. Konsensusdemokratien steuern nicht schlechter.\n2. Sie haben höhere Demokratiequalität und sind „kinder and gentler“.\n3. Mehrheit passt zu homogenen, Konsensus zu heterogenen Gesellschaften."},
+ {id:"v2-c08", f:"Lijpharts drei Ergebnisse", b:"1. Konsensusdemokratien steuern nicht schlechter.\n2. Sie haben höhere Demokratiequalität und sind „kinder and gentler“.\n3. Mehrheit passt zu homogenen, Konsensus zu heterogenen Gesellschaften.\nBeispiel: Zu 3: Die Schweiz mit vier Sprachen regiert im Konsens."},
  {id:"v2-c09", f:"Fünf Kritikpunkte an Lijphart", b:"1. Fallauswahl willkürlich\n2. Variablen schlecht begründet\n3. Länder sozioökonomisch sehr verschieden\n4. Datengrundlage uneinheitlich\n5. Wertung „besser oder schlechter“ zweifelhaft (Schmidt)"},
- {id:"v2-c10", f:"Steffanis primäres Merkmal", b:"Frage: Kann das Parlament die Regierung politisch abberufen?\nJa: parlamentarisch\nNein: präsidentiell"},
- {id:"v2-c11", f:"Vier supplementäre Merkmale des parlamentarischen Systems (Steffani)", b:"1. Amt und Mandat vereinbar\n2. Fraktionsdisziplin\n3. Regierung kann das Parlament auflösen\n4. Rücktrittspflicht der gesamten Regierung"},
- {id:"v2-c12", f:"Inkompatibilität", b:"Was: Regierungsamt und Parlamentsmandat schließen sich aus.\nWo: präsidentielles System\nBeispiel: Wer in den USA Minister wird, gibt seinen Sitz im Kongress ab."},
- {id:"v2-c13", f:"Warum ist Fraktionsdisziplin im parlamentarischen System nötig?", b:"Grund: Das Parlament kann die Regierung stürzen, sie braucht also eine stabile Mehrheit.\nSteffani: systembedingt, nicht ideologisch"},
- {id:"v2-c14", f:"Wer steht wem gegenüber? Parlamentarisch und präsidentiell", b:"Parlamentarisch: Regierung plus Parlamentsmehrheit gegen Opposition\nPräsidentiell: Präsident gegen Parlament"},
- {id:"v2-c15", f:"Exekutive in Deutschland und in den USA", b:"Deutschland: geteilt (Kanzler und Bundespräsident), indirekt legitimiert\nUSA: geschlossen (Präsident ist beides), durch eigene Wahl legitimiert"},
+ {id:"v2-c10", f:"Parlamentarisch oder präsidentiell: Welche eine Frage entscheidet? (Steffani)", b:"Kann das Parlament die Regierung **politisch abberufen**? Ja: **parlamentarisch**. Nein: **präsidentiell**.\nBeispiel: Der Bundestag kann den Kanzler stürzen, der Kongress den US-Präsidenten nicht wegen seiner Politik."},
+ {id:"v2-c11", f:"Woran erkennt man das parlamentarische System noch? Vier Nebenmerkmale (Steffani)", b:"1. Amt und Mandat vereinbar\n2. Fraktionsdisziplin\n3. Regierung kann das Parlament auflösen\n4. Fällt die Regierung, treten alle zurück"},
+ {id:"v2-c12", f:"Was heißt Inkompatibilität?", b:"Man darf **nicht zugleich** in der Regierung und im Parlament sitzen. Typisch für das präsidentielle System.\nBeispiel: Wer in den USA Minister wird, gibt seinen Sitz im Kongress ab."},
+ {id:"v2-c13", f:"Warum braucht das parlamentarische System Fraktionsdisziplin? (Steffani)", b:"Weil das Parlament die Regierung stürzen kann. Sie braucht also eine **verlässliche Mehrheit**. Das liegt am System, nicht an der Ideologie.\nBeispiel: Stimmen bei einer knappen Koalition drei Leute anders, fällt das Gesetz."},
+ {id:"v2-c14", f:"Wer steht wem gegenüber?", b:"Parlamentarisch: Regierung und ihre Mehrheit gegen die Opposition\nPräsidentiell: Präsident gegen das Parlament\nBeispiel: Die CDU-Fraktion verteidigt einen CDU-Kanzler, der US-Kongress bremst auch mal den eigenen Präsidenten."},
+ {id:"v2-c15", f:"Exekutive in Deutschland und in den USA", b:"Deutschland: geteilt in Kanzler und Bundespräsident, beide nicht direkt gewählt\nUSA: Der Präsident ist beides und hat eine eigene Wahl hinter sich"},
  {id:"v2-c16", f:"Checks and Balances in den USA: drei Beispiele", b:"Präsident: aufschiebendes Veto gegen Gesetze\nKongress: bewilligt die Ausgaben\nSenat: muss der Ernennung oberster Richter zustimmen"},
- {id:"v2-c17", f:"Redeparlament und Arbeitsparlament (Steffani)", b:"Redeparlament: Macht im Plenum (Großbritannien)\nArbeitsparlament: Macht in den Ausschüssen (USA)\nBundestag: Zwischenform"},
- {id:"v2-c18", f:"Semi-Präsidentialismus nach Duverger (1980)", b:"Präsident: direkt oder quasi-direkt gewählt, eigene Befugnisse\nDaneben: Premier und Kabinett, vom Vertrauen des Parlaments abhängig\nFolge: Beide müssen koexistieren.\nBeispiel im Text: Frankreich"},
+ {id:"v2-c17", f:"Redeparlament und Arbeitsparlament (Steffani)", b:"Redeparlament: Das Wichtige passiert im Plenum.\nArbeitsparlament: Das Wichtige passiert in den Ausschüssen.\nBeispiel im Text: Großbritannien (Rede), USA (Arbeit), Bundestag dazwischen"},
+ {id:"v2-c18", f:"Was ist Semi-Präsidentialismus? (Duverger 1980)", b:"Ein **gewählter Präsident mit eigener Macht** und daneben ein **Premier**, der das Vertrauen des Parlaments braucht. Beide müssen miteinander auskommen.\nBeispiel im Text: Frankreich"},
  {id:"v2-c19", f:"Fünf Typen nach Shugart/Carey (1992)", b:"1. Präsidentiell\n2. Präsidentiell-parlamentarisch\n3. Premier-präsidentiell\n4. Parlamentarisch\n5. Versammlungsunabhängige Regierung"},
- {id:"v2-c20", f:"Präsidentiell-parlamentarisch und premier-präsidentiell: Wo liegt die Macht?", b:"Präsidentiell-parlamentarisch: überwiegend beim Präsidenten\nPremier-präsidentiell: überwiegend beim Parlament\nBeispiel: Weimar (präsidentiell-parlamentarisch), Frankreich (premier-präsidentiell)"},
- {id:"v2-c21", f:"Wie ordnet Steffani Frankreich und Weimar ein?", b:"Einordnung: parlamentarisch mit Präsidialdominanz\nGrund: Das Parlament kann die Regierung abberufen.\nFolge: Einen dritten Grundtyp lehnt er ab."},
- {id:"v2-c22", f:"Warum „Grundgesetz“ statt „Verfassung“?", b:"Grund: 1949 als Provisorium gedacht, die Teilung sollte bald enden.\nHeute: seit 1990 gilt es für das gesamte deutsche Volk."},
+ {id:"v2-c20", f:"Zwei Mischformen: Wer hat die Oberhand?", b:"Präsidentiell-parlamentarisch: überwiegend der Präsident\nPremier-präsidentiell: überwiegend das Parlament\nBeispiel: Weimar (Präsident), Frankreich (Parlament)"},
+ {id:"v2-c21", f:"Wie ordnet Steffani Frankreich und Weimar ein?", b:"Als **parlamentarisch mit Präsidialdominanz**, weil das Parlament die Regierung abberufen kann. Einen dritten Grundtyp lehnt er ab."},
+ {id:"v2-c22", f:"Warum heißt es „Grundgesetz“ und nicht „Verfassung“?", b:"1949 war es nur als **Provisorium** gedacht, bis Deutschland wieder vereint ist. Seit **1990** gilt es für alle Deutschen."},
  {id:"v2-c23", f:"Aufbau des Grundgesetzes in sechs Teilen", b:"1. Präambel\n2. Grundrechte (Art. 1–19)\n3. Grundlagen der Staatsorganisation (Art. 20–37)\n4. Verfassungsorgane\n5. Verfahren der Staatstätigkeit\n6. Schlussbestimmungen (bis Art. 146)"},
  {id:"v2-c24", f:"Die fünf ständigen Verfassungsorgane", b:"Bundestag\nBundesrat\nBundespräsident\nBundesregierung\nBundesverfassungsgericht"},
  {id:"v2-c25", f:"Die zwei nicht ständigen Verfassungsorgane und ihre Aufgabe", b:"Bundesversammlung: wählt den Bundespräsidenten\nGemeinsamer Ausschuss: ersetzt Bundestag und Bundesrat im Verteidigungsfall"},
- {id:"v2-c26", f:"Fünf Strukturprinzipien aus Art. 20 GG", b:"Demokratie\nRepublik\nRechtsstaat\nBundesstaat\nSozialstaat"},
- {id:"v2-c27", f:"Ewigkeitsklausel", b:"Wo: Art. 79 Abs. 3 GG\nSchützt: Grundsätze der Art. 1 und 20, Gliederung in Länder\nFolge: Auch eine Zweidrittelmehrheit kann sie nicht abschaffen."},
- {id:"v2-c28", f:"Vier Lehren aus Weimar im Grundgesetz", b:"1. Schwacher statt starker Präsident\n2. Kanzler gestärkt (konstruktives Misstrauensvotum)\n3. Parteien mit Verfassungsrang\n4. Wehrhafte Demokratie"},
+ {id:"v2-c26", f:"Fünf Strukturprinzipien (Art. 20 GG)", b:"1. Demokratie\n2. Republik\n3. Rechtsstaat\n4. Bundesstaat\n5. Sozialstaat\nBeispiel: Kein König (Republik), Hilfe in Not (Sozialstaat), Länder mit eigenen Rechten (Bundesstaat)."},
+ {id:"v2-c27", f:"Was ist die Ewigkeitsklausel (Art. 79 Abs. 3 GG)?", b:"Sie schützt die **Grundsätze der Art. 1 und 20** und die **Gliederung in Länder**. Nicht einmal eine Zweidrittelmehrheit kann sie abschaffen.\nBeispiel: Ein Gesetz „Deutschland wird Monarchie“ wäre verboten."},
+ {id:"v2-c28", f:"Vier Lehren aus Weimar im Grundgesetz", b:"1. Der Bundespräsident ist schwach\n2. Kanzlersturz nur mit Nachfolger\n3. Parteien stehen in der Verfassung\n4. Die Demokratie darf sich wehren\nBeispiel: Zu 4: Verfassungsfeindliche Parteien können verboten werden."},
  {id:"v2-c29", f:"Wo steht Europa im Grundgesetz?", b:"Präambel: Glied in einem vereinten Europa\nArt. 24: Hoheitsrechte per einfachem Gesetz übertragbar\nArt. 23 (seit 1992): für die EU Zweidrittelmehrheit in Bundestag und Bundesrat"}
 ];
 Object.assign(CARD_CTX,{

@@ -23,11 +23,14 @@ Grundgerüst und Lernformen aus Wirtschaft II übernommen und auf zwei Veranstal
 |---|---|
 | `head.html` | Kopf, Icons, Manifest, Bandfarbe Politik I (`--accent`, `--plate-top`, `--plate-bot`, `--numeral`), Grund-CSS und Politik-Klassen |
 | `design.css` | Gemeinsames Design aller Apps („Die Reihe“): Farben hell/dunkel, Newsreader-Titel, Platte „Heute“, Tableiste aus Glas mit Symbolen, Knopf „Aa“, Lernkarte mit Stapel. `build.py` setzt sie in `head.html` ein. Schrift in `fonts/` (SIL OFL) |
+| `ansicht.css` | Ruhige Ansicht (seit 31.12., erst nur Politik I): keine Trennung im Wort, feste Spalten, grüne Beispiele, Aufklapper `.tief`, Abbildungen `.fg`. Wird nach `design.css` eingesetzt |
+| `fig.js` | Baukasten für alle Abbildungen (`FG`, `fig("id")`, `fig("id",true)` für Karten), `tief(Titel, HTML)` für Vertiefung, `nbx` für feste Leerzeichen |
+| `kern.js` | Kernkarten je Sitzung (`KERN`), Bild auf der Kartenrückseite (`CARD_FIG`) |
 | `core.js` | Speicher (`localStorage`), Geräte-Abgleich über GitHub, Hilfsfunktionen |
 | `content.js` | Veranstaltungen (`COURSES`), Sitzungsliste (`CHAPTERS`, `c` = vl/se, `no` = angezeigte Nummer) |
-| `cardinfo.js` | Kontextzeile (Vorderseite) und i-Infos (Rückseite) je Karte |
+| `cardinfo.js` | i-Infos auf der Rückseite; die Kontextzeile (`CARD_CTX`) wird seit 31.12. nicht mehr angezeigt |
 | `format.js` | Textformat aus Wirtschaft II: Listen, Begriff: Erklärung, Gegenüberstellungen (auf dem Handy gestapelt), Klammern leiser |
-| `views.js` | Lernpfad, Sitzung, Lektionen (Tabellen werden Listen bzw. Vergleiche), Karten mit drei Stufen und Schreibfeld, Üben, Statistik |
+| `views.js` | Lernpfad, Sitzung, Lektionen (Tabellen werden Listen bzw. Vergleiche), Karten (`cardBack`: Definition, zwei Begriffe nebeneinander oder Liste, dazu ein Beispiel), `ebnen` gegen Umbrüche im Wort, Üben, Statistik |
 | `recall.js` | Verständnisfragen als Auswahlkarte: erst abrufen, Tippen zeigt die Auswahl (gemischte Reihenfolge), Begründung je falscher Wahl (`w`), Wiederholungsplan `state.qbox` |
 | `who.js` | „Was gehört wohin?“: Zuordnung zu Autor, Regimetyp, Teilregime, Polity/Politics/Policy; Verwechslungen kommen öfter |
 | `terms.js` | Begriffe und Abkürzungen: Karten in beide Richtungen (`b-`, `br-`) und Lexikon |

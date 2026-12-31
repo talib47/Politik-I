@@ -10,8 +10,8 @@ const termCourse=id=>{ const t=TERMS.find(x=>"b-"+x.id===id||"br-"+x.id===id); r
 function termBack(x){ return [x.lang?`Langform: ${x.lang}`:"", `Bedeutung: ${x.bed}`, `Beispiel: ${x.bsp}`, x.falle?`Verwechslung: ${x.falle}`:""].filter(Boolean).join("\n"); }
 function termBackRev(x){ return [`**${x.s}**${x.lang?" ("+x.lang+")":""}`, `Beispiel: ${x.bsp}`, x.falle?`Verwechslung: ${x.falle}`:""].filter(Boolean).join("\n"); }
 function buildTermCards(){
-  CARDS.b=TERMS.map(x=>({id:"b-"+x.id, f:x.s, rich:termBack(x)}));
-  CARDS.br=TERMS.map(x=>({id:"br-"+x.id, f:x.n, rich:termBackRev(x)}));
+  CARDS.b=TERMS.map(x=>({id:"b-"+x.id, f:x.s, rich:termBack(x), t:x}));
+  CARDS.br=TERMS.map(x=>({id:"br-"+x.id, f:x.n, rich:termBackRev(x), t:x}));
   TERMS.forEach(x=>{ CARD_CTX["b-"+x.id]="Begriff · "+x.gt+" · Was bedeutet das?"; CARD_CTX["br-"+x.id]="Begriff · "+x.gt+" · Wie heißt das?";
     const info=[x.merk?"Merkhilfe: "+x.merk:"", x.q?"Quelle: "+x.q:""].filter(Boolean).join("\n"); if(info) CARD_INFO["b-"+x.id]=CARD_INFO["br-"+x.id]=info; });
 }
@@ -24,10 +24,9 @@ function lexiconHTML(){
 function renderTerms(){
   const st=n=>{ const A=allCards(n); return `${dueCards(n).length} fällig · ${A.filter(x=>!isSeen(x.id)).length} neu`; };
   $("#app").innerHTML=`${backTo("Üben")}<p class="eyebrow">${COURSES[state.course].short} · Grundlagen fürs Essay</p><h1>Begriffe und Abkürzungen</h1>
-    <p class="muted">Die Fachbegriffe der Sitzungen mit Beispiel und typischer Verwechslung. Gewusste Karten kommen nach 1, 3, 7, 16 und 35 Tagen wieder, wie die anderen Karten.</p>
     <div class="block"><div class="modes">
-      <button class="mode" id="tb1"><span class="t">Begriff → Bedeutung</span><span class="n">${st("b")}</span><span class="d">Vorne steht der Begriff, z. B. ZPES. Erklär ihn in einem Satz.</span></button>
-      <button class="mode" id="tb2"><span class="t">Bedeutung → Begriff</span><span class="n">${st("br")}</span><span class="d">Vorne steht die Erklärung. Nenn den Fachbegriff, so wie er im Essay stehen sollte.</span></button>
+      <button class="mode" id="tb1"><span class="t">Begriff → Bedeutung</span><span class="n">${st("b")}</span></button>
+      <button class="mode" id="tb2"><span class="t">Bedeutung → Begriff</span><span class="n">${st("br")}</span></button>
     </div></div>
     <h2 style="margin-top:18px">Lexikon</h2>${lexiconHTML()}`;
   bindCrumb(()=>go("practice"));

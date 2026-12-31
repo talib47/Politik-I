@@ -10,15 +10,6 @@ UPLOADS.push({c:"se", ch:103, known:true, src:"Moodle-Screenshot (27.12.) und Ve
  {k:"Empfehlung", t:"Schmidt 2016 (Bundestag)", ok:true}, {k:"Empfehlung", t:"Schmidt 2016 (Exekutive)", ok:true}, {k:"Empfehlung", t:"Decker 2018", ok:true}], added:"2026-12-28"});
 chOf(103).lit="Folien „III. Regierung und Parlament“ (19.11.). Textgrundlage: Schuett-Wetschky (2005), ZParl 3/2005, S. 489–507. Empfehlungen: von Beyme (2010), Schmidt (2016, Bundestag und Exekutive), Decker (2018). Alle als PDF im Moodle-Kurs.";
 
-const FIG_ZENTRUM=`<svg viewBox="0 0 360 250" role="img" aria-label="Informelles Entscheidungszentrum nach Rudzio: Bundesregierung, Regierungsparteien und Regierungsfraktionen ragen hinein, Ministerialbürokratie, Oppositionsparteien und Oppositionsfraktionen bleiben außen" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <g style="stroke:var(--accent);stroke-width:1.5"><line x1="180" y1="62" x2="180" y2="92"/><line x1="98" y1="178" x2="128" y2="152"/><line x1="262" y1="178" x2="232" y2="152"/></g>
-  <ellipse cx="180" cy="124" rx="88" ry="36" style="fill:var(--accent)"/>
-  <g text-anchor="middle" style="fill:var(--accent-ink);font-weight:600"><text x="180" y="120" style="fill:var(--accent-ink);font-weight:600">informelles</text><text x="180" y="136" style="fill:var(--accent-ink);font-weight:600">Entscheidungszentrum</text></g>
-  <g style="fill:none;stroke:var(--accent);stroke-width:1.5"><rect x="110" y="34" width="140" height="28" rx="4"/><rect x="14" y="178" width="150" height="28" rx="4"/><rect x="196" y="178" width="150" height="28" rx="4"/></g>
-  <g text-anchor="middle" style="fill:var(--ink)"><text x="180" y="53">Bundesregierung</text><text x="89" y="197">Regierungsparteien</text><text x="271" y="197">Regierungsfraktionen</text></g>
-  <g text-anchor="middle" style="fill:var(--muted)"><text x="180" y="20" style="fill:var(--muted);font-size:11px">außen: Ministerialbürokratie</text><text x="89" y="226" style="fill:var(--muted);font-size:11px">außen: Oppositionsparteien</text><text x="271" y="226" style="fill:var(--muted);font-size:11px">außen: Oppositionsfraktionen</text></g>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Vereinfacht nach Rudzio 2019, S. 247 (Folie 7)</p>`;
-
 LESSONS[103]=[
 {id:"se3-1", t:"Folien: Was heißt Regierung, was heißt regieren?", html:`
 <p>„Die Regierung senkt die Stromsteuer“, steht in der Zeitung. Wer ist da gemeint? Der Kanzler und seine Minister? Die Ministerien? Oder auch der Bundestag, der das Gesetz beschließt? Schwarz beginnt genau mit dieser Unschärfe.</p>
@@ -52,7 +43,7 @@ check:[
 <li><b>Outputs:</b> Entscheidungen gehen hinaus und wirken über Rückkopplung zurück.</li></ol>
 <p>Schwarz umkreist das ZPES. Parlament und Regierung stehen dort im <b>selben Kasten</b>, nicht als Gegner.</p>
 <h3>Informelle Entscheidungszentren (Rudzio 2019)</h3>
-${FIG_ZENTRUM}
+${fig("zentrum")}
 <p>In das Zentrum ragen drei Gruppen hinein: <b>Bundesregierung, Regierungsparteien und Regierungsfraktionen</b>.</p>
 <ul><li><b>Formen:</b> Koalitionsausschüsse und Koalitionsgespräche, Treffen der Parteivorsitzenden, Verhandlungsgruppen bei der Regierungsbildung</li>
 <li><b>Funktionen:</b> faktisch verbindlich über strittige zentrale Fragen entscheiden, Konflikte im Regierungslager beilegen, Regierung bilden und Gesetzgebungsprogramm festlegen</li>
@@ -288,35 +279,35 @@ check:[
 ];
 
 CARDS[103]=[
- {id:"se3-c01", f:"Drei Sichtweisen von Regierung", b:"Engste: nur das Kabinett\nEnge: Kabinett, Kanzleramt, Ministerien\nWeite: dazu das Parlament (Government)"},
- {id:"se3-c02", f:"Was ist Regieren nach Zürn (1998)?", b:"Was: gesellschaftliche Konflikte gezielt regeln\nWomit: verlässliche, dauerhafte Regeln und Institutionen\nNicht: unvermittelte Macht oder Gewalt\nBeispiel: ein Tarifgesetz statt eines Polizeieinsatzes gegen Streikende"},
- {id:"se3-c03", f:"ZPES: Wofür steht es und wer gehört dazu?", b:"Name: zentrales politisches Entscheidungssystem\nWer: Parlament, Regierung, Rechtsprechung\nAufgabe: Inputs in Outputs umwandeln"},
+ {id:"se3-c01", f:"Drei Sichtweisen von Regierung", b:"1. Engste: nur das Kabinett\n2. Enge: dazu Kanzleramt und Ministerien\n3. Weite: dazu das Parlament (Government)"},
+ {id:"se3-c02", f:"Was ist Regieren? (Zürn 1998)", b:"Gesellschaftliche **Konflikte gezielt regeln**, durch **verlässliche Regeln und Institutionen** statt durch Gewalt.\nBeispiel: ein Tarifgesetz statt eines Polizeieinsatzes gegen Streikende"},
+ {id:"se3-c03", f:"Wofür steht ZPES, und wer gehört dazu?", b:"**Zentrales politisches Entscheidungssystem**: Parlament, Regierung, Rechtsprechung. Es wandelt **Inputs in Outputs** um."},
  {id:"se3-c04", f:"Informelles Entscheidungszentrum: Welche drei Gruppen (Rudzio)?", b:"1. Bundesregierung\n2. Regierungsparteien\n3. Regierungsfraktionen\nBeispiel: Im Koalitionsausschuss sitzen Kanzler, Parteichefs und Fraktionschefs zusammen."},
- {id:"se3-c05", f:"Drei Funktionen informeller Entscheidungszentren (Rudzio)", b:"1. Strittige zentrale Fragen faktisch verbindlich entscheiden\n2. Konflikte im Regierungslager beilegen\n3. Regierung bilden und Gesetzgebungsprogramm festlegen"},
+ {id:"se3-c05", f:"Drei Funktionen informeller Entscheidungszentren (Rudzio)", b:"1. Strittige zentrale Fragen faktisch verbindlich entscheiden\n2. Konflikte im Regierungslager beilegen\n3. Regierung bilden und Gesetzgebungsprogramm festlegen\nBeispiel: Nachts einigt sich der Koalitionsausschuss auf die Rente (Nr. 1)."},
  {id:"se3-c06", f:"Drei Anforderungen an informelle Entscheidungszentren", b:"1. Politische und sachliche Information\n2. Entscheidungsfähigkeit\n3. Durchsetzungspotenzial"},
- {id:"se3-c07", f:"Die sechs Formen der Gewaltenteilung", b:"Horizontal\nVertikal\nZeitlich\nKonstitutionell\nSozial\nDezisiv"},
- {id:"se3-c08", f:"Soziale und dezisive Gewaltenteilung: Was ist der Unterschied?", b:"Sozial: Ämter und Macht stehen allen offen.\nDezisiv: Viele Akteure wirken an der Willensbildung mit.\nBeispiel sozial: Eine Pflegerin wird Abgeordnete.\nBeispiel dezisiv: Ein Pflegeverband nimmt zum Gesetz Stellung."},
+ {id:"se3-c07", f:"Die sechs Formen der Gewaltenteilung", b:"1. Horizontal: Regierung, Parlament, Gerichte\n2. Vertikal: Bund und Länder\n3. Zeitlich: Macht auf Zeit\n4. Konstitutionell: Verfassung über Gesetz\n5. Sozial: offen für alle Schichten\n6. Dezisiv: viele wirken mit"},
+ {id:"se3-c08", f:"Soziale und dezisive Gewaltenteilung", b:"Sozial: Ämter stehen allen Schichten offen.\nDezisiv: Viele Akteure wirken an der Willensbildung mit.\nBeispiel: Eine Pflegerin wird Abgeordnete (sozial), ein Pflegeverband nimmt Stellung (dezisiv)."},
  {id:"se3-c09", f:"Fünf Vorteile der Gewaltenteilung für das System", b:"1. Minderheiten einbinden\n2. Mehrere Lösungen prüfen\n3. Grenzen nicht überdehnen\n4. Legitimität erhalten\n5. Ressourcen schonen"},
- {id:"se3-c10", f:"Gewaltenteilung: Welches Fazit zieht Schwarz?", b:"Nicht: strikte Trennung\nSondern: Verschränkung der Gewalten\nGrund: Regierung und Parlament sind in der Praxis eng verbunden."},
- {id:"se3-c11", f:"Entscheidung oder Beschluss (Schuett-Wetschky)?", b:"Entscheidung: materiell, legt den Inhalt fest\nBeschluss: formal, rechtlich gültige Abstimmung im Organ\nBeispiel: Die Koalition einigt sich nachts, der Bundestag stimmt eine Woche später ab."},
- {id:"se3-c12", f:"Wer entscheidet, wer beschließt (Schuett-Wetschky)?", b:"Entscheiden: die Regierungsparteien mit ihren Fraktionen\nBeschließen: die Organe Regierung und Parlament\nBild: Die Organe sind die Arme der Regierungsparteien."},
- {id:"se3-c13", f:"Wie wird eine Kabinettssitzung vorbereitet?", b:"Vorab: Die Ministerien einigen sich.\nZwei Tage vorher: Staatssekretärslage unter dem Chef des Kanzleramtes\nIn der Sitzung: TOP-1-Liste ohne Aussprache"},
- {id:"se3-c14", f:"Traditioneller und realistischer Parteibegriff", b:"Traditionell: dauerhafte Organisation, um Mandate zu gewinnen\nRealistisch: dasselbe plus Geschlossenheit"},
+ {id:"se3-c10", f:"Welches Fazit zieht Schwarz zur Gewaltenteilung?", b:"In der Praxis sind die Gewalten **verschränkt, nicht strikt getrennt**. Regierung und Parlament sind eng verbunden.\nBeispiel: Viele Minister sitzen zugleich als Abgeordnete im Bundestag."},
+ {id:"se3-c11", f:"Entscheidung und Beschluss (Schuett-Wetschky)", b:"Entscheidung: legt den Inhalt fest\nBeschluss: macht ihn durch Abstimmung rechtsgültig\nBeispiel: Die Koalition einigt sich nachts (Entscheidung), der Bundestag stimmt eine Woche später ab (Beschluss)."},
+ {id:"se3-c12", f:"Wer entscheidet, wer beschließt? (Schuett-Wetschky)", b:"Es entscheiden: die Regierungsparteien mit ihren Fraktionen\nEs beschließen: die Organe Regierung und Parlament\nBeispiel im Text: Die Organe sind die Arme der Regierungsparteien."},
+ {id:"se3-c13", f:"Was passiert, bevor das Kabinett tagt?", b:"1. Die Ministerien einigen sich vorab\n2. Zwei Tage vorher treffen sich die Staatssekretäre\n3. Im Kabinett geht das Geeinte ohne Aussprache durch (TOP-1-Liste)"},
+ {id:"se3-c14", f:"Traditioneller und realistischer Parteibegriff", b:"Traditionell: dauerhafte Organisation, die Mandate gewinnen will\nRealistisch: dasselbe, dazu geschlossenes Auftreten\nBeispiel: Eine Fraktion, die immer gespalten abstimmt, wirkt nicht wie eine Partei."},
  {id:"se3-c15", f:"Drei Gründe für geschlossenes Handeln", b:"1. Handlungsfähigkeit im Parlament\n2. Glaubwürdigkeit bei den Wählern\n3. Interesse der Minister an ihrem Amt\nBeispiel: Streit auf offener Bühne liefert der Konkurrenz die Schlagzeile „zerstritten“."},
- {id:"se3-c16", f:"Relative Geschlossenheit", b:"Was: Es stimmen so viele gemeinsam, wie für die Mehrheit nötig sind.\nNicht: dass ausnahmslos alle gleich stimmen"},
- {id:"se3-c17", f:"Traditionelles Repräsentationskonzept", b:"Wer: das Parlament als Ganzes, jeder für sich\nWie: offen beraten, wechselnde Mehrheiten\nUrteil von Schuett-Wetschky: nirgends verwirklicht"},
- {id:"se3-c18", f:"Realistisches Repräsentationskonzept", b:"Wer: Regierungs- und Oppositionsparteien\nWie: Parteien entscheiden, das Parlament beschließt\nMehrheit: steht meist für die ganze Wahlperiode"},
- {id:"se3-c19", f:"Entparlamentarisierung: vier Ursachen nach Kirchhof", b:"1. EU\n2. Parteien\n3. Kommissionen von Sachverständigen\n4. Absprachen von Regierung und Verbänden (paktierte Gesetzgebung)"},
- {id:"se3-c20", f:"Kirchhof und Herdegen: Wie gehen sie mit Parteien um?", b:"Kirchhof: lehnt sie als Entscheidungsträger ab\nHerdegen: blendet sie aus\nGemeinsam: Beide messen am traditionellen Konzept."},
+ {id:"se3-c16", f:"Was heißt relative Geschlossenheit?", b:"Es müssen nur **so viele gemeinsam stimmen, wie für die Mehrheit nötig** sind, nicht alle.\nBeispiel: Bei 20 Stimmen Vorsprung dürfen ein paar abweichen."},
+ {id:"se3-c17", f:"Traditionelles Konzept: Wie soll Repräsentation funktionieren?", b:"Das **Parlament als Ganzes** berät offen, jeder stimmt **für sich**, Mehrheiten wechseln. Laut Schuett-Wetschky **nirgends verwirklicht**."},
+ {id:"se3-c18", f:"Realistisches Konzept: Wie funktioniert Repräsentation wirklich?", b:"**Regierungs- und Oppositionsparteien** stehen sich gegenüber. Parteien **entscheiden**, das Parlament **beschließt**, die Mehrheit steht meist für die ganze Wahlperiode."},
+ {id:"se3-c19", f:"Entparlamentarisierung: Wer nimmt dem Parlament laut Kirchhof die Macht? Vier Ursachen", b:"1. Die EU\n2. Die Parteien\n3. Kommissionen von Sachverständigen\n4. Absprachen mit Verbänden (paktierte Gesetzgebung)"},
+ {id:"se3-c20", f:"Kirchhof und Herdegen: Was machen sie mit den Parteien?", b:"Kirchhof: lehnt sie als Entscheider ab\nHerdegen: blendet sie aus\nMerke: Gemeinsam ist beiden: Sie messen am traditionellen Konzept."},
  {id:"se3-c21", f:"Vier Einwände gegen die Klage über Entparlamentarisierung", b:"1. Historisch falsch: Es war nie anders.\n2. Praxisfremd: Das Parlament besteht aus Parteileuten.\n3. Nicht realisierbar: Parteigründung ist frei.\n4. Vom Bundesverfassungsgericht gebilligt"},
- {id:"se3-c22", f:"Krise des Parlamentarismus: Fazit von Schuett-Wetschky", b:"These: Krise der Theorie, nicht der Praxis\nGrund: Theoretiker messen an einem Wunschbild.\nFolge: mehr Distanz zwischen Bürgern und Politik"},
- {id:"se3-c23", f:"Arbeitsparlament und Redeparlament (Schmidt)", b:"Arbeitsparlament: Ausschüsse, Gesetze, Kontrolle\nRedeparlament: Debatte im Plenum\nBundestag: Mischform, das Arbeitsparlament überwiegt"},
- {id:"se3-c24", f:"Kooperativer Parlamentarismus (von Beyme)", b:"Was: Regierung und Opposition müssen sich oft einigen.\nUrsache: Zustimmung des Bundesrates oder Zweidrittelmehrheit\nBeispiel: Für eine Änderung des Grundgesetzes braucht die Regierung meist Stimmen der Opposition."},
- {id:"se3-c25", f:"Vier Machtgrenzen der Bundesregierung (Schmidt)", b:"1. Opposition und Bundesrat\n2. Verfassung und Gerichte\n3. EU\n4. Verwaltung vor allem bei den Ländern"},
- {id:"se3-c26", f:"Vetospieler und Mitregent: Was ist der Unterschied?", b:"Vetospieler: Ohne seine Zustimmung ändert sich nichts.\nMitregent: hat Einfluss, aber nicht unbedingt ein Vetorecht\nBeispiel Vetospieler: Bundesrat beim Zustimmungsgesetz\nBeispiel Mitregent: mächtiger Verband"},
- {id:"se3-c27", f:"Vier Funktionen des Parlaments nach von Beyme", b:"Gegenüber Wählern: Repräsentation und Artikulation\nGegenüber der Regierung: Kontrolle\nFür die Gesamtheit: Gesetzgebung\nFür sich selbst: Rekrutierung"},
- {id:"se3-c28", f:"Vier Funktionen der Parteien nach Decker", b:"1. Repräsentation\n2. Legitimation\n3. Sozialisation und Elitenrekrutierung\n4. Steuerung"},
- {id:"se3-c29", f:"Herrschafts- und Versorgungspatronage (Decker)", b:"Herrschaft: Posten sichern die eigene Politik.\nVersorgung: Posten belohnen Parteifreunde.\nBeispiel Herrschaft: Ministerin holt vertraute Staatssekretärin.\nBeispiel Versorgung: Dankesposten bei einem öffentlichen Unternehmen"}
+ {id:"se3-c22", f:"Steckt der Parlamentarismus in der Krise? (Schuett-Wetschky)", b:"Nein, nur die **Theorie** steckt in der Krise. Sie misst an einem **Wunschbild**, und das vergrößert die Distanz zwischen Bürgern und Politik."},
+ {id:"se3-c23", f:"Arbeitsparlament und Redeparlament (Schmidt)", b:"Arbeitsparlament: Ausschüsse, Gesetze, Kontrolle\nRedeparlament: Debatte im Plenum\nBeispiel: Der Bundestag ist gemischt, das Arbeitsparlament überwiegt."},
+ {id:"se3-c24", f:"Was ist kooperativer Parlamentarismus? (von Beyme)", b:"Regierung und Opposition **müssen sich oft einigen**, wegen Bundesrat oder Zweidrittelmehrheit.\nBeispiel: Für eine Änderung des Grundgesetzes braucht die Regierung meist Stimmen der Opposition."},
+ {id:"se3-c25", f:"Vier Machtgrenzen der Bundesregierung (Schmidt)", b:"1. Opposition und Bundesrat\n2. Verfassung und Gerichte\n3. EU\n4. Verwaltung vor allem bei den Ländern\nBeispiel: Karlsruhe kippt ein Gesetz der Regierung (Nr. 2)."},
+ {id:"se3-c26", f:"Vetospieler und Mitregent", b:"Vetospieler: Ohne ihn ändert sich nichts.\nMitregent: Er hat Einfluss, aber nicht immer ein Veto.\nBeispiel: Bundesrat beim Zustimmungsgesetz (Vetospieler), mächtiger Verband (Mitregent)"},
+ {id:"se3-c27", f:"Vier Funktionen des Parlaments nach von Beyme", b:"1. Gegenüber Wählern: Repräsentation und Artikulation\n2. Gegenüber der Regierung: Kontrolle\n3. Für alle: Gesetzgebung\n4. Für sich selbst: Nachwuchs finden (Rekrutierung)"},
+ {id:"se3-c28", f:"Vier Funktionen der Parteien nach Decker", b:"1. Repräsentation: Interessen vertreten\n2. Legitimation: Zustimmung schaffen\n3. Sozialisation und Elitenrekrutierung: Leute heranziehen\n4. Steuerung: Politik gestalten"},
+ {id:"se3-c29", f:"Herrschafts- und Versorgungspatronage (Decker)", b:"Herrschaftspatronage: Posten sichern die eigene Politik.\nVersorgungspatronage: Posten belohnen Parteifreunde.\nBeispiel: vertraute Staatssekretärin (Herrschaft), Dankesposten in einem öffentlichen Unternehmen (Versorgung)"}
 ];
 Object.assign(CARD_CTX,{"se3-c01":"Folie 5","se3-c02":"Folie 6","se3-c03":"Folie 4","se3-c04":"Folie 7","se3-c05":"Folie 7","se3-c06":"Folie 7","se3-c07":"Folie 8","se3-c08":"Folie 8","se3-c09":"Folie 9","se3-c10":"Folie 10",
  "se3-c11":"S. 491 f.","se3-c12":"S. 492 f., 506","se3-c13":"S. 492 f.","se3-c14":"S. 489 f.","se3-c15":"S. 497–499","se3-c16":"S. 497","se3-c17":"S. 499","se3-c18":"S. 499 f.","se3-c19":"S. 494 f.","se3-c20":"S. 494–504","se3-c21":"S. 496–504","se3-c22":"S. 507",

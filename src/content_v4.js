@@ -145,6 +145,7 @@ ${LIT("Grotz/Schroeder Kap. 11, Schmidt Kap. VI")}
 <tr><td><b>Änderung des Grund&shy;gesetzes</b></td><td>Er muss mit <b>zwei Dritteln</b> zustimmen.</td></tr>
 <tr><td><b>Zustimmungs&shy;gesetz</b></td><td><b>Absolutes Veto:</b> Ohne seine Mehrheit scheitert das Gesetz. Betrifft vor allem Geld und Verwaltung der Länder.</td></tr>
 <tr><td><b>Einspruchs&shy;gesetz</b></td><td><b>Aufschiebendes Veto:</b> Der Bundestag kann ihn überstimmen.</td></tr></table>
+${fig("veto")}
 <p>Bei Zustimmungsgesetzen wirkt eine <b>Enthaltung wie ein Nein</b>, weil 35 Ja-Stimmen nötig sind.</p>
 <p>Bei Streit hilft der <b>Vermittlungsausschuss</b>: 16 Mitglieder aus dem Bundesrat, 16 aus dem Bundestag. Er tagt nicht öffentlich, und seine Mitglieder sind frei von Weisungen.</p>
 <h3>Lehmbruch: der „Strukturbruch“</h3>
@@ -238,36 +239,36 @@ check:[
 CARDS[4]=[
  {id:"v4-c01", f:"Fünf ständige Verfassungsorgane", b:"1. Bundestag\n2. Bundesrat\n3. Bundespräsident\n4. Bundesregierung\n5. Bundesverfassungsgericht"},
  {id:"v4-c02", f:"Zwei nicht ständige Verfassungsorgane", b:"Bundesversammlung: wählt den Bundespräsidenten\nGemeinsamer Ausschuss: Notparlament im Verteidigungsfall"},
- {id:"v4-c03", f:"Gewaltenverschränkung", b:"Was: Die Organe wählen, ernennen und kontrollieren sich gegenseitig.\nWozu: Macht begrenzen\nBeispiel: Der Bundestag wählt den Kanzler, der Bundespräsident ernennt ihn."},
- {id:"v4-c04", f:"Die sechs Dimensionen der Gewaltenteilung (Steffani 1962)", b:"1. staatsrechtlich (horizontal)\n2. föderativ (vertikal)\n3. temporär\n4. konstitutionell\n5. dezisiv\n6. sozial"},
- {id:"v4-c05", f:"Dezisive Teilungslehre", b:"Was: Viele wirken an Entscheidungen mit (Parteien, Verbände, Medien, Öffentlichkeit).\nRang: „Herzstück“ der politologischen Teilungslehre\nBeispiel: Gewerkschaften nehmen Stellung zu einem neuen Arbeitsgesetz."},
- {id:"v4-c06", f:"Temporäre und konstitutionelle Teilungslehre", b:"Temporär: Macht nur auf Zeit\nKonstitutionell: Verfassung steht über einfachen Gesetzen\nBeispiel: Wahl alle vier Jahre (temporär), Zweidrittelmehrheit für das Grundgesetz (konstitutionell)"},
- {id:"v4-c07", f:"Drei Ziele der Gewaltenteilung", b:"1. Machtkonzentration und Machtmissbrauch verhindern\n2. Diktatur von Minderheit und Mehrheit verhindern\n3. Auch benachteiligte Gruppen integrieren"},
+ {id:"v4-c03", f:"Was heißt Gewaltenverschränkung?", b:"Die Gewalten sind **nicht streng getrennt**. Sie wählen, ernennen und **kontrollieren sich gegenseitig**.\nBeispiel: Der Bundestag wählt den Kanzler, der Bundespräsident ernennt ihn."},
+ {id:"v4-c04", f:"Sechs Dimensionen der Gewaltenteilung (Steffani 1962)", b:"1. Horizontal: Regierung, Parlament, Gerichte\n2. Vertikal: Bund und Länder\n3. Temporär: Macht auf Zeit\n4. Konstitutionell: Verfassung steht über Gesetzen\n5. Dezisiv: viele wirken mit\n6. Sozial: Zugang für alle Schichten"},
+ {id:"v4-c05", f:"Was meint die dezisive Gewaltenteilung? (Steffani)", b:"**Viele wirken an Entscheidungen mit**: Parteien, Verbände, Medien, Öffentlichkeit. Sie gilt als „Herzstück“ der Teilungslehre.\nBeispiel: Gewerkschaften nehmen Stellung zu einem neuen Arbeitsgesetz."},
+ {id:"v4-c06", f:"Temporäre und konstitutionelle Gewaltenteilung", b:"Temporär: Macht gibt es nur auf Zeit.\nKonstitutionell: Die Verfassung steht über einfachen Gesetzen.\nBeispiel: Wahl alle vier Jahre (temporär), Zweidrittelmehrheit für das Grundgesetz (konstitutionell)"},
+ {id:"v4-c07", f:"Drei Ziele der Gewaltenteilung", b:"1. Machtkonzentration und Machtmissbrauch verhindern\n2. Diktatur von Minderheit und Mehrheit verhindern\n3. Auch benachteiligte Gruppen integrieren\nBeispiel: Kein Einzelner kann allein Krieg erklären, Gesetze machen und Richter ernennen (Nr. 1)."},
  {id:"v4-c08", f:"Föderal, regionalisiert, unitarisch: je zwei Beispiele aus Europa", b:"Föderal: Deutschland, Österreich\nRegionalisiert: Italien, Spanien\nUnitarisch: Frankreich, Polen"},
- {id:"v4-c09", f:"Wo steht der Föderalismus im Grundgesetz?", b:"Art. 20: Deutschland ist ein Bundesstaat.\nArt. 79 Abs. 3: „Ewigkeitsklausel“, nicht abschaffbar"},
- {id:"v4-c10", f:"Drei Arten von Gründen für den Föderalismus", b:"Historisch: Tradition der Einzelstaaten, Lehre aus der NS-Zeit\nNormativ: Machtkontrolle, Bürgernähe\nÖkonomisch: Wettbewerb, voneinander lernen"},
- {id:"v4-c11", f:"Kooperativer und dualer Föderalismus", b:"Kooperativ: Ebenen erfüllen Aufgaben gemeinsam\nDual: jede Ebene hat eigene Aufgaben\nBeispiel im Text: Deutschland (kooperativ), USA bis zum New Deal (dual)"},
- {id:"v4-c12", f:"Exekutivföderalismus", b:"Was: Im Bund vertreten Regierungen die Länder, keine gewählten Abgeordneten.\nGegenmodell: gewählter Senat wie in den USA"},
- {id:"v4-c13", f:"Vollzugsföderalismus und Beteiligungsföderalismus", b:"Vollzug: Länder führen Bundesgesetze aus\nBeteiligung: Länder wirken über den Bundesrat an Bundesgesetzen mit"},
- {id:"v4-c14", f:"Drei Bereiche der Gesetzgebung in Deutschland", b:"Ausschließlich Bund: z. B. Verteidigung\nKonkurrierend: Länder nur, solange der Bund nichts regelt, z. B. Strafrecht\nLänder: z. B. Schule und Polizei"},
- {id:"v4-c15", f:"Politikverflechtung", b:"Wer: Scharpf\nWas: Bund und Länder müssen zusammenarbeiten.\nWozu: gleichwertige Lebensverhältnisse\nFolge: Verantwortung wird unklar"},
- {id:"v4-c16", f:"Drei Vorteile des deutschen Föderalismus", b:"1. Regionale Interessen zählen mit\n2. Ähnliche Standards für alle\n3. Mehr Machtkontrolle"},
- {id:"v4-c17", f:"Vier Nachteile des deutschen Föderalismus", b:"1. Unklare Verantwortung\n2. Kleinster gemeinsamer Nenner\n3. Langsame oder blockierte Reformen\n4. Übergewicht der Regierungen gegenüber den Parlamenten"},
- {id:"v4-c18", f:"Wer sitzt im Bundesrat, und wie frei stimmt er ab?", b:"Wer: Mitglieder der Länderregierungen\nWie: an Weisungen gebunden (imperatives Mandat)\nAbgabe: jedes Land nur einheitlich"},
- {id:"v4-c19", f:"Warum ist der Bundesrat ein „ewiges Organ“?", b:"Grund: Er hat keine Wahlperiode.\nFolge: Er ändert sich nur in Teilen, wenn ein Land eine neue Regierung bekommt."},
- {id:"v4-c20", f:"Stimmen im Bundesrat", b:"Je Land: 3 bis 6\nInsgesamt: 69\nAbsolute Mehrheit: 35\nBeispiel im Text: Bremen 3, Hessen 5, NRW 6"},
+ {id:"v4-c09", f:"Wo steht der Föderalismus im Grundgesetz?", b:"In **Art. 20** (Deutschland ist ein Bundesstaat). **Art. 79 Abs. 3** schützt ihn für immer."},
+ {id:"v4-c10", f:"Warum gibt es Föderalismus? Drei Arten von Gründen", b:"1. Historisch: alte Einzelstaaten, Lehre aus der NS-Zeit\n2. Normativ: Macht begrenzen, nah am Bürger sein\n3. Ökonomisch: Länder lernen voneinander\nBeispiel: Ein Land testet ein neues Schulmodell, andere übernehmen es, wenn es klappt."},
+ {id:"v4-c11", f:"Kooperativer und dualer Föderalismus", b:"Kooperativ: Bund und Länder erfüllen Aufgaben gemeinsam.\nDual: Jede Ebene hat ihre eigenen Aufgaben.\nBeispiel im Text: Deutschland (kooperativ), USA bis zum New Deal (dual)"},
+ {id:"v4-c12", f:"Was ist Exekutivföderalismus?", b:"Im Bund vertreten die **Landesregierungen** ihr Land, keine eigens gewählten Abgeordneten.\nBeispiel: Im Bundesrat sitzen Minister, im US-Senat gewählte Senatoren."},
+ {id:"v4-c13", f:"Vollzugsföderalismus und Beteiligungsföderalismus", b:"Vollzug: Die Länder führen Bundesgesetze aus.\nBeteiligung: Die Länder wirken über den Bundesrat an Bundesgesetzen mit.\nBeispiel: Das BAföG ist ein Bundesgesetz, die Anträge bearbeiten Ämter der Länder (Vollzug)."},
+ {id:"v4-c14", f:"Wer macht die Gesetze? Drei Bereiche", b:"1. Nur der Bund: etwa Verteidigung\n2. Konkurrierend: Länder nur, solange der Bund nichts regelt, etwa Strafrecht\n3. Nur die Länder: etwa Schule und Polizei"},
+ {id:"v4-c15", f:"Was ist Politikverflechtung? (Scharpf)", b:"Bund und Länder **müssen zusammen entscheiden**, damit die Lebensverhältnisse überall ähnlich sind. Der Preis: Niemand ist mehr **klar verantwortlich**.\nBeispiel: Beim Digitalpakt Schule zahlt der Bund, die Länder setzen um. Bei Pannen ist unklar, wer schuld ist."},
+ {id:"v4-c16", f:"Drei Vorteile des deutschen Föderalismus", b:"1. Regionale Interessen zählen mit\n2. Ähnliche Standards für alle\n3. Mehr Machtkontrolle\nBeispiel: Bayern und Bremen haben verschiedene Sorgen, beide sitzen mit am Tisch (Nr. 1)."},
+ {id:"v4-c17", f:"Vier Nachteile des deutschen Föderalismus", b:"1. Unklare Verantwortung\n2. Kleinster gemeinsamer Nenner\n3. Langsame oder blockierte Reformen\n4. Übergewicht der Regierungen gegenüber den Parlamenten\nBeispiel: Bei der Bildung zeigt der Bund auf die Länder und umgekehrt (Nr. 1)."},
+ {id:"v4-c18", f:"Wer sitzt im Bundesrat, und wie frei stimmt er ab?", b:"**Mitglieder der Landesregierungen**. Sie sind an **Weisungen gebunden**, und jedes Land stimmt nur **einheitlich** ab.\nBeispiel: Ist sich eine Koalition im Land uneins, enthält es sich meist."},
+ {id:"v4-c19", f:"Warum heißt der Bundesrat „ewiges Organ“?", b:"Er hat **keine Wahlperiode**. Er ändert sich nur Stück für Stück, wenn ein Land eine neue Regierung bekommt."},
+ {id:"v4-c20", f:"Bundesrat in Zahlen: Stimmen je Land, insgesamt, Mehrheit", b:"Je Land **3 bis 6** Stimmen, zusammen **69**. Die absolute Mehrheit sind **35**.\nBeispiel im Text: Bremen 3, Hessen 5, NRW 6"},
  {id:"v4-c21", f:"Drei Funktionen des Bundesrates", b:"1. Wahlfunktion (Hälfte der Verfassungsrichter)\n2. Öffentlichkeitsfunktion\n3. Gesetzgebungsfunktion"},
- {id:"v4-c22", f:"Zustimmungsgesetz und Einspruchsgesetz", b:"Zustimmungsgesetz: absolutes Veto, ohne Bundesrat scheitert es\nEinspruchsgesetz: aufschiebendes Veto, Bundestag kann überstimmen"},
- {id:"v4-c23", f:"Vermittlungsausschuss", b:"Wer: 16 Mitglieder aus dem Bundestag, 16 aus dem Bundesrat\nWozu: Kompromiss bei Streit über ein Gesetz\nWie: nicht öffentlich, ohne Weisungen"},
- {id:"v4-c24", f:"„Strukturbruch“ im deutschen Bundesstaat", b:"Wer: Lehmbruch\nWas: Parteienwettbewerb trifft auf den Zwang zur Zusammenarbeit.\nWann: vor allem bei gegenläufigen Mehrheiten in Bundestag und Bundesrat"},
- {id:"v4-c25", f:"Drei Merkmale der Ministerpräsidentenkonferenz (MPK)", b:"1. Regierungschefs der 16 Länder, dauerhaft seit 1954\n2. Kein Verfassungsorgan\n3. Beschlüsse politisch bindend, rechtlich nicht"},
- {id:"v4-c26", f:"Warum gilt die MPK als „Nebenregierung“?", b:"Was: „zweite nationale Politikarena“, informelle Verhandlungen der Regierungen\nProblem: Parlamente bleiben außen vor\nBeispiel im Text: Corona-Beschlüsse 2020/21"},
- {id:"v4-c27", f:"Wahl des Bundespräsidenten", b:"Wer: Bundesversammlung (halb Bundestag, halb von den Landtagen gewählt)\nWie lange: fünf Jahre, eine Wiederwahl"},
- {id:"v4-c28", f:"Warum hat der Bundespräsident so wenig Macht?", b:"Grund: Lehre aus Weimar\nFrüher: Volkswahl, Notverordnungen, Auflösung des Reichstags\nHeute: vor allem Repräsentation und Integration"},
+ {id:"v4-c22", f:"Zustimmungsgesetz und Einspruchsgesetz", b:"Zustimmungsgesetz: Ohne den Bundesrat scheitert es (absolutes Veto).\nEinspruchsgesetz: Der Bundestag kann ihn überstimmen (aufschiebendes Veto)."},
+ {id:"v4-c23", f:"Was macht der Vermittlungsausschuss?", b:"Er sucht einen **Kompromiss**, wenn Bundestag und Bundesrat über ein Gesetz streiten: **16 plus 16** Mitglieder, nicht öffentlich, frei von Weisungen."},
+ {id:"v4-c24", f:"Was meint Lehmbruch mit „Strukturbruch“?", b:"Im Bundestag herrscht **Wettbewerb** der Parteien, im Bundesstaat der **Zwang zur Einigung**. Beides passt schlecht zusammen.\nBeispiel: Die Opposition im Bund hat im Bundesrat die Mehrheit und kann bremsen."},
+ {id:"v4-c25", f:"Was ist die Ministerpräsidentenkonferenz (MPK)?", b:"Das Treffen der **16 Länderchefs** seit 1954. Sie ist **kein Verfassungsorgan**. Ihre Beschlüsse binden politisch, nicht rechtlich."},
+ {id:"v4-c26", f:"Warum gilt die MPK als „Nebenregierung“?", b:"Die Regierungen einigen sich **informell unter sich**, die **Parlamente bleiben außen vor**.\nBeispiel im Text: Corona-Beschlüsse 2020/21"},
+ {id:"v4-c27", f:"Wer wählt den Bundespräsidenten, und für wie lange?", b:"Die **Bundesversammlung**: halb Bundestag, halb von den Landtagen gewählte Mitglieder. Für **fünf Jahre**, eine Wiederwahl ist möglich."},
+ {id:"v4-c28", f:"Warum hat der Bundespräsident so wenig Macht?", b:"Lehre aus **Weimar**: Dort konnte der Präsident Notverordnungen erlassen und den Reichstag auflösen. Heute **repräsentiert und verbindet** er vor allem."},
  {id:"v4-c29", f:"Vier Teile der Gestaltungsmacht des Bundespräsidenten", b:"1. Staatsnotar (unterschreibt Gesetze)\n2. Schlägt den Kanzler vor\n3. Ernennt und entlässt\n4. Begnadigt"},
- {id:"v4-c30", f:"Diskursive Macht des Bundespräsidenten", b:"Was: wirkt durch die „Kraft des Wortes“\nWozu: Integration über Parteigrenzen hinweg\nBeispiel im Text: von Weizsäcker, 8. Mai als „Tag der Befreiung“ (1985)"},
+ {id:"v4-c30", f:"Was ist die diskursive Macht des Bundespräsidenten?", b:"Er wirkt durch die **„Kraft des Wortes“** und verbindet über Parteigrenzen hinweg.\nBeispiel im Text: von Weizsäcker nennt den 8. Mai 1985 einen „Tag der Befreiung“"},
  {id:"v4-c31", f:"Reservemacht: drei Krisenfälle des Bundespräsidenten", b:"1. Kanzler nur mit relativer Mehrheit gewählt\n2. Vertrauensfrage gescheitert\n3. Gesetzgebungsnotstand"},
- {id:"v4-c32", f:"Geteilte und geschlossene Exekutive", b:"Geteilt: Staatsoberhaupt und Regierungschef sind zwei Personen\nGeschlossen: beides in einer Person\nBeispiel: Deutschland (geteilt), USA (geschlossen)"}
+ {id:"v4-c32", f:"Geteilte und geschlossene Exekutive", b:"Geteilt: Staatsoberhaupt und Regierungschef sind zwei Personen.\nGeschlossen: Beides liegt in einer Hand.\nBeispiel: Deutschland (geteilt), USA (geschlossen)"}
 ];
 Object.assign(CARD_CTX,{
  "v4-c01":"Grundgesetz","v4-c02":"Grundgesetz","v4-c03":"Zusammenspiel der Organe","v4-c04":"Gewaltenteilung","v4-c05":"Steffani","v4-c06":"Steffani","v4-c07":"Gewaltenteilung","v4-c08":"Staatsaufbau",

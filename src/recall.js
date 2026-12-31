@@ -23,12 +23,11 @@ function optOrder(c){ let h=dayStart()/864e5|0; for(const ch of c.q) h=(h*31+ch.
 /* Eine Frage: erst nur die Frage, dann auf Wunsch die Auswahl */
 function qBlock(c,key,a,shown,first){
   const opts= a!==undefined || shown;
-  return `<div class="qb" style="margin-top:${first?4:18}px"><p style="margin:0"><b>${inl(c.q)}</b></p>
+  return `<div class="qb"${first?"":' style="margin-top:20px"'}><p style="margin:0"><b>${inl(c.q)}</b></p>
     ${opts?`<div class="mc">${optOrder(c).map(k=>{ const o=c.o[k], cls=a===undefined?"":(k===c.a?"r":(k===a?"w":""));
         return `<button data-q="${key}" data-k="${k}" class="${cls}" ${a!==undefined?"disabled":""}>${inl(o)}</button>`; }).join("")}
         ${a===undefined?`<button data-q="${key}" data-k="-1" class="idk">Weiß ich nicht</button>`:""}</div>`
-      :`<p class="hint" style="margin:4px 0 8px">Erst selbst überlegen, dann Auswahl zeigen.</p>
-        <div class="row"><button class="btn small" data-show="${key}">Auswahl zeigen</button><button class="btn ghost small" data-q="${key}" data-k="-1">Weiß ich nicht</button></div>`}
+      :`<div class="row"><button class="btn ghost small" data-show="${key}">Auswahl zeigen</button><button class="qlink" data-q="${key}" data-k="-1">Weiß ich nicht</button></div>`}
     ${a!==undefined?feedback(c,a):""}</div>`;
 }
 const qSeenAny=()=>allQuestions().some(q=>lessonState(q.lid));
@@ -50,15 +49,13 @@ function renderRecall(){
   const q=L[R.i], c=q.c, ch=chOf(q.n), a=R.ans, done=a!==undefined; if(!done) R.st0=qInfo(q.id); const st=R.st0;
   const ok=done&&a===c.a, why=done&&a>=0&&c.w&&c.w[a];
   qcRender({
-    eye:`${cur.mx?"Verständnisfrage · "+chLabel(q.n):`Frage ${R.i+1} von ${L.length}`}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
-    ctx:`Sitzung ${ch.no} · ${q.lt}`, front:inl(c.q),
+    eye:`${cur.mx?`Frage ${cur.mx.i+1} von ${cur.mx.list.length} · `:""}${chLabel(q.n)}${st?lvlDots(st.b):` <span class="lvnew">neu</span>`}`,
+    front:inl(c.q),
     phase:done?"done":R.shown?"open":"front", idk:true,
     opts:optOrder(c).map(k=>({k:String(k),l:c.o[k]})),
     ok:!done?undefined:a===-1?null:ok,
-    verdict:!done?null:ok?{t:"Richtig.",s:[inl(c.o[c.a])]}
-      :a===-1?{t:"Nicht gewusst.",s:[`Richtig ist: ${inl(c.o[c.a])}`,"Die Frage kommt morgen noch einmal."]}
-      :{t:"Falsch.",s:[`Du: ${inl(c.o[a])}`,`Richtig: ${inl(c.o[c.a])}`]},
-    why:done?`${why?`<p><b>Warum nicht:</b> ${inl(why)}</p>`:""}<p>${inl(c.ex)}</p>`:"",
+    verdict:!done?null:ok?{t:"Richtig",s:[]}:{t:a===-1?"Die Lösung":"Nicht ganz",s:[inl(c.o[c.a])]},   /* 31.12.: Lösung nur, wenn sie nicht gewusst war */
+    why:done?`<p>${inl(c.ex)}</p>${why?`<p class="leise">Deine Wahl „${inl(c.o[a])}“: ${inl(why)}</p>`:""}`:"",
     more:done?`<button class="qlink" id="rLes">Zur Lektion</button>`:"",
     next:cur.mx||R.i<L.length-1?"Weiter":"Auswertung",
     reveal:()=>{ R.shown=true; renderRecall(); }, hide:()=>{ R.shown=false; renderRecall(); },

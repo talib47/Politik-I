@@ -8,47 +8,6 @@ UPLOADS.push({c:"vl", ch:1, known:true, src:"Vorlesungsplan (Folien 3–6) und F
  {k:"Lektüre", t:"Lauth 2015", ok:true}, {k:"Lektüre", t:"Merkel 2013", ok:true}]});
 chOf(1).lit="Lektüre: Patzelt (2023, S. 11–36 und 111–367), Lauth (2015), Merkel (2013). Selbstlernphase am 22. und 29.10. mit Fragen und Essay-Aufgabe auf Acemate.";
 
-/* Kleine Schaubilder (Farben über CSS-Variablen, funktionieren hell und dunkel) */
-const FIG_EASTON=`<svg viewBox="0 0 360 210" role="img" aria-label="Eastons Systemmodell" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <rect x="4" y="4" width="352" height="160" rx="10" style="fill:none;stroke:var(--line);stroke-dasharray:4 4"/>
-  <text x="180" y="20" text-anchor="middle" style="fill:var(--muted)">Umwelt (environment)</text>
-  <rect x="16" y="44" width="70" height="78" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="51" y="68" text-anchor="middle" style="fill:var(--ink);font-weight:600">Inputs</text>
-  <text x="51" y="88" text-anchor="middle" style="fill:var(--ink)">Forderungen</text>
-  <text x="51" y="104" text-anchor="middle" style="fill:var(--ink)">Unterstützung</text>
-  <rect x="125" y="44" width="110" height="78" rx="8" style="fill:var(--surface);stroke:var(--ink)"/>
-  <text x="180" y="80" text-anchor="middle" style="fill:var(--ink);font-weight:600">Politisches</text>
-  <text x="180" y="96" text-anchor="middle" style="fill:var(--ink);font-weight:600">System</text>
-  <rect x="274" y="44" width="70" height="78" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="309" y="68" text-anchor="middle" style="fill:var(--ink);font-weight:600">Outputs</text>
-  <text x="309" y="88" text-anchor="middle" style="fill:var(--ink)">Entschei-</text>
-  <text x="309" y="104" text-anchor="middle" style="fill:var(--ink)">dungen</text>
-  <path d="M88 83 H121" style="stroke:var(--ink);stroke-width:2"/><path d="M121 78 l6 5 -6 5z" style="fill:var(--ink)"/>
-  <path d="M237 83 H270" style="stroke:var(--ink);stroke-width:2"/><path d="M270 78 l6 5 -6 5z" style="fill:var(--ink)"/>
-  <path d="M309 124 V146 H51 V128" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4"/><path d="M46 130 l5 -7 5 7z" style="fill:var(--accent)"/>
-  <text x="180" y="141" text-anchor="middle" style="fill:var(--accent);font-weight:600">Rückkopplung (feedback)</text>
-  <text x="51" y="186" text-anchor="middle" style="fill:var(--ink);font-weight:600">Soziale Legit.</text>
-  <text x="51" y="201" text-anchor="middle" style="fill:var(--muted)">Zustimmung</text>
-  <text x="180" y="186" text-anchor="middle" style="fill:var(--ink);font-weight:600">Input-Legitimation</text>
-  <text x="180" y="201" text-anchor="middle" style="fill:var(--muted)">demokratische Verfahren</text>
-  <text x="309" y="186" text-anchor="middle" style="fill:var(--ink);font-weight:600">Output-Legit.</text>
-  <text x="309" y="201" text-anchor="middle" style="fill:var(--muted)">Problemlösung</text>
-</svg>`;
-const FIG_EMBEDDED=`<svg viewBox="0 0 360 250" role="img" aria-label="Embedded Democracy nach Merkel" style="width:100%;max-width:440px;display:block;margin:10px auto;font:11.5px var(--sans)">
-  <ellipse cx="180" cy="128" rx="176" ry="120" style="fill:var(--bg);stroke:var(--line)"/>
-  <ellipse cx="180" cy="134" rx="148" ry="96" style="fill:var(--surface);stroke:var(--line)"/>
-  <ellipse cx="180" cy="140" rx="120" ry="72" style="fill:var(--accent-soft);stroke:var(--accent)"/>
-  <text x="180" y="24" text-anchor="middle" style="fill:var(--muted)">Ökonomische Voraussetzungen / soziale Gerechtigkeit</text>
-  <text x="180" y="52" text-anchor="middle" style="fill:var(--muted)">Zivilgesellschaft</text>
-  <text x="180" y="82" text-anchor="middle" style="fill:var(--accent);font-weight:600">Staatlichkeit</text>
-  <ellipse cx="180" cy="142" rx="34" ry="18" style="fill:var(--accent)"/>
-  <text x="180" y="146" text-anchor="middle" style="fill:var(--accent-ink);font-weight:700">A Wahlen</text>
-  <text x="112" y="112" text-anchor="middle" style="fill:var(--ink)">C Bürgerliche</text><text x="112" y="126" text-anchor="middle" style="fill:var(--ink)">Rechte</text>
-  <text x="248" y="112" text-anchor="middle" style="fill:var(--ink)">B Politische</text><text x="248" y="126" text-anchor="middle" style="fill:var(--ink)">Freiheiten</text>
-  <text x="112" y="168" text-anchor="middle" style="fill:var(--ink)">D Horizontale</text><text x="112" y="182" text-anchor="middle" style="fill:var(--ink)">Verantwortlichkeit</text>
-  <text x="248" y="168" text-anchor="middle" style="fill:var(--ink)">E Effektive</text><text x="248" y="182" text-anchor="middle" style="fill:var(--ink)">Regierungsgewalt</text>
-</svg>`;
-
 LESSONS[1]=[
 {id:"v1-1", t:"Was ist Politik?", html:`
 <p>Politik ist nicht nur das, was im Bundestag passiert. Schwanholz beginnt mit zwei Bildern: dem Bundespräsidenten, der mit Familien in einer Schlange im Wahllokal steht, und einer Großdemonstration gegen Stuttgart 21. Beides ist Politik. Was haben die beiden Bilder gemeinsam?</p>
@@ -68,6 +27,7 @@ check:[
 ]},
 {id:"v1-2", t:"Polity, Politics, Policy", html:`
 <p>Das Deutsche hat ein Wort für Politik, das Englische drei. Die Politikwissenschaft nutzt diese drei Wörter, um Politik in drei Dimensionen zu zerlegen: die <b>Dreifachgliederung des Politischen</b>.</p>
+${fig("ppp")}
 <table class="kvq">
 <tr><th>Dimension</th><th>Was gemeint ist</th><th>Stichworte</th></tr>
 <tr><td><b>Polity</b></td><td>Form: das Regelwerk für Politik, die Grundlagen des Gemeinwesens</td><td>Verfassung, Staat, politisches System</td></tr>
@@ -110,7 +70,7 @@ check:[
 <div><span class="ml">Eng: Zentrales Politisches Entscheidungssystem (ZPES)</span><span>Nur die Institutionen, die verbindlich entscheiden. Formal-institutionenbezogene Sicht.</span></div>
 <div><span class="ml">Weit: ZPES plus angrenzende Akteure</span><span>Dazu Parteien, Wirtschaftsakteure, Verbände und andere Interessengruppen. Inhaltlich-prozessbezogene Sicht.</span></div></div></div>
 <h3>Eastons Systemmodell</h3>
-${FIG_EASTON}
+${fig("easton")}
 <p>David Easton betrachtet das politische System wie eine Maschine in einer Umwelt:</p>
 <ul><li><b>Inputs</b> kommen aus der Umwelt: <b>Forderungen</b> (demands) und <b>Unterstützung</b> (support).</li>
 <li>Das <b>politische System</b> verarbeitet sie zu <b>Entscheidungen</b> (decisions).</li>
@@ -159,6 +119,7 @@ check:[
 <li><b>Linz (1975)</b> unterteilt Autokratien in <b>totalitäre</b> und <b>autoritäre</b> Regime.</li>
 <li><b>Merkel (2010)</b> unterteilt Demokratien in <b>eingebettete rechtsstaatliche</b> (embedded) und <b>defekte</b> Demokratien.</li></ul>
 <h3>Kontinuum politischer Regime (Lauth et al. 2014)</h3>
+${fig("kontinuum")}
 <table class="kvq">
 <tr><th colspan="2">Demokratie-Seite</th></tr>
 <tr><td><b>Demokratie</b></td><td>repräsentativ, direkt, parlamentarisch oder präsidentiell</td></tr>
@@ -231,16 +192,8 @@ check:[
 {id:"v1-8", t:"Embedded Democracy und defekte Demokratien", html:`
 <p>Merkels Konzept der <b>Embedded Democracy</b> (2010) ist ein Messkonzept für die <b>Qualität</b> von Demokratien. Das ist sehr wahrscheinlich Essay-Stoff.</p>
 <div class="merk"><b>Idee</b>Stabile rechtsstaatliche Demokratien sind <b>doppelt eingebettet</b>: <b>intern</b> (die Teilregime stützen sich gegenseitig) und <b>extern</b> (durch ihr Umfeld). Annahme: So ist die Demokratie gegen äußere und innere Schocks geschützt.</div>
-${FIG_EMBEDDED}
-<h3>Interne Einbettung: fünf Teilregime</h3>
-<table class="kvq">
-<tr><td><b>A</b></td><td>Wahlregime</td></tr>
-<tr><td><b>B</b></td><td>Politische Freiheiten (Teilhaberechte)</td></tr>
-<tr><td><b>C</b></td><td>Bürgerliche Rechte</td></tr>
-<tr><td><b>D</b></td><td>Horizontale Verantwortlichkeit (Gewaltenkontrolle)</td></tr>
-<tr><td><b>E</b></td><td>Effektive Regierungsgewalt</td></tr></table>
-<h3>Externe Einbettung</h3>
-<p>Staatlichkeit, Zivilgesellschaft, ökonomische Voraussetzungen und soziale Gerechtigkeit.</p>
+${fig("embedded")}
+<p><b>Die Fachwörter fürs Essay:</b> A Wahlregime, B politische Freiheiten (Teilhaberechte), C bürgerliche Rechte, D horizontale Verantwortlichkeit (Gewaltenkontrolle), E effektive Regierungsgewalt. Außen: Staatlichkeit, Zivilgesellschaft, ökonomische Voraussetzungen und soziale Gerechtigkeit.</p>
 <h3>Wozu das Konzept?</h3>
 <ul><li>„Qualität“ von Demokratie genauer bestimmen</li><li>Länder vergleichen und Demokratiedefekte identifizieren</li><li>systematisch beobachten, wie einzelne Teilsysteme „infiziert“ werden</li><li>Aushöhlung der Demokratie und schleichende Autokratisierung erkennen</li></ul>
 <div class="litbox"><b>Lektüre: vier Typen defekter Demokratie (Merkel 2013)</b>
@@ -259,34 +212,34 @@ check:[
 ];
 
 CARDS[1]=[
- {id:"v1-c01", f:"Politik nach Bernauer et al. (2009)", b:"Was: soziales Handeln\nAusgerichtet auf: Entscheidungen und Steuerungsmechanismen, die allgemein verbindlich sind\nWirkung: regeln das Zusammenleben von Menschen\nBeispiel: Die Schulkonferenz beschließt eine Handyregel, die für alle gilt, auch für die, die dagegen waren."},
- {id:"v1-c02", f:"Vier Merkmale politischer Realität", b:"1. Ebenen (lokal bis international)\n2. Akteure (individuell und kollektiv)\n3. Institutionen und Organe\n4. Verfahren"},
- {id:"v1-c03", f:"Polity, Politics, Policy", b:"Polity: Form, Regelwerk (Verfassung, Staat, politisches System)\nPolitics: Prozess (Interesse, Akteur, Kommunikation, Legitimation, Macht)\nPolicy: Inhalt, Handlungsprogramme (Problem, Programm, Erfolg)\nBeispiel: Schulgesetz NRW (Polity), Streit im Landtag über G8 oder G9 (Politics), die Rückkehr zu G9 (Policy)"},
- {id:"v1-c04", f:"Sechs Arten wissenschaftlicher Aussagen", b:"1. Beschreibungen\n2. Aussagen über Zusammenhänge\n3. Erklärungen\n4. Prognosen\n5. Werturteile\n6. Empfehlungen oder Handlungsanweisungen"},
- {id:"v1-c05", f:"Politikwissenschaft nach Schmidt (2010)", b:"Was: wissenschaftliche Beschreibung, Erklärung oder Prognose\nGegenstand: politische Phänomene\nGrundlage: wissenschaftlich fundierte Analysen"},
- {id:"v1-c06", f:"Gütekriterien politikwissenschaftlicher Forschung", b:"Systematik\nGeneralisierbarkeit\nIdentifikation von Kausalmechanismen\nReliabilität (Verlässlichkeit)\nValidität (Gültigkeit)"},
- {id:"v1-c07", f:"Fünf Teilgebiete der Politikwissenschaft", b:"1. Politische Theorie / Ideengeschichte\n2. Internationale Beziehungen / EU\n3. Vergleichende PoWi / Regierungslehre\n4. Politisches System der BRD\n5. Sozialwissenschaftliche Methoden"},
- {id:"v1-c54", f:"Welche zwei Teilgebiete behandelt die Vorlesung von Schwanholz?", b:"Vergleichende PoWi / Regierungslehre\nPolitisches System der BRD"},
- {id:"v1-c08", f:"Politisches System nach Parsons", b:"Was: ein Subsystem der Gesellschaft\nSpezialisiert auf: Zielverfolgung und politische Steuerung"},
- {id:"v1-c09", f:"Enger vs. weiter Begriff des politischen Systems", b:"Umfang: nur ZPES / ZPES plus Parteien, Verbände, Wirtschaftsakteure\nSichtweise: formal-institutionenbezogen / inhaltlich-prozessbezogen"},
- {id:"v1-c10", f:"Eastons Systemmodell: die fünf Bausteine", b:"Inputs: Forderungen (demands) und Unterstützung (support)\nSystem: verarbeitet zu Entscheidungen\nOutputs: wirken auf die Umwelt\nFeedback: Rückkopplung auf neue Inputs\nUmwelt: umgibt das Ganze\nBeispiel: Eltern fordern mehr Lehrkräfte (Input), der Landtag beschließt Stellen (Output), an der Schule wird es spürbar, neue Forderungen folgen (Feedback)"},
- {id:"v1-c11", f:"Drei Formen der Legitimation (Easton-Folie)", b:"Soziale Legitimation: Zustimmung durch die Bürger\nInput-Legitimation: demokratische Verfahren\nOutput-Legitimation: erfolgreiche Problembearbeitung\nBeispiel: Eine Landesregierung, die den Unterrichtsausfall spürbar senkt, gewinnt Output-Legitimation."},
- {id:"v1-c12", f:"Almond/Powell: drei Funktionsebenen", b:"Systemfunktionen: Sozialisierung, Rekrutierung, Kommunikation\nProzessfunktionen: Interessenartikulation, Interessenaggregation, Policy-making, Implementierung\nPolicy-Funktionen: Steuern, Regulierung, Verteilung"},
- {id:"v1-c13", f:"Almond/Powell: Strukturen und ihre Aufgabe", b:"Parteien: Interessenaggregation\nVerbände: Interessenartikulation\nParlament, Regierung: Policy-making\nVerwaltung, Justiz: Implementierung und Überprüfung"},
- {id:"v1-c14", f:"Kernunterschied Demokratie und Autokratie", b:"In Demokratien ist der Gesetzgeber selbst den Gesetzen unterworfen, in Autokratien nicht.\nBeispiel: Auch der Bundestag ist an das Grundgesetz gebunden; das Bundesverfassungsgericht kann seine Gesetze kippen."},
- {id:"v1-c15", f:"Dichotome Typenlehre", b:"Alle Nicht-Demokratien sind Autokratien.\n„Democracy is the opposite of autocracy“ (Jaggers/Gurr 1995)."},
- {id:"v1-c16", f:"Wer unterteilt was?", b:"Linz (1975): Autokratien in totalitäre und autoritäre Regime\nMerkel (2010): Demokratien in eingebettete und defekte Demokratien"},
- {id:"v1-c17", f:"Lauth: drei Dimensionen der Demokratie", b:"1. Politische Freiheit\n2. Politische Gleichheit\n3. Politische und rechtliche Kontrolle"},
-  {id:"v1-c53", f:"Lauth: Wie ausgeprägt sind die drei Dimensionen in Demokratie, autoritärem und totalitärem Regime?", b:"Demokratie: alle drei gegeben\nAutoritäres Regime: nur teilweise\nTotalitäres Regime: nicht gegeben\nBeispiel: Wahlen mit zugelassener, aber gegängelter Opposition sprechen für „teilweise“, also autoritär"},
- {id:"v1-c18", f:"Kontinuum politischer Regime (Lauth et al. 2014)", b:"1. Demokratie\n2. Defekte Demokratie\n3. Schwach autoritäres Regime\n4. Stark autoritäres Regime\n5. Totalitäres Regime"},
- {id:"v1-c19", f:"Formen defekter Demokratie in Lauths Tabelle", b:"Illiberale Demokratie\nDelegative Demokratie\nExklusive Demokratie"},
- {id:"v1-c20", f:"Demokratiedefinition nach Lauth (2006): fünf Kernelemente", b:"Rechtsstaatliche Herrschaftsform\nSelbstbestimmung im Sinne der Volkssouveränität\nBeteiligung an der Besetzung der Entscheidungspositionen in freien, kompetitiven, fairen Verfahren\nChance auf kontinuierliche Einflussnahme\nKontrolle der politischen Herrschaft"},
- {id:"v1-c21", f:"Prozedurale vs. materielle Demokratievorstellung", b:"Blick auf: Verfahren der Beteiligung / Inhalte und Ergebnisse\nBeispiele: Rekrutierung, Kontrolle der Exekutive, Partizipation / gerechte Verteilung\nWirkung: weitaus wirkungsmächtiger / weniger verbreitet"},
- {id:"v1-c22", f:"Dahls acht Garantien (1971)", b:"1. Assoziations- und Koalitionsfreiheit\n2. Meinungsfreiheit\n3. Aktives Wahlrecht\n4. Passives Wahlrecht\n5. Konkurrenz der Eliten um Stimmen\n6. Pluralistische Informationsquellen\n7. Freie und faire Wahlen\n8. Regierungspolitik hängt von Wählerpräferenzen ab"},
- {id:"v1-c23", f:"Merkels sechs Herrschaftsdimensionen (2010)", b:"1. Legitimation\n2. Zugang\n3. Monopol\n4. Struktur\n5. Anspruch\n6. Weise"},
- {id:"v1-c24", f:"Embedded Democracy: fünf Teilregime", b:"A: Wahlregime\nB: Politische Freiheiten\nC: Bürgerliche Rechte\nD: Horizontale Verantwortlichkeit\nE: Effektive Regierungsgewalt"},
- {id:"v1-c25", f:"Embedded Democracy: drei externe Einbettungen", b:"Staatlichkeit\nZivilgesellschaft\nÖkonomische Voraussetzungen und soziale Gerechtigkeit"},
- {id:"v1-c26", f:"Wozu dient das Konzept Embedded Democracy?", b:"Qualität von Demokratie genauer bestimmen\nLänder vergleichen, Defekte identifizieren\nInfizierung einzelner Teilsysteme beobachten\nAushöhlung und schleichende Autokratisierung erkennen"}
+ {id:"v1-c01", f:"Wann ist etwas Politik? (Bernauer et al. 2009)", b:"Politik ist **soziales Handeln**, das auf **allgemein verbindliche** Entscheidungen und Steuerung zielt. Sie regeln das **Zusammenleben** von Menschen.\nBeispiel: Die Schulkonferenz beschließt eine Handyregel. Sie gilt für alle, auch für die, die dagegen waren."},
+ {id:"v1-c02", f:"Vier Merkmale politischer Realität: Woran erkennt man Politik?", b:"1. Ebenen: vom Stadtrat bis zur UNO\n2. Akteure: einzelne Personen und Gruppen\n3. Institutionen: etwa Regierung, Parlament, Gericht\n4. Verfahren: etwa Wahl und Gesetzgebung"},
+ {id:"v1-c03", f:"Polity, Politics, Policy: Was ist was?", b:"Polity (Form): der Rahmen, also Regeln und Institutionen\nPolitics (Prozess): das Ringen um Entscheidungen\nPolicy (Inhalt): das Ergebnis, das beschlossene Programm\nBeispiel: Das Schulgesetz regelt, wer entscheidet (Polity). Parteien streiten über G8 oder G9 (Politics). G9 kommt zurück (Policy)."},
+ {id:"v1-c04", f:"Sechs Arten wissenschaftlicher Aussagen", b:"1. Beschreibung: Was ist?\n2. Zusammenhang: Was tritt zusammen auf?\n3. Erklärung: Warum?\n4. Prognose: Was wird passieren?\n5. Werturteil: Ist das gut?\n6. Empfehlung oder Handlungsanweisung: Was soll man tun?"},
+ {id:"v1-c05", f:"Was macht Politikwissenschaft? (Schmidt 2010)", b:"Sie **beschreibt, erklärt und prognostiziert** Politik, und zwar mit **wissenschaftlichen Methoden** statt nach Gefühl.\nBeispiel: Wie viele gingen wählen (beschreiben)? Warum so viele (erklären)? Wie viele werden es nächstes Mal sein (prognostizieren)?"},
+ {id:"v1-c06", f:"Fünf Gütekriterien: Woran erkennt man gute Forschung?", b:"1. Systematik: geplantes Vorgehen\n2. Generalisierbarkeit: gilt über den Einzelfall hinaus\n3. Kausalmechanismus: zeigt, wie die Ursache wirkt\n4. Reliabilität: Wiederholung ergibt dasselbe\n5. Validität: misst, was gemessen werden soll\nBeispiel: Eine Waage, die immer 2 kg zu viel zeigt, ist reliabel, aber nicht valide."},
+ {id:"v1-c07", f:"Fünf Teilgebiete der Politikwissenschaft", b:"1. Politische Theorie und Ideengeschichte\n2. Internationale Beziehungen und EU\n3. Vergleichende Politikwissenschaft\n4. Politisches System der BRD\n5. Sozialwissenschaftliche Methoden"},
+ {id:"v1-c54", f:"Welche zwei Teilgebiete behandelt die Vorlesung von Schwanholz?", b:"Vergleichende Politikwissenschaft und das politische System der BRD: **Deutschland im Vergleich** mit anderen Ländern."},
+ {id:"v1-c08", f:"Welche Aufgabe hat das politische System in der Gesellschaft? (Parsons)", b:"Es ist ein **Subsystem der Gesellschaft**. Seine Aufgabe: gemeinsame **Ziele setzen und verfolgen**, also steuern.\nBeispiel: Die Wirtschaft stellt Güter her, die Politik entscheidet, ob es einen Mindestlohn gibt."},
+ {id:"v1-c09", f:"Politisches System: enger und weiter Begriff", b:"Eng: nur die Institutionen, die verbindlich entscheiden (ZPES)\nWeit: dazu alle, die mitwirken, etwa Parteien, Verbände, Wirtschaft\nBeispiel: Die Bundesregierung gehört zu beiden, der ADAC nur zum weiten Begriff."},
+ {id:"v1-c10", f:"Eastons Systemmodell: Zeichne den Kreislauf im Kopf nach.", b:"Forderungen und Unterstützung (**Input**) kommen ins **System**, das entscheidet. Die Entscheidung (**Output**) wirkt auf die Umwelt und löst neue Forderungen aus (**Feedback**).\nBeispiel: Eltern fordern Lehrkräfte, der Landtag schafft Stellen, die Schulen spüren es, neue Wünsche folgen."},
+ {id:"v1-c11", f:"Drei Quellen der Legitimation: Woher bekommt Politik Anerkennung?", b:"1. Soziale Legitimation: Die Bürger stimmen zu\n2. Input-Legitimation: Das Verfahren ist demokratisch\n3. Output-Legitimation: Die Politik löst Probleme\nBeispiel: Sinkt der Unterrichtsausfall spürbar, gewinnt die Landesregierung Output-Legitimation."},
+ {id:"v1-c12", f:"Almond und Powell: Welche drei Ebenen von Funktionen gibt es?", b:"1. Systemfunktionen halten das System am Laufen: Sozialisierung, Rekrutierung, Kommunikation\n2. Prozessfunktionen führen zur Entscheidung: Interessen äußern, bündeln, entscheiden, umsetzen\n3. Policy-Funktionen wirken nach außen: Steuern erheben, regulieren, verteilen"},
+ {id:"v1-c13", f:"Vom Wunsch zum Gesetz: Wer macht was? (Almond/Powell)", b:"1. Verbände äußern Interessen (Artikulation)\n2. Parteien bündeln sie (Aggregation)\n3. Parlament und Regierung entscheiden (Policy-making)\n4. Verwaltung und Justiz setzen um und prüfen\nBeispiel: Die GEW fordert kleinere Klassen, eine Partei nimmt es ins Programm auf, der Landtag beschließt, die Schulämter setzen um."},
+ {id:"v1-c14", f:"Was unterscheidet Demokratie und Autokratie im Kern?", b:"In der Demokratie ist der **Gesetzgeber selbst an die Gesetze gebunden**, in der Autokratie nicht.\nBeispiel: Das Bundesverfassungsgericht kann ein Gesetz des Bundestages kippen."},
+ {id:"v1-c15", f:"Was heißt „dichotome“ Typenlehre?", b:"Es gibt nur **zwei Schubladen**: Was keine Demokratie ist, ist eine Autokratie (Jaggers/Gurr 1995).\nBeispiel: Ein Land mit unfairen Wahlen landet bei „Autokratie“, ein Dazwischen gibt es nicht."},
+ {id:"v1-c16", f:"Wer teilt was auf? Linz und Merkel", b:"Linz (1975): Autokratien in totalitäre und autoritäre\nMerkel (2010): Demokratien in eingebettete und defekte\nBeispiel: Spanien unter Franco war für Linz autoritär, nicht totalitär."},
+ {id:"v1-c17", f:"Drei Dimensionen der Demokratie (Lauth)", b:"1. Freiheit\n2. Gleichheit\n3. Kontrolle\nBeispiel: Du darfst demonstrieren (Freiheit), jede Stimme zählt gleich (Gleichheit), Gerichte prüfen die Regierung (Kontrolle)."},
+  {id:"v1-c53", f:"Lauth: Wie stark sind Freiheit, Gleichheit und Kontrolle je Regime?", b:"1. Demokratie: alle drei gegeben\n2. Autoritäres Regime: nur teilweise\n3. Totalitäres Regime: gar nicht\nBeispiel: Opposition ist zugelassen, wird aber gegängelt: „teilweise“, also autoritär."},
+ {id:"v1-c18", f:"Fünf Stufen von frei bis unfrei (Lauth et al. 2014)", b:"1. Demokratie\n2. Defekte Demokratie\n3. Schwach autoritär\n4. Stark autoritär\n5. Totalitär"},
+ {id:"v1-c19", f:"Drei Formen defekter Demokratie: Was ist jeweils kaputt? (Lauth)", b:"1. Illiberal: Rechtsstaat und Freiheitsrechte\n2. Delegativ: Kontrolle durch Parlament und Justiz\n3. Exklusiv: Wahlrecht für alle"},
+ {id:"v1-c20", f:"Demokratie nach Lauth (2006): Nenne die fünf Bausteine.", b:"1. Rechtsstaat\n2. Volkssouveränität: Das Volk bestimmt selbst\n3. Freie, faire, kompetitive Wahlen\n4. Kontinuierliche Einflussnahme, auch zwischen den Wahlen\n5. Kontrolle der Macht"},
+ {id:"v1-c21", f:"Prozedurale und materielle Demokratie", b:"Prozedural: Es zählt, wie entschieden wird. Diese Sicht hat sich durchgesetzt.\nMateriell: Es zählt, was herauskommt, etwa gerechte Verteilung.\nBeispiel: Freie Wahl, aber große Armut: prozedural demokratisch, materiell mangelhaft."},
+ {id:"v1-c22", f:"Dahls acht Garantien (1971): Nenne sie in drei Gruppen.", b:"1. Meinung bilden: Assoziations- und Koalitionsfreiheit, Meinungsfreiheit, vielfältige Informationsquellen\n2. Wählen: aktives und passives Wahlrecht, Konkurrenz um Stimmen, freie und faire Wahlen\n3. Wirkung haben: Die Politik der Regierung hängt von den Wählern ab\nBeispiel: Gewählt wird, aber es gibt nur Staatsfernsehen: Gruppe 1 fehlt."},
+ {id:"v1-c23", f:"Merkels sechs Fragen an jede Herrschaft (2010)", b:"1. Legitimation: Wer rechtfertigt sie?\n2. Zugang: Wer kommt an die Macht?\n3. Monopol: Wer entscheidet bindend?\n4. Struktur: Auf wie viele ist sie verteilt?\n5. Anspruch: Wie weit reicht sie ins Leben?\n6. Weise: Wie wird sie ausgeübt?"},
+ {id:"v1-c24", f:"Embedded Democracy: Welches Teilregime steht in der Mitte, welche vier stützen es?", b:"A: Wahlregime\nB: Politische Freiheiten\nC: Bürgerliche Rechte\nD: Horizontale Verantwortlichkeit\nE: Effektive Regierungsgewalt"},
+ {id:"v1-c25", f:"Embedded Democracy: Welche drei Hüllen schützen die Demokratie von außen?", b:"1. Staatlichkeit\n2. Zivilgesellschaft\n3. Wirtschaftliche Voraussetzungen und soziale Gerechtigkeit\nBeispiel: Vereine, die Missstände öffentlich machen, gehören zur Zivilgesellschaft."},
+ {id:"v1-c26", f:"Wozu dient das Konzept Embedded Democracy?", b:"Es **misst die Qualität** einer Demokratie Teil für Teil. So sieht man **Defekte** früh, bevor die Demokratie schleichend ausgehöhlt wird.\nBeispiel: Wahlen sind frei, aber die Regierung besetzt die Gerichte um: Teilregime D ist beschädigt."}
 ];
 
 KREUZ.push(

@@ -7,16 +7,10 @@ UPLOADS.push({c:"vl", ch:6, known:true, src:"Moodle-Screenshot (27.12.)", items:
  {k:"Lektüre", t:"Hülder: Republik der Repräsentationslücken? (Link)", ok:true}], added:"2026-12-27"});
 chOf(6).lit="Lektüre: Janis Hülder, „Republik der Repräsentationslücken?“ (Portal für Politikwissenschaft, 26.06.2026, in Moodle als Hülder_25).";
 
-const FIG_HAUS=`<svg viewBox="0 0 360 200" role="img" aria-label="Haus der demokratischen Legitimation mit drei Säulen: Repräsentation, Responsivität, kommunikative Rückbindung" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <g style="fill:none;stroke:var(--accent);stroke-width:1.5"><path d="M10 72 180 10 350 72Z"/><rect x="18" y="82" width="98" height="88" rx="6"/><rect x="131" y="82" width="98" height="88" rx="6"/><rect x="244" y="82" width="98" height="88" rx="6"/><path d="M10 180H350"/></g>
-  <g text-anchor="middle" style="fill:var(--ink)"><g style="font-weight:700"><text x="180" y="46">Demokratische</text><text x="180" y="61">Legitimation</text><text x="67" y="108">Repräsentation</text><text x="180" y="108">Responsivität</text><text x="293" y="104">kommunikative</text><text x="293" y="118">Rückbindung</text></g>
-  <g style="fill:var(--muted);font-size:11px"><text x="67" y="138">wählen</text><text x="180" y="138">reagieren</text><text x="293" y="144">ansprechen</text></g></g>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Nach Folie 7. Die drei Verben sind eine Merkhilfe von Claude.</p>`;
-
 LESSONS[6]=[
 {id:"v6-1", t:"Das Haus der Legitimation: drei Säulen", html:`
 <p>Leitfrage der Sitzung: Warum dürfen gewählte Politiker für alle entscheiden? Hülders Antwort: Sie müssen an die Bürger <b>rückgebunden</b> sein. Rückbindung ist die <b>Bedingung demokratischer Legitimation</b>.</p>
-${FIG_HAUS}
+${fig("haus")}
 <div class="merk"><b>Die drei Säulen</b><div class="mrows">
 <div><span class="ml">Repräsentation</span><span>Gewählte handeln für das Volk. Grundlage sind Wahlen.</span></div>
 <div><span class="ml">Responsivität</span><span>Sie nehmen Wünsche der Bürger auf und handeln danach, auch zwischen den Wahlen.</span></div>
@@ -190,30 +184,30 @@ check:[
 ];
 
 CARDS[6]=[
- {id:"v6-c01", f:"Drei Säulen demokratischer Legitimation (Hülder)", b:"1. Repräsentation\n2. Responsivität\n3. Kommunikative Rückbindung"},
- {id:"v6-c02", f:"Warum genügt die Wahl allein nicht?", b:"Wer: Ismayr\nWarum: Legitimation ist ein laufender Prozess.\nFolge: ständiger Austausch zwischen Regierenden und Regierten"},
- {id:"v6-c03", f:"„Exklusivitätsvorbehalt“", b:"Wer: Sarcinelli\nWas: Entscheiden dürfen nur die Gewählten.\nBedingung: freie Wahlen, die eine Korrektur ermöglichen"},
- {id:"v6-c04", f:"Fünf Wahlgrundsätze (Art. 38 GG)", b:"1. Allgemein\n2. Unmittelbar\n3. Frei\n4. Gleich\n5. Geheim"},
- {id:"v6-c05", f:"Repräsentation und Repräsentativität", b:"Repräsentation: für andere handeln\nRepräsentativität: zusammengesetzt sein wie die Bevölkerung\nBeispiel: Ein Lehrer kann Schülerinteressen vertreten (Repräsentation), ohne selbst Schüler zu sein."},
+ {id:"v6-c01", f:"Drei Säulen: Worauf ruht demokratische Legitimation? (Hülder)", b:"1. Repräsentation: Das Volk wählt Vertreter\n2. Responsivität: Vertreter reagieren auf Wünsche\n3. Kommunikative Rückbindung: Vertreter sprechen das Volk an\nMerke: Wählen, zuhören, erklären: Fehlt eins davon, wackelt das Haus."},
+ {id:"v6-c02", f:"Warum genügt die Wahl allein nicht? (Ismayr)", b:"Legitimation ist ein **laufender Prozess**. Regierende und Regierte müssen sich **ständig austauschen**.\nBeispiel: Auch zwei Jahre nach der Wahl muss die Regierung eine Rentenreform begründen."},
+ {id:"v6-c03", f:"Was meint Sarcinelli mit „Exklusivitätsvorbehalt“?", b:"**Entscheiden dürfen nur die Gewählten.** Dafür muss man sie in freien Wahlen wieder abwählen können.\nBeispiel: Eine Talkshow kann Druck machen, beschließen kann nur das Parlament."},
+ {id:"v6-c04", f:"Fünf Wahlgrundsätze (Art. 38 GG)", b:"1. Allgemein: Alle dürfen wählen\n2. Unmittelbar: Ohne Wahlleute\n3. Frei: Ohne Druck\n4. Gleich: Jede Stimme zählt gleich viel\n5. Geheim: Niemand sieht das Kreuz"},
+ {id:"v6-c05", f:"Repräsentation und Repräsentativität", b:"Repräsentation: für andere handeln\nRepräsentativität: zusammengesetzt sein wie die Bevölkerung\nBeispiel: Ein Lehrer kann Schüler vertreten (Repräsentation), ohne selbst Schüler zu sein."},
  {id:"v6-c06", f:"Der 21. Bundestag: Frauen, Jüngere, Berufe", b:"Frauen: 32,4 %\nUnter 30: 5,1 %\nOrganisation, Recht, Verwaltung: 72,9 %"},
- {id:"v6-c07", f:"Elsässer: Wie haben sich die Parlamente verändert?", b:"Weniger: Menschen mit Arbeiterhintergrund sind unterrepräsentiert\nMehr: Berufspolitiker mit kaum Berufserfahrung außerhalb der Politik"},
- {id:"v6-c08", f:"Muss der Bundestag ein Spiegelbild sein? Oschmann und Schäuble", b:"Oschmann: Ohne angemessene Vertretung ist es „Demokratiesimulation“.\nSchäuble: Ein exaktes Spiegelbild gibt es nie."},
- {id:"v6-c09", f:"Systemische Lücke", b:"Was: Wähler ohne gewählte Partei im Bundestag\nWer: Nichtwähler und Wähler gescheiterter Parteien\nBeispiel im Text: FDP 2025 mit 4,3 %"},
+ {id:"v6-c07", f:"Wie haben sich die Parlamente verändert? (Elsässer)", b:"Es gibt **weniger Menschen mit Arbeiterhintergrund** und **mehr Berufspolitiker**, die kaum außerhalb der Politik gearbeitet haben."},
+ {id:"v6-c08", f:"Muss der Bundestag ein Spiegelbild sein? Zwei Meinungen", b:"Oschmann: Ja, sonst ist es „Demokratiesimulation“.\nSchäuble: Ein exaktes Spiegelbild gibt es nie."},
+ {id:"v6-c09", f:"Was ist die systemische Lücke?", b:"Wahlberechtigte, deren Partei **nicht im Bundestag** sitzt: Nichtwähler und Wähler gescheiterter Parteien.\nBeispiel im Text: FDP 2025 mit 4,3 %"},
  {id:"v6-c10", f:"Systemische Lücke: 2013 und 2025", b:"2013: 44,2 % (Wahlbeteiligung 71,5 %)\n2025: 31,2 % (Wahlbeteiligung 82,5 %)"},
- {id:"v6-c11", f:"Responsivität", b:"Was: Politik nimmt Anliegen der Bürger auf und handelt danach.\nWann: auch zwischen den Wahlen\nBeispiel: Nach Elternprotesten ändert der Stadtrat den Schulbusplan."},
+ {id:"v6-c11", f:"Was heißt Responsivität?", b:"Die Politik **nimmt Anliegen auf und handelt danach**, auch zwischen den Wahlen.\nBeispiel: Nach Elternprotesten ändert der Stadtrat den Schulbusplan."},
  {id:"v6-c12", f:"Walter (1997): zwei Teile der Responsivität", b:"1. Aufnahmebereitschaft für Wünsche der Bürger\n2. Entsprechendes Handeln bei der Gesetzgebung"},
  {id:"v6-c13", f:"Welche zwei Studien sehen den Bundestag eher responsiv?", b:"Brettschneider (2002): responsiver als oft behauptet\nKöhler (2010): relativ gute Übereinstimmung, zumindest mit den eigenen Wählern"},
- {id:"v6-c14", f:"Elsässer, Hense, Schäfer (2017): Befund", b:"Was: Wünsche von Menschen mit geringem Einkommen wurden besonders selten umgesetzt.\nWann: 1998 bis 2015\nBegriff: ungleiche Responsivität"},
- {id:"v6-c15", f:"Mau: Warum setzen sich Ältere stärker durch?", b:"Ursache: Jüngere Jahrgänge sind kleiner.\nFolge: Sie zählen bei Wahlen weniger.\nErgebnis: Politik bevorzugt die Generation 50 plus."},
- {id:"v6-c16", f:"Kommunikative Rückbindung", b:"Wer: Hülder\nWas: Volksvertreter nehmen sprachlich direkt auf den Souverän Bezug.\nBeispiel im Text: Adenauer beruft sich 1959 auf das Interesse des ganzen Volkes."},
+ {id:"v6-c14", f:"Wessen Wünsche setzt der Bundestag seltener um? (Elsässer, Hense, Schäfer 2017)", b:"Die von Menschen mit **geringem Einkommen** (untersucht: 1998 bis 2015). Das heißt **ungleiche Responsivität**."},
+ {id:"v6-c15", f:"Warum setzen sich Ältere politisch stärker durch? (Mau)", b:"Es gibt **mehr von ihnen**. Jüngere Jahrgänge sind kleiner und zählen bei Wahlen weniger, also bevorzugt die Politik die **Generation 50 plus**.\nBeispiel: Rentenfragen entscheiden Wahlen eher als Schultoiletten."},
+ {id:"v6-c16", f:"Was ist kommunikative Rückbindung? (Hülder)", b:"Politiker nehmen in ihren Reden **direkt Bezug auf das Volk**, für das sie sprechen.\nBeispiel im Text: Adenauer beruft sich 1959 auf das Interesse des ganzen Volkes."},
  {id:"v6-c17", f:"Sarcinelli: Warum braucht Demokratie Kommunikation?", b:"1. Politik braucht Zustimmung.\n2. Also muss sie sich begründen.\n3. Also muss sie kommunizieren."},
- {id:"v6-c18", f:"Intermediäre Organisationen", b:"Was: Vermittler zwischen Bürgern und Staat\nWer: vor allem Parteien, Verbände, Medien\nWozu: bündeln und artikulieren Meinungen"},
- {id:"v6-c19", f:"„Plenardebatten sind Legitimationsdebatten“", b:"Wer: Klein (2016)\nWas: Im Plenum rechtfertigt Politik öffentlich ihr Handeln."},
+ {id:"v6-c18", f:"Was sind intermediäre Organisationen?", b:"**Vermittler zwischen Bürgern und Staat**: Parteien, Verbände, Medien. Sie bündeln Meinungen und tragen sie weiter.\nBeispiel: Ein Lehrerverband sammelt Klagen und bringt sie ins Ministerium."},
+ {id:"v6-c19", f:"Was meint Klein mit „Plenardebatten sind Legitimationsdebatten“?", b:"Im Plenum **rechtfertigt** die Politik **öffentlich**, was sie tut. Entschieden ist oft vorher.\nBeispiel: Das Ergebnis der Abstimmung steht fest, geredet wird für die Zuschauer."},
  {id:"v6-c20", f:"Legitimieren und delegitimieren im Bundestag (Hülder)", b:"Legitimieren: sich selbst auf das Volk berufen\nDelegitimieren: dem Gegner die Bindung ans Volk absprechen\nBeispiel im Text: Adenauer (legitimieren), Westerwelle (delegitimieren)"},
- {id:"v6-c21", f:"Vier Repräsentationslücken (Hülder)", b:"1. Demografisch\n2. Systemisch\n3. Inhaltlich\n4. Kommunikativ"},
- {id:"v6-c22", f:"Inhaltliche Repräsentationslücke", b:"Was: Etablierte Parteien greifen ein Problem nicht auf.\nFolge: Neue Parteien bekommen eine Chance.\nBeispiel im Text: Grüne (Umwelt), Piraten (Digitales)"},
- {id:"v6-c23", f:"Warum bindet sich die Opposition sprachlich häufiger zurück?", b:"Regierung: durch die Wahlmehrheit schon gebunden\nOpposition: gleicht das Fehlen dieser Bindung sprachlich aus\nHinweis: Hülder nennt das nur eine mögliche Erklärung."},
- {id:"v6-c24", f:"Brettschneider: Wann stärkt Responsivität die Legitimation?", b:"Bedingung: Die Bürger müssen sie wahrnehmen.\nFolge: Sie muss kommuniziert werden."}
+ {id:"v6-c21", f:"Vier Repräsentationslücken (Hülder): Wer oder was fehlt?", b:"1. Demografisch: Gruppen fehlen\n2. Systemisch: Wähler ohne Partei im Bundestag\n3. Inhaltlich: Themen fehlen\n4. Kommunikativ: Die Ansprache fehlt\nBeispiel: Kaum Handwerker im Bundestag (demografisch)."},
+ {id:"v6-c22", f:"Was ist eine inhaltliche Repräsentationslücke?", b:"Etablierte Parteien **greifen ein Problem nicht auf**. Das ist die Chance für **neue Parteien**.\nBeispiel im Text: Grüne (Umwelt), Piraten (Digitales)"},
+ {id:"v6-c23", f:"Warum beruft sich die Opposition häufiger auf das Volk? (Hülder)", b:"Die Regierung hat die **Wahlmehrheit** schon hinter sich. Die Opposition **gleicht das sprachlich aus**. Hülder nennt das nur eine mögliche Erklärung."},
+ {id:"v6-c24", f:"Wann stärkt Responsivität die Legitimation? (Brettschneider)", b:"Erst wenn die Bürger sie **wahrnehmen**. Darum muss die Politik darüber **reden**.\nBeispiel: Die Stadt repariert den Spielplatz, sagt es aber niemandem: kein neues Vertrauen."}
 ];
 Object.assign(CARD_CTX,{"v6-c01":"Grundmodell","v6-c02":"Warum nicht nur wählen?","v6-c03":"Fachbegriff","v6-c04":"Grundgesetz","v6-c05":"Leicht zu verwechseln","v6-c06":"Bundestag in Zahlen","v6-c07":"Zusammensetzung","v6-c08":"Zwei Positionen","v6-c09":"Repräsentationslücke","v6-c10":"Zwei Wahlen im Vergleich","v6-c11":"Grundbegriff","v6-c12":"Definition","v6-c13":"Befunde","v6-c14":"Befunde","v6-c15":"Befunde","v6-c16":"Grundbegriff","v6-c17":"Begründung","v6-c18":"Vermittler","v6-c19":"Bundestag","v6-c20":"Zwei Richtungen","v6-c21":"Überblick","v6-c22":"Repräsentationslücke","v6-c23":"Regierung und Opposition","v6-c24":"Zusammenhang"});
 

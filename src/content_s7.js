@@ -11,26 +11,10 @@ UPLOADS.push({c:"se", ch:107, known:true, src:"Moodle-Screenshot (27.12.) und Ve
  {k:"Empfehlung", t:"Schwarz 2014", ok:true}, {k:"Empfehlung", t:"Schimmelfennig 2023", ok:true}, {k:"Empfehlung", t:"Kaeding 2024", ok:true}], added:"2026-12-28"});
 chOf(107).lit="Folien „VII. Die Erweiterung der EU“ (17.12.). Textgrundlage: Lippert (2020), Die Erweiterungsgeschichte der Europäischen Union, S. 119–146. Empfehlungen: Lippert (2020), Beitritt, Austritt und europäische Assoziierung; Schwarz (2014), Die Erweiterung der Europäischen Union; Schimmelfennig (2023), Fit through Flexibility? (englisch); Kaeding (2024), Wie soll die Union wachsen? Alle als PDF im Moodle-Kurs.";
 
-const FIG_ACHSEN=`<svg viewBox="0 0 360 214" role="img" aria-label="Zwei Achsen: nach oben Vertiefung, nach unten Desintegration, nach rechts Erweiterung, nach links Austritt" style="width:100%;max-width:400px;display:block;margin:10px auto;font:12px var(--sans)">
-  <defs><marker id="s7pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
-  <g style="stroke:var(--accent);stroke-width:2;fill:none"><line x1="180" y1="182" x2="180" y2="30" marker-start="url(#s7pf)" marker-end="url(#s7pf)"/><line x1="76" y1="106" x2="272" y2="106" marker-start="url(#s7pf)" marker-end="url(#s7pf)"/></g>
-  <text x="180" y="18" text-anchor="middle" style="fill:var(--ink);font-weight:600">Vertiefung</text><text x="180" y="204" text-anchor="middle" style="fill:var(--ink);font-weight:600">Desintegration</text>
-  <text x="280" y="110" style="fill:var(--ink);font-weight:600">Erweiterung</text><text x="68" y="110" text-anchor="end" style="fill:var(--ink);font-weight:600">Austritt</text>
-  <text x="190" y="50" style="fill:var(--muted)">mehr gemeinsam regeln</text><text x="190" y="170" style="fill:var(--muted)">weniger gemeinsam</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Eigene Skizze nach Folie 6</p>`;
-
-const FIG_STUFEN=`<svg viewBox="0 0 360 176" role="img" aria-label="Treppe mit vier Stufen: 1 Erster Beitrittsschritt mit 50 Prozent Geld, 2 Zwischenstufe mit 75 Prozent, 3 Neues Mitglied mit 100 Prozent ohne Veto, 4 Volle Mitgliedschaft" style="width:100%;max-width:420px;display:block;margin:10px auto;font:12px var(--sans)">
-  <g style="fill:none;stroke:var(--accent);stroke-width:1.5"><rect x="6" y="122" width="84" height="48"/><rect x="92" y="90" width="84" height="80"/><rect x="178" y="58" width="84" height="112"/></g><rect x="264" y="26" width="90" height="144" style="fill:var(--accent)"/>
-  <text x="48" y="142" text-anchor="middle" style="fill:var(--ink);font-weight:600">I. Anfang</text><text x="48" y="160" text-anchor="middle" style="fill:var(--ink)">50 % Geld</text>
-  <text x="134" y="110" text-anchor="middle" style="fill:var(--ink);font-weight:600">II. Mitte</text><text x="134" y="128" text-anchor="middle" style="fill:var(--ink)">75 % Geld</text><text x="134" y="146" text-anchor="middle" style="fill:var(--ink)">Rederecht</text>
-  <text x="220" y="78" text-anchor="middle" style="fill:var(--ink);font-weight:600">III. Neu</text><text x="220" y="96" text-anchor="middle" style="fill:var(--ink)">100 % Geld</text><text x="220" y="114" text-anchor="middle" style="fill:var(--ink)">Stimmrecht</text><text x="220" y="132" text-anchor="middle" style="fill:var(--ink)">kein Veto</text>
-  <text x="309" y="48" text-anchor="middle" style="fill:var(--accent-ink);font-weight:600">IV. Voll</text><text x="309" y="68" text-anchor="middle" style="fill:var(--accent-ink)">alle Rechte</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Eigene Skizze, vereinfacht nach Folie 24 (Emerson et al. 2021)</p>`;
-
 LESSONS[107]=[
 {id:"se7-1", t:"Folien: Breiter, tiefer oder wieder zurück", html:`
 <p>Eine WG kann zwei Dinge tun: neue Leute aufnehmen oder mehr zusammen machen, etwa gemeinsam einkaufen. Sie kann aber auch schrumpfen, weil jemand auszieht. Genauso ordnet Schwarz die Bewegungen der EU.</p>
-${FIG_ACHSEN}
+${fig("achsen")}
 <div class="merk"><b>Die vier Richtungen (Folien 3–6)</b><div class="mrows">
 <div><span class="ml">Vertiefung</span><span>mehr gemeinsame Regeln, von der Montanunion 1952 bis Lissabon 2009</span></div>
 <div><span class="ml">Desintegration</span><span>das Gegenteil: Gemeinsames wird zurückgebaut</span></div>
@@ -247,7 +231,7 @@ check:[
 ]},
 {id:"se7-11", t:"Folien: Beitritt in Stufen", html:`
 <p>Beim begleiteten Fahren darf man schon ans Steuer, aber noch nicht allein. Die Idee der <b>Staged Accession</b> überträgt das auf die EU: Rechte wachsen mit dem Fortschritt.</p>
-${FIG_STUFEN}
+${fig("stufen")}
 <div class="merk"><b>Vier Stufen nach Emerson et al. 2021 (Folie 24)</b><div class="mrows">
 <div><span class="ml">I. Anfang</span><span>mäßige Noten, <b>50 %</b> der Mittel, Dialog oder Beobachter in einzelnen Organen</span></div>
 <div><span class="ml">II. Mitte</span><span>mäßige bis gute Noten, <b>75 %</b> der Mittel, Rederecht, aber keine Stimme</span></div>
@@ -359,49 +343,49 @@ check:[
 ];
 
 CARDS[107]=[
- {id:"se7-c01", f:"Vertiefung und Erweiterung: Was ist was, und was ist jeweils das Gegenteil?", b:"Vertiefung: mehr gemeinsame Regeln\nGegenteil: Desintegration\nErweiterung: mehr Mitglieder\nGegenteil: Austritt"},
- {id:"se7-c02", f:"Europäisierung nach Schimmelfennig und Sedelmeier (2005)", b:"Was: Staaten übernehmen Regeln der EU.\nRichtung: von der EU zum Staat\nBeispiel: Ein Bewerber schreibt sein Umweltrecht nach EU-Vorgaben um."},
- {id:"se7-c03", f:"Horizontale und vertikale Institutionalisierung", b:"Horizontal: Regeln gelten für mehr Staaten (Erweiterung)\nVertikal: mehr wird gemeinsam geregelt (Vertiefung)"},
- {id:"se7-c04", f:"Artikel 49 EUV: Wer darf den Beitritt beantragen?", b:"Wer: jeder europäische Staat\nBedingung: achtet und fördert die Werte aus Art. 2\nGrenze: kein Recht auf Aufnahme"},
+ {id:"se7-c01", f:"Vertiefung und Erweiterung: Was ist jeweils das Gegenteil?", b:"Vertiefung: mehr gemeinsame Regeln, Gegenteil Desintegration\nErweiterung: mehr Mitglieder, Gegenteil Austritt\nBeispiel: Der Euro (Vertiefung), Kroatien 2013 (Erweiterung), Brexit (Austritt)"},
+ {id:"se7-c02", f:"Was heißt Europäisierung? (Schimmelfennig/Sedelmeier 2005)", b:"Staaten **übernehmen Regeln der EU**, auch schon als Bewerber.\nBeispiel: Ein Bewerber schreibt sein Umweltrecht nach EU-Vorgaben um."},
+ {id:"se7-c03", f:"Horizontale und vertikale Institutionalisierung", b:"Horizontal: Die Regeln gelten für mehr Staaten (Erweiterung).\nVertikal: Mehr wird gemeinsam geregelt (Vertiefung)."},
+ {id:"se7-c04", f:"Wer darf den EU-Beitritt beantragen? (Art. 49 EUV)", b:"**Jeder europäische Staat**, der die **Werte aus Art. 2** achtet und fördert. Ein **Recht auf Aufnahme** gibt es nicht.\nBeispiel: Marokko wurde 1987 abgelehnt, weil es nicht in Europa liegt."},
  {id:"se7-c05", f:"Die sechs Werte der EU nach Artikel 2 EUV", b:"1. Menschenwürde\n2. Freiheit\n3. Demokratie\n4. Gleichheit\n5. Rechtsstaatlichkeit\n6. Menschenrechte, auch von Minderheiten"},
- {id:"se7-c06", f:"Die drei Kopenhagener Kriterien (1993)", b:"1. Politisch: stabile Institutionen, Menschenrechte, Minderheitenschutz\n2. Wirtschaftlich: wettbewerbsfähige Marktwirtschaft\n3. Acquis: ganzes EU-Recht übernehmen"},
- {id:"se7-c07", f:"Das „vergessene“ vierte Kriterium", b:"Was: Aufnahmefähigkeit der EU\nZiel: neue Mitglieder, ohne den Schwung der Integration zu verlieren\nBesonders: prüft die EU, nicht den Bewerber"},
+ {id:"se7-c06", f:"Die drei Kopenhagener Kriterien (1993)", b:"1. Politisch: stabile Demokratie, Menschenrechte, Schutz von Minderheiten\n2. Wirtschaftlich: Marktwirtschaft, die im Wettbewerb besteht\n3. Acquis: das ganze EU-Recht übernehmen"},
+ {id:"se7-c07", f:"Was ist das „vergessene“ vierte Kriterium?", b:"Die **Aufnahmefähigkeit der EU** selbst: Kann sie wachsen, ohne an Schwung zu verlieren? Es prüft die **EU, nicht den Bewerber**.\nBeispiel: Mit 35 Staaten und Vetorecht für alle könnte vieles stecken bleiben."},
  {id:"se7-c08", f:"Beitrittsverfahren: Was passiert vor den Verhandlungen?", b:"1. Antrag an den Rat\n2. Stellungnahme der Kommission (Avis)\n3. Kandidatenstatus\n4. Rat beschließt einstimmig den Beginn"},
  {id:"se7-c09", f:"Beitrittsverfahren: Was passiert ab Beginn der Verhandlungen?", b:"1. Screening\n2. Kapitel öffnen und schließen, einstimmig\n3. Beitrittsvertrag\n4. Rat einstimmig, Parlament mit absoluter Mehrheit\n5. Ratifizierung in allen Staaten"},
- {id:"se7-c10", f:"Screening", b:"Was: Vergleich des nationalen Rechts mit dem der EU\nWer: die Kommission\nWie: Kapitel für Kapitel, insgesamt 35"},
- {id:"se7-c11", f:"Cluster „Grundlagen“: Was gehört dazu, was ist besonders?", b:"Inhalt: Justiz, Grundrechte, Demokratie, Verwaltung\nBesonders: zuerst geöffnet, zuletzt geschlossen\nGrund: Rechtsstaat soll den ganzen Weg über geprüft werden"},
+ {id:"se7-c10", f:"Was ist das Screening?", b:"Die Kommission **vergleicht das Recht des Bewerbers mit dem EU-Recht**, Kapitel für Kapitel, insgesamt 35.\nBeispiel: Wie weit ist das Umweltrecht, was fehlt noch?"},
+ {id:"se7-c11", f:"Cluster „Grundlagen“: Was ist daran besonders?", b:"Es umfasst Justiz, Grundrechte, Demokratie und Verwaltung. Es wird **zuerst geöffnet und zuletzt geschlossen**, damit der **Rechtsstaat** die ganze Zeit geprüft wird."},
  {id:"se7-c12", f:"Welche zehn Länder stehen auf Folie 12?", b:"Verhandeln: Albanien, Montenegro, Nordmazedonien, Serbien, Türkei, Ukraine, Moldau\nKandidat ohne Verhandlung: Bosnien-Herzegowina, Georgien\nMöglicher Kandidat: Kosovo"},
- {id:"se7-c13", f:"Preparedness und Progress", b:"Preparedness: Wie gut ist das Land vorbereitet?\nProgress: Wie viel hat sich zuletzt verbessert?\nBeispiel: eine gute Note und eine deutliche Verbesserung sind zweierlei"},
+ {id:"se7-c13", f:"Preparedness und Progress", b:"Preparedness: Wie gut ist das Land vorbereitet?\nProgress: Wie viel hat sich zuletzt verbessert?\nBeispiel: Wie im Zeugnis: Eine Vier ist die Note, von Fünf auf Vier ist der Fortschritt."},
  {id:"se7-c14", f:"BTI 2026: Welche Bewerber stehen bei der Demokratie vorn, welche fallen?", b:"Vorn: Albanien, Nordmazedonien\nGefallen: Türkei am stärksten, dazu Serbien und Georgien\nMarke 8 (Konsolidierung): erreicht keiner"},
  {id:"se7-c15", f:"Die Erweiterungsrunden mit Jahr", b:"1973: Großbritannien, Irland, Dänemark\n1981/86: Griechenland, dann Spanien und Portugal\n1995: Österreich, Schweden, Finnland\n2004/07: zehn Staaten, dann Bulgarien und Rumänien\n2013: Kroatien"},
- {id:"se7-c16", f:"Was legte die Norderweiterung 1973 für alle späteren Runden fest?", b:"Regel: ganzer Acquis, verhandelt werden nur Fristen\nFolge: Wer später kommt, gestaltet weniger mit.\nProblem: Das Ziel bewegt sich (moving target)."},
- {id:"se7-c17", f:"Süderweiterung: Motiv und Preis", b:"Motiv: junge Demokratien stabilisieren\nPreis: Hilfen für ärmere Regionen\nFolge: Die EG wird zur Entwicklungsgemeinschaft."},
- {id:"se7-c18", f:"Warum verlief die Runde 1995 so leicht?", b:"Länder: Österreich, Schweden, Finnland\nGrund 1: reich und schon eng verflochten\nGrund 2: Nach 1989 war Neutralität kein Hindernis mehr."},
- {id:"se7-c19", f:"Osterweiterung: Was war neu im Vergleich zu früher?", b:"Größe: zehn Staaten auf einmal\nGefälle: gut 43 % der Wirtschaftskraft der EU-15\nLösung: rund 300 Übergangsregelungen"},
- {id:"se7-c20", f:"Rhetorical action (Schimmelfennig)", b:"Was: Wer mit Werten argumentiert, bindet sich daran.\nBei der EU: Sie sprach von historischer Gerechtigkeit.\nFolge: Kein Staat legte ein Veto ein.\nBeispiel: Wer vor der Klasse Fairness fordert, kann schlecht selbst mogeln."},
- {id:"se7-c21", f:"Bulgarien und Rumänien 2007: Was war anders?", b:"Beitritt: trotz Mängeln bei Justiz und Korruption\nNeu: Die EU überwacht auch nach dem Beitritt.\nDruckmittel: etwa Urteile nicht anerkennen"},
- {id:"se7-c22", f:"Westbalkan: Was versprach die EU 2003 in Thessaloniki?", b:"Versprechen: Die Zukunft der Region liegt in der EU.\nSeitdem: nur Kroatien ist beigetreten (2013)\nProblem: kein Datum, viele Streitigkeiten zwischen Nachbarn"},
+ {id:"se7-c16", f:"Was legte die Norderweiterung 1973 für alle späteren fest?", b:"Neue übernehmen den **ganzen Acquis**, verhandelt werden **nur Fristen**. Wer später kommt, gestaltet weniger mit und läuft einem **beweglichen Ziel** hinterher."},
+ {id:"se7-c17", f:"Süderweiterung: Motiv und Preis", b:"Motiv: junge Demokratien stabilisieren\nPreis: Hilfen für ärmere Regionen\nBeispiel: Griechenland, Spanien und Portugal waren kurz zuvor noch Diktaturen."},
+ {id:"se7-c18", f:"Warum verlief die Erweiterung 1995 so leicht?", b:"Österreich, Schweden und Finnland waren **reich und schon eng verflochten**. Nach **1989** war ihre **Neutralität** kein Hindernis mehr."},
+ {id:"se7-c19", f:"Was war an der Osterweiterung neu? Drei Punkte", b:"1. Größe: zehn Staaten auf einmal\n2. Gefälle: nur gut 43 % der Wirtschaftskraft der EU-15\n3. Lösung: rund 300 Übergangsregelungen"},
+ {id:"se7-c20", f:"Was ist rhetorical action? (Schimmelfennig)", b:"Wer **mit Werten argumentiert**, muss sich **daran halten**. Die EU sprach von historischer Gerechtigkeit, also konnte kein Staat die Osterweiterung stoppen.\nBeispiel: Wer vor der Klasse Fairness fordert, kann schlecht selbst mogeln."},
+ {id:"se7-c21", f:"Bulgarien und Rumänien 2007: Was war anders?", b:"Sie traten **trotz Mängeln** bei Justiz und Korruption bei. Neu war: Die EU **überwacht auch nach dem Beitritt**.\nBeispiel im Text: Als Druckmittel konnte sie Urteile nicht anerkennen."},
+ {id:"se7-c22", f:"Westbalkan: Was versprach die EU 2003 in Thessaloniki?", b:"**Die Zukunft der Region liegt in der EU.** Seitdem kam nur **Kroatien** (2013). Es fehlt ein Datum, und Nachbarn streiten untereinander."},
  {id:"se7-c23", f:"Türkei: vier Stationen", b:"1963: Assoziierung\n1987: Antrag\n2005: Verhandlungen, ergebnisoffen\nSeit 2016: Stillstand"},
- {id:"se7-c24", f:"Warum scheiterte die Annäherung der Türkei nach Lippert bisher?", b:"Türkei: Umbau zur autoritären Präsidialherrschaft\nEU: von Anfang an zwiespältig\nDazu: ungelöster Zypern-Konflikt"},
- {id:"se7-c25", f:"Drei Motive der Bewerber und die passende Theorie", b:"Wohlstand: liberaler Intergouvernementalismus\nSicherheit: (Neo-)Realismus\nHerrschaft und Identität: Sozialkonstruktivismus"},
- {id:"se7-c26", f:"Vier Gründe innerhalb der EU, die Erweiterung antreiben", b:"1. Offenheit der Verträge\n2. Schwungrad für eigene Reformziele\n3. Ausgleich durch Paketlösungen\n4. keine gute Alternative zur Mitgliedschaft"},
- {id:"se7-c27", f:"Erweiterungsmüdigkeit", b:"Was: sinkende Zustimmung zu neuen Beitritten\nWann: nach der Osterweiterung\nSorgen: Kosten, Zuwanderung, Überdehnung"},
+ {id:"se7-c24", f:"Warum scheiterte die Annäherung der Türkei bisher? (Lippert)", b:"1. Türkei: Umbau zur autoritären Präsidialherrschaft\n2. EU: von Anfang an zwiespältig\n3. Zypern-Konflikt: ungelöst"},
+ {id:"se7-c25", f:"Drei Motive der Bewerber: Welche Theorie passt?", b:"1. Wohlstand: liberaler Intergouvernementalismus\n2. Sicherheit: (Neo-)Realismus\n3. Identität und Herrschaft: Sozialkonstruktivismus\nBeispiel: Die Ukraine sucht Schutz (2), Polen wollte „zurück nach Europa“ (3)."},
+ {id:"se7-c26", f:"Vier Gründe innerhalb der EU, die Erweiterung antreiben", b:"1. Offenheit der Verträge\n2. Schwungrad für eigene Reformziele\n3. Ausgleich durch Paketlösungen\n4. keine gute Alternative zur Mitgliedschaft\nBeispiel: Zu 3: Süden und Osten bekommen gleichzeitig etwas, also stimmen alle zu."},
+ {id:"se7-c27", f:"Was ist Erweiterungsmüdigkeit?", b:"Nach der Osterweiterung **sank die Zustimmung** zu neuen Beitritten. Sorgen: **Kosten, Zuwanderung, Überdehnung**."},
  {id:"se7-c28", f:"Welche Erzählung gehört zu Nord, Süd, Ost und Westbalkan?", b:"Nord: Westeuropa behauptet sich\nSüd: Demokratie und Entwicklung\nOst: Wiedervereinigung des Kontinents\nWestbalkan: EU als Friedensstifterin"},
- {id:"se7-c29", f:"Lipperts Bilanz: Erfolg und Preis der Erweiterung", b:"Erfolg: wirksamste Außenpolitik, Stabilität, größerer Markt\nPreis: uneinheitlichere Union, Überdehnung\nAusblick: hängt an der Handlungsfähigkeit der EU"},
- {id:"se7-c30", f:"Kopenhagen-Dilemma", b:"Vor dem Beitritt: strenge Prüfung\nDanach: kaum Mittel gegen Rückschritte\nVon wem: Kommissarin Viviane Reding (2012)\nBeispiel: Eine Schule prüft bei der Aufnahme streng, danach nie wieder."},
+ {id:"se7-c29", f:"Lipperts Bilanz der Erweiterung: Erfolg und Preis", b:"Erfolg: wirksamste Außenpolitik, Stabilität, größerer Markt\nPreis: uneinheitlichere Union, Überdehnung"},
+ {id:"se7-c30", f:"Was ist das Kopenhagen-Dilemma? (Reding 2012)", b:"**Vor dem Beitritt** prüft die EU streng, **danach** kann sie gegen Rückschritte **kaum etwas tun**.\nBeispiel: Eine Schule prüft bei der Aufnahme streng, danach nie wieder."},
  {id:"se7-c31", f:"Artikel 7 EUV: drei Stufen mit ihren Mehrheiten", b:"1. Gefahr feststellen: vier Fünftel im Rat\n2. Verletzung feststellen: Europäischer Rat einstimmig\n3. Rechte aussetzen: qualifizierte Mehrheit im Rat"},
- {id:"se7-c32", f:"Welche Instrumente hat die EU zwischen Zureden und Artikel 7?", b:"Beobachten: Justizbarometer, Rechtsstaatsbericht\nWarnen: Verfahren vor Artikel 7\nGeld: Konditionalität zum Schutz des Haushalts (2020)"},
+ {id:"se7-c32", f:"Was kann die EU tun, bevor sie Artikel 7 zieht?", b:"1. Beobachten: Justizbarometer, Rechtsstaatsbericht\n2. Warnen: Verfahren vor Artikel 7\n3. Geld kürzen: Konditionalität (2020)\nBeispiel: Ungarn bekam Fördermittel zeitweise nicht ausgezahlt (Nr. 3)."},
  {id:"se7-c33", f:"Staged Accession: die vier Stufen", b:"I. Anfang: 50 % der Mittel, Beobachter\nII. Mitte: 75 %, Rederecht\nIII. Neues Mitglied: 100 %, Stimme ohne Veto\nIV. Volle Mitgliedschaft"},
  {id:"se7-c34", f:"Vier Schlussfolgerungen von Schwarz zur Erweiterung", b:"1. Glaubwürdigkeit leidet unter dem Dilemma.\n2. Rechtsstaatlichkeit bleibt zentral.\n3. Abstufung macht beweglicher.\n4. Geopolitik gibt neuen Schwung."},
- {id:"se7-c35", f:"Drei Erweiterungsmodelle nach Schwarz (2014)", b:"Konditionale Krönung: erst erfüllen, dann beitreten\nNachsorgende Sozialisierung: beitreten, dann nacharbeiten\nFlankierende Überbrückung: Angebote, solange der Beitritt fern ist"},
+ {id:"se7-c35", f:"Drei Erweiterungsmodelle (Schwarz 2014)", b:"1. Konditionale Krönung: erst alles erfüllen, dann beitreten\n2. Nachsorgende Sozialisierung: beitreten, dann nacharbeiten\n3. Flankierende Überbrückung: Angebote, solange der Beitritt fern ist\nBeispiel: Führerschein erst nach der Prüfung (1), auf Probe (2), Mofa zur Überbrückung (3)."},
  {id:"se7-c36", f:"Zu welchen Ländern gehören die drei Modelle von Schwarz?", b:"Krönung: Runde 2004\nSozialisierung: Bulgarien, Rumänien 2007\nÜberbrückung: Westbalkan\nKroatien: fast wieder Krönung"},
- {id:"se7-c37", f:"Erweiterungsdoktrin (Lippert)", b:"Ganz: voller Acquis ab dem Tag des Beitritts\nNicht: Teilbeitritt oder dauerhafte Ausnahmen\nErlaubt: befristete Übergänge"},
- {id:"se7-c38", f:"Austritt nach Artikel 50 EUV", b:"Start: Mitteilung, keine Erlaubnis nötig\nFrist: zwei Jahre, verlängerbar nur einstimmig\nAbkommen: Rat mit qualifizierter Mehrheit"},
- {id:"se7-c39", f:"Assoziierung", b:"Was: enge vertragliche Bindung ohne Mitgliedschaft\nVorteil: zum Beispiel Zugang zum Binnenmarkt\nGrenze: keine Stimme in den Organen\nBeispiel: Norwegen im Europäischen Wirtschaftsraum"},
- {id:"se7-c40", f:"Schimmelfennig 2023: Wie soll die EU schnell wachsen?", b:"Idee: früh beitreten, Rechte erst nach und nach\nRegel: niedrige Hürde, dafür mehr Abstufung\nUntergrenze: kein Rabatt bei Demokratie und Rechtsstaat"},
- {id:"se7-c41", f:"Kaeding 2024: Was braucht die Erweiterungspolitik?", b:"Bürger überzeugen\nKosten der Nicht-Erweiterung zeigen\nNationale Debatten verbinden\nEigene Probleme beim Rechtsstaat angehen"},
+ {id:"se7-c37", f:"Was besagt die Erweiterungsdoktrin? (Lippert)", b:"**Ganz oder gar nicht**: voller Acquis ab dem ersten Tag, kein Teilbeitritt. Erlaubt sind nur **befristete Übergänge**."},
+ {id:"se7-c38", f:"Wie tritt ein Staat aus der EU aus? (Art. 50 EUV)", b:"Er **teilt es mit**, eine Erlaubnis braucht er nicht. Dann laufen **zwei Jahre** Frist, verlängerbar nur einstimmig. Das Abkommen beschließt der Rat mit qualifizierter Mehrheit.\nBeispiel: Großbritannien stellte den Antrag 2017 und ging 2020."},
+ {id:"se7-c39", f:"Was ist eine Assoziierung?", b:"Eine **enge Bindung ohne Mitgliedschaft**: Zugang etwa zum Binnenmarkt, aber **keine Stimme**.\nBeispiel: Norwegen im Europäischen Wirtschaftsraum"},
+ {id:"se7-c40", f:"Wie soll die EU schnell wachsen? (Schimmelfennig 2023)", b:"**Früh beitreten, Rechte erst nach und nach.** Kein Rabatt bei **Demokratie und Rechtsstaat**.\nBeispiel: Wie ein neuer Verein, der sofort mitspielt, aber noch nicht im Vorstand abstimmt."},
+ {id:"se7-c41", f:"Was braucht die Erweiterungspolitik? Vier Punkte (Kaeding 2024)", b:"1. Bürger überzeugen\n2. Zeigen, was es kostet, nicht zu erweitern\n3. Nationale Debatten verbinden\n4. Eigene Probleme beim Rechtsstaat angehen"},
  {id:"se7-c42", f:"Beispielfrage Erweiterung: Welche drei Prüfpunkte nennt Schwarz?", b:"1. innere Handlungsfähigkeit (Vetos)\n2. institutionelle Struktur (Kommission, Parlament, Geld)\n3. politische Kohäsion (gemeinsame Werte)"},
- {id:"se7-c43", f:"Fallwissen Montenegro, Dezember 2026", b:"Stand: 27 von 33 Kapiteln vorläufig geschlossen\nZiel: Beitritt 2028\nHindernis: Kroatien blockiert vier Kapitel."}
+ {id:"se7-c43", f:"Fallwissen Montenegro, Stand Dezember 2026", b:"**27 von 33** Kapiteln sind vorläufig geschlossen, Ziel ist der Beitritt **2028**. Hindernis: **Kroatien blockiert** vier Kapitel."}
 ];
 Object.assign(CARD_CTX,{"se7-c01":"Folien 3–6","se7-c02":"Folie 7","se7-c03":"S. 134","se7-c04":"Folie 8 · S. 133","se7-c05":"Folie 9","se7-c06":"Folie 10 · S. 128","se7-c07":"Folie 10","se7-c08":"Folie 11","se7-c09":"Folie 11","se7-c10":"Folie 11","se7-c11":"Folie 13","se7-c12":"Folie 12","se7-c13":"Folien 14, 15","se7-c14":"Folie 18","se7-c15":"Folie 4 · S. 123","se7-c16":"S. 122","se7-c17":"S. 125 f.","se7-c18":"S. 126 f.","se7-c19":"S. 129","se7-c20":"S. 130","se7-c21":"S. 130","se7-c22":"S. 130 f.","se7-c23":"S. 131–133","se7-c24":"S. 132 f.","se7-c25":"S. 136–138","se7-c26":"S. 133–136","se7-c27":"S. 139–141","se7-c28":"S. 141","se7-c29":"S. 141–143","se7-c30":"Folie 19","se7-c31":"Folie 22","se7-c32":"Folie 23","se7-c33":"Folie 24","se7-c34":"Folie 25",
  "se7-c35":"Empfehlung · Schwarz 2014","se7-c36":"Empfehlung · Schwarz 2014","se7-c37":"Empfehlung · Lippert 2020, S. 622","se7-c38":"Empfehlung · Lippert 2020, S. 632 f.","se7-c39":"Empfehlung · Lippert 2020, S. 636–640","se7-c40":"Empfehlung · Schimmelfennig 2023","se7-c41":"Empfehlung · Kaeding 2024","se7-c42":"Folie 29","se7-c43":"Ergänzung · Fallwissen"});

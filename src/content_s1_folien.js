@@ -45,12 +45,12 @@ check:[
 ]});
 
 CARDS[101].unshift(
- {id:"se1-c45", f:"Politik in einer Frage: Welches Wort gehört zu welcher Dimension?", b:"Was: Policy\nWie: Politics\nIn welchem Rahmen: Polity\nBeispiel: Handyverbot an Schulen (was), Streit im Landtag (wie), Kultur ist Ländersache (Rahmen)"},
- {id:"se1-c46", f:"Wissenschaft nach Patzelt (2007)", b:"Was: Aussagen herstellen, die über den gesunden Menschenverstand hinausgehen\nWorin besser: im empirischen und logischen Wahrheitsgehalt\nBeispiel: Statt „Die Jugend wählt nicht“ die Wahlbeteiligung nach Alter prüfen"},
- {id:"se1-c47", f:"Eastons Schaubild (1965): Weg vom Input zum Output", b:"Inputs: Forderungen und Unterstützung\nSystem: verarbeitet sie\nOutputs: Entscheidungen und Handlungen\nDanach: Rückwirkung auf neue Inputs"},
- {id:"se1-c48", f:"Almond et al. (2010): drei Gruppen von Funktionen", b:"System: Sozialisation, Rekrutierung, Kommunikation\nProzess: Artikulation, Aggregation, Policy-making, Umsetzung und Bewertung\nPolicy: Extraktion, Regulierung, Distribution"},
- {id:"se1-c49", f:"Essay bei Schwarz: Was prüft er bei „Argumentation“?", b:"1. Roter Faden bis zur Antwort auf die Frage\n2. Analytischer Rahmen\nBeispiel: Mit Repräsentation und Integration (Mielke) durch das ganze Essay führen"},
- {id:"se1-c50", f:"Bauplan der Beispiel-Klausurfragen von Schwarz", b:"Teil 1: Konzept oder Institution erläutern\nTeil 2: auf einen aktuellen Fall anwenden und diskutieren\nBeispiel: Theorien zur Europapolitik erläutern, dann „Führungsmacht oder Koordinator?“"});
+ {id:"se1-c45", f:"Was, wie, in welchem Rahmen: Welches englische Wort passt?", b:"1. Was wird entschieden? Policy\n2. Wie wird darum gerungen? Politics\n3. In welchem Rahmen? Polity\nBeispiel: Handyverbot an Schulen (Policy), Streit im Landtag (Politics), Kultur ist Ländersache (Polity)"},
+ {id:"se1-c46", f:"Was unterscheidet Wissenschaft vom gesunden Menschenverstand? (Patzelt 2007)", b:"Ihre Aussagen sind **empirisch und logisch besser geprüft**.\nBeispiel: Statt „Die Jugend wählt nicht“ zu behaupten, die Wahlbeteiligung nach Alter nachsehen."},
+ {id:"se1-c47", f:"Eastons Schaubild (1965): Beschreibe den Weg vom Input zum Output.", b:"**Forderungen und Unterstützung** gehen ins System, heraus kommen **Entscheidungen und Handlungen**. Sie wirken auf neue Inputs zurück.\nBeispiel: Pendler fordern bessere Züge, der Bund gibt Geld, neue Wünsche folgen."},
+ {id:"se1-c48", f:"Drei Gruppen von Funktionen (Almond et al. 2010)", b:"1. System: Menschen hineinholen, also Sozialisation, Rekrutierung, Kommunikation\n2. Prozess: Interessen äußern, bündeln, entscheiden, umsetzen, bewerten\n3. Policy: Extraktion, Regulierung, Distribution\nBeispiel: Steuern einziehen (Extraktion), Tempolimit (Regulierung), Kindergeld (Distribution)"},
+ {id:"se1-c49", f:"Essay bei Schwarz: Was prüft er beim Kriterium „Argumentation“?", b:"1. Roter Faden bis zur Antwort\n2. Analytischer Rahmen, also ein Konzept, das den Text trägt\nBeispiel: Mit Repräsentation und Integration (Mielke) durch das ganze Essay führen"},
+ {id:"se1-c50", f:"Bauplan der Klausurfragen von Schwarz: Welche zwei Teile?", b:"1. Konzept oder Institution erläutern\n2. Auf einen aktuellen Fall anwenden und diskutieren\nBeispiel: Theorien zur Europapolitik erläutern, dann „Führungsmacht oder Koordinator?“"});
 Object.assign(CARD_CTX,{"se1-c45":"Folie 4","se1-c46":"Folie 2","se1-c47":"Folie 5","se1-c48":"Folie 6","se1-c49":"Folie 23","se1-c50":"Folien 20–22"});
 Object.assign(CARD_INFO,{"se1-c48":"Extraktion: Der Staat holt sich Mittel, etwa Steuern. Distribution: Er verteilt sie."});
 

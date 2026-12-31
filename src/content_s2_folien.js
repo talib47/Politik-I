@@ -32,16 +32,6 @@ ESSAYS.push({id:"se2-e4", ch:102, kind:"lang", short:"Beispielfrage von Schwarz:
 { const u=UPLOADS.find(x=>x.ch===102), i=u.items.find(x=>x.k==="Folien"); i.ok=true; i.t="Folien des Dozenten (02_wahlen)"; u.added="2026-12-27"; }
 chOf(102).lit="Folien „II. Politische Parteien und Wahlen“ (12.11.). "+chOf(102).lit;
 
-const FIG_RUCHT=`<svg viewBox="0 0 360 212" role="img" aria-label="Systeme der Interessenvermittlung nach Rucht: Parteien reichen am weitesten in den Staat, Bewegungen am nächsten an die Bürger, Verbände liegen dazwischen, darunter die Massenmedien" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <g style="stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1.2"><line x1="92" y1="26" x2="92" y2="132"/><line x1="268" y1="26" x2="268" y2="132"/></g>
-  <g style="fill:var(--muted)" text-anchor="middle"><text x="46" y="16">Privatsphäre</text><text x="180" y="16">öffentlicher Raum</text><text x="314" y="16">Staat</text></g>
-  <rect x="128" y="36" width="170" height="28" rx="4" style="fill:var(--accent)"/><text x="213" y="55" text-anchor="middle" style="fill:var(--accent-ink);font-weight:600">Parteien</text>
-  <g style="fill:none;stroke:var(--accent);stroke-width:1.5"><rect x="110" y="68" width="168" height="28" rx="4"/><rect x="92" y="100" width="168" height="28" rx="4"/><rect x="126" y="176" width="108" height="28" rx="4"/></g>
-  <g style="fill:var(--ink)" text-anchor="middle"><text x="194" y="87">Verbände</text><text x="176" y="119">Bewegungen</text><text x="180" y="195">Massenmedien</text>
-  <text x="44" y="146">Bürger,</text><text x="44" y="161">Gruppen,</text><text x="44" y="176">Milieus</text><text x="315" y="146">politisch-</text><text x="315" y="161">administratives</text><text x="315" y="176">System</text></g>
-  <g style="stroke:var(--muted);stroke-width:1.5"><line x1="180" y1="134" x2="180" y2="170"/></g>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Vereinfacht nach Rucht 1991, S. 10 (Folie 13)</p>`;
-
 LESSONS[102].unshift({id:"se2-8", t:"Folien: Parteien im intermediären System", html:`
 <p>In deiner Straße fehlt ein Zebrastreifen. Du gründest eine Initiative, ein Verkehrsverband hilft, eine Partei bringt das Thema in den Rat. Alle drei vermitteln zwischen dir und dem Staat, aber nur eine sitzt am Ende selbst mit am Tisch.</p>
 <h3>Ausgangspunkt</h3>
@@ -52,7 +42,7 @@ LESSONS[102].unshift({id:"se2-8", t:"Folien: Parteien im intermediären System",
 <li><b>Umwandeln:</b> Daraus werden politische Entscheidungen, die der Staat umsetzt.</li>
 <li><b>Zurückvermitteln:</b> Die Entscheidungen werden der Gesellschaft erklärt.</li></ol>
 <h3>Was Parteien besonders macht</h3>
-${FIG_RUCHT}
+${fig("rucht")}
 <p>Im Schaubild von <b>Rucht (1991)</b> liegen die Bewegungen am nächsten an den Bürgern. Die <b>Parteien reichen am weitesten in den Staat hinein</b>. Schwarz leitet daraus drei Merkmale ab:</p>
 <ul><li><b>Einfluss:</b> ein hohes strukturelles Einflusspotenzial</li>
 <li><b>Gatekeeper:</b> Im parlamentarischen Aushandeln entscheiden sie, ob und welche Interessen in das Verfahren kommen.</li>
@@ -110,19 +100,19 @@ check:[
 ]});
 
 { const vor=[
- {id:"se2-c23", f:"Intermediäres System", b:"Was: Raum für Vermittlung und Aushandlung\nZwischen: Lebenswelt der Bürger und politischen Entscheidern\nRichtung: hin und zurück\nBeispiel: Eltern fordern mehr Lehrkräfte, eine Partei bringt es in den Landtag und erklärt später den Beschluss."},
- {id:"se2-c24", f:"Parteien, Verbände, Bewegungen: Wer steht wo (Rucht 1991)?", b:"Bewegungen: am nächsten an den Bürgern\nVerbände: dazwischen\nParteien: reichen am weitesten in den Staat\nBeispiel: Klimaprotest, Umweltverband, Fraktion im Bundestag"},
- {id:"se2-c25", f:"Gatekeeper-Funktion der Parteien", b:"Was: Sie entscheiden mit, ob und welche Interessen ins Verfahren kommen.\nWo: im parlamentarischen Aushandeln\nBeispiel: Eine Petition bleibt liegen, bis eine Fraktion daraus einen Antrag macht."},
+ {id:"se2-c23", f:"Was ist das intermediäre System?", b:"Der Raum **zwischen Bürgern und Staat**, in dem **vermittelt und ausgehandelt** wird, in beide Richtungen.\nBeispiel: Eltern fordern mehr Lehrkräfte, eine Partei bringt es in den Landtag und erklärt später den Beschluss."},
+ {id:"se2-c24", f:"Parteien, Verbände, Bewegungen: Wer steht wo (Rucht 1991)?", b:"1. Bewegungen: am nächsten an den Bürgern\n2. Verbände: dazwischen\n3. Parteien: reichen am weitesten in den Staat\nBeispiel: Klimaprotest, Umweltverband, Fraktion im Bundestag"},
+ {id:"se2-c25", f:"Warum heißen Parteien „Gatekeeper“?", b:"Sie sind die **Türsteher** im Parlament: Sie entscheiden mit, **welche Interessen hineinkommen**.\nBeispiel: Eine Petition bleibt liegen, bis eine Fraktion daraus einen Antrag macht."},
  {id:"se2-c26", f:"Drei Besonderheiten der Parteien laut Schwarz", b:"1. Hohes strukturelles Einflusspotenzial\n2. Gatekeeper im Parlament\n3. Interessen bündeln und durchsetzen"}];
  const nach=[
- {id:"se2-c27", f:"Vier Ansätze des Wahlverhaltens", b:"1. Mikrosoziologisch: Umfeld\n2. Makrosoziologisch: Cleavages\n3. Sozialpsychologisch: Partei, Kandidat, Thema\n4. Rational Choice: Nutzen"},
- {id:"se2-c28", f:"Mikrosoziologischer Ansatz: Wer, Annahme, Kritik?", b:"Wer: Simmel, Lazarsfeld (Columbia School)\nAnnahme: Das soziale Umfeld prägt die Wahl.\nKritik: erklärt keine kurzfristigen Änderungen\nBeispiel: Der ganze Freundeskreis wählt dieselbe Partei."},
- {id:"se2-c29", f:"Makrosoziologischer Ansatz: Wer, Annahme, Kritik?", b:"Wer: Lipset und Rokkan\nAnnahme: Cleavages bestimmen das Parteiensystem.\nKritik: erklärt nicht die einzelne Entscheidung"},
- {id:"se2-c30", f:"Sozialpsychologischer Ansatz: Wer und welche drei Faktoren?", b:"Wer: Campbell, Gurin, Miller (Michigan School)\n1. Parteiidentifikation\n2. Kandidaten\n3. Sachthemen\nBeispiel: SPD-Anhängerin wählt anders, weil sie der Kandidat stört."},
+ {id:"se2-c27", f:"Vier Ansätze: Was bestimmt die Wahlentscheidung?", b:"1. Mikrosoziologisch: das Umfeld\n2. Makrosoziologisch: die großen Konflikte (Cleavages)\n3. Sozialpsychologisch: Partei, Kandidat, Thema\n4. Rational Choice: der Nutzen\nBeispiel: „Bei uns im Dorf wählt man CDU“ (1), „Wer senkt meine Steuern?“ (4)"},
+ {id:"se2-c28", f:"Mikrosoziologischer Ansatz: Kernidee, Namen, Kritik", b:"**Das Umfeld prägt die Wahl.** Namen: Simmel, Lazarsfeld (Columbia School). Kritik: Er erklärt **keine kurzfristigen Wechsel**.\nBeispiel: Der ganze Freundeskreis wählt dieselbe Partei."},
+ {id:"se2-c29", f:"Makrosoziologischer Ansatz: Kernidee, Namen, Kritik", b:"**Cleavages bestimmen das Parteiensystem.** Namen: Lipset und Rokkan. Kritik: Er erklärt **nicht den einzelnen Wähler**.\nBeispiel: Die Arbeiterschaft als Gruppe wählte lange SPD."},
+ {id:"se2-c30", f:"Sozialpsychologischer Ansatz: Welche drei Faktoren? (Michigan School)", b:"1. Parteiidentifikation: meine Partei, langfristig\n2. Kandidaten\n3. Sachthemen\nBeispiel: Eine SPD-Anhängerin wählt anders, weil sie der Kandidat stört. Namen: Campbell, Gurin, Miller."},
  {id:"se2-c31", f:"Drei Kritikpunkte am sozialpsychologischen Ansatz", b:"1. Gewichtung der Faktoren unklar\n2. Ist die Parteiidentifikation wirklich unabhängig?\n3. Schwer auf andere Länder übertragbar"},
- {id:"se2-c32", f:"Rational-Choice-Ansatz: Wer, Annahme, Kritik?", b:"Wer: Key, Downs, Fiorina\nAnnahme: Der Wähler handelt rational nach Nutzen.\nKritik: Niemand ist voll informiert.\nBeispiel: Regierung abwählen, weil die Preise stiegen (retrospektiv)"},
- {id:"se2-c33", f:"Funnel of causality: Was ist die Idee?", b:"Bild: ein Trichter\nIdee: Viele frühe Ursachen verengen sich auf ein Ergebnis.\nMichigan School: Ergebnis ist die Wahlentscheidung\nFolie 17: Ergebnis ist eine politische Entscheidung (Policy-Output)"},
- {id:"se2-c34", f:"Wann legitimiert eine Wahl (BVerfG 2009)?", b:"Bedingung: Das gewählte Organ hat genug Aufgaben und Befugnisse.\nFolge: Das Parlament trägt konkrete Verantwortung für das Handeln des Staates."}];
+ {id:"se2-c32", f:"Rational-Choice-Ansatz: Kernidee, Namen, Kritik", b:"**Jeder wählt, was ihm am meisten nützt.** Namen: Key, Downs, Fiorina. Kritik: **Niemand ist voll informiert.**\nBeispiel: Die Regierung abwählen, weil die Preise stiegen (retrospektiv)"},
+ {id:"se2-c33", f:"Was zeigt der „funnel of causality“?", b:"Einen **Trichter**: Viele frühe Ursachen verengen sich auf **ein Ergebnis**. Bei der Michigan School ist das die Wahlentscheidung, auf Folie 17 eine politische Entscheidung."},
+ {id:"se2-c34", f:"Wann legitimiert eine Wahl? (BVerfG 2009)", b:"Nur wenn das gewählte Organ **genug zu entscheiden** hat und für das Handeln des Staates **Verantwortung** trägt.\nBeispiel: Ein Schülerrat ohne Rechte wird zwar gewählt, legitimiert aber nichts."}];
  CARDS[102].unshift(...vor);
  CARDS[102].splice(CARDS[102].findIndex(c=>c.id==="se2-c13")+1,0,...nach); }
 Object.assign(CARD_CTX,{"se2-c23":"Folie 12","se2-c24":"Folie 13","se2-c25":"Folie 14","se2-c26":"Folie 14","se2-c27":"Folie 16","se2-c28":"Folie 16","se2-c29":"Folie 16","se2-c30":"Folie 16","se2-c31":"Folie 16","se2-c32":"Folie 16","se2-c33":"Folien 16 und 17","se2-c34":"Folie 15"});

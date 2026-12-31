@@ -7,10 +7,13 @@ const dayIndex=()=>Math.floor(dayStart()/864e5);
    Spart etwa ein Viertel der Zeit (Prüfauftrag 04.11.2026: Stoffmenge größer als 20–40 Minuten am Abend). */
 const dueToday=()=>dueCards(0).filter(x=>!x.id.startsWith("br-"));
 /* Probe-Essay laut Plan (21, 14 und 7 Tage vor dem Termin, Seminar je einen Tag später): ab dem Plantag ein eigener Schritt der Einheit */
-function probeDue(){ if(!essaysOf(0).length) return null; const now=Date.now(), P=examPlan().filter(p=>!p.done&&p.when!=null&&p.when-now<=864e5); return P.length?P[P.length-1]:null; }
+/* 31.12.: Ein ausgelassener Probe-Essay fällt nach zwei Tagen weg (bleibt unter Üben), sonst käme bis zur Prüfung nichts Neues mehr */
+function probeDue(){ if(!essaysOf(0).length) return null; const now=Date.now(), P=examPlan().filter(p=>!p.done&&p.when!=null&&p.when-now<=864e5&&now-p.when<=2*864e5); return P.length?P[P.length-1]:null; }
 /* Roter Faden (28.12., aus BiWi II): Neue Karten kommen nur aus begonnenen Sitzungen (kapSet in views.js), nie still aus der nächsten.
    Ist eine Sitzung durch, beginnt die nächste mit Schritt „Sitzung x beginnt“, danach kommen deren Karten. */
-function freshChapter(){ const S=kapSet(), c=courseChs().find(ch=>S.has(ch.n)&&freshCards(ch.n).length); return c?c.n:0; }
+/* 31.12.: Zuerst nur Kernkarten (kern.js). Vertiefung kommt in der Einheit erst dran, wenn alle Kernkarten der Hälfte gesehen sind. */
+const frisch=n=>{ const F=freshCards(n); return kernAlle()?F.filter(isKern):F; };
+function freshChapter(){ const S=kapSet(), c=courseChs().find(ch=>S.has(ch.n)&&frisch(ch.n).length); return c?c.n:0; }
 const examDaysLeft=()=>{ const T=examDateTs(); return T?Math.ceil((T-dayStart())/864e5):null; };
 /* Tempo bis zur Prüfung: Ungesehenes auf die Tage verteilen, die letzten 10 Tage bleiben für Wiederholung */
 const paceN=(offen,min,max)=>{ const d=examDaysLeft(); return Math.min(max,Math.max(min,d==null||d<0?min:Math.ceil(offen/Math.max(1,d-10)))); };
@@ -18,7 +21,7 @@ const paceN=(offen,min,max)=>{ const d=examDaysLeft(); return Math.min(max,Math.
 function nextLesson(nFresh){ const S=kapSet(), A=courseChs();
   for(const [p,ch] of A.entries()){ const L=LESSONS[ch.n]; if(!L) continue; const i=L.findIndex(x=>!lessonState(x.id)); if(i<0) continue;
     const neu=!S.has(ch.n)||!L.some(x=>lessonState(x.id));
-    if(neu&&A.slice(0,p).filter(c=>S.has(c.n)).reduce((a,c)=>a+(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length,0)>nFresh) return null;
+    if(neu&&A.slice(0,p).filter(c=>S.has(c.n)).reduce((a,c)=>a+kernOffen(c.n).length,0)>2*nFresh) return null;
     return {n:ch.n, i, neu, t:L[i].t, left:L.length-i}; }
   return null; }
 /* Höchstens vier Schritte (aus BiWi II, 23.11.): 1 Karten (fällige, neue und ein paar neue Begriffe in einem Stapel),
@@ -33,18 +36,18 @@ function planToday(){
   if(pr){ S.push({k:"exam", t:"Probe-Essay", d:`laut Plan (${pr.lab}): eine Frage, 60 Minuten wie in der Prüfung`, min:60});
     if(due.length) S.push({k:"cards", deck:due, t:"Karten", d:`${due.length} fällig`, min:Math.max(2,Math.round(due.length*.4))});
     return S; }
-  const offen=courseChs().reduce((a,c)=>a+(isReady(c.n)?(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length:0),0), S1=kapSet(true);
-  const n=freshChapter(), fresh=n?freshCards(n).slice(0,paceN(offen,5,15)):[];
+  const kern=kernAlle(), offen=kern||courseChs().reduce((a,c)=>a+(isReady(c.n)?(CARDS[c.n]||[]).filter(x=>!isSeen(x.id)).length:0),0), S1=kapSet(true);
+  const n=freshChapter(), fresh=n?frisch(n).slice(0,paceN(offen,5,15)):[];
   const terms=started.length?allCards("b").filter(x=>!isSeen(x.id)&&S1.has(cardChapter(x.id))).slice(0,3):[];
   due.sort((a,b)=>kapPos(cardChapter(a.id))-kapPos(cardChapter(b.id)));   /* Wiederholung nach Sitzungen geordnet, danach Neues */
   const deck=due.concat(fresh,terms);
-  if(deck.length) S.push({k:"cards", deck, t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus ${chLabel(n)}`:"",terms.length?`${terms.length} neue Begriffe`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round(deck.length*.4))});
+  if(deck.length) S.push({k:"cards", deck, t:"Karten", d:[due.length?`${due.length} fällig`:"",fresh.length?`${fresh.length} neu aus ${chLabel(n)}${kern?"":" (Vertiefung)"}`:"",terms.length?`${terms.length} neue Begriffe`:""].filter(Boolean).join(", "), min:Math.max(2,Math.round(deck.length*.4))});
   const mx=started.length?mixPlan():[]; if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
   if(started.length){ const rot=dayIndex()%2, dp=pickDump();
     if((rot===0||!dp)&&half) S.push({k:"outline", t:"Gliederung in 10 Minuten", d:"eine Prüfungsfrage gliedern, wie am Anfang des Essays", min:10});
     else if(dp) S.push({k:"dump", t:"Alles aufschreiben", d:`5 Minuten aus dem Gedächtnis: ${chLabel(dp.n)}`, min:7}); }
-  const nl=nextLesson(fresh.length); if(nl){ const L0=courseChs().reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,4));
-    S.push({k:"lesson", t:nl.neu?`${chLabel(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`${chLabel(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:5*z, go:()=>openLesson(nl.n,nl.i)}); }
+  const nl=nextLesson(fresh.length); if(nl){ const L0=courseChs().reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,6));
+    S.push({k:"lesson", t:nl.neu?`${chLabel(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`${chLabel(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:3*z, go:()=>openLesson(nl.n,nl.i)}); }
   return S;
 }
 /* Fragenmix: fällige Verständnisfragen, Selbsttest-Aufgaben und Zuordnen, verzahnt (Interleaving) */

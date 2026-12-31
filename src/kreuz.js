@@ -46,7 +46,7 @@ function qcRender(o){
       ${o.ctx?`<p class="cctx">${o.ctx}</p>`:""}
       <div class="front">${o.front}${o.erg?` <span class="erg">Ergänzung</span>`:""}</div>
       ${o.hint&&!done?`<p class="qhtxt" hidden>${o.hint}</p>`:""}
-      ${done?`<div class="kzv${vcls}"><span class="ic" aria-hidden="true">${o.ok===true?"✓":o.ok===null?"?":"✕"}</span><div><b>${v.t}</b>${v.s.map(x=>`<span>${x}</span>`).join("")}</div></div>${o.why?`<div class="kzwhy">${o.why}</div>`:""}${o.more||""}`:""}
+      ${done?`<div class="kzv${vcls}${v.s.length?" lang":""}"><span class="ic" aria-hidden="true">${o.ok===true?"✓":o.ok===null?"?":"✕"}</span><div><b>${v.t}</b>${v.s.map(x=>`<span class="ls">${x}</span>`).join("")}</div></div>${o.why?`<div class="kzwhy">${o.why}</div>`:""}${o.more||""}`:""}
     </div></div>
     ${ph==="front"?`<div class="row fliprow"><button class="btn" id="qcShow" style="flex:1">Auswahl zeigen</button></div>`
       :ph==="open"?`${o.binary?`<div class="kzans" role="group" aria-label="Ist die Aussage wahr oder falsch?">${o.opts.map(x=>`<button class="btn ghost" data-qk="${x.k}">${x.l}</button>`).join("")}</div>`
@@ -131,13 +131,10 @@ function renderKreuz(){
   qcRender({
     eye:`${cur.mx?"Selbsttest":`Aufgabe ${K.i+1} von ${K.items.length}`} · Sitzung ${ch.no}`,
     right:`<span class="kzdots">${dots}</span>`, stem:item.stem, erg:item.erg,
-    ctx:`Aussage ${KZ_DOT[j]})${K.prev&&j===0&&!done?` · zuletzt ${K.prev.p} von 4 Punkten`:""}`,
-    front:inl(st[0]), phase:done?"done":"open", binary:true, idk:true,
+        front:inl(st[0]), phase:done?"done":"open", binary:true, idk:true,
     opts:[{k:"0",l:"falsch"},{k:"1",l:"wahr"}],
     ok:!done?undefined:a===null?null:ok,
-    verdict:!done?null:ok?{t:"Richtig.",s:[`Die Aussage ist ${word(st[1])}.`]}
-      :a===null?{t:"Nicht gewusst.",s:[`Die Aussage ist ${word(st[1])}.`]}
-      :{t:"Falsch.",s:[`Du hast „${word(a)}“ gewählt, die Aussage ist aber ${word(st[1])}.`]},
+    verdict:!done?null:ok?{t:"Richtig",s:[]}:{t:`Die Aussage ist ${word(st[1])}`,s:[]},
     why:done?st[2]:"",
     next:!last||cur.mx||K.i<K.items.length-1?"Weiter":"Auswertung",
     below:done&&last?`<p class="kzsum">Diese Aufgabe: ${K.pts[K.i]} von 4 Punkten</p>`:"",

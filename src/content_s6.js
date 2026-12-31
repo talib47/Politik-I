@@ -12,28 +12,10 @@ UPLOADS.push({c:"se", ch:106, known:true, src:"Moodle-Screenshot (27.12.) und Ve
  {k:"Empfehlung", t:"McCormick 2020, Kap. 13 Europäischer Rat", ok:true}, {k:"Empfehlung", t:"McCormick 2020, Kap. 14 Gerichtshof", ok:true}], added:"2026-12-28"});
 chOf(106).lit="Folien „VI. Die wichtigsten Organe der EU und ihre Funktionen“ (10.12.). Textgrundlage: Weidenfeld (2021), Die institutionelle Architektur, S. 118–177. Empfehlung: McCormick (2020), European Union Politics, Kapitel 10 bis 14 (englisch). Alle als PDF im Moodle-Kurs.";
 
-const FIG_ORGANE=`<svg viewBox="0 0 360 178" role="img" aria-label="Zwei Pfeile zeigen aufeinander. Links intergouvernemental: Europäischer Rat und Rat der EU, für nationale Interessen. Rechts supranational: Parlament, Kommission und Gerichtshof, für das Gemeinschaftsinteresse" style="width:100%;max-width:440px;display:block;margin:10px auto;font:12px var(--sans)">
-  <text x="6" y="14" style="fill:var(--ink);font-weight:600">Intergouvernemental</text><text x="354" y="14" text-anchor="end" style="fill:var(--ink);font-weight:600">Supranational</text>
-  <path d="M6 44H128V24L174 88L128 152V132H6Z" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><path d="M354 44H232V24L186 88L232 152V132H354Z" style="fill:var(--accent)"/>
-  <text x="16" y="84" style="fill:var(--ink)">Europäischer Rat</text><text x="16" y="104" style="fill:var(--ink)">Rat der EU</text>
-  <text x="344" y="74" text-anchor="end" style="fill:var(--accent-ink)">Parlament</text><text x="344" y="94" text-anchor="end" style="fill:var(--accent-ink)">Kommission</text><text x="344" y="114" text-anchor="end" style="fill:var(--accent-ink)">Gerichtshof</text>
-  <text x="6" y="172" style="fill:var(--muted)">nationale Interessen</text><text x="354" y="172" text-anchor="end" style="fill:var(--muted)">Interesse aller</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Eigene Skizze nach Folie 5</p>`;
-
-const FIG_GESETZ=`<svg viewBox="0 0 360 206" role="img" aria-label="Ordentliches Gesetzgebungsverfahren: Die Kommission schlägt vor, Parlament und Rat beraten in bis zu drei Lesungen, bei Einigung ist das Gesetz erlassen, sonst gescheitert" style="width:100%;max-width:420px;display:block;margin:10px auto;font:12px var(--sans)">
-  <defs><marker id="s6pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
-  <rect x="100" y="6" width="160" height="32" rx="6" style="fill:var(--accent)"/><text x="180" y="27" text-anchor="middle" style="fill:var(--accent-ink);font-weight:600">Kommission schlägt vor</text>
-  <rect x="14" y="78" width="138" height="34" rx="6" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><text x="83" y="99" text-anchor="middle" style="fill:var(--ink);font-weight:600">Parlament</text>
-  <rect x="208" y="78" width="138" height="34" rx="6" style="fill:none;stroke:var(--accent);stroke-width:1.5"/><text x="277" y="99" text-anchor="middle" style="fill:var(--ink);font-weight:600">Rat der EU</text>
-  <g style="stroke:var(--accent);stroke-width:2;fill:none"><line x1="140" y1="40" x2="100" y2="74" marker-end="url(#s6pf)"/><line x1="156" y1="95" x2="204" y2="95" marker-start="url(#s6pf)" marker-end="url(#s6pf)"/><line x1="180" y1="136" x2="180" y2="158" marker-end="url(#s6pf)"/></g>
-  <text x="180" y="130" text-anchor="middle" style="fill:var(--muted)">bis zu drei Lesungen, notfalls Vermittlung</text>
-  <text x="180" y="178" text-anchor="middle" style="fill:var(--ink);font-weight:600">Beide sagen Ja: erlassen</text><text x="180" y="198" text-anchor="middle" style="fill:var(--ink)">Einer sagt endgültig Nein: gescheitert</text>
-</svg><p class="small muted" style="text-align:center;margin-top:0">Eigene Skizze, vereinfacht nach Weidenfeld S. 167</p>`;
-
 LESSONS[106]=[
 {id:"se6-1", t:"Folien: Zwei Arten von Organen", html:`
 <p>In einem Mietshaus gibt es die Eigentümerversammlung, dort denkt jeder an seine Wohnung. Und es gibt den Hausverwalter, der an das ganze Haus denken soll. Genau so sortiert Schwarz die Organe der EU.</p>
-${FIG_ORGANE}
+${fig("organe")}
 <div class="merk"><b>Die Einteilung auf Folie 5</b><div class="mrows">
 <div><span class="ml">Intergouvernemental</span><span><b>Europäischer Rat</b> und <b>Rat der EU</b>. Regierungen verhandeln für <b>nationalstaatliche Partikularinteressen</b>.</span></div>
 <div><span class="ml">Supranational</span><span><b>Parlament, Kommission, Gerichtshof</b>. Sie stehen für das <b>europäische Gemeinschaftsinteresse</b>.</span></div></div></div>
@@ -259,7 +241,7 @@ check:[
 ]},
 {id:"se6-11", t:"So entsteht ein EU-Gesetz", html:`
 <p>Zwei Lehrkräfte müssen sich auf eine Klassenarbeit einigen, den Entwurf schreibt eine dritte Person. Er wandert hin und her, bis beide unterschreiben oder das Ganze platzt.</p>
-${FIG_GESETZ}
+${fig("gesetz")}
 <h3>Das ordentliche Gesetzgebungsverfahren (S. 165–168)</h3>
 <ol class="gl"><li><b>Vorschlag</b> der Kommission</li>
 <li><b>Erste Lesung:</b> Das Parlament legt seinen Standpunkt fest. Stimmt der Rat zu, ist das Gesetz fertig.</li>
@@ -395,46 +377,46 @@ check:[
 ];
 
 CARDS[106]=[
- {id:"se6-c01", f:"Welche Organe sind intergouvernemental, welche supranational?", b:"Intergouvernemental: Europäischer Rat, Rat der EU\nSupranational: Parlament, Kommission, Gerichtshof\nUnterschied: nationale Interessen oder Gemeinschaftsinteresse"},
+ {id:"se6-c01", f:"Welche EU-Organe sind intergouvernemental, welche supranational?", b:"Intergouvernemental (nationale Interessen): Europäischer Rat, Rat der EU\nSupranational (Interesse aller): Parlament, Kommission, Gerichtshof"},
  {id:"se6-c02", f:"Die sieben offiziellen Organe der EU", b:"1. Parlament\n2. Europäischer Rat\n3. Rat der EU\n4. Kommission\n5. Gerichtshof\n6. Zentralbank\n7. Rechnungshof"},
- {id:"se6-c03", f:"Institutionelles Dreieck und Viereck", b:"Dreieck: Kommission, Rat, Parlament\nViereck: dazu der Europäische Rat\nGrund: Lissabon hat ihn aufgewertet"},
- {id:"se6-c04", f:"Europäischer Rat: drei Funktionen", b:"1. Lenken: Leitlinien, keine Gesetze\n2. Wählen: Spitzenposten besetzen oder vorschlagen\n3. System gestalten: Vertiefung und Erweiterung"},
- {id:"se6-c05", f:"Präsident des Europäischen Rates: Amtszeit und Zweck", b:"Amtszeit: zweieinhalb Jahre, einmal wiederwählbar\nZweck: Kontinuität und ein Gesicht für die EU\nProblem: Konkurrenz mit Kommissionspräsident und Hohem Vertreter"},
- {id:"se6-c06", f:"Beichtstuhlverfahren", b:"Was: Einzelgespräche des Vorsitzes mit unwilligen Staaten\nWo: im Europäischen Rat\nWozu: eine Blockade lösen\nBeispiel: Ein Klassensprecher redet einzeln mit denen, die noch dagegen sind."},
- {id:"se6-c07", f:"Rat der EU: Wer sitzt dort, und wer führt den Vorsitz?", b:"Wer: ein Minister je Staat, zehn Formationen\nVorsitz: wechselt alle sechs Monate\nAusnahme: Im Außenrat führt der Hohe Vertreter."},
- {id:"se6-c08", f:"AStV (COREPER): Was tut er, was sind A- und B-Punkte?", b:"Was: Ständige Vertreter bereiten den Rat vor.\nA-Punkt: geklärt, wird nur angenommen\nB-Punkt: strittig, Minister verhandeln"},
- {id:"se6-c09", f:"Komitologie", b:"Was: Ausschüsse aus nationalen Beamten\nWozu: Sie kontrollieren, wie die Kommission Gesetze ausführt.\nKritik: wenig transparent, schwach legitimiert"},
- {id:"se6-c10", f:"Qualifizierte Mehrheit im Rat seit 2014", b:"55 % der Staaten\n65 % der Bevölkerung\nZum Blockieren: mindestens vier Staaten"},
- {id:"se6-c11", f:"Wo gilt im Rat noch Einstimmigkeit?", b:"Außen-, Sicherheits- und Verteidigungspolitik\nMehrjähriger Finanzrahmen\nSteuerharmonisierung"},
- {id:"se6-c12", f:"Brückenklausel (Passerelle)", b:"Was: Wechsel von Einstimmigkeit zu Mehrheit ohne neuen Vertrag\nWer: Europäischer Rat, einstimmig\nHürde: Ein nationales Parlament kann stoppen.\nBeispiel: Vorschlag für Sanktionen, Oktober 2026"},
- {id:"se6-c13", f:"Degressive Proportionalität: Was, Vorteil, Nachteil?", b:"Was: große Staaten mehr Sitze, aber weniger pro Kopf\nVorteil: kleine Staaten bleiben sichtbar\nNachteil: Stimmen zählen ungleich\nBeispiel: 96 Sitze für Deutschland, 6 für Malta"},
+ {id:"se6-c03", f:"Institutionelles Dreieck und Viereck", b:"Dreieck: Kommission, Rat, Parlament\nViereck: dazu der Europäische Rat, seit Lissabon aufgewertet"},
+ {id:"se6-c04", f:"Europäischer Rat: drei Funktionen", b:"1. Lenken: gibt Leitlinien, macht keine Gesetze\n2. Wählen: besetzt Spitzenposten oder schlägt vor\n3. System gestalten: entscheidet über Vertiefung und Erweiterung"},
+ {id:"se6-c05", f:"Präsident des Europäischen Rates: Wie lange und wozu?", b:"**Zweieinhalb Jahre**, einmal wiederwählbar. Er soll der EU **Kontinuität und ein Gesicht** geben, konkurriert aber mit Kommissionspräsident und Hohem Vertreter."},
+ {id:"se6-c06", f:"Was ist das Beichtstuhlverfahren?", b:"Der Vorsitz spricht im Europäischen Rat **einzeln mit den Staaten, die noch blockieren**, um eine Lösung zu finden.\nBeispiel: Ein Klassensprecher redet einzeln mit denen, die noch dagegen sind."},
+ {id:"se6-c07", f:"Rat der EU: Wer sitzt dort, wer führt den Vorsitz?", b:"**Ein Minister je Staat**, je nach Thema in zehn Formationen. Der Vorsitz **wechselt alle sechs Monate**, nur im Außenrat führt der Hohe Vertreter.\nBeispiel: Geht es um Landwirtschaft, treffen sich die Agrarminister."},
+ {id:"se6-c08", f:"AStV (COREPER): Was sind A- und B-Punkte?", b:"A-Punkt: vorab geklärt, wird nur noch angenommen\nB-Punkt: strittig, die Minister verhandeln selbst\nBeispiel: Vorbereitet wird das von den Ständigen Vertretern, also den Botschaftern der Staaten."},
+ {id:"se6-c09", f:"Was ist Komitologie?", b:"**Nationale Beamte kontrollieren in Ausschüssen**, wie die Kommission Gesetze ausführt. Kritik: wenig transparent, schwach legitimiert.\nBeispiel: Ein Ausschuss stimmt ab, ob ein Pflanzenschutzmittel zugelassen bleibt."},
+ {id:"se6-c10", f:"Qualifizierte Mehrheit im Rat: Welche Zahlen?", b:"**55 %** der Staaten mit **65 %** der Bevölkerung. Blockieren können mindestens **vier Staaten**."},
+ {id:"se6-c11", f:"Wo gilt im Rat noch Einstimmigkeit? Drei Bereiche", b:"1. Außen-, Sicherheits- und Verteidigungspolitik\n2. Mehrjähriger Finanzrahmen\n3. Steuern angleichen\nBeispiel: Ein einziger Staat kann Sanktionen verhindern."},
+ {id:"se6-c12", f:"Was ist die Brückenklausel (Passerelle)?", b:"Sie erlaubt, von **Einstimmigkeit zu Mehrheit** zu wechseln, **ohne neuen Vertrag**. Der Europäische Rat muss das einstimmig wollen, ein nationales Parlament kann es stoppen.\nBeispiel: Vorschlag für Sanktionen, Oktober 2026"},
+ {id:"se6-c13", f:"Degressive Proportionalität: Vorteil und Nachteil", b:"Vorteil: Kleine Staaten bleiben sichtbar.\nNachteil: Stimmen zählen ungleich viel.\nBeispiel: 96 Sitze für Deutschland, 6 für Malta: Eine Stimme aus Malta wiegt weit mehr."},
  {id:"se6-c14", f:"Fünf Funktionen des Europäischen Parlaments", b:"1. System gestalten (schwach)\n2. Politik gestalten (stark)\n3. Wählen (mittel)\n4. Kontrollieren (stark)\n5. Repräsentieren (problematisch)"},
- {id:"se6-c15", f:"Was unterscheidet das Europäische Parlament vom Bundestag?", b:"Kein eigenes Initiativrecht\nKeine feste Regierungsmehrheit\nMehrheiten von Fall zu Fall\nFolge: Verantwortung ist schwer zuzuordnen"},
- {id:"se6-c16", f:"Misstrauensvotum gegen die Kommission", b:"Wer: das Parlament\nHürde: Zweidrittelmehrheit\nWirkung: Die ganze Kommission muss gehen.\nBeispiel: 1999 tritt die Kommission Santer schon unter dem Druck zurück."},
- {id:"se6-c17", f:"Kommission: vier Aufgaben", b:"1. Motor: Gesetze vorschlagen\n2. Exekutive: Beschlüsse und Haushalt ausführen\n3. Hüterin der Verträge: Verstöße verfolgen\n4. Außenvertretung: etwa Handelsverträge"},
+ {id:"se6-c15", f:"Was unterscheidet das Europäische Parlament vom Bundestag?", b:"1. Es darf keine Gesetze vorschlagen\n2. Es gibt keine feste Regierungsmehrheit\n3. Mehrheiten bilden sich von Fall zu Fall\nMerke: Darum ist für Wähler schwer zu sehen, wer wofür verantwortlich ist."},
+ {id:"se6-c16", f:"Wie kann das Parlament die Kommission stürzen?", b:"Mit einem Misstrauensvotum und **Zweidrittelmehrheit**. Dann muss die **ganze Kommission** gehen, nicht nur ein Kommissar.\nBeispiel: 1999 trat die Kommission Santer schon unter dem Druck zurück."},
+ {id:"se6-c17", f:"Kommission: vier Aufgaben", b:"1. Motor: schlägt Gesetze vor\n2. Exekutive: führt Beschlüsse und Haushalt aus\n3. Hüterin der Verträge: verfolgt Verstöße\n4. Außenvertretung: verhandelt etwa Handelsverträge"},
  {id:"se6-c18", f:"Wie kommt die Kommission ins Amt? Fünf Schritte", b:"1. Europäischer Rat schlägt Präsidenten vor\n2. Parlament wählt ihn\n3. Regierungen nennen Kommissare\n4. Parlament stimmt über alle ab\n5. Europäischer Rat ernennt"},
- {id:"se6-c19", f:"Ressortprinzip und Kollegialitätsprinzip", b:"Ressort: Jeder Kommissar leitet sein Fach.\nKollegialität: Beschlüsse gelten als Beschlüsse aller.\nBeispiel: Der Agrarkommissar verteidigt auch ein Klimagesetz."},
- {id:"se6-c20", f:"Hoher Vertreter: Was heißt „Doppelhut“?", b:"Hut 1: Vizepräsident der Kommission\nHut 2: Vorsitz im Rat für Auswärtige Angelegenheiten\nWozu: Außenpolitik aus einem Guss"},
- {id:"se6-c21", f:"Zwei Grundsatzurteile des Gerichtshofs", b:"Van Gend & Loos (1963): EU-Recht wirkt direkt.\nCosta/ENEL (1964): EU-Recht hat Vorrang."},
- {id:"se6-c22", f:"Vorabentscheidungsverfahren", b:"Wer fragt: ein nationales Gericht\nWas: Wie ist EU-Recht auszulegen, ist es gültig?\nDanach: Das nationale Gericht urteilt selbst.\nWozu: gleiche Anwendung in allen Staaten"},
- {id:"se6-c23", f:"EZB: Ziel, Stellung, Sitz", b:"Ziel: stabile Preise\nStellung: unabhängig\nSitz: Frankfurt\nVorbild: Bundesbank"},
- {id:"se6-c24", f:"Zwei beratende Ausschüsse der EU", b:"Wirtschafts- und Sozialausschuss: Verbände\nAusschuss der Regionen: Länder und Kommunen\nGemeinsam: werden gehört, entscheiden nichts"},
- {id:"se6-c25", f:"Begrenzte Einzelermächtigung", b:"Was: Die EU darf nur, was ihr ausdrücklich übertragen ist.\nFolge: keine Kompetenz-Kompetenz\nUnterschied zum Staat: Ein Bundesstaat kann seine Zuständigkeiten selbst ändern."},
- {id:"se6-c26", f:"Subsidiarität und Frühwarnsystem", b:"Subsidiarität: EU handelt nur, wenn Staaten es nicht ausreichend können.\nFrühwarnung: nationale Parlamente, acht Wochen\nSchwelle: ein Drittel, dann wird überprüft"},
- {id:"se6-c27", f:"Verordnung, Richtlinie, Beschluss", b:"Verordnung: gilt sofort und überall\nRichtlinie: gibt das Ziel vor, Staaten setzen um\nBeschluss: regelt einen Einzelfall"},
- {id:"se6-c28", f:"Ordentliches Gesetzgebungsverfahren", b:"Vorschlag: Kommission\nEntscheidung: Parlament und Rat gleichberechtigt\nAblauf: bis zu drei Lesungen\nNotfalls: Vermittlungsausschuss"},
- {id:"se6-c29", f:"Trilog", b:"Was: informelles Treffen von Kommission, Rat und Parlament\nWozu: schneller Kompromiss\nBesonderheit: steht nicht in den Verträgen"},
- {id:"se6-c30", f:"Zustimmung und Anhörung: Was kann das Parlament?", b:"Zustimmung: Ja oder Nein, sein Nein stoppt alles\nAnhörung: Es wird gefragt, der Rat ist nicht gebunden.\nBeispiel Zustimmung: Beitritt neuer Staaten"},
- {id:"se6-c31", f:"EU-Haushalt: Wer entscheidet über Ausgaben, wer über Einnahmen?", b:"Ausgaben: Rat und Parlament gemeinsam\nEinnahmen: Staaten einstimmig, Parlament nur angehört"},
+ {id:"se6-c19", f:"Ressortprinzip und Kollegialitätsprinzip", b:"Ressort: Jeder Kommissar leitet sein Fach.\nKollegialität: Beschlüsse gelten als Beschlüsse aller.\nBeispiel: Der Agrarkommissar verteidigt auch ein Klimagesetz (Kollegialität)."},
+ {id:"se6-c20", f:"Hoher Vertreter: Was heißt „Doppelhut“?", b:"Er ist zugleich **Vizepräsident der Kommission** und **Vorsitzender im Rat für Auswärtige Angelegenheiten**. So soll Außenpolitik aus einem Guss entstehen."},
+ {id:"se6-c21", f:"Zwei Grundsatzurteile des EuGH: Was sagen sie?", b:"1. Van Gend & Loos (1963): EU-Recht wirkt direkt, auch für dich als Bürger\n2. Costa/ENEL (1964): EU-Recht hat Vorrang vor nationalem Recht"},
+ {id:"se6-c22", f:"Was ist ein Vorabentscheidungsverfahren?", b:"Ein **nationales Gericht fragt den EuGH**, wie EU-Recht auszulegen ist, und **urteilt danach selbst**. So gilt überall dasselbe.\nBeispiel: Ein deutsches Gericht ist unsicher, ob eine Kontogebühr gegen EU-Recht verstößt."},
+ {id:"se6-c23", f:"Was ist die Aufgabe der EZB?", b:"**Stabile Preise.** Sie sitzt in Frankfurt und ist **unabhängig**, nach dem Vorbild der Bundesbank.\nBeispiel: Steigen die Preise zu stark, kann sie die Zinsen erhöhen, auch wenn Regierungen das nicht mögen."},
+ {id:"se6-c24", f:"Zwei beratende Ausschüsse der EU: Wer sitzt drin?", b:"Wirtschafts- und Sozialausschuss: Verbände\nAusschuss der Regionen: Länder und Kommunen\nMerke: Beide werden gehört, entscheiden aber nichts."},
+ {id:"se6-c25", f:"Was heißt „begrenzte Einzelermächtigung“?", b:"Die EU darf **nur tun, was ihr ausdrücklich übertragen** ist. Sie hat **keine Kompetenz-Kompetenz**, kann sich also nicht selbst neue Aufgaben geben.\nBeispiel: Ein Bundesstaat kann das, etwa durch Änderung der Verfassung."},
+ {id:"se6-c26", f:"Subsidiarität und Frühwarnsystem", b:"Subsidiarität: Die EU handelt nur, wenn die Staaten es nicht ausreichend können.\nFrühwarnsystem: Nationale Parlamente können binnen acht Wochen rügen, ab einem Drittel wird überprüft.\nBeispiel: Der Bundesrat rügt, dass die EU etwas regeln will, was Länder besser können."},
+ {id:"se6-c27", f:"Verordnung, Richtlinie, Beschluss", b:"1. Verordnung: gilt sofort und überall\n2. Richtlinie: gibt das Ziel vor, Staaten setzen es um\n3. Beschluss: regelt einen Einzelfall\nBeispiel: Ein Beschluss trifft etwa ein einzelnes Unternehmen."},
+ {id:"se6-c28", f:"Ordentliches Gesetzgebungsverfahren: Wie entsteht ein EU-Gesetz?", b:"1. Die Kommission schlägt vor\n2. Parlament und Rat beraten, bis zu drei Lesungen\n3. Notfalls vermittelt ein Ausschuss\n4. Beide müssen zustimmen, sie sind gleichberechtigt"},
+ {id:"se6-c29", f:"Was ist ein Trilog?", b:"Ein **informelles Treffen** von Kommission, Rat und Parlament für einen **schnellen Kompromiss**. Er steht **nicht in den Verträgen**.\nBeispiel: Nachts einigt man sich im kleinen Kreis, das Plenum stimmt später nur noch zu."},
+ {id:"se6-c30", f:"Zustimmung und Anhörung: Was kann das Europäische Parlament?", b:"Zustimmung: Sein Nein stoppt alles.\nAnhörung: Es wird gefragt, aber der Rat muss sich nicht daran halten.\nBeispiel: Beim Beitritt neuer Staaten muss es zustimmen."},
+ {id:"se6-c31", f:"EU-Haushalt: Wer entscheidet über Ausgaben, wer über Einnahmen?", b:"Ausgaben: Rat und Parlament gemeinsam\nEinnahmen: die Staaten einstimmig, das Parlament wird nur angehört"},
  {id:"se6-c32", f:"Ordentliche Vertragsänderung: vier Schritte", b:"1. Entwurf\n2. Konvent\n3. Regierungskonferenz\n4. Ratifizierung in allen Staaten"},
- {id:"se6-c33", f:"Offene Methode der Koordinierung", b:"Was: gemeinsame Ziele, freiwillige Umsetzung\nWie: vergleichen und voneinander lernen\nKritik: wenig verbindlich\nBeispiel: Schulen tauschen gute Konzepte aus, jede entscheidet selbst."},
- {id:"se6-c34", f:"Governance: fünf Maßstäbe der Kommission (2001)", b:"Offenheit\nPartizipation\nVerantwortlichkeit\nWirksamkeit\nKohärenz"},
- {id:"se6-c35", f:"Staatenverbund (Maastricht-Urteil)", b:"Was: immer engere Union staatlich organisierter Völker\nFehlt: ein europäisches Staatsvolk\nFolge: Die EU ist kein Staat."},
- {id:"se6-c36", f:"Warum nennt Schwarz die EU „sui generis“?", b:"Bedeutung: von eigener Art\nGrund: Verschiedene Entscheidungsarten bestehen gleichzeitig.\nDazu: viele Ebenen, viele Akteure"},
- {id:"se6-c37", f:"Konferenz zur Zukunft Europas: Wann und mit welchen drei Teilen?", b:"Wann: 9. Mai 2021 bis 9. Mai 2022\nTeil 1: digitale Plattform\nTeil 2: Bürgerforen\nTeil 3: Plenarversammlung"},
- {id:"se6-c38", f:"Konvent nach Art. 48 Abs. 3 EUV", b:"Auslöser: einfache Mehrheit im Europäischen Rat\nMitglieder: nationale Parlamente, Staats- und Regierungschefs, Europäisches Parlament, Kommission\nAufgabe: Vertragsänderungen beraten"},
- {id:"se6-c39", f:"McCormick: Was meint „konföderal“ beim Rat?", b:"Bürger sind nur indirekt vertreten.\nWeg: Bürger, Regierung, Rat\nGegensatz: Das Parlament wird direkt gewählt."},
- {id:"se6-c40", f:"Spitzenkandidaten 2014 und 2019", b:"2014: Juncker, Kandidat der EVP, wird Präsident.\n2019: Weber scheitert, von der Leyen wird vorgeschlagen.\nStreit: Wer bestimmt, Parlament oder Staaten?"},
+ {id:"se6-c33", f:"Was ist die Offene Methode der Koordinierung?", b:"**Gemeinsame Ziele, freiwillige Umsetzung**: Staaten vergleichen sich und lernen voneinander. Kritik: wenig verbindlich.\nBeispiel: Schulen tauschen gute Konzepte aus, jede entscheidet selbst."},
+ {id:"se6-c34", f:"Gutes Regieren: fünf Maßstäbe der Kommission (2001)", b:"1. Offenheit: verständlich informieren\n2. Partizipation: beteiligen\n3. Verantwortlichkeit: klar, wer zuständig ist\n4. Wirksamkeit: Ziele erreichen\n5. Kohärenz: Politik passt zusammen"},
+ {id:"se6-c35", f:"Was heißt „Staatenverbund“ im Maastricht-Urteil?", b:"Eine **immer engere Union von Völkern**, die in **eigenen Staaten** leben. Es fehlt ein europäisches Staatsvolk, darum ist die EU **kein Staat**."},
+ {id:"se6-c36", f:"Warum nennt Schwarz die EU „sui generis“?", b:"Sie ist **von eigener Art**: Verschiedene Arten zu entscheiden bestehen **gleichzeitig**, auf vielen Ebenen und mit vielen Akteuren.\nBeispiel: Beim Handel entscheidet die Mehrheit, in der Außenpolitik braucht es alle."},
+ {id:"se6-c37", f:"Konferenz zur Zukunft Europas (2021/22): Welche drei Teile?", b:"1. Digitale Plattform\n2. Bürgerforen\n3. Plenarversammlung\nBeispiel: Ausgeloste Bürger berieten in den Foren über Klima oder Migration."},
+ {id:"se6-c38", f:"Was ist ein Konvent (Art. 48 Abs. 3 EUV)?", b:"Eine Versammlung, die **Vertragsänderungen berät**: nationale Parlamente, Staats- und Regierungschefs, Europäisches Parlament, Kommission. Der Europäische Rat beruft sie mit **einfacher Mehrheit** ein."},
+ {id:"se6-c39", f:"Warum nennt McCormick den Rat „konföderal“?", b:"Die Bürger sind dort nur **über ihre Regierung** vertreten, also **indirekt**. Das Parlament dagegen wählen sie direkt."},
+ {id:"se6-c40", f:"Spitzenkandidaten 2014 und 2019: Was passierte?", b:"2014: Juncker, Kandidat der EVP, wird Präsident.\n2019: Weber scheitert, von der Leyen wird vorgeschlagen.\nMerke: Gestritten wird darum: Bestimmt das Parlament oder bestimmen die Staaten?"},
  {id:"se6-c41", f:"Veto in der Außenpolitik: Wer will was (Stand Dezember 2026)?", b:"Kommission: Brückenklausel nutzen, keine neuen Verträge\nDeutschland: für mehr Mehrheiten\nÖsterreich: warnt vor weniger Legitimität\nStand: zur Kenntnis genommen, nichts entschieden"}
 ];
 Object.assign(CARD_CTX,{"se6-c01":"Folie 5","se6-c02":"S. 118","se6-c03":"S. 118","se6-c04":"S. 129 f.","se6-c05":"S. 128","se6-c06":"S. 131","se6-c07":"S. 131–133","se6-c08":"S. 135","se6-c09":"S. 134","se6-c10":"S. 137","se6-c11":"S. 136","se6-c12":"S. 175","se6-c13":"S. 119","se6-c14":"S. 123–125","se6-c15":"S. 124–126","se6-c16":"S. 125","se6-c17":"S. 140–142","se6-c18":"S. 139 f.","se6-c19":"S. 144","se6-c20":"S. 143","se6-c21":"S. 147","se6-c22":"S. 146","se6-c23":"S. 147–149","se6-c24":"S. 153–155","se6-c25":"S. 160 f.","se6-c26":"S. 162 f.","se6-c27":"S. 164","se6-c28":"S. 165–168","se6-c29":"S. 168","se6-c30":"S. 168","se6-c31":"S. 168–171","se6-c32":"S. 174","se6-c33":"S. 175–177","se6-c34":"Folie 7","se6-c35":"Folie 8","se6-c36":"Folie 12","se6-c37":"Folie 9","se6-c38":"Folie 10",

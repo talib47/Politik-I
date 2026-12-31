@@ -88,8 +88,7 @@ check:[
 ]},
 {id:"v5-4", t:"Regierungsformationen: minimal, übergroß, Minderheit", html:`
 <p>Wie viele Parteien braucht eine Regierung? Die Folie rechnet mit 100 Sitzen. Mehrheit heißt <b>mehr als 50</b>.</p>
-<table class="kvq"><tr><th colspan="2">Fünf Parteien, 100 Sitze</th></tr>
-<tr><td>Partei 1</td><td>40 Sitze</td></tr><tr><td>Partei 2</td><td>30 Sitze</td></tr><tr><td>Partei 3</td><td>15 Sitze</td></tr><tr><td>Partei 4</td><td>8 Sitze</td></tr><tr><td>Partei 5</td><td>7 Sitze</td></tr></table>
+${fig("koalition")}
 <div class="merk"><b>Zwei ähnliche Begriffe</b><div class="mrows">
 <div><span class="ml">Minimal winning</span><span><b>Keine Partei ist überflüssig.</b> Steigt eine aus, ist die Mehrheit weg. Davon gibt es hier fünf: 1+2, 1+3, 1+4+5, 2+3+4, 2+3+5.</span></div>
 <div><span class="ml">Minimum winning</span><span>die <b>knappste</b> Mehrheit von allen. Hier nur eine: 2+3+5 mit 52 Sitzen.</span></div></div></div>
@@ -297,41 +296,41 @@ check:[
 ];
 
 CARDS[5]=[
- {id:"v5-c01", f:"Wie entsteht die Bundesregierung?", b:"Kanzler: vom Bundestag gewählt\nMinister: vom Kanzler vorgeschlagen, vom Bundespräsidenten ernannt"},
- {id:"v5-c02", f:"Konstruktives Misstrauensvotum (Art. 67 GG)", b:"Wer: der Bundestag\nWas: stürzt den Kanzler nur, wenn er zugleich einen Nachfolger wählt\nWozu: keine Regierungslücke wie in Weimar\nBeispiel im Text: Kohl löst Schmidt ab (1982)"},
- {id:"v5-c03", f:"Vertrauensfrage (Art. 68 GG)", b:"Wer: der Bundeskanzler\nWozu: Mehrheit disziplinieren oder Neuwahl ermöglichen\nFolge bei Niederlage: Bundespräsident kann den Bundestag auflösen"},
+ {id:"v5-c01", f:"Wie entsteht die Bundesregierung?", b:"1. Der Bundestag wählt den Kanzler\n2. Der Kanzler schlägt die Minister vor\n3. Der Bundespräsident ernennt sie"},
+ {id:"v5-c02", f:"Was ist das konstruktive Misstrauensvotum (Art. 67 GG)?", b:"Der Bundestag kann den Kanzler **nur stürzen, wenn er zugleich einen Nachfolger wählt**. So gibt es keine Regierungslücke wie in Weimar.\nBeispiel im Text: Kohl löst Schmidt ab (1982)"},
+ {id:"v5-c03", f:"Was ist die Vertrauensfrage (Art. 68 GG)?", b:"Der **Kanzler fragt** den Bundestag, ob er noch hinter ihm steht. Das diszipliniert die eigene Mehrheit. Verliert er, kann der Bundespräsident den **Bundestag auflösen**.\nBeispiel: Scholz verlor sie im Dezember 2024, im Februar 2025 wurde neu gewählt."},
  {id:"v5-c04", f:"Drei Funktionen der Regierung", b:"1. Politische Führung\n2. Administrative Führung\n3. Außenvertretung"},
- {id:"v5-c05", f:"Drei Prinzipien der Bundesregierung (Art. 65 GG)", b:"Richtlinienkompetenz: Kanzler, Grundlinien\nRessortprinzip: Minister, eigenes Haus\nKollegialprinzip: Kabinett, Streit und gemeinsame Beschlüsse"},
- {id:"v5-c06", f:"Warum ist die Richtlinienkompetenz begrenzt?", b:"Grund: Der Kanzler braucht seinen Koalitionspartner.\nFolge: Wichtiges klärt der Koalitionsausschuss.\nBegriff: Kanzler als „oberster Koalitionsmanager“"},
- {id:"v5-c07", f:"Office seeking und Policy seeking", b:"Office seeking: Parteien wollen Ämter\nPolicy seeking: Parteien wollen Inhalte durchsetzen\nBeispiel: Streit um Ministerposten (office), Einigung auf ein Klimagesetz (policy)"},
+ {id:"v5-c05", f:"Drei Prinzipien der Bundesregierung (Art. 65 GG)", b:"1. Richtlinienkompetenz: Der Kanzler gibt die Grundlinien vor\n2. Ressortprinzip: Jeder Minister leitet sein Haus selbst\n3. Kollegialprinzip: Bei Streit entscheidet das Kabinett"},
+ {id:"v5-c06", f:"Warum kann der Kanzler nicht einfach durchregieren?", b:"Er braucht seinen **Koalitionspartner**. Wichtiges klärt der **Koalitionsausschuss**, der Kanzler ist „oberster Koalitionsmanager“."},
+ {id:"v5-c07", f:"Office seeking und Policy seeking", b:"Office seeking: Parteien wollen Ämter.\nPolicy seeking: Parteien wollen Inhalte durchsetzen.\nBeispiel: Streit um Ministerposten (office), Einigung auf ein Klimagesetz (policy)"},
  {id:"v5-c08", f:"Koalitionen: vier der weiteren Gründe, die Decker nennt", b:"1. Regierungsfähigkeit\n2. Persönliche Verträglichkeit\n3. Akzeptanz bei Wählern und Partei\n4. Koalitionsaussagen vor der Wahl"},
  {id:"v5-c09", f:"Ampel, Jamaika, Kenia", b:"Ampel: SPD, Grüne, FDP\nJamaika: CDU/CSU, FDP, Grüne\nKenia: CDU, SPD, Grüne"},
- {id:"v5-c10", f:"Minimal winning und minimum winning", b:"Minimal winning: keine Partei ist überflüssig\nMinimum winning: die knappste mögliche Mehrheit\nBeispiel im Text: 2+3+5 mit 52 von 100 Sitzen (minimum winning)"},
- {id:"v5-c11", f:"Übergroße Koalition (surplus coalition)", b:"Was: mehr Parteien als für die Mehrheit nötig\nWie oft: eher die Ausnahme\nBeispiel im Text: Finnland"},
- {id:"v5-c12", f:"Minderheitsregierung", b:"Was: keine eigene absolute Mehrheit\nWie: Duldung durch andere Parteien\nProblem: Instabilität\nBeispiel im Text: Schweden, Norwegen"},
- {id:"v5-c13", f:"Freies Mandat", b:"Wer: Abgeordnete des Bundestages (Art. 38 GG)\nWas: nicht an Weisungen gebunden, nur dem Gewissen unterworfen\nGegenteil: imperatives Mandat im Bundesrat"},
- {id:"v5-c14", f:"Immunität und Indemnität", b:"Immunität: Strafverfolgung nur mit Zustimmung des Bundestages\nIndemnität: keine Verfolgung wegen Reden und Abstimmungen im Parlament"},
- {id:"v5-c15", f:"Neuer Dualismus", b:"Was: Regierung und Parlamentsmehrheit stehen der Opposition gegenüber.\nFrüher: Parlament gegen Regierung\nFolge: Kontrolle ist vor allem Sache der Opposition."},
- {id:"v5-c16", f:"Vier Hauptfunktionen des Bundestages", b:"1. Wahl\n2. Gesetzgebung\n3. Kontrolle\n4. Kommunikation"},
+ {id:"v5-c10", f:"Minimal winning und minimum winning", b:"Minimal winning: Keine Partei ist überflüssig.\nMinimum winning: Es ist die knappste mögliche Mehrheit.\nBeispiel im Text: 2+3+5 mit 52 von 100 Sitzen (minimum winning)"},
+ {id:"v5-c11", f:"Was ist eine übergroße Koalition?", b:"Sie hat **mehr Parteien, als für die Mehrheit nötig** wären (surplus coalition). Eher die Ausnahme.\nBeispiel im Text: Finnland"},
+ {id:"v5-c12", f:"Was ist eine Minderheitsregierung?", b:"Sie hat **keine eigene Mehrheit** und wird von anderen Parteien **geduldet**. Der Preis ist Instabilität.\nBeispiel im Text: Schweden, Norwegen"},
+ {id:"v5-c13", f:"Was heißt freies Mandat (Art. 38 GG)?", b:"Abgeordnete sind **nicht an Weisungen gebunden**, nur an ihr Gewissen. Gegenteil: imperatives Mandat im Bundesrat.\nBeispiel: Eine Abgeordnete darf gegen ihre Fraktion stimmen, ein Land im Bundesrat stimmt nach Weisung."},
+ {id:"v5-c14", f:"Immunität und Indemnität", b:"Immunität: Strafverfolgung nur, wenn der Bundestag zustimmt\nIndemnität: keine Verfolgung wegen Reden und Abstimmungen im Bundestag\nBeispiel: Ladendiebstahl (Immunität muss aufgehoben werden), scharfe Rede im Plenum (Indemnität)"},
+ {id:"v5-c15", f:"Was meint „neuer Dualismus“?", b:"Nicht mehr Parlament gegen Regierung, sondern **Regierung und Mehrheit gegen die Opposition**. Kontrolle ist darum vor allem Sache der Opposition."},
+ {id:"v5-c16", f:"Vier Hauptfunktionen des Bundestages", b:"1. Wahl, etwa des Kanzlers\n2. Gesetzgebung\n3. Kontrolle der Regierung\n4. Kommunikation mit den Bürgern"},
  {id:"v5-c17", f:"Patzelt: Auf wen beziehen sich Parlamentsfunktionen?", b:"1. Auf die Repräsentierten\n2. Auf die Regierung\n3. Auf das Parlament selbst"},
- {id:"v5-c18", f:"Kreationsfunktion", b:"Was: Das Parlament bringt die Regierung hervor.\nWarum wichtig: prägt nach Patzelt das parlamentarische System\nBeispiel: Wahl des Bundeskanzlers"},
- {id:"v5-c19", f:"Redeparlament und Arbeitsparlament", b:"Redeparlament: Debatte im Plenum\nArbeitsparlament: Detailarbeit in Ausschüssen\nBundestag: Mischform, „arbeitendes Redeparlament“ (Steffani)"},
- {id:"v5-c20", f:"Untersuchungsausschuss und Enquete-Kommission", b:"Untersuchungsausschuss: klärt Missstände auf\nEnquete-Kommission: berät große Zukunftsfragen mit Experten"},
- {id:"v5-c21", f:"Sieben Schritte zum Bundesgesetz", b:"1. Initiative\n2. Erste Lesung\n3. Ausschuss\n4. Zweite und dritte Lesung\n5. Bundesrat\n6. Unterschrift\n7. Verkündung"},
+ {id:"v5-c18", f:"Was ist die Kreationsfunktion?", b:"Das Parlament **bringt die Regierung hervor**. Das prägt nach Patzelt das parlamentarische System.\nBeispiel: Der Bundestag wählt den Bundeskanzler."},
+ {id:"v5-c19", f:"Redeparlament und Arbeitsparlament", b:"Redeparlament: Debatte im Plenum\nArbeitsparlament: Detailarbeit in Ausschüssen\nBeispiel im Text: Der Bundestag ist beides, ein „arbeitendes Redeparlament“ (Steffani)"},
+ {id:"v5-c20", f:"Untersuchungsausschuss und Enquete-Kommission", b:"Untersuchungsausschuss: klärt Missstände auf, blickt zurück\nEnquete-Kommission: berät Zukunftsfragen mit Experten, blickt nach vorn\nBeispiel: Skandal um Steuergeld (Untersuchung), Umgang mit KI (Enquete)"},
+ {id:"v5-c21", f:"Sieben Schritte zum Bundesgesetz", b:"1. Initiative\n2. Erste Lesung\n3. Ausschuss\n4. Zweite und dritte Lesung\n5. Bundesrat\n6. Unterschrift\n7. Verkündung\nBeispiel: Vom Vorschlag der Regierung bis zum Bundesgesetzblatt."},
  {id:"v5-c22", f:"Drei Organe mit Initiativrecht", b:"1. Bundesregierung\n2. Bundestag\n3. Bundesrat"},
  {id:"v5-c23", f:"Federführender und mitberatender Ausschuss", b:"Federführend: berät im Detail und empfiehlt einen Beschluss\nMitberatend: gibt eine Stellungnahme ab"},
- {id:"v5-c24", f:"Was ist an der deutschen Regierung im EU-Vergleich besonders?", b:"Wahl: Das Parlament wählt den Regierungschef (nur 6 Staaten).\nSturz: konstruktives Misstrauensvotum (nur 6 Staaten)"},
- {id:"v5-c25", f:"Primus inter pares", b:"Was: „Erster unter Gleichen“\nWer: Regierungschef ohne Richtlinienkompetenz\nBeispiel im Text: Österreich, Niederlande"},
- {id:"v5-c26", f:"Trennungsmodell und Einheitsmodell", b:"Trennungsmodell: eigenes Verfassungsgericht\nEinheitsmodell: ein oberstes Gericht für alles\nBeispiel im Text: Deutschland (Trennung), Supreme Court der USA (Einheit)"},
+ {id:"v5-c24", f:"Was ist an der deutschen Regierung im EU-Vergleich besonders?", b:"1. Das Parlament wählt den Regierungschef (nur 6 Staaten)\n2. Sturz nur mit Nachfolger (nur 6 Staaten)"},
+ {id:"v5-c25", f:"Was heißt „primus inter pares“?", b:"**„Erster unter Gleichen“**: ein Regierungschef ohne Richtlinienkompetenz.\nBeispiel im Text: Österreich, Niederlande"},
+ {id:"v5-c26", f:"Trennungsmodell und Einheitsmodell", b:"Trennungsmodell: eigenes Gericht nur für die Verfassung\nEinheitsmodell: ein oberstes Gericht für alles\nBeispiel im Text: Deutschland (Trennung), Supreme Court der USA (Einheit)"},
  {id:"v5-c27", f:"Erster und Zweiter Senat des Verfassungsgerichts", b:"Erster: Normenkontrolle, Verfassungsbeschwerden\nZweiter: Organstreit, Bund-Länder-Streit, Parteiverbot, Wahlprüfung"},
- {id:"v5-c28", f:"Wie werden Verfassungsrichter gewählt?", b:"Wer: Bundestag und Bundesrat je zur Hälfte\nMehrheit: zwei Drittel\nAmtszeit: 12 Jahre, keine Wiederwahl"},
+ {id:"v5-c28", f:"Wie werden Verfassungsrichter gewählt?", b:"Je zur Hälfte von **Bundestag und Bundesrat**, mit **Zweidrittelmehrheit**, für **12 Jahre** ohne Wiederwahl.\nBeispiel: Ohne Wiederwahl muss kein Richter der Politik gefallen."},
  {id:"v5-c29", f:"Die fünf Verfahrensarten in Karlsruhe", b:"1. Organstreit\n2. Verfassungsbeschwerde\n3. Normenkontrolle (abstrakt und konkret)\n4. Parteiverbot\n5. Wahlprüfung"},
- {id:"v5-c30", f:"Abstrakte und konkrete Normenkontrolle", b:"Abstrakt: Politik lässt ein Gesetz ohne Gerichtsfall prüfen\nKonkret: ein Gericht legt ein Gesetz aus einem laufenden Fall vor"},
- {id:"v5-c31", f:"Organstreit und Verfassungsbeschwerde", b:"Organstreit: Verfassungsorgane streiten über ihre Rechte\nVerfassungsbeschwerde: jeder, der seine Grundrechte verletzt sieht"},
- {id:"v5-c32", f:"Parteiverbot", b:"Wer entscheidet: nur das Bundesverfassungsgericht\nIdee: wehrhafte Demokratie\nBeispiel im Text: SRP (1952), KPD (1956)"},
- {id:"v5-c33", f:"„Rahmenordnung“", b:"Wer: Böckenförde\nWas: Das Grundgesetz setzt Grenzen, schreibt aber nicht jede Entscheidung vor."},
- {id:"v5-c34", f:"Politisierung und Justizialisierung", b:"Politisierung: Gericht wirkt parteiisch\nJustizialisierung: Gericht engt die Politik zu stark ein"},
- {id:"v5-c35", f:"„Regieren mit Richtern“", b:"Wer: Schmidt\nWas: Das Verfassungsgericht ist ein Mitregent.\nWarum: Es kann Gesetze kippen und dem Gesetzgeber Vorgaben machen."}
+ {id:"v5-c30", f:"Abstrakte und konkrete Normenkontrolle", b:"Abstrakt: Politiker lassen ein Gesetz prüfen, ganz ohne Gerichtsfall.\nKonkret: Ein Richter stoppt sein Verfahren und fragt in Karlsruhe nach.\nBeispiel: Eine Landesregierung klagt gegen ein Bundesgesetz (abstrakt)."},
+ {id:"v5-c31", f:"Organstreit und Verfassungsbeschwerde", b:"Organstreit: Verfassungsorgane streiten über ihre Rechte.\nVerfassungsbeschwerde: Jeder kann klagen, der seine Grundrechte verletzt sieht.\nBeispiel: Fraktion gegen Bundesregierung (Organstreit), Schülerin gegen ein Gesetz (Beschwerde)"},
+ {id:"v5-c32", f:"Wer kann eine Partei verbieten, und warum geht das?", b:"Nur das **Bundesverfassungsgericht**. Dahinter steht die **wehrhafte Demokratie**: Sie schützt sich vor ihren Feinden.\nBeispiel im Text: SRP (1952), KPD (1956)"},
+ {id:"v5-c33", f:"Was meint Böckenförde mit „Rahmenordnung“?", b:"Das Grundgesetz **setzt Grenzen**, schreibt aber **nicht jede Entscheidung** vor.\nBeispiel: Es verlangt einen Sozialstaat, sagt aber nicht, wie hoch das Kindergeld ist."},
+ {id:"v5-c34", f:"Politisierung und Justizialisierung", b:"Politisierung: Das Gericht wirkt parteiisch.\nJustizialisierung: Das Gericht engt die Politik zu stark ein."},
+ {id:"v5-c35", f:"Was meint Schmidt mit „Regieren mit Richtern“?", b:"Das Verfassungsgericht **regiert mit**: Es kann Gesetze kippen und dem Gesetzgeber Vorgaben machen.\nBeispiel: 2021 verlangte es beim Klimaschutzgesetz Ziele auch für die Zeit nach 2030."}
 ];
 Object.assign(CARD_CTX,{
  "v5-c01":"Bundesregierung","v5-c02":"Leicht zu verwechseln","v5-c03":"Leicht zu verwechseln","v5-c04":"Bundesregierung","v5-c05":"Bundesregierung","v5-c06":"Kanzlerdemokratie","v5-c07":"Warum Koalitionen?","v5-c08":"Warum Koalitionen?","v5-c09":"Koalitionsnamen",
