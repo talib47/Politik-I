@@ -1,0 +1,34 @@
+/* ===== Auswertung eigener Texte (auswertung.js) ===== */
+#app.aw-wart{opacity:.55;transition:opacity .2s}
+.clock.knapp{color:var(--bad)}
+.aw-top{padding-top:18px}
+.aw-u{font-family:var(--serif);font-size:1.75rem;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.aw-top.aw-ok .aw-u{color:var(--good)} .aw-top.aw-nein .aw-u{color:var(--bad)} .aw-top.aw-teil .aw-u{color:var(--gold)}
+.aw-bar{position:relative;height:8px;border-radius:999px;background:var(--fill)}
+.aw-bar i{display:block;height:100%;border-radius:999px;background:currentColor}
+.aw-bar s{position:absolute;left:50%;top:-4px;width:2px;height:16px;margin-left:-1px;border-radius:2px;background:var(--ink);opacity:.45}
+.aw-ok .aw-bar{color:var(--good)} .aw-teil .aw-bar{color:var(--gold)} .aw-nein .aw-bar{color:var(--bad)}
+.aw-pz{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin:10px 0 0;font-size:.9375rem}
+.aw-pz span{margin-left:auto;font-size:.8125rem;color:var(--muted)}
+.aw-sz{margin:14px 0 0}
+.aw-z{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 6px;padding:10px 0;border-top:1px solid var(--line);margin-left:-10px}
+h3+.aw-z{border-top:0}
+.aw-z>div{padding-top:2px}
+.aw-z p{margin:0}
+.aw-i{width:44px;height:44px;margin-top:-8px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.aw-i svg{box-sizing:content-box;padding:5px;border-radius:50%;background:var(--fill)}
+.aw-ok>.aw-i{color:var(--good)} .aw-ok>.aw-i svg{background:color-mix(in srgb,var(--good) 15%,transparent)}
+.aw-teil>.aw-i{color:var(--gold)} .aw-teil>.aw-i svg{background:color-mix(in srgb,var(--gold) 17%,transparent)}
+.aw-nein>.aw-i{color:var(--bad)} .aw-nein>.aw-i svg{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+button.aw-i:active svg{transform:scale(.88)}
+.aw-t{line-height:1.45}
+.aw-z .aw-n{margin-top:5px;font-size:.9375rem;color:var(--muted);line-height:1.45} .aw-n b{color:var(--ink);font-weight:600}
+.aw-nein .aw-n b{color:var(--bad)} .aw-teil .aw-n b{color:var(--gold)}
+.aw-z .aw-r{margin-top:6px;padding-left:10px;border-left:2px solid var(--line);font-size:.9375rem;line-height:1.45}
+.aw-z .aw-th{margin-top:5px;font-size:.8125rem;color:var(--muted)}
+.aw-fx{text-decoration:underline wavy var(--gold) 1.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.aw-fix{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:0 24px}
+.aw-fix li{min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:0 10px;padding:7px 0;font-size:.9375rem}
+.aw-fix span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.aw-m .d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.aw-hin{margin:12px 0 20px}

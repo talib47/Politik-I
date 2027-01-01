@@ -214,7 +214,7 @@ function renderChapter(){
       ${Q.length?`<button class="mode" id="mQ"><span class="t">Verständnisfragen</span><span class="n">${qd} fällig</span></button>`:""}
       ${WH.length?`<button class="mode" id="mW2"><span class="t">Was gehört wohin?</span><span class="n">${WH.filter(x=>(state.who||{})[x.id]&&state.who[x.id].last).length}/${WH.length}</span></button>`:""}
       ${X.length?`<button class="mode" id="mX"><span class="t">Selbsttest</span><span class="n">${nx}/${X.length} fehlerfrei</span></button>`:""}
-      ${nl?`<button class="mode" id="mD"><span class="t">Alles aufschreiben</span><span class="n">${(state.dump||{})[n]?state.dump[n].p+"/"+state.dump[n].max:"neu"}</span></button>`:""}
+      ${nl?`<button class="mode" id="mD"><span class="t">Alles aufschreiben</span><span class="n">${(state.dump||{})[n]?awZahl(state.dump[n].p)+"/"+state.dump[n].max:"neu"}</span></button>`:""}
       ${W.length?`<button class="mode" id="mO"><span class="t">Gliederung in 10 Minuten</span><span class="n">${W.filter(x=>(state.outl||{})[x.id]).length}/${W.length}</span></button>
       <button class="mode" id="mW"><span class="t">Essay schreiben</span><span class="n">${nw}/${W.length}</span></button>`:""}
     </div></div>
@@ -460,7 +460,7 @@ function renderCards(){
   if($("#cmore")) $("#cmore").onclick=e=>{ e.stopPropagation(); const r=lessonFor(c); if(r) showLessonSheet(r); };
   const cd=$("#theCard"); let moved=false; cur.drag=null;
   cd.onclick=e=>{ if(e.target.closest("a")||moved) return; cur.flip=!cur.flip; renderCards(); };
-  cd.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); cd.click(); } else if(cur.flip&&e.key==="ArrowRight") grade(2); else if(cur.flip&&e.key==="ArrowLeft") grade(1); };
+  cd.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); cd.click(); } };
   /* Wischen wie bei Dating-Apps, erst nach dem Aufdecken: rechts sicher, links nicht sicher.
      Die Karte folgt dem Finger, eine leichte Tönung zeigt die Richtung an. */
   /* Zugedeckt: Wischen bewertet noch nicht. Die Karte schüttelt kurz den Kopf (rot), auf Android vibriert es dazu. */
@@ -539,7 +539,7 @@ function renderPractice(){
     </div></div>
     ${W.length?`<p class="sect"><span>Im Prüfungsformat</span><span>${state.course==="se"?"Essay, ca. 500 Wörter, 60 Min.":"Essay, 60 Min."}</span></p>
     <div class="block"><div class="modes">
-      <button class="mode" id="pD"><span class="t">Alles aufschreiben</span><span class="n">${Object.keys(state.dump||{}).filter(k=>chOf(+k)&&chOf(+k).c===state.course).length}/${ready.length}</span><span class="d">5 Minuten aus dem Gedächtnis, danach abgleichen.</span></button>
+      <button class="mode" id="pD"><span class="t">Alles aufschreiben</span><span class="n">${Object.keys(state.dump||{}).filter(k=>chOf(+k)&&chOf(+k).c===state.course).length}/${ready.length}</span><span class="d">Aus dem Gedächtnis, die App wertet aus.</span></button>
       <button class="mode" id="pO"><span class="t">Gliederung in 10 Minuten</span><span class="n">${W.filter(x=>(state.outl||{})[x.id]).length}/${W.length}</span><span class="d">Frage zerlegen, Aufbau planen.</span></button>
       <button class="mode" id="pW2"><span class="t">Essay-Fragen schreiben</span><span class="n">${W.filter(x=>essayScore(x.id)).length}/${W.length}</span><span class="d">Mit oder ohne Hilfe, danach Musteressay.</span></button>
       <button class="mode" id="pX"><span class="t">Probe-Essay, 60 Minuten</span><span class="n">${state.examRun?"läuft":(state.exams||[]).filter(e=>(e.c||"vl")===state.course).length+"×"}</span><span class="d">${state.course==="se"?"Wie am 04.02.: drei Fragen, eine wählen, 60 Minuten, keine Hilfen. Danach nach den vier Kriterien bewerten.":"Wie am Prüfungstag: eine Frage, Timer, keine Hilfen. Danach selbst oder von Claude bewerten lassen."}</span></button>
@@ -574,21 +574,25 @@ function renderStats(){
     ${weakBlock()}
     <div class="block"><h2>${COURSES[state.course].short}: nach Sitzung</h2>${ready.length?ready.map(c=>{ const p=chapterProgress(c.n);
       return `<div class="srow ch"><span>Sitzung ${c.no}: ${c.title}</span><span class="small muted">${[["Theorie",p.l,1],["Karten",p.k,(CARDS[c.n]||[]).length],["Selbsttest",p.x,kreuzOf(c.n).length],["Schreiben",p.w,essaysOf(c.n).length]].filter(x=>x[2]).map(x=>x[0]+" "+Math.round(x[1]*100)+" %").join(" · ")}</span><span class="pts">${p.total} %</span></div>`;}).join(""):`<p class="small muted" style="margin:0">Noch keine Sitzungen mit Inhalten.</p>`}</div>
+    ${stapelBlock()}
     ${bridgeBlock()}
     ${syncBox()}
     <div class="block"><h3>Fortschritt zurücksetzen</h3><p class="small muted">Löscht deinen gesamten Lernstand (Vorlesung und Seminar), auch auf den verbundenen Geräten.</p>
       <button class="btn warn" id="rst">${statsArmed?"Wirklich zurücksetzen":"Zurücksetzen"}</button></div>`;
-  bindSync(); bindExamPlan(); bindWeak(); bindTodo();
+  bindSync(); bindExamPlan(); bindWeak(); bindTodo(); bindStapel();
   $("#rst").onclick=()=>{ if(!statsArmed){ statsArmed=true; render(); return; } const c=state.course; state={resetAt:Date.now()}; norm(); state.course=c; save(); flushPush(); statsArmed=false; toast("Zurückgesetzt"); render(); };
 }
 
-/* Tastatur (iPad mit Tastatur): Leertaste oder Enter dreht die Karte, → sicher, ← nicht sicher, Z eine Karte zurück */
+/* Tastatur (iPad mit Tastatur): Leertaste, Enter oder eine Pfeiltaste dreht die Karte, danach → sicher, ← nicht sicher, Z eine Karte zurück */
 document.addEventListener("keydown",e=>{
   if(view!=="cards"||document.querySelector(".lsheet")||e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest("textarea,input,select"))) return;
-  const c=$("#theCard"); if(!c||document.activeElement===c) return;
-  const k=e.key, hit=id=>{ const b=$(id); if(b){ e.preventDefault(); b.click(); } };
-  if(k===" "||k==="Enter"){ e.preventDefault(); c.click(); }
-  else if(k==="ArrowRight") hit("#yes"); else if(k==="ArrowLeft") hit("#mid"); else if(k==="z"||k==="Z") hit("#cprev");
+  const c=$("#theCard"); if(!c||(document.activeElement===c&&(e.key===" "||e.key==="Enter"))) return;
+  const k=e.key, hit=id=>{ const b=$(id); if(b){ e.preventDefault(); b.click(); } return !!b; };
+  /* Pfeiltasten (01.01.2027): Auf der zugedeckten Karte dreht jede Pfeiltaste um, erst danach bewertet → sicher, ← nicht sicher.
+     Gedrückt halten zählt nur einmal, sonst würde die Karte umgedreht und gleich bewertet. */
+  const pf=/^Arrow/.test(k); if(pf&&e.repeat){ e.preventDefault(); return; }
+  if(k===" "||k==="Enter"||(pf&&!cur.flip)){ e.preventDefault(); c.click(); }
+  else if(k==="ArrowRight") hit("#yes"); else if(k==="ArrowLeft") hit("#mid")||hit("#yes"); else if(k==="z"||k==="Z") hit("#cprev");
 });
 
 /* Tippen und Wischen getrennt (aus BiWi II übernommen): Auf dem Touch-Bildschirm dreht ein Tippen irgendwo außerhalb der Karte

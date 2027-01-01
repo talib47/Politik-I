@@ -54,7 +54,7 @@ function qcRender(o){
 `
       :`<div class="qnext"><button class="btn" id="qcNext">${o.next||"Weiter"}</button></div>${o.below||""}`}`;
   const cd=$("#theCard");
-  QC={cd, enter:false,
+  QC={cd, ph, enter:false,
     tap:()=>{ if(ph==="front") o.reveal(); else if(ph==="open"&&o.reveal&&o.hide) o.hide(); else if(done) o.go(); },
     can:d=>done?"fly":ph==="open"&&o.binary?"snap":ph==="open"&&o.idk&&d<0?"snap":false,
     tint:d=>ph==="open"&&o.binary?(d>0?"ok":"no"):"",
@@ -90,9 +90,14 @@ function qcRender(o){
   document.addEventListener("pointerup",up,{passive:true}); document.addEventListener("pointercancel",up,{passive:true});
   /* Tastatur: Leertaste/Enter aufdecken bzw. weiter; → wahr, ← falsch bzw. „Weiß ich nicht“; 1–8 oder A–H wählt eine Antwort, ? heißt „Weiß ich nicht“ */
   document.addEventListener("keydown",e=>{
-    if(!views.includes(view)||!QC||e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest("textarea,input,select"))||document.activeElement===QC.cd) return;
+    if(!views.includes(view)||!QC||e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest("textarea,input,select"))||(document.activeElement===QC.cd&&(e.key===" "||e.key==="Enter"))) return;
     const k=e.key;
     if(k===" "||k==="Enter"){ if(document.activeElement&&document.activeElement.tagName==="BUTTON") return; e.preventDefault(); QC.tap(); }
+    else if(/^Arrow/.test(k)&&e.repeat) e.preventDefault();
+    /* Pfeiltasten (01.01.2027): zugedeckt zeigt jede die Auswahl; dann ↓ ↑ markieren eine Antwort, → nimmt sie, ← heißt „Weiß ich nicht“; danach geht jede weiter */
+    else if(/^Arrow/.test(k)&&QC.ph==="front"){ e.preventDefault(); QC.tap(); }
+    else if((k==="ArrowDown"||k==="ArrowUp"||k==="ArrowRight")&&QC.ph==="open"&&document.querySelector(".qcopts [data-qk]")){ e.preventDefault(); const B=[...document.querySelectorAll(".qcopts [data-qk]")], i=B.indexOf(document.activeElement); if(k==="ArrowRight"&&i>=0) B[i].click(); else B[i<0?(k==="ArrowUp"?B.length-1:0):(i+(k==="ArrowUp"?-1:1)+B.length)%B.length].focus(); }
+    else if((k==="ArrowDown"||k==="ArrowUp")&&QC.ph==="done"&&document.documentElement.scrollHeight<=window.innerHeight+40){ e.preventDefault(); QC.tap(); }
     else if(k==="ArrowRight"||k==="ArrowLeft"){ const d=k==="ArrowRight"?1:-1, a=QC.can(d); if(a){ e.preventDefault(); if(a==="fly"){ QC.enter=true; } QC.swipe(d); } }
     else if(/^[1-8a-hA-H]$/.test(k)){ const ix=/\d/.test(k)?+k-1:"abcdefgh".indexOf(k.toLowerCase()), b=document.querySelectorAll(".qcopts [data-qk]")[ix]; if(b){ e.preventDefault(); b.click(); } }
     else if(k==="?"){ const b=document.querySelector(".qidk"); if(b){ e.preventDefault(); b.click(); } }

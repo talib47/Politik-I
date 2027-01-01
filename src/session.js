@@ -45,7 +45,7 @@ function planToday(){
   const mx=started.length?mixPlan():[]; if(mx.length) S.push({k:"mix", list:mx, t:"Fragen", d:`${mx.length} Fragen aus ${mxKap(mx)}`, min:Math.max(3,Math.round(mx.length*.6))});
   if(started.length){ const rot=dayIndex()%2, dp=pickDump();
     if((rot===0||!dp)&&half) S.push({k:"outline", t:"Gliederung in 10 Minuten", d:"eine Prüfungsfrage gliedern, wie am Anfang des Essays", min:10});
-    else if(dp) S.push({k:"dump", t:"Alles aufschreiben", d:`5 Minuten aus dem Gedächtnis: ${chLabel(dp.n)}`, min:7}); }
+    else if(dp) S.push({k:"dump", t:"Alles aufschreiben", d:`${dumpMin(dp.n)} Minuten aus dem Gedächtnis: ${chLabel(dp.n)}`, min:dumpMin(dp.n)+3}); }
   const nl=nextLesson(fresh.length); if(nl){ const L0=courseChs().reduce((a,c)=>a+(LESSONS[c.n]||[]).filter(x=>!lessonState(x.id)).length,0), z=Math.min(nl.left,paceN(L0,1,6));
     S.push({k:"lesson", t:nl.neu?`${chLabel(nl.n)} beginnt`:"Neu lernen", d:`${nl.neu?"":`${chLabel(nl.n)} · `}${nl.t}${z>1?` · am besten ${z} Lektionen`:""}`, min:3*z, go:()=>openLesson(nl.n,nl.i)}); }
   return S;

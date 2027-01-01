@@ -20,6 +20,10 @@ const VIEWS=[
  ['gliederung', ()=>{ state.course='vl'; openOutline(0); }],
  ['aufschreiben', ()=>{ state.course='vl'; state.lessons['v1-1']={ok:true,t:Date.now()}; openDump(1); }],
  ['begriffe', ()=>{ state.course='vl'; openCards('b'); }],
+ ['auswertung', ()=>{ state.course='vl'; state.lessons['v1-1']={ok:true,t:Date.now()}; openDump(1); }, async p=>{ await p.fill('#dt',"Es gibt fünf Stufen: Demokratie, defekte Demokratie, schwach autoritär, stark autoritär und totalitär.\nFür Schlupener reichen Wahlen.\nAutokratien sind größtenteils weg.\nAGIL bedeutet Zusammenhalt und Werterhaltung.\nKeine Ahnung mehr."); await p.click('#dDone'); await p.waitForSelector('.aw-top'); }],
+ ['auswertung-essay', ()=>{ state.course='se'; openEssay(104,'se4-e1'); }, async p=>{ await p.fill('#et',"Bundestag und Bundesregierung regeln den Jugendschutz zusammen mit den Ländern, weil Medien Ländersache sind. Die EU hat mit dem Digital Services Act eigene Regeln. Insgesamt ist das ein Fall von Politikverflechtung nach Scharpf."); await p.click('#ed'); await p.waitForSelector('.aw-top'); }],
+ ['merken', ()=>{ openCards(1); }, async p=>{ await p.waitForTimeout(120); await p.click('#focusbar .mkl'); await p.waitForTimeout(120); }],
+ ['stapel', ()=>{ state.stapel['karte:v1-c01']={t:Date.now(),art:'karte',id:'v1-c01',x:'Wann ist etwas Politik?',s:'Rückseite',g:['schwer'],n:'Beispiel passt nicht'}; go('stats'); }],
 ];
 const CFG=[
  {n:'iphone-hell', vp:{width:390,height:844}, cs:'light'},
