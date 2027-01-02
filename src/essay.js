@@ -87,10 +87,6 @@ function renderEssay(){
 
 /* Ergebnis speichern, sobald ausgewertet ist (p in halben Punkten des Erwartungshorizonts) */
 function essaySichern(x,E){ if(!E.R||E.R.n<8) return; const p=E.R.P.reduce((a,b)=>a+b,0)/2; state.essays[x.id]=Object.assign({p,max:x.k.length,t:Date.now(),w:E.R.n},isSE(x)?{r:Object.assign({},E.r),pass:sePass(E.r)}:{pass:awEssayUrteil(E.R).k==="ok"}); if(!E.saved){ E.saved=true; logDay(); } save(); }
-const AW_HINWEIS=`<p class="small muted aw-hin">Die App urteilt nach Karten, Lektionen und Musteressay, ohne KI. Liegt sie daneben, tippe auf das Zeichen vor dem Punkt.</p>`;
-/* Antippen eines Zeichens am Erwartungshorizont ändert die Wertung */
-function awEssayBind(R,x,after){ document.querySelectorAll("[data-aw]").forEach(b=>b.onclick=()=>{ const j=+b.dataset.aw, alt=R.P[j]; R.man=R.man||{}; R.app=R.app||{}; if(!(j in R.app)) R.app[j]=alt; R.P[j]=alt===2?1:alt===1?0:2; R.man[j]=R.P[j]; const W=["nicht erfüllt","teilweise","erfüllt"];
-    awMelden(x.id,`Essay: ${x.short||x.q.replace(/<[^>]+>/g,"").slice(0,90)}`,`Punkt „${R.y.k[j].replace(/<[^>]+>/g,"")}“, App: ${W[R.app[j]]}. Talib: ${W[R.P[j]]}.`,R.P[j]===R.app[j]); if(R.P[j]===R.app[j]) delete R.man[j]; after(); }); }
 /* ---------- Probe-Essay: 60 Minuten, keine Hilfen. Ist die Zeit um, ist das Feld zu und die App wertet aus ---------- */
 let examTimer=null, examSaveT=null;
 function examSave(){ clearTimeout(examSaveT); examSaveT=setTimeout(()=>save(),1200); }

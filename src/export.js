@@ -8,11 +8,10 @@ const PDF_SETS={
 };
 const pdfSet=(c=state.course)=>Object.assign({ns:readyNs(c)},PDF_SETS[c]);
 const pdfName=n=>{ const c=chOf(n); return `Politik-I_${c.c==="se"?"Seminar":"Vorlesung"}_${String(c.no).padStart(2,"0")}_${umlFrei(c.title)}.pdf`; };
+/* Podcast-Auftrag für die Audio-Zusammenfassung (02.01.2027, Muster W&G I): zum Hören beim Spazieren, unter 500 Zeichen */
 function nlmText(n){
   const c=n&&chOf(n), se=(c?c.c:state.course)==="se";
-  return `Ich studiere Lehramt Sozialwissenschaften und schreibe am 04.02.2027 ${se?"die Essayklausur im Seminar Politik I (Dr. Schwarz): etwa 500 Wörter in 60 Minuten.":"den Essay zur Vorlesung Politik I (Prof. Schwanholz), 60 Minuten."} `+
-    (c?`Behandle nur „${c.title}“. `:"")+
-    `Erkläre auf Deutsch, einfach, mit aktuellen Beispielen. Nenne Autoren und Begriffe genau, stelle Positionen gegenüber und übe mit mir, wie ich daraus ein Argument baue. Frag mich zwischendurch ab. Nutze nur die Quelle.`;
+  return `Erstellt einen Podcast auf Deutsch zum Zuhören beim Spazieren${c?`, nur zum Thema „${c.title}“`:""}. Ich studiere Lehramt und schreibe ${se?"im Seminar Politik I (Dr. Schwarz) eine Essayklausur":"zur Vorlesung Politik I (Schwanholz) einen Essay"}. Erklärt einfach und mit aktuellen Beispielen. Nennt Autoren und Begriffe genau, stellt Positionen gegenüber und zeigt, wie daraus ein Argument wird. Fragt mich ab und zu etwas und lasst kurz Zeit. Fasst am Ende die Kernpunkte zusammen. Nutzt nur die Quelle.`;
 }
 const umlFrei=s=>s.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const lessonHTML=x=>{ let h=nb(x.html).replace(/<details class="tief">/g,'<details class="tief" open>'); if(typeof figSVG==="function") h=h.replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true)); return h; };
@@ -21,12 +20,13 @@ const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const exportList=n=>`<div class="tlist takeaway">
       ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
       <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
-      <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>`;
+      <button class="titem" id="xTxt"><span class="t">Podcast-Auftrag</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
+      <p class="small muted">Für den Podcast: „Ausführlich“ in NotebookLM als Quelle hochladen, dann bei der Audio-Zusammenfassung unter „Anpassen“ den Auftrag einfügen.</p>`;
 const nlmList=()=>{ const S=pdfSet(), z=S.ns.filter(n=>PAUK[n]).length; return `<div class="tlist takeaway">
       ${z?`<button class="titem" id="xPaukAll"><span class="t">Alle Paukzettel</span><span class="small muted">PDF, ${z} Seiten</span></button>`:""}
       <button class="titem" id="xAll"><span class="t">Alles ausführlich</span><span class="small muted">PDF</span></button>
-      <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
-      <p class="small muted">Für NotebookLM: erst „Alles ausführlich“ als Quelle hochladen. Dann den Auftrag einfügen, zum Beispiel bei der Audio-Zusammenfassung unter „Anpassen“.</p>
+      <button class="titem" id="xTxt"><span class="t">Podcast-Auftrag</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
+      <p class="small muted">Für den Podcast: „Alles ausführlich“ in NotebookLM als Quelle hochladen, dann bei der Audio-Zusammenfassung unter „Anpassen“ den Auftrag einfügen. Ein Podcast je Sitzung geht tiefer als einer über alles.</p>
       <p class="small muted">${esc(nlmText(0))}</p>`; };
 function showExportSheet(n){
   const c=n?CHAPTERS.find(x=>x.n===n):{title:"Alles herunterladen"}, S=pdfSet(), from=document.activeElement, el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",n?c.title+" mitnehmen":c.title);

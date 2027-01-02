@@ -1074,6 +1074,8 @@ button.aw-i:active svg{transform:scale(.88)}
 .aw-fix span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 .aw-m .d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .aw-hin{margin:12px 0 20px}
+.aw-in{margin-top:12px} .aw-in>.aw-z:first-child{border-top:0}
+p+.essaytext{margin-top:10px}
 /* ===== Merken und Stapel (stapel.js) ===== */
 .mk{display:grid;place-items:center;border:0;background:transparent;color:var(--muted);padding:0;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .14s}
 .mk svg path{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s}
@@ -2277,11 +2279,10 @@ const PDF_SETS={
 };
 const pdfSet=(c=state.course)=>Object.assign({ns:readyNs(c)},PDF_SETS[c]);
 const pdfName=n=>{ const c=chOf(n); return `Politik-I_${c.c==="se"?"Seminar":"Vorlesung"}_${String(c.no).padStart(2,"0")}_${umlFrei(c.title)}.pdf`; };
+/* Podcast-Auftrag für die Audio-Zusammenfassung (02.01.2027, Muster W&G I): zum Hören beim Spazieren, unter 500 Zeichen */
 function nlmText(n){
   const c=n&&chOf(n), se=(c?c.c:state.course)==="se";
-  return `Ich studiere Lehramt Sozialwissenschaften und schreibe am 04.02.2027 ${se?"die Essayklausur im Seminar Politik I (Dr. Schwarz): etwa 500 Wörter in 60 Minuten.":"den Essay zur Vorlesung Politik I (Prof. Schwanholz), 60 Minuten."} `+
-    (c?`Behandle nur „${c.title}“. `:"")+
-    `Erkläre auf Deutsch, einfach, mit aktuellen Beispielen. Nenne Autoren und Begriffe genau, stelle Positionen gegenüber und übe mit mir, wie ich daraus ein Argument baue. Frag mich zwischendurch ab. Nutze nur die Quelle.`;
+  return `Erstellt einen Podcast auf Deutsch zum Zuhören beim Spazieren${c?`, nur zum Thema „${c.title}“`:""}. Ich studiere Lehramt und schreibe ${se?"im Seminar Politik I (Dr. Schwarz) eine Essayklausur":"zur Vorlesung Politik I (Schwanholz) einen Essay"}. Erklärt einfach und mit aktuellen Beispielen. Nennt Autoren und Begriffe genau, stellt Positionen gegenüber und zeigt, wie daraus ein Argument wird. Fragt mich ab und zu etwas und lasst kurz Zeit. Fasst am Ende die Kernpunkte zusammen. Nutzt nur die Quelle.`;
 }
 const umlFrei=s=>s.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const lessonHTML=x=>{ let h=nb(x.html).replace(/<details class="tief">/g,'<details class="tief" open>'); if(typeof figSVG==="function") h=h.replace(/\{\{fig:(\w+)\}\}/g,(_,id)=>figSVG(id,true)); return h; };
@@ -2290,12 +2291,13 @@ const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const exportList=n=>`<div class="tlist takeaway">
       ${PAUK[n]?`<button class="titem" id="xPauk"><span class="t">Paukzettel</span><span class="small muted">PDF, 1 Seite</span></button>`:""}
       <button class="titem" id="xPdf"><span class="t">Ausführlich</span><span class="small muted">PDF</span></button>
-      <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>`;
+      <button class="titem" id="xTxt"><span class="t">Podcast-Auftrag</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
+      <p class="small muted">Für den Podcast: „Ausführlich“ in NotebookLM als Quelle hochladen, dann bei der Audio-Zusammenfassung unter „Anpassen“ den Auftrag einfügen.</p>`;
 const nlmList=()=>{ const S=pdfSet(), z=S.ns.filter(n=>PAUK[n]).length; return `<div class="tlist takeaway">
       ${z?`<button class="titem" id="xPaukAll"><span class="t">Alle Paukzettel</span><span class="small muted">PDF, ${z} Seiten</span></button>`:""}
       <button class="titem" id="xAll"><span class="t">Alles ausführlich</span><span class="small muted">PDF</span></button>
-      <button class="titem" id="xTxt"><span class="t">Auftrag für NotebookLM</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
-      <p class="small muted">Für NotebookLM: erst „Alles ausführlich“ als Quelle hochladen. Dann den Auftrag einfügen, zum Beispiel bei der Audio-Zusammenfassung unter „Anpassen“.</p>
+      <button class="titem" id="xTxt"><span class="t">Podcast-Auftrag</span><span class="small muted">kopieren</span></button></div><div id="xBox"></div>
+      <p class="small muted">Für den Podcast: „Alles ausführlich“ in NotebookLM als Quelle hochladen, dann bei der Audio-Zusammenfassung unter „Anpassen“ den Auftrag einfügen. Ein Podcast je Sitzung geht tiefer als einer über alles.</p>
       <p class="small muted">${esc(nlmText(0))}</p>`; };
 function showExportSheet(n){
   const c=n?CHAPTERS.find(x=>x.n===n):{title:"Alles herunterladen"}, S=pdfSet(), from=document.activeElement, el=document.createElement("div"); el.className="sheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label",n?c.title+" mitnehmen":c.title);
@@ -3353,7 +3355,7 @@ const APP={
       known:false = nur bekannt, dass das Hochgeladene dazugehört.
    2. Erledigt-Liste (APP.todos je Hälfte), abgehakt in state.todo[id] = Zeitstempel.
    3. Motivationssatz unter der Wochenübersicht.
-   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2027-01-01", "a": "Politik I", "w": "Muster „Textauswertung“, wartet auf Freigabe für die anderen Apps: „Alles aufschreiben“, Essay üben, Probe-Essay und Gliederung werten sich selbst aus (Urteil je Aussage, Fehlendes, Vertauschtes, „Verschrieben, aber verstanden“, Punkte, Gesamturteil); ist die Zeit um, ist das Feld zu und die Auswertung startet; Zeit bei „Alles aufschreiben“ nach Umfang (5 bis 10 Minuten, ab dem ersten Buchstaben); Kriterien von Dr. Schwarz werden vorgeschlagen; 21 typische Irrtümer zu Sitzung 1 von Hand; gemessen: 0 von 171 wahren Selbsttest-Aussagen als falsch gemeldet, 12 % der absichtlich knapp falschen als richtig durchgelassen; `dump` beim Geräte-Abgleich gegen Neuzeichnen geschützt", "y": "Talib hatte sich Mühe mit einem langen Text gegeben und musste dann selbst abhaken; nach Ablauf der Zeit ließ sich weiterschreiben"}, {"d": "2027-01-01", "a": "Politik I", "w": "Muster „Merken-Knopf mit Stapel“, wartet auf Freigabe für die anderen Apps: Lesezeichen auf jeder Seite, Grund und Notiz, Liste unter Statistik, neue Regel 13 „Prüf den Stapel“", "y": "Talib will beim Lernen Problemstellen sammeln, statt jedes Mal zu chatten, und daraus soll Claude ähnliche Fälle ableiten"}, {"d": "2027-01-01", "a": "alle", "w": "Pfeiltasten: Auf der zugedeckten Karte dreht jede Pfeiltaste um, erst danach bewertet → sicher und ← nicht sicher; bei Auswahlfragen zeigt jede Pfeiltaste die Auswahl, ↓ ↑ wählen, → nimmt die Antwort", "y": "Talib hat am Laptop die Finger auf den Pfeiltasten und musste für jede Karte zur Eingabetaste"}, {"d": "2026-12-31", "a": "Politik I, BiWi II, Wirtschaft II", "w": "Klausurhinweise („Klausur 24/25“), Fundstellen („Folie 5“, „S. 103“) und das Etikett „Ergänzung“ stehen wieder auf der Karte, jetzt leise unten auf der Rückseite (`cardQuelle` in `views.js`, Text aus `CARD_CTX`)", "y": "Beim Vergleich alt gegen neu fiel auf, dass sie mit der Kontextzeile weggefallen waren"}, {"d": "2026-12-31", "a": "Politik I", "w": "Zu breite Tabellen werden erst enger, dann untereinander gesetzt; `ansicht.css` jetzt in allen vier Apps wortgleich", "y": "Fund beim Übertragen auf BiWi II"}, {"d": "2026-12-31", "a": "Politik I", "w": "Lernplan: zuerst nur Kernkarten (`src/kern.js`), Vertiefung danach; bis zu 6 Lektionen je Tag und Hälfte, die nächste Sitzung beginnt etwas früher; ein ausgelassener Probe-Essay fällt nach zwei Tagen weg, vorher sperrte er bis zur Prüfung alles Neue", "y": "Simulation mit Talibs echtem Lernstand (7 von 666 Karten gesehen): mit dem alten Plan wären viele Karten bis zum 04.02. nie drangekommen"}]).
+   4. Claude-Brücke: letzte Logbuch-Einträge dieser App aus CLAUDE.md (build.py ersetzt [{"d": "2027-01-02", "a": "alle", "w": "Merken-Knopf in BiWi II, Wirtschaft II und W&G I übernommen, Textauswertung in BiWi II (Alles aufschreiben) und Wirtschaft II (Alles aufschreiben, Kurzfragen, Essays, Probeklausur, Formeln); Kern wortgleich, Fachliches in `aw_daten.js` bzw. `stapel_app.js`; typische Irrtümer von Hand: BiWi II 58 zu allen 12 Kapiteln, Wirtschaft II 32 zu allen 8; ist die Zeit der Probeklausur um, wird abgegeben; gemessen: keine wahre Kreuzaussage in BiWi II als falsch gemeldet, 9 % der falschen als richtig durchgelassen, Musterlösungen in Wirtschaft II bei 96 %, fremde bei 8 %", "y": "Talib hat beide Muster freigegeben"}, {"d": "2027-01-02", "a": "Politik I, BiWi II, Wirtschaft II", "w": "Auftrag für NotebookLM heißt jetzt „Podcast-Auftrag“ und verlangt ausdrücklich einen Podcast zum Zuhören beim Spazieren, mit Fragen zum Mitdenken und Kernpunkten am Ende, je Sitzung unter 500 Zeichen; kurze Anleitung im Blatt jeder Sitzung", "y": "Talib will sich Lern-Audios fürs Spazieren erstellen lassen; bisher stand nur in W&G I etwas von Podcast"}, {"d": "2027-01-01", "a": "Politik I", "w": "Muster „Textauswertung“, wartet auf Freigabe für die anderen Apps: „Alles aufschreiben“, Essay üben, Probe-Essay und Gliederung werten sich selbst aus (Urteil je Aussage, Fehlendes, Vertauschtes, „Verschrieben, aber verstanden“, Punkte, Gesamturteil); ist die Zeit um, ist das Feld zu und die Auswertung startet; Zeit bei „Alles aufschreiben“ nach Umfang (5 bis 10 Minuten, ab dem ersten Buchstaben); Kriterien von Dr. Schwarz werden vorgeschlagen; 21 typische Irrtümer zu Sitzung 1 von Hand; gemessen: 0 von 171 wahren Selbsttest-Aussagen als falsch gemeldet, 12 % der absichtlich knapp falschen als richtig durchgelassen; `dump` beim Geräte-Abgleich gegen Neuzeichnen geschützt", "y": "Talib hatte sich Mühe mit einem langen Text gegeben und musste dann selbst abhaken; nach Ablauf der Zeit ließ sich weiterschreiben"}, {"d": "2027-01-01", "a": "Politik I", "w": "Muster „Merken-Knopf mit Stapel“, wartet auf Freigabe für die anderen Apps: Lesezeichen auf jeder Seite, Grund und Notiz, Liste unter Statistik, neue Regel 13 „Prüf den Stapel“", "y": "Talib will beim Lernen Problemstellen sammeln, statt jedes Mal zu chatten, und daraus soll Claude ähnliche Fälle ableiten"}, {"d": "2027-01-01", "a": "alle", "w": "Pfeiltasten: Auf der zugedeckten Karte dreht jede Pfeiltaste um, erst danach bewertet → sicher und ← nicht sicher; bei Auswahlfragen zeigt jede Pfeiltaste die Auswahl, ↓ ↑ wählen, → nimmt die Antwort", "y": "Talib hat am Laptop die Finger auf den Pfeiltasten und musste für jede Karte zur Eingabetaste"}, {"d": "2026-12-31", "a": "Politik I, BiWi II, Wirtschaft II", "w": "Klausurhinweise („Klausur 24/25“), Fundstellen („Folie 5“, „S. 103“) und das Etikett „Ergänzung“ stehen wieder auf der Karte, jetzt leise unten auf der Rückseite (`cardQuelle` in `views.js`, Text aus `CARD_CTX`)", "y": "Beim Vergleich alt gegen neu fiel auf, dass sie mit der Kontextzeile weggefallen waren"}]).
    5. Abstände vor der Prüfung (spaceDays), siehe unten.
    6. Symbole der Tableiste (NAV_ICONS), Gestaltung in design.css.
    7. Lernmodus ohne Ablenkung (focusBar): Ansichten aus APP.focus.views und die ganze Tageseinheit blenden Tableiste und „Aa“ aus.
@@ -3514,7 +3516,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||!document.body.cla
   const a=document.activeElement; if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return; const x=document.getElementById("fx"); if(x){ e.preventDefault(); x.click(); } });
 
 /* Claude-Brücke: was zuletzt an dieser App geändert wurde und warum (aus CLAUDE.md, beim Bauen übernommen) */
-const BRUECKE=[{"d": "2027-01-01", "a": "Politik I", "w": "Muster „Textauswertung“, wartet auf Freigabe für die anderen Apps: „Alles aufschreiben“, Essay üben, Probe-Essay und Gliederung werten sich selbst aus (Urteil je Aussage, Fehlendes, Vertauschtes, „Verschrieben, aber verstanden“, Punkte, Gesamturteil); ist die Zeit um, ist das Feld zu und die Auswertung startet; Zeit bei „Alles aufschreiben“ nach Umfang (5 bis 10 Minuten, ab dem ersten Buchstaben); Kriterien von Dr. Schwarz werden vorgeschlagen; 21 typische Irrtümer zu Sitzung 1 von Hand; gemessen: 0 von 171 wahren Selbsttest-Aussagen als falsch gemeldet, 12 % der absichtlich knapp falschen als richtig durchgelassen; `dump` beim Geräte-Abgleich gegen Neuzeichnen geschützt", "y": "Talib hatte sich Mühe mit einem langen Text gegeben und musste dann selbst abhaken; nach Ablauf der Zeit ließ sich weiterschreiben"}, {"d": "2027-01-01", "a": "Politik I", "w": "Muster „Merken-Knopf mit Stapel“, wartet auf Freigabe für die anderen Apps: Lesezeichen auf jeder Seite, Grund und Notiz, Liste unter Statistik, neue Regel 13 „Prüf den Stapel“", "y": "Talib will beim Lernen Problemstellen sammeln, statt jedes Mal zu chatten, und daraus soll Claude ähnliche Fälle ableiten"}, {"d": "2027-01-01", "a": "alle", "w": "Pfeiltasten: Auf der zugedeckten Karte dreht jede Pfeiltaste um, erst danach bewertet → sicher und ← nicht sicher; bei Auswahlfragen zeigt jede Pfeiltaste die Auswahl, ↓ ↑ wählen, → nimmt die Antwort", "y": "Talib hat am Laptop die Finger auf den Pfeiltasten und musste für jede Karte zur Eingabetaste"}, {"d": "2026-12-31", "a": "Politik I, BiWi II, Wirtschaft II", "w": "Klausurhinweise („Klausur 24/25“), Fundstellen („Folie 5“, „S. 103“) und das Etikett „Ergänzung“ stehen wieder auf der Karte, jetzt leise unten auf der Rückseite (`cardQuelle` in `views.js`, Text aus `CARD_CTX`)", "y": "Beim Vergleich alt gegen neu fiel auf, dass sie mit der Kontextzeile weggefallen waren"}, {"d": "2026-12-31", "a": "Politik I", "w": "Zu breite Tabellen werden erst enger, dann untereinander gesetzt; `ansicht.css` jetzt in allen vier Apps wortgleich", "y": "Fund beim Übertragen auf BiWi II"}, {"d": "2026-12-31", "a": "Politik I", "w": "Lernplan: zuerst nur Kernkarten (`src/kern.js`), Vertiefung danach; bis zu 6 Lektionen je Tag und Hälfte, die nächste Sitzung beginnt etwas früher; ein ausgelassener Probe-Essay fällt nach zwei Tagen weg, vorher sperrte er bis zur Prüfung alles Neue", "y": "Simulation mit Talibs echtem Lernstand (7 von 666 Karten gesehen): mit dem alten Plan wären viele Karten bis zum 04.02. nie drangekommen"}];
+const BRUECKE=[{"d": "2027-01-02", "a": "alle", "w": "Merken-Knopf in BiWi II, Wirtschaft II und W&G I übernommen, Textauswertung in BiWi II (Alles aufschreiben) und Wirtschaft II (Alles aufschreiben, Kurzfragen, Essays, Probeklausur, Formeln); Kern wortgleich, Fachliches in `aw_daten.js` bzw. `stapel_app.js`; typische Irrtümer von Hand: BiWi II 58 zu allen 12 Kapiteln, Wirtschaft II 32 zu allen 8; ist die Zeit der Probeklausur um, wird abgegeben; gemessen: keine wahre Kreuzaussage in BiWi II als falsch gemeldet, 9 % der falschen als richtig durchgelassen, Musterlösungen in Wirtschaft II bei 96 %, fremde bei 8 %", "y": "Talib hat beide Muster freigegeben"}, {"d": "2027-01-02", "a": "Politik I, BiWi II, Wirtschaft II", "w": "Auftrag für NotebookLM heißt jetzt „Podcast-Auftrag“ und verlangt ausdrücklich einen Podcast zum Zuhören beim Spazieren, mit Fragen zum Mitdenken und Kernpunkten am Ende, je Sitzung unter 500 Zeichen; kurze Anleitung im Blatt jeder Sitzung", "y": "Talib will sich Lern-Audios fürs Spazieren erstellen lassen; bisher stand nur in W&G I etwas von Podcast"}, {"d": "2027-01-01", "a": "Politik I", "w": "Muster „Textauswertung“, wartet auf Freigabe für die anderen Apps: „Alles aufschreiben“, Essay üben, Probe-Essay und Gliederung werten sich selbst aus (Urteil je Aussage, Fehlendes, Vertauschtes, „Verschrieben, aber verstanden“, Punkte, Gesamturteil); ist die Zeit um, ist das Feld zu und die Auswertung startet; Zeit bei „Alles aufschreiben“ nach Umfang (5 bis 10 Minuten, ab dem ersten Buchstaben); Kriterien von Dr. Schwarz werden vorgeschlagen; 21 typische Irrtümer zu Sitzung 1 von Hand; gemessen: 0 von 171 wahren Selbsttest-Aussagen als falsch gemeldet, 12 % der absichtlich knapp falschen als richtig durchgelassen; `dump` beim Geräte-Abgleich gegen Neuzeichnen geschützt", "y": "Talib hatte sich Mühe mit einem langen Text gegeben und musste dann selbst abhaken; nach Ablauf der Zeit ließ sich weiterschreiben"}, {"d": "2027-01-01", "a": "Politik I", "w": "Muster „Merken-Knopf mit Stapel“, wartet auf Freigabe für die anderen Apps: Lesezeichen auf jeder Seite, Grund und Notiz, Liste unter Statistik, neue Regel 13 „Prüf den Stapel“", "y": "Talib will beim Lernen Problemstellen sammeln, statt jedes Mal zu chatten, und daraus soll Claude ähnliche Fälle ableiten"}, {"d": "2027-01-01", "a": "alle", "w": "Pfeiltasten: Auf der zugedeckten Karte dreht jede Pfeiltaste um, erst danach bewertet → sicher und ← nicht sicher; bei Auswahlfragen zeigt jede Pfeiltaste die Auswahl, ↓ ↑ wählen, → nimmt die Antwort", "y": "Talib hat am Laptop die Finger auf den Pfeiltasten und musste für jede Karte zur Eingabetaste"}, {"d": "2026-12-31", "a": "Politik I, BiWi II, Wirtschaft II", "w": "Klausurhinweise („Klausur 24/25“), Fundstellen („Folie 5“, „S. 103“) und das Etikett „Ergänzung“ stehen wieder auf der Karte, jetzt leise unten auf der Rückseite (`cardQuelle` in `views.js`, Text aus `CARD_CTX`)", "y": "Beim Vergleich alt gegen neu fiel auf, dass sie mit der Kontextzeile weggefallen waren"}];
 function bridgeBlock(){
   if(!BRUECKE.length) return "";
   const f=s=>{ const [y,m,d]=s.split("-"); return +d+"."+(+m)+"."; };
@@ -3777,10 +3779,6 @@ function renderEssay(){
 
 /* Ergebnis speichern, sobald ausgewertet ist (p in halben Punkten des Erwartungshorizonts) */
 function essaySichern(x,E){ if(!E.R||E.R.n<8) return; const p=E.R.P.reduce((a,b)=>a+b,0)/2; state.essays[x.id]=Object.assign({p,max:x.k.length,t:Date.now(),w:E.R.n},isSE(x)?{r:Object.assign({},E.r),pass:sePass(E.r)}:{pass:awEssayUrteil(E.R).k==="ok"}); if(!E.saved){ E.saved=true; logDay(); } save(); }
-const AW_HINWEIS=`<p class="small muted aw-hin">Die App urteilt nach Karten, Lektionen und Musteressay, ohne KI. Liegt sie daneben, tippe auf das Zeichen vor dem Punkt.</p>`;
-/* Antippen eines Zeichens am Erwartungshorizont ändert die Wertung */
-function awEssayBind(R,x,after){ document.querySelectorAll("[data-aw]").forEach(b=>b.onclick=()=>{ const j=+b.dataset.aw, alt=R.P[j]; R.man=R.man||{}; R.app=R.app||{}; if(!(j in R.app)) R.app[j]=alt; R.P[j]=alt===2?1:alt===1?0:2; R.man[j]=R.P[j]; const W=["nicht erfüllt","teilweise","erfüllt"];
-    awMelden(x.id,`Essay: ${x.short||x.q.replace(/<[^>]+>/g,"").slice(0,90)}`,`Punkt „${R.y.k[j].replace(/<[^>]+>/g,"")}“, App: ${W[R.app[j]]}. Talib: ${W[R.P[j]]}.`,R.P[j]===R.app[j]); if(R.P[j]===R.app[j]) delete R.man[j]; after(); }); }
 /* ---------- Probe-Essay: 60 Minuten, keine Hilfen. Ist die Zeit um, ist das Feld zu und die App wertet aus ---------- */
 let examTimer=null, examSaveT=null;
 function examSave(){ clearTimeout(examSaveT); examSaveT=setTimeout(()=>save(),1200); }
@@ -3967,18 +3965,19 @@ function ckHead(R,soll,lang){
 }
 const ckAll=()=>ESSAYS;
 
-/* ================= Auswertung eigener Texte (01.01.2027, Muster Politik I) =================
-   Läuft ganz im Gerät, ohne KI und ohne Internet. Ablauf:
-   1. awTeile: Text in Aussagen zerlegen (Zeilen, Sätze; kurze Anhängsel gehören zur Aussage davor).
-   2. awTok: Wörter auf Stämme bringen, Gleichbedeutendes zusammenfassen (AW_SYN), Verschriebenes dem gemeinten Wort zuordnen.
-      Ein Wort gilt nur als verschrieben, wenn es in keiner Lektion, Karte oder Aufgabe vorkommt und einem bekannten Wort sehr ähnlich ist.
-   3. awFakten: Wissensbasis einer Sitzung aus ihren Karten und Begriffen (Begriff → Erklärung, Listen, Definitionen).
-   4. awSatz: je Aussage Urteil ok (richtig), teil (fast, es fehlt etwas), nein (stimmt so nicht), leer (nicht zuzuordnen).
-      „nein“ kommt aus drei Quellen: AW_IRR (von Hand beschriebene typische Irrtümer), vertauschte Begriffe (die Erklärung passt zum
-      Nachbarbegriff) und falsche Aussagen aus dem Selbsttest (KREUZ).
-   5. awDump: Punkte je Thema (Lektion) und Gesamturteil. awEssay: dasselbe für Essays am Erwartungshorizont (ckRun in check.js).
-   Es ist eine Prognose. Jede Wertung lässt sich antippen und ändern; „Falsch bewertet“ legt die Stelle auf den Stapel (stapel.js).
-   Test: node tools/auswertung-test.js */
+/* ================= Auswertung: Wissen dieser App (02.01.2027) =================
+   auswertung.js ist in Politik I, BiWi II und Wirtschaft II wortgleich. Alles, was vom Fach abhängt, steht hier:
+   Gleichbedeutendes, Namen, Ausnahmen, typische Irrtümer und wie die App ihre Aufgaben ablegt. */
+const AW_EINH="dieser Sitzung";
+const AW_ANDER="Andere Sitzung";
+const awSoll=()=>1;                                 /* richtige Aussagen, damit ein Thema sitzt */
+const AW_GEGEN_X="";                                /* weitere Gegenteile dieses Fachs, Form a/b */
+const AW_SATZWEISE=false;                            /* Karten sind kurz, sie zählen als Ganzes */
+const AW_HINWEISE=true;                             /* in Essays auch weiche Hinweise („Prüf das“) zeigen */
+const AW_MINW=200;                                  /* kürzere Prüfungsessays bestehen nie */
+const AW_ZIEL=250;                                  /* Wörter für das Häkchen bei der Länge (Vorlesung) */
+const awCh=x=>x.ch, awLang=x=>x.kind==="lang", awMinW=()=>8, awMaxP=(x,k)=>k.length;
+const awFalsche=n=>KREUZ.filter(x=>x.ch===n).flatMap(x=>x.s.filter(s=>!s[1]).map(s=>({t:awPlain(s[0]),why:awPlain(s[2])})));
 const AW_SYN=`beschluss beschliessen beschlossen entschluss entscheidung entscheidungen entscheiden entscheidet entschieden entscheidungssystem decision
 regel regeln regelwerk spielregeln rahmen
 prozess ablauf
@@ -4023,11 +4022,63 @@ unmittelbar direkt
 abgeordnete abgeordneten mdb
 misstrauensvotum abwahl abwaehlen abgewaehlt
 zweidrittelmehrheit zwei-drittel-mehrheit`.split("\n").map(z=>z.split(" "));
-const AW_GENERISCH=new Set("bedeuten bedeutet bedeutung heisst heissen meint meinen stattfinden stattfindet genuegen genuegt reichen reicht geben besteht bestehen nennen nennt sagen sagt zeigen zeigt machen macht gehoert gehoeren kommen kommt steht stehen bezeichnet bezeichnen versteht verstehen unterteilt teilt unterscheidet unterscheiden finden findet bleiben beschreibt bereits groesstenteils jahrhundert bzw bspw usw etc wichtig gross klein neu alt ding sache leute person zeit teil arten typ typen art gemeinsam finaler letzte letzten immer autor theorie modell konzept begriff definition anhand mittels ausserdem fuer bspw laut".split(" ").map(ckStem));
-const AW_SYNM=new Map(); AW_SYN.forEach(z=>z.forEach(w=>{ const s=ckStem(w); [s,ckStem(s)].forEach(x=>{ if(!AW_SYNM.has(x)) AW_SYNM.set(x,"="+ckStem(z[0])); }); }));
-const awCanon=s=>AW_SYNM.get(s)||AW_SYNM.get(ckStem(s))||s;
 /* Namen, damit „Schlupener“ als Schumpeter erkannt wird. Neue Sitzung: neue Autoren hier ergänzen */
 const AW_NAMEN="Abels Almond Arendt Aristoteles Arzheimer Axt Bachrach Baratz Barber Benz Bernauer Bernstein Beyme Bicchi Bobbio Böckenförde Brettschneider Broschek Brzezinski Bull Bulmer Busch Bytzek Carey Cheibub Crawford Croissant Dahl Decker Diez Downs Duchêne Duverger Easton Elazar Elsässer Emerson Follesdal Friedrich Fröhlich Geddes Gerschewski Grimm Grotz Gurr Habermas Hallstein Hättich Heclo Heinze Heller Hesse Hix Hülder Hüller Hüttmann Ismayr Jaggers Janning Jarren Jellinek Junne Kaeding Kaltefleiter Katz Kelemen Kelsen Kielmansegg Kingdon Kirchheimer Kirchhof Korte Kropp Kundnani Laakso Lammert Lauth Lehmbruch Leibholz Levitsky Lewandowsky Lijphart Lindblom Linz Lippert Lipset Loewenstein Lowi Lucardie Luhmann Mair Majone Manners Mayntz McCormick Merkel Merten Meyer Mielke Milososki Montesquieu Moravcsik Mudde Murswieck Nicolaïdis Niedermayer Niemann Pappi Parsons Patzelt Pehle Pfetsch Pickel Pitkin Popper Powell Pressman Przeworski Radaelli Raschke Ringen Rokkan Roßteutscher Rucht Rudzio Sarcinelli Sartori Scharpf Schedler Schimmelfennig Schmidt Schmitt Schmitter Schneider Schroeder Schuett-Wetschky Schumpeter Schuppert Schwanholz Schwarz Shugart Simon Sjöblom Steffani Sternberger Streeck Strøm Sturm Taagepera Tils Tsebelis Vanhanen Verba Wagner Webber Weber Weidenfeld Wiesendahl Wildavsky Winkelmann Zürn".split(" ");
+/* Wörter, die nur genau so zählen, weil ähnliche etwas anderes bedeuten */
+const AW_GENAU=new Set("polity politics policy politik politisch politische nation national international demokratie demokratisierung input output inputs outputs bundestag bundesrat union unionsrat kommission kommissar".split(" ").map(ckStem));
+/* Lektion, zu der eine Karte gehört: Wortabgleich aus views.js, Ausnahmen hier */
+const AW_LI={"v1-c27":0,"v1-c52":5};
+const AW_DT={"Adaptation":"Anpassung (Adaptation)","Goal Attainment":"Zielerreichung (Goal Attainment)","Integration":"Integration (Zusammenhalt)","Latent Pattern Maintenance":"Werterhalt (Latent Pattern Maintenance)"};
+/* ---------- Typische Irrtümer von Hand ----------
+   m = Muster auf dem bereinigten Text (klein, ae/oe/ue/ss, Tippfehler berichtigt, ohne Satzzeichen), not = Ausnahme, li = Lektion (ab 0).
+   r 0 = stimmt nicht, 1 = halb, 2 = richtig, ohne r = Hinweis, der an das normale Urteil angehängt wird. */
+const AW_IRR={
+ 1:[
+  {m:/autokrat\w*.*\b(weg|verschwunden|ausgestorben|abgeschafft|kaum noch|gibt es nicht mehr|vorbei)\b/,not:/faschist|rassist/,r:0,li:13,t:"Weitgehend verschwunden sind nur faschistische und rassistische Autokratien. Autokratien insgesamt gibt es weiter. Am häufigsten ist heute der elektorale Autoritarismus: Es wird gewählt, aber manipuliert."},
+  {m:/(faschist|rassist)\w*.*autokrat\w*.*(weg|verschwunden|ausgestorben)|autokrat\w*.*(faschist|rassist)\w*.*(weg|verschwunden)/,r:2,li:13,t:"Genau, nur diese beiden. Andere Autokratien gibt es weiter."},
+  {m:/\b(enge|engen|weite|weiten)\b( \w+)? demokrati|\beng\w*\b.*\bweit\w*\b.*demokrati|demokrati\w*.*\beng\w*\b.*\bweit\w*/,not:/system|zpes/,r:0,li:4,t:"„Eng“ und „weit“ gehören zum politischen System: eng = nur das ZPES, weit = dazu Parteien, Verbände und Wirtschaft. Bei der Demokratie heißen die Modelle minimal, mittel und maximal. Und falls du die Einteilung nach Autoren meinst: Linz teilt Autokratien (totalitär, autoritär), Merkel Demokratien (eingebettet, defekt)."},
+  {m:/\bphasen?\b.*(autoritaer|totalitaer|defekt)/,li:8,t:"Genauer heißt es „Stufen“: Kein Land muss sie der Reihe nach durchlaufen."},
+  {m:/politics (sind|ist|bedeutet|heisst|meint) (die |nur die )?parteien/,r:1,li:1,t:"Politics sind nicht die Parteien selbst, sondern der Prozess: wie Parteien und andere um Entscheidungen ringen, mit Interessen, Macht, Streit und Kompromiss."},
+  {m:/^empirisch\w* .*\bwas ist$|^normativ\w* .*(was )?sein soll(te)?$/,r:2,li:3,t:""},
+  {m:/linz.*demokrati\w*.*(eingebettet|embedded|defekt)|merkel.*autokrat\w*.*(totalitaer|autoritaer)/,not:/linz.*merkel|merkel.*linz|lauth|embedded.*merkel/,r:0,li:7,t:"Umgekehrt: Linz teilt Autokratien in totalitäre und autoritäre, Merkel Demokratien in eingebettete und defekte."},
+  {m:/linz.*(totalitaer|autoritaer).*merkel.*(embedded|eingebettet|defekt)|merkel.*(embedded|eingebettet|defekt).*linz.*(totalitaer|autoritaer)/,r:2,li:7,t:""},
+  {m:/defekt\w* demokrati\w*.*\b(ist|sind|zaehlt|gehoert|gehoeren)\b.*autokrati/,not:/nicht|kein|keine/,r:0,li:8,t:"Die defekte Demokratie steht auf der Seite der Demokratie. Sie ist ein Typ mit Mängeln, keine Autokratie."},
+  {m:/defekt\w* demokrati\w*.*hybrid|hybrid\w*.*defekt\w* demokrati/,not:/nicht|kein|keine|sondern/,r:0,li:8,t:"Zwei verschiedene Dinge: Die defekte Demokratie ist ein Typ mit Mängeln (verminderter Subtyp). Ein hybrides Regime mischt zwei Typen."},
+  {m:/zpes.*(partei|verbaende|verband|wirtschaft)/,not:/nicht|ohne|kein|weit/,r:0,li:4,t:"Parteien, Verbände und Wirtschaft gehören erst zum weiten Begriff. Das ZPES ist der enge: nur Institutionen, die verbindlich entscheiden."},
+  {m:/(forderung\w*|unterstuetzung|support).*\boutputs?\b|\boutputs?\b.*\b(forderungen|unterstuetzung)\b/,not:/input/,r:0,li:4,t:"Forderungen und Unterstützung sind Inputs. Der Output ist die Entscheidung."},
+  {m:/input legitimation.*(problem|leistung|ergebnis)|output legitimation.*(verfahren|wahl\w*|beteiligung)/,not:/input legitimation.*output legitimation|output legitimation.*input legitimation/,r:0,li:4,t:"Umgekehrt: Input-Legitimation kommt aus dem demokratischen Verfahren, Output-Legitimation aus gelösten Problemen."},
+  {m:/outcomes?.*\b(ist|sind|bedeutet)\b.*(entscheidung|gesetz)\b|outputs?.*\b(ist|sind|bedeutet)\b.*wirkung/,not:/outcome.*wirkung/,r:0,li:4,t:"Output ist die Entscheidung selbst, Outcome ihre Wirkung in der Gesellschaft."},
+  {m:/autoritaer\w*.*\b(mobilisier\w*|weltanschauung|monismus|monistisch)|totalitaer\w*.*\b(begrenzter? pluralismus|mentalitaet\w*|demobilisier\w*)/,not:/autoritaer.*totalitaer|totalitaer.*autoritaer|demobilisier|kein|nicht|ziemlich/,r:0,li:7,t:"Umgekehrt (Linz): Autoritär heißt begrenzter Pluralismus, Mentalitäten, stillgehaltene Bürger. Totalitär heißt Monismus, eine Weltanschauung für alles, dauernde Mobilisierung."},
+  {m:/schumpeter.*(maximal|output|verteilung|sozialstaat)/,r:0,li:11,t:"Schumpeter steht für das minimale Modell: Freie Wahlen genügen. Faire Verteilung gehört zum maximalen Modell (Meyer, Heller)."},
+  {m:/embedded democracy.*(maximal|minimal)/,not:/nicht|weder|zwischen|statt/,r:0,li:11,t:"Die Embedded Democracy ist das mittlere Modell: Wahlen plus Rechtsstaat und Kontrolle, aber ohne Ergebnis in der Definition."},
+  {m:/zivilgesellschaft.*teilregime|teilregime.*zivilgesellschaft/,not:/aussen|extern|huelle|einbettung|nicht/,r:0,li:12,t:"Die Zivilgesellschaft ist kein Teilregime, sondern eine der drei äußeren Hüllen, neben Staatlichkeit und wirtschaftlich-sozialen Voraussetzungen."},
+  {m:/foederalismus.*horizontal|horizontal\w*.*(bund|laender|kommune)/,not:/vertikal/,r:0,li:9,t:"Bund, Länder und Kommunen sind vertikale Gewaltenteilung (Ebenen übereinander). Horizontal heißt: Regierung, Parlament und Gerichte nebeneinander."},
+  {m:/militaerregime.*(laengst|stabilst|am laengsten)/,r:0,li:13,t:"Militärregime halten am kürzesten (8,8 Jahre). Am längsten halten Einparteienregime mit knapp 23 Jahren (Geddes)."},
+  {m:/reliab\w*.*(misst was|gemessen werden soll|gueltig)|valid\w*.*(wiederhol|dasselbe ergebnis|verlaesslich)/,not:/reliab.*valid|valid.*reliab/,r:0,li:2,t:"Umgekehrt: Reliabel heißt, dass eine Wiederholung dasselbe ergibt. Valide heißt, dass gemessen wird, was gemessen werden soll."},
+  {m:/politikwissenschaft.*(normativ|gibt vor|sagt was gut)/,not:/nicht|empirisch/,r:0,li:2,t:"Die moderne Politikwissenschaft ist vor allem empirisch-analytisch: Sie beschreibt, erklärt und prognostiziert, statt vorzugeben, was gute Politik ist."},
+  {m:/normativ\w*.*(wahr oder falsch|ueberpruefbar|pruefbar)|empirisch\w*.*(sein soll|was sein sollte)/,not:/nicht|normativ.*empirisch|empirisch.*normativ/,r:0,li:3,t:"Umgekehrt: Empirisch sagt, was ist, und ist prüfbar. Normativ sagt, was sein soll, und ist nur gut oder schlecht begründet."},
+  {m:/specific support.*(system als ganz|demokratie an sich)|diffuse support.*(leistung|amtstraeger)|spezifisch\w* unterstuetzung.*(system als ganz)|diffus\w* unterstuetzung.*(leistung|amtstraeger)/,not:/specific.*diffuse|diffuse.*specific|diffus.*spezifisch|spezifisch.*diffus/,r:0,li:4,t:"Umgekehrt: Specific support gilt Leistungen und Amtsträgern, diffuse support dem System als Ganzem."},
+  {m:/parteien.*artikul|verbaende.*(buendel|aggreg)/,not:/verbaende.*artikul|parteien.*(buendel|aggreg)/,r:0,li:5,t:"Umgekehrt (Almond/Powell): Verbände äußern Interessen (Artikulation), Parteien bündeln sie (Aggregation)."},
+  {m:/staat.*wechsel\w* am schnellsten|regierung.*(am dauerhaftesten|dauerhafter als)/,r:0,li:6,t:"Umgekehrt: Die Regierung wechselt am schnellsten, dann das Regime, am dauerhaftesten ist der Staat."}
+ ]
+};
+
+/* ================= Auswertung eigener Texte (01.01.2027, wortgleich in Politik I, BiWi II und Wirtschaft II) =================
+   Läuft ganz im Gerät, ohne KI und ohne Internet. Ablauf:
+   1. awTeile: Text in Aussagen zerlegen (Zeilen, Sätze; kurze Anhängsel gehören zur Aussage davor).
+   2. awTok: Wörter auf Stämme bringen, Gleichbedeutendes zusammenfassen (AW_SYN), Verschriebenes dem gemeinten Wort zuordnen.
+      Ein Wort gilt nur als verschrieben, wenn es in keiner Lektion, Karte oder Aufgabe vorkommt und einem bekannten Wort sehr ähnlich ist.
+   3. awFakten: Wissensbasis einer Sitzung aus ihren Karten und Begriffen (Begriff → Erklärung, Listen, Definitionen).
+   4. awSatz: je Aussage Urteil ok (richtig), teil (fast, es fehlt etwas), nein (stimmt so nicht), leer (nicht zuzuordnen).
+      „nein“ kommt aus drei Quellen: AW_IRR (von Hand beschriebene typische Irrtümer), vertauschte Begriffe (die Erklärung passt zum
+      Nachbarbegriff) und falsche Aussagen aus dem Selbsttest (KREUZ).
+   5. awDump: Punkte je Thema (Lektion) und Gesamturteil. awEssay: dasselbe für Essays am Erwartungshorizont (ckRun in check.js).
+   Es ist eine Prognose. Jede Wertung lässt sich antippen und ändern; „Falsch bewertet“ legt die Stelle auf den Stapel (stapel.js).
+   Was vom Fach abhängt, steht in aw_daten.js.
+   Test: node tools/auswertung-test.js */
+const AW_GENERISCH=new Set("bedeuten bedeutet bedeutung heisst heissen meint meinen stattfinden stattfindet genuegen genuegt reichen reicht geben besteht bestehen nennen nennt sagen sagt zeigen zeigt machen macht gehoert gehoeren kommen kommt steht stehen bezeichnet bezeichnen versteht verstehen unterteilt teilt unterscheidet unterscheiden finden findet bleiben beschreibt bereits groesstenteils jahrhundert bzw bspw usw etc ggf wichtig gross klein neu alt ding sache leute person zeit teil arten typ typen art gemeinsam finaler letzte letzten immer autor theorie modell konzept begriff definition anhand mittels ausserdem fuer bspw laut".split(" ").map(ckStem));
+const AW_SYNM=new Map(); AW_SYN.forEach(z=>z.forEach(w=>{ const s=ckStem(w); [s,ckStem(s)].forEach(x=>{ if(!AW_SYNM.has(x)) AW_SYNM.set(x,"="+ckStem(z[0])); }); }));
+const awCanon=s=>AW_SYNM.get(s)||AW_SYNM.get(ckStem(s))||s;
 let AW=null;
 const awPlain=h=>String(h||"").replace(/<svg[\s\S]*?<\/svg>/g," ").replace(/\{\{fig:\w+\}\}/g," ").replace(/<\/(p|li|td|th|h\d|div|tr)>/g,"\n").replace(/<br\s*\/?>/g,"\n").replace(/<[^>]+>/g,"").replace(/\*\*/g,"").replace(/&nbsp;|\u00a0|\u202f/g," ").replace(/&amp;/g,"&").replace(/&shy;|\u00ad/g,"").replace(/[ \t]+/g," ");
 function awInit(){
@@ -4037,8 +4088,8 @@ function awInit(){
   for(const k in LESSONS) for(const l of LESSONS[k]){ const t=l.t+"\n"+awPlain(l.html); add(t); (l.check||[]).forEach(c=>add([c.q,...c.o,c.ex,...Object.values(c.w||{})].map(awPlain).join(" "))); }
   for(const k in CARDS) if(!isNaN(+k)) for(const c of CARDS[k]){ const t=awPlain(c.f+"\n"+c.b); add(t); }
   TERMS.forEach(t=>{ add([t.s,t.lang,t.n,t.bed,t.bsp,t.falle,t.q].map(awPlain).join(" ")); if(/^[A-ZÄÖÜ]{3,}/.test(t.s)) abk.set(t.s,[...(abk.get(t.s)||[]),t]); });
-  KREUZ.forEach(x=>add(awPlain([x.stem,...x.s.flatMap(s=>[s[0],s[2]])].join(" ")))); WHO.forEach(x=>add(awPlain([x.t,x.ex].join(" "))));
-  ESSAYS.forEach(x=>{ const t=awPlain([x.q,x.op,...x.k,...x.gl,...x.m].join("\n")); add(t); });
+  KREUZ.forEach(x=>add(awPlain([x.stem,...x.s.flatMap(s=>[s[0],s[2]])].filter(y=>typeof y==="string").join(" ")))); WHO.forEach(x=>add(awPlain([x.t,x.ex].join(" "))));
+  ckAll().forEach(x=>add(awPlain([x.q,x.op,...x.k,...(x.gl||[]),...[].concat(x.m||[])].filter(Boolean).join("\n"))));
   AW_NAMEN.forEach(x=>names.set(x,(voc.get(ckNorm(x).replace(/-/g,""))||{c:0}).c)); AW_NAMEN.forEach(x=>add(x));
   AW_SYN.flat().forEach(w=>{ if(!voc.has(w)) voc.set(w,{w,c:0}); stems.add(ckStem(w)); });
   CK_STOP.forEach(w=>voc.set(ckNorm(w),{w,c:9}));
@@ -4088,32 +4139,44 @@ function awTok(text){
 }
 const awWendung=T=>{ T.forEach((t,i)=>{ const v=T[i-1]; if(!v) return; if(t.n==="alle"&&v.n==="fuer"){ t.s="allgemein"; t.stop=false; } if(t.n==="sich"&&v.n==="an"){ t.s="ganz"; t.stop=false; } }); return T; };
 const awSet=T=>{ const M=new Map(); T.forEach(t=>{ if(!t.stop&&!M.has(t.s)) M.set(t.s,t); }); return M; };
-/* Wörter, die nur genau so zählen, weil ähnliche etwas anderes bedeuten */
-const AW_GENAU=new Set("polity politics policy politik politisch politische nation national international demokratie demokratisierung input output inputs outputs bundestag bundesrat union unionsrat kommission kommissar".split(" ").map(ckStem));
 function awHat(S,s){ if(S.has(s)) return S.get(s); if(s[0]==="="||s.length<5||AW_GENAU.has(s)) return null; const k=s.slice(0,Math.max(5,Math.ceil(s.length*.75)));
   for(const [x,t] of S) if(x[0]!=="="&&x.length>=5&&!AW_GENAU.has(x)&&(x.startsWith(k)||(s.length>=6&&x.includes(s))||(x.length>=6&&s.includes(x)))) return t; return null; }
 /* ---------- Wissensbasis ---------- */
 const AW_NEG=/\b(nicht|kein|keine|keinen|keiner|keinem|nie|niemals|ohne|weder)\b/i;
 const awKeys=(t,g)=>{ const M=new Map(); awTok(t).forEach(x=>{ if(!x.stop&&!/^\d+$/.test(x.n)&&!M.has(x.s)) M.set(x.s,{s:x.s,w:x.w,g:(g||1)}); }); return [...M.values()]; };
-/* Lektion, zu der eine Karte gehört: Wortabgleich aus views.js, Ausnahmen hier */
-const AW_LI={"v1-c27":0,"v1-c52":5};
 const awLi=(c,n)=>c.id in AW_LI?AW_LI[c.id]:(r=>r&&r.i!==undefined?r.i:0)(lessonFor(c));
+/* Zeilen wie „Definition: …“ gehören zum Begriff auf der Vorderseite, nicht zum Wort „Definition“ */
+const AW_LEIT=/^(Definition|Bedeutung|Grafik|Ursachen?|Gründe?|Folgen?|Ergebnis|Wirkung|Basis|Paradox|Grundlage|Ziel|Maßnahme|Voraussetzung|Denkschule|Begrenzt|Erlaubt|Wann|Was|Kurz|Kern)$/;
+/* Tabelle auf einer Karte: je Spalte (oder, wenn die erste Zelle beschriftet ist, je Zeile) ein Begriff mit Erklärung */
+function awTabelle(T){ const H=T[0].map(awPlain), R=T.slice(1).map(z=>z.map(awPlain)), da=z=>z&&z!=="–"; if(!H[0]) return H.slice(1).map((h,j)=>({lab:h,t:R.filter(z=>da(z[j+1])).map(z=>`${z[0]} ${z[j+1]}`).join(", ")})).filter(x=>x.lab&&x.t); return R.map(z=>({lab:z[0],t:z.slice(1).filter(da).join(", ")})).filter(x=>x.lab&&x.t); }
+/* Formeln der Karten eines Kapitels (Zeilen mit $). Verglichen wird ohne Leerzeichen und Malpunkte, Summanden in beliebiger Reihenfolge */
+const awFNorm=s=>s.replace(/[₀-₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/[−–]/g,"-").replace(/≈/g,"=").replace(/\^[A-Za-z]+|[\s·*×_]/g,"").toLowerCase();
+const awSummen=s=>{ const o=[]; let d=0,a="+"; for(const c of s){ if(c==="(") d++; if(c===")") d--; if(!d&&(c==="+"||c==="-")&&a.length>1){ o.push(a); a=c; } else if(!d&&(c==="+"||c==="-")) a=c; else a+=c; } o.push(a); return o.sort().join(""); };
+const awFKey=f=>{ const p=awFNorm(f).split("="); return p.length===2&&p[0]&&p[1]?[p[0],awSummen(p[1])]:null; };
+function awFormeln(n){ const A=awInit(); A.fo=A.fo||{}; if(A.fo[n]) return A.fo[n]; const out=[]; for(const c of CARDS[n]||[]) String(c.b).split("\n").filter(l=>/^\$/.test(l)).forEach(l=>l.replace(/^\$\s*/,"").split(/⇒|\sund\s/).forEach(f=>{ const k=awFKey(f.trim()); if(k&&/[a-zπ]/.test(k[1])) out.push({f:f.trim(),k,li:awLi(c,n)}); })); return A.fo[n]=out; }
+function awFormel(t,n){ const B=awFormeln(n); if(!B.length) return null; const m=t.match(/([A-Za-zΔΠπ][\w₀-₉^*Δ/]{0,10}(?:\s*[-−+·*\/]\s*[\w₀-₉()]{1,6}){0,3})\s*[=≈]\s*(.+)$/); if(!m||(m[2].match(/[a-zäöüß]{5,}/i))) return null; const k=awFKey(m[1]+"="+m[2].replace(/[.,;:]+$/,"")); if(!k||!/[a-zπ]/.test(k[1])) return null;
+  const voll=B.find(x=>x.k[0]===k[0]&&x.k[1]===k[1])||B.find(x=>x.k[0].length<3&&"+"+x.k[0]===k[1]&&"+"+k[0]===x.k[1]); if(voll) return {ok:true,x:voll}; const G=B.filter(x=>x.k[0]===k[0]); return G.length?{ok:false,x:G.sort((a,b)=>Math.abs(a.k[1].length-k[1].length)-Math.abs(b.k[1].length-k[1].length))[0]}:null; }
 function awFakten(n){
   const A=awInit(); if(A.facts[n]) return A.facts[n];
   const F=[], K=new Set(String(KERN[n]||"").split(" "));
   for(const c of CARDS[n]||[]){
-    const li=awLi(c,n), kern=K.has((c.id.match(/c(\d+)$/)||[])[1]), L=String(c.b).split("\n").filter(l=>l.trim()&&!/^(Beispiel|Merke|Bsp)/.test(l)), front=awPlain(c.f), base={card:c.id,li,kern,f:front};
-    const num=L.filter(l=>/^(\d+\.|[A-E]:)\s/.test(l)), paar=L.filter(l=>/^[^:.]{2,60}:\s/.test(l)&&!/^[A-E]:/.test(l));
+    const li=awLi(c,n), kern=K.has((c.id.match(/c(\d+)$/)||[])[1]), L=String(c.b).split("\n").filter(l=>l.trim()&&!/^(Beispiel|Merke|Bsp|Quelle|Vertreter|Zeit|\$)/.test(l)), front=awPlain(c.f), base={card:c.id,li,kern,f:front};
+    if(!L.length) continue;
+    const tab=L.filter(l=>/^\|/.test(l)).map(l=>l.split("|").slice(1).map(z=>z.trim()).filter((z,i,a)=>i<a.length-1||z));
+    if(tab.length>=2){ awTabelle(tab).forEach(z=>F.push({...base,art:"paar",gr:c.id,lab:z.lab,show:z.lab+": "+z.t,sub:awKeys(z.lab),own:awKeys(z.t),ctx:awKeys(front)})); continue; }
+    const abc=L.some(l=>/^A:\s/.test(l)), ROW=abc?/^(\d+\.|[A-E]:|-)\s/:/^(\d+\.|-)\s/, num=L.filter(l=>ROW.test(l)), paar=L.filter(l=>/^[^:.]{2,60}:\s/.test(l)&&!(abc&&/^[A-E]:/.test(l)));
     if(num.length>=2){
-      const items=num.map(l=>{ const t=awPlain(l.replace(/^(\d+\.|[A-E]:)\s*/,"")), i=t.indexOf(": "); const lab=i>0?t.slice(0,i):t, desc=i>0?t.slice(i+2):""; return {lab,desc,K:awKeys(lab),D:awKeys(desc)}; });
+      const items=num.map(l=>{ const t=awPlain(l.replace(/^(\d+\.|[A-E]:|-)\s*/,"")), i=t.indexOf(": "); const lab=i>0?t.slice(0,i):t, desc=i>0?t.slice(i+2):"", kern=AW_SATZWEISE&&lab.replace(/\s*\([^)]*\)/g,"").trim()||lab; return {lab,desc,K:awKeys(kern),D:awKeys(desc)}; });
       const oft=new Map(); items.forEach(i=>i.K.forEach(k=>oft.set(k.s,(oft.get(k.s)||0)+1))); items.forEach(i=>{ const E=i.K.filter(k=>oft.get(k.s)<2); if(E.length) i.K=E; });
       F.push({...base,art:"liste",items,sub:awKeys(front)});
       items.forEach((it,j)=>{ if(!it.desc&&it.K.length>=3) F.push({...base,art:"punkt",gr:c.id,lab:it.lab,show:it.lab,sub:it.K.slice(0,1),own:it.K.slice(1),ctx:awKeys(front)}); else if(it.D.length>=2||(it.D.length&&it.K.length)) F.push({...base,art:"punkt",gr:c.id,lab:it.lab,show:it.lab+": "+it.desc,sub:it.K,own:it.D,ctx:awKeys(front)}); });
     } else if(paar.length>=2&&paar.length===L.length){
-      paar.forEach(l=>{ const t=awPlain(l), i=t.indexOf(": "), lab=t.slice(0,i), kl=(lab.match(/\(([^)]+)\)/)||[])[1]||""; F.push({...base,art:"paar",gr:c.id,lab:lab.replace(/\s*\([^)]*\)/,""),show:t,sub:awKeys(lab.replace(/\([^)]*\)/,"")),own:awKeys(t.slice(i+2)+" "+kl),ctx:awKeys(front)}); });
+      paar.forEach(l=>{ const t=awPlain(l), i=t.indexOf(": "), lab=t.slice(0,i), kl=(lab.match(/\(([^)]+)\)/)||[])[1]||""; const eig=awKeys(lab.replace(/\([^)]*\)/,"")), allg=!eig.length||AW_LEIT.test(lab); F.push({...base,art:"paar",gr:c.id,lab:allg?front:lab.replace(/\s*\([^)]*\)/,""),show:allg?t.slice(i+2):t,sub:allg?awKeys(front):eig,own:awKeys(t.slice(i+2)+" "+kl),ctx:awKeys(front)}); });
     } else {
       const t=L.join(" "), fett=new Set(awKeys((t.match(/\*\*[^*]+\*\*/g)||[]).join(" ")).map(x=>x.s));
       F.push({...base,art:"satz",show:awPlain(t),sub:awKeys(front),own:awKeys(awPlain(t)).map(k=>({...k,g:fett.has(k.s)?1.5:.7})),neg:AW_NEG.test(t)});
+      /* Längere Karten: Auch ein einzelner richtiger Satz daraus zählt */
+      if(AW_SATZWEISE){ const Z=awPlain(t).split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„])/).filter(z=>z.length>24); if(Z.length>1) Z.forEach(z=>{ const own=awKeys(z); if(own.length>=2) F.push({...base,art:"satz",show:z,sub:awKeys(front),own:own.map(k=>({...k,g:fett.has(k.s)?1.5:.7})),neg:AW_NEG.test(z)}); }); }
     }
   }
   const L=LESSONS[n]||[];
@@ -4176,10 +4239,11 @@ function awPasst(S,f){
   return {f,r,deck,v,w:o.v+x.v*.7+s.v*.6,sub,miss:(f.art==="satz"?o.miss.filter(k=>k.g>1):o.miss.filter(k=>/^\p{Lu}/u.test(k.w)||f.own.length<=3)).sort((a,b)=>b.g*awIdf(b.s)-a.g*awIdf(a.s)).map(k=>k.w).slice(0,3),hit:[...o.hit,...x.hit].map(k=>k.w)};
 }
 const awName=f=>f.lab.split(" ").length<=4&&!/\.$/.test(f.lab);
-const awNorm=T=>T.filter(t=>!t.teil).map(t=>ckNorm(t.fix?t.fix.w:t.w)).join(" ");
+const awNorm=T=>T.filter(t=>!t.teil).map(t=>ckNorm(t.fix?t.fix.w:t.w).replace(/-/g," ")).join(" ");
 function awSatz(st,n){
   const T=awTok(st.t), S=awSet(T), F=awFakten(n), txt=awNorm(T), out={t:st.t,a:st.a,T,u:"leer",li:[],note:"",ref:""};
   const fx=T.filter(t=>t.fix); out.fix=fx.map(t=>({von:st.t.slice(t.a,t.b),zu:t.fix.w,art:t.fix.art,alt:t.fix.alt}));
+  const fo=awFormel(st.t,n); if(fo) return Object.assign(out,fo.ok?{u:"ok",li:[[fo.x.li,2]],quelle:"formel"}:{u:"teil",note:"Vergleich die Formel mit:",ref:fo.x.f,li:[[fo.x.li,1]],quelle:"formel"});
   if(!S.size) return out;
   /* Jedes Wort zählt nur einmal: erst die beste Karte, dann mit dem Rest der Aussage die nächste */
   const sortiert=X=>F.map(f=>awPasst(X,f)).filter(Boolean).sort((a,b)=>b.r-a.r||b.w-a.w), P=[], R0=new Map(S);
@@ -4201,7 +4265,7 @@ function awSatz(st,n){
     else { const K=awKeys(t.lang), g=awGew(rest,K); if(/bedeutet|heißt|steht für|=|:|ist /.test(st.t)&&g.hit.length&&g.hit.length<=K.length) { const voll=g.hit.length===K.length; const d=f&&awPasst(S,f); if(!(d&&d.r===2&&g.hit.length<2)) return Object.assign(out,{u:voll?"ok":"teil",note:voll?"":`Die Langform heißt: ${t.lang}.`,ref:`${t.s}: ${awPlain(t.n)}`,li:[[f?f.li:0,1]],quelle:"abk"}); } }
   }
   /* 3. Vertauscht? „X ist …“, aber die Erklärung gehört zum Nachbarbegriff */
-  const m=st.t.match(/^(.{2,60}?)\s+(ist|sind|bedeutet|bedeuten|heißt|meint|beschreibt|bezeichnet|=)\s+(.+)$/s)||st.t.match(/^(.{2,60}?)\s*(:)\s*(.+)$/s);
+  const m=st.t.match(/^(.{2,60}?)\s+(ist|sind|bedeutet|bedeuten|heißt|meint|beschreibt|bezeichnet|=)\s+(.+)$/s)||st.t.match(/^(.{2,60}?)\s*(:)\s+(.+)$/s);
   if(m){ const V=awSet(awTok(m[1])), R=awSet(awTok(m[3]));
     const sub=F.filter(f=>(f.art==="paar"||f.art==="punkt")&&f.sub.length&&awName(f)&&awGew(V,f.sub).hit.length===f.sub.length);
     for(const f of sub){ const eig=awPasst(new Map([...R,...awSet(awTok(f.lab))]),f); if(eig&&eig.r>=1&&eig.v>=.5) continue;
@@ -4210,7 +4274,7 @@ function awSatz(st,n){
   /* 4. Beste Karte */
   const neg=AW_NEG.test(st.t), best=P[0], geg=best&&best.f.art!=="liste"&&best.deck>=.55&&best.hit.length>=2&&awGegen(T,best.f,F);
   /* 5. Falsche Aussage aus dem Selbsttest, fast wortgleich */
-  let fa=null; KREUZ.filter(x=>x.ch===n).forEach(x=>x.s.forEach(s=>{ if(s[1]) return; const K=awKeys(awPlain(s[0])), g=awGew(S,K), eig=awAlle(S); if(K.length>=3&&g.v/g.sum>=.72&&g.v/eig>=.6&&AW_NEG.test(s[0])===neg&&(!fa||g.v>fa.v)) fa={v:g.v,why:awPlain(s[2])}; }));
+  let fa=null; awFalsche(n).forEach(s=>{ const K=awKeys(s.t), g=awGew(S,K), eig=awAlle(S); if(K.length>=3&&g.v/g.sum>=.72&&g.v/eig>=.6&&AW_NEG.test(s.t)===neg&&(!fa||g.v>fa.v)) fa={v:g.v,why:s.why}; });
   if(fa&&!(best&&best.r===2&&best.v>=1)) return Object.assign(out,{u:"nein",note:fa.why,li:[],quelle:"kreuz"});
   if(!best){ const z=S.size>=2&&awStelle(S,n); if(!z) return out;
     return Object.assign(out,{u:"teil",note:"Vergleich mit der Lektion:",ref:z.x.t,li:[[z.x.li,1]],quelle:"stelle"}); }
@@ -4226,59 +4290,28 @@ function awSatz(st,n){
 /* Trifft die Aussage genau den verneinten Teil der Karte („darf keine Steuern erheben“), ohne selbst zu verneinen? */
 function awVerneint(S,f){ if(!f.neg) return false; return f.show.split(/[,.;:]\s/).some(t=>{ if(!AW_NEG.test(t)) return false; const g=awGew(S,awKeys(t)); return g.hit.length>=2&&g.v/g.sum>=.6; }); }
 /* Gegenteile: Steht in der Aussage das eine und auf der passenden Karte nur das andere, ist Vorsicht geboten */
-const AW_GEGEN="mehr/weniger steigt/sinkt steigen/sinken stärkt/schwächt stark/schwach viel/wenig eng/weit vorteil/nachteil formell/informell autonom/heteronom horizontal/vertikal input/output direkt/indirekt einstimmig/mehrheit verbindlich/unverbindlich zentral/dezentral mischung/trennung oben/unten vor/nach innen/außen intern/extern parlamentarisch/präsidentiell proportional/mehrheit offen/geschlossen begrenzt/unbegrenzt häufig/selten lang/kurz arm/reich supranational/intergouvernemental positiv/negativ autoritär/totalitär diffus/spezifisch diffuse/specific prozedural/materiell empirisch/normativ erststimme/zweitstimme verordnung/richtlinie links/rechts präsident/parlament".split(" ").map(p=>p.split("/").map(ckNorm));
+const AW_GEGEN=("mehr/weniger steigt/sinkt steigen/sinken stärkt/schwächt stark/schwach viel/wenig eng/weit vorteil/nachteil formell/informell autonom/heteronom horizontal/vertikal input/output direkt/indirekt einstimmig/mehrheit verbindlich/unverbindlich zentral/dezentral mischung/trennung oben/unten vor/nach innen/außen intern/extern parlamentarisch/präsidentiell proportional/mehrheit offen/geschlossen begrenzt/unbegrenzt häufig/selten lang/kurz arm/reich supranational/intergouvernemental positiv/negativ autoritär/totalitär diffus/spezifisch diffuse/specific prozedural/materiell empirisch/normativ erststimme/zweitstimme verordnung/richtlinie links/rechts präsident/parlament "+AW_GEGEN_X).trim().split(" ").map(p=>p.split("/").map(ckNorm));
 function awGegen(T,f,F0){ const nb=new Set(F0.filter(x=>x.gr&&x.gr===f.gr&&x!==f).flatMap(x=>ckRaw(x.show).map(ckNorm))); const W=new Set(T.map(t=>t.n)), F=new Set(ckRaw((f.show||"")+" "+f.f).map(ckNorm)), hat=(M,w)=>[...M].some(x=>x===w||(w.length>=5&&x.startsWith(w)&&x.length-w.length<=3));
   for(const [a,b] of AW_GEGEN) for(const [x,y] of [[a,b],[b,a]]) if(hat(W,x)&&!hat(W,y)&&hat(F,y)&&!hat(F,x)&&!hat(nb,x)){ const z=T.find(t=>t.n.startsWith(x)), q=ckRaw(f.show+" "+f.f).find(w=>ckNorm(w).startsWith(y)); return [z?z.w:x,q||y]; }
   return null; }
-const AW_DT={"Adaptation":"Anpassung (Adaptation)","Goal Attainment":"Zielerreichung (Goal Attainment)","Integration":"Integration (Zusammenhalt)","Latent Pattern Maintenance":"Werterhalt (Latent Pattern Maintenance)"};
 const awDeutsch=x=>AW_DT[x]||x;
-/* ---------- Typische Irrtümer von Hand ----------
-   m = Muster auf dem bereinigten Text (klein, ae/oe/ue/ss, Tippfehler berichtigt, ohne Satzzeichen), not = Ausnahme, li = Lektion (ab 0).
-   r 0 = stimmt nicht, 1 = halb, 2 = richtig, ohne r = Hinweis, der an das normale Urteil angehängt wird. */
-const AW_IRR={
- 1:[
-  {m:/autokrat\w*.*\b(weg|verschwunden|ausgestorben|abgeschafft|kaum noch|gibt es nicht mehr|vorbei)\b/,not:/faschist|rassist/,r:0,li:13,t:"Weitgehend verschwunden sind nur faschistische und rassistische Autokratien. Autokratien insgesamt gibt es weiter. Am häufigsten ist heute der elektorale Autoritarismus: Es wird gewählt, aber manipuliert."},
-  {m:/(faschist|rassist)\w*.*autokrat\w*.*(weg|verschwunden|ausgestorben)|autokrat\w*.*(faschist|rassist)\w*.*(weg|verschwunden)/,r:2,li:13,t:"Genau, nur diese beiden. Andere Autokratien gibt es weiter."},
-  {m:/\b(enge|engen|weite|weiten)\b( \w+)? demokrati|\beng\w*\b.*\bweit\w*\b.*demokrati|demokrati\w*.*\beng\w*\b.*\bweit\w*/,not:/system|zpes/,r:0,li:4,t:"„Eng“ und „weit“ gehören zum politischen System: eng = nur das ZPES, weit = dazu Parteien, Verbände und Wirtschaft. Bei der Demokratie heißen die Modelle minimal, mittel und maximal. Und falls du die Einteilung nach Autoren meinst: Linz teilt Autokratien (totalitär, autoritär), Merkel Demokratien (eingebettet, defekt)."},
-  {m:/\bphasen?\b.*(autoritaer|totalitaer|defekt)/,li:8,t:"Genauer heißt es „Stufen“: Kein Land muss sie der Reihe nach durchlaufen."},
-  {m:/politics (sind|ist|bedeutet|heisst|meint) (die |nur die )?parteien/,r:1,li:1,t:"Politics sind nicht die Parteien selbst, sondern der Prozess: wie Parteien und andere um Entscheidungen ringen, mit Interessen, Macht, Streit und Kompromiss."},
-  {m:/^empirisch\w* .*\bwas ist$|^normativ\w* .*(was )?sein soll(te)?$/,r:2,li:3,t:""},
-  {m:/linz.*demokrati\w*.*(eingebettet|embedded|defekt)|merkel.*autokrat\w*.*(totalitaer|autoritaer)/,not:/linz.*merkel|merkel.*linz|lauth|embedded.*merkel/,r:0,li:7,t:"Umgekehrt: Linz teilt Autokratien in totalitäre und autoritäre, Merkel Demokratien in eingebettete und defekte."},
-  {m:/linz.*(totalitaer|autoritaer).*merkel.*(embedded|eingebettet|defekt)|merkel.*(embedded|eingebettet|defekt).*linz.*(totalitaer|autoritaer)/,r:2,li:7,t:""},
-  {m:/defekt\w* demokrati\w*.*\b(ist|sind|zaehlt|gehoert|gehoeren)\b.*autokrati/,not:/nicht|kein|keine/,r:0,li:8,t:"Die defekte Demokratie steht auf der Seite der Demokratie. Sie ist ein Typ mit Mängeln, keine Autokratie."},
-  {m:/defekt\w* demokrati\w*.*hybrid|hybrid\w*.*defekt\w* demokrati/,not:/nicht|kein|keine|sondern/,r:0,li:8,t:"Zwei verschiedene Dinge: Die defekte Demokratie ist ein Typ mit Mängeln (verminderter Subtyp). Ein hybrides Regime mischt zwei Typen."},
-  {m:/zpes.*(partei|verbaende|verband|wirtschaft)/,not:/nicht|ohne|kein|weit/,r:0,li:4,t:"Parteien, Verbände und Wirtschaft gehören erst zum weiten Begriff. Das ZPES ist der enge: nur Institutionen, die verbindlich entscheiden."},
-  {m:/(forderung\w*|unterstuetzung|support).*\boutputs?\b|\boutputs?\b.*\b(forderungen|unterstuetzung)\b/,not:/input/,r:0,li:4,t:"Forderungen und Unterstützung sind Inputs. Der Output ist die Entscheidung."},
-  {m:/input legitimation.*(problem|leistung|ergebnis)|output legitimation.*(verfahren|wahl\w*|beteiligung)/,not:/input legitimation.*output legitimation|output legitimation.*input legitimation/,r:0,li:4,t:"Umgekehrt: Input-Legitimation kommt aus dem demokratischen Verfahren, Output-Legitimation aus gelösten Problemen."},
-  {m:/outcomes?.*\b(ist|sind|bedeutet)\b.*(entscheidung|gesetz)\b|outputs?.*\b(ist|sind|bedeutet)\b.*wirkung/,not:/outcome.*wirkung/,r:0,li:4,t:"Output ist die Entscheidung selbst, Outcome ihre Wirkung in der Gesellschaft."},
-  {m:/autoritaer\w*.*\b(mobilisier\w*|weltanschauung|monismus|monistisch)|totalitaer\w*.*\b(begrenzter? pluralismus|mentalitaet\w*|demobilisier\w*)/,not:/autoritaer.*totalitaer|totalitaer.*autoritaer|demobilisier|kein|nicht|ziemlich/,r:0,li:7,t:"Umgekehrt (Linz): Autoritär heißt begrenzter Pluralismus, Mentalitäten, stillgehaltene Bürger. Totalitär heißt Monismus, eine Weltanschauung für alles, dauernde Mobilisierung."},
-  {m:/schumpeter.*(maximal|output|verteilung|sozialstaat)/,r:0,li:11,t:"Schumpeter steht für das minimale Modell: Freie Wahlen genügen. Faire Verteilung gehört zum maximalen Modell (Meyer, Heller)."},
-  {m:/embedded democracy.*(maximal|minimal)/,not:/nicht|weder|zwischen|statt/,r:0,li:11,t:"Die Embedded Democracy ist das mittlere Modell: Wahlen plus Rechtsstaat und Kontrolle, aber ohne Ergebnis in der Definition."},
-  {m:/zivilgesellschaft.*teilregime|teilregime.*zivilgesellschaft/,not:/aussen|extern|huelle|einbettung|nicht/,r:0,li:12,t:"Die Zivilgesellschaft ist kein Teilregime, sondern eine der drei äußeren Hüllen, neben Staatlichkeit und wirtschaftlich-sozialen Voraussetzungen."},
-  {m:/foederalismus.*horizontal|horizontal\w*.*(bund|laender|kommune)/,not:/vertikal/,r:0,li:9,t:"Bund, Länder und Kommunen sind vertikale Gewaltenteilung (Ebenen übereinander). Horizontal heißt: Regierung, Parlament und Gerichte nebeneinander."},
-  {m:/militaerregime.*(laengst|stabilst|am laengsten)/,r:0,li:13,t:"Militärregime halten am kürzesten (8,8 Jahre). Am längsten halten Einparteienregime mit knapp 23 Jahren (Geddes)."},
-  {m:/reliab\w*.*(misst was|gemessen werden soll|gueltig)|valid\w*.*(wiederhol|dasselbe ergebnis|verlaesslich)/,not:/reliab.*valid|valid.*reliab/,r:0,li:2,t:"Umgekehrt: Reliabel heißt, dass eine Wiederholung dasselbe ergibt. Valide heißt, dass gemessen wird, was gemessen werden soll."},
-  {m:/politikwissenschaft.*(normativ|gibt vor|sagt was gut)/,not:/nicht|empirisch/,r:0,li:2,t:"Die moderne Politikwissenschaft ist vor allem empirisch-analytisch: Sie beschreibt, erklärt und prognostiziert, statt vorzugeben, was gute Politik ist."},
-  {m:/normativ\w*.*(wahr oder falsch|ueberpruefbar|pruefbar)|empirisch\w*.*(sein soll|was sein sollte)/,not:/nicht|normativ.*empirisch|empirisch.*normativ/,r:0,li:3,t:"Umgekehrt: Empirisch sagt, was ist, und ist prüfbar. Normativ sagt, was sein soll, und ist nur gut oder schlecht begründet."},
-  {m:/specific support.*(system als ganz|demokratie an sich)|diffuse support.*(leistung|amtstraeger)|spezifisch\w* unterstuetzung.*(system als ganz)|diffus\w* unterstuetzung.*(leistung|amtstraeger)/,not:/specific.*diffuse|diffuse.*specific|diffus.*spezifisch|spezifisch.*diffus/,r:0,li:4,t:"Umgekehrt: Specific support gilt Leistungen und Amtsträgern, diffuse support dem System als Ganzem."},
-  {m:/parteien.*artikul|verbaende.*(buendel|aggreg)/,not:/verbaende.*artikul|parteien.*(buendel|aggreg)/,r:0,li:5,t:"Umgekehrt (Almond/Powell): Verbände äußern Interessen (Artikulation), Parteien bündeln sie (Aggregation)."},
-  {m:/staat.*wechsel\w* am schnellsten|regierung.*(am dauerhaftesten|dauerhafter als)/,r:0,li:6,t:"Umgekehrt: Die Regierung wechselt am schnellsten, dann das Regime, am dauerhaftesten ist der Staat."}
- ]
-};
 /* ---------- Auswertung „Alles aufschreiben“ ---------- */
 const AW_BESTANDEN=.5, AW_TEILS=.25;
 const awUrteil=q=>q>=AW_BESTANDEN?{k:"ok",t:"Bestanden"}:q>=AW_TEILS?{k:"teil",t:"Teilweise"}:{k:"nein",t:"Noch nicht"};
 function awDump(n,text){
-  const L=LESSONS[n]||[], A=awTrennen(awTeile(text),n).map(s=>awSatz(s,n)), P=L.map(()=>0), zahl=L.map(()=>0);
-  A.forEach(s=>{ if(s.u==="ok"||s.u==="teil") s.li.forEach(([i,r])=>{ if(!(i in P)) return; zahl[i]++; P[i]=Math.max(P[i],s.u==="teil"?Math.min(1,r):r); }); });
-  /* Zwei verschiedene Aussagen zu einem Thema, beide angerissen: zusammen zählt das Thema als gekonnt, wenn eine davon richtig war */
-  L.forEach((_,i)=>{ if(P[i]===1&&A.filter(s=>s.u==="ok"&&s.li.some(([j])=>j===i)).length>=2) P[i]=2; });
+  const L=LESSONS[n]||[], A=awTrennen(awTeile(text),n).map(s=>awSatz(s,n)), P=L.map(()=>0);
+  A.forEach(s=>{ if(s.u==="ok"||s.u==="teil") s.li.forEach(([i,r])=>{ if(!(i in P)) return; P[i]=Math.max(P[i],s.u==="teil"?Math.min(1,r):r); }); });
+  awSollen({n,A,P});
   A.filter(s=>s.u==="leer").forEach(s=>{ const o=awFremd(s,n); if(o) s.fremd=o; });
   const fix=[...new Map(A.flatMap(s=>s.fix).map(f=>[f.von,f])).values()];
   return {n,A,P,fix,w:wordCount(text),themen:L.map((l,i)=>({t:l.t,i,id:l.id}))};
 }
 /* Passt eine Aussage zu einer anderen Sitzung derselben Hälfte? */
 function awFremd(s,n){ const S=awSet(s.T); if(S.size<2) return null; let b=null; CHAPTERS.filter(c=>c.c===chOf(n).c&&c.n!==n&&isReady(c.n)).forEach(c=>awFakten(c.n).forEach(f=>{ const p=awPasst(S,f); if(p&&p.r===2&&p.hit.length>=2&&(!b||p.w>b.w)) b={w:p.w,n:c.n}; })); return b&&chLabel(b.n); }
+/* Ein Thema sitzt, wenn genug richtige Aussagen dazu da sind (awSoll in aw_daten.js: kleine Lektion eine, große bis zu drei).
+   Zwei richtige Aussagen zählen auch dann, wenn jede für sich das Thema nur anreißt. Eine volle Liste ab drei Punkten zählt doppelt. */
+function awSollen(R){ R.P.forEach((p,i)=>{ const soll=awSoll(R.n,i), G=new Map(); R.A.forEach(s=>{ if((s.man||s.u)==="ok"&&s.li.some(([j])=>j===i)) G.set(s.card||s.t,s.p&&s.p.f.art==="liste"&&s.p.c>=3?2:1); }); const ok=[...G.values()].reduce((a,b)=>a+b,0);
+  if(p===1&&ok>=Math.max(2,soll)) R.P[i]=2; else if(p===2&&ok<soll) R.P[i]=1; }); return R; }
 const awSumme=R=>R.P.reduce((a,b)=>a+b,0)/2;
 /* ---------- Anzeige ---------- */
 const AW_IC={
@@ -4300,31 +4333,32 @@ function awSatzHTML(s,i,n,gleich){ const u=s.man||s.u, z=s.li.length&&LESSONS[n]
   let t="";
   if(m) t=`<p class="aw-n">${AW_WORT[u]}, von dir geändert</p>`;
   else if(u==="ok") t=s.note?`<p class="aw-n">${inl(s.note)}</p>`:"";
-  else if(u==="leer") t=`<p class="aw-n">${s.fremd?`Gehört zu ${s.fremd}.`:"Dazu finde ich in dieser Sitzung nichts."}</p>`;
+  else if(u==="leer") t=`<p class="aw-n">${s.fremd?`Gehört zu ${s.fremd}.`:`Dazu finde ich in ${AW_EINH} nichts.`}</p>`;
   else t=`<p class="aw-n"><b>${AW_WORT[u]}.</b>${s.note?" "+inl(s.note):""}</p>${s.ref?`<p class="aw-r">${inl(s.ref)}</p>`:""}`;
   return awZeile(u,i,awText(s.t,s.T),t+(z&&u!=="nein"&&!m&&!gleich?`<p class="aw-th">${z.t}</p>`:""),!s.li.length); }
-function awPunkte(R){ const L=LESSONS[R.n]; const P=L.map(()=>0), ok=L.map(()=>0);
-  R.A.forEach(s=>{ const u=s.man||s.u; if(u!=="ok"&&u!=="teil") return; s.li.forEach(([i,r])=>{ if(!(i in P)) return; const v=u==="teil"?1:s.man?2:r; P[i]=Math.max(P[i],v); if(u==="ok") ok[i]++; }); });
-  P.forEach((p,i)=>{ if(p===1&&ok[i]>=2) P[i]=2; }); R.P=P; return R; }
+function awPunkte(R){ const P=LESSONS[R.n].map(()=>0);
+  R.A.forEach(s=>{ const u=s.man||s.u; if(u!=="ok"&&u!=="teil") return; s.li.forEach(([i,r])=>{ if(i in P) P[i]=Math.max(P[i],u==="teil"?1:s.man?2:r); }); });
+  R.P=P; return awSollen(R); }
 /* Die wichtigste Karte eines Themas als Ein-Satz-Antwort */
 function awKern(n,i){ const F=awFakten(n).filter(f=>f.li===i&&!String(f.card).startsWith("b-")&&f.art!=="punkt"), f=F.find(x=>x.kern)||F[0]; if(!f) return ""; return f.art==="liste"?f.items.map(x=>x.lab).join(", "):f.art==="paar"?F.filter(x=>x.gr===f.gr).map(x=>x.show).join(" · "):f.show; }
 const awKernZahl=(n,i)=>(CARDS[n]||[]).filter(c=>awLi(c,n)===i&&isKern(c)).length;
 const awReihe=R=>{ const M=R.P.map((p,i)=>[i,p]).filter(([,p])=>p===0).map(([i])=>i); return M.sort((a,b)=>awKernZahl(R.n,b)-awKernZahl(R.n,a)||a-b); };
-function awClaudeText(R,text){ const ch=chOf(R.n); return `Prüf bitte meinen Text aus „Alles aufschreiben“ (Politik I, ${chLabel(R.n)} „${ch.title}“, aus dem Gedächtnis, ${R.w} Wörter).\n\nMein Text:\n${text}\n\nThemen der Sitzung:\n${R.themen.map(t=>"- "+t.t).join("\n")}\n\nUrteil der App: ${awZahl(awSumme(R))} von ${R.P.length} Themen.\n${R.A.map(s=>`- „${s.t}“: ${AW_WORT[s.man||s.u]}${s.note?" ("+s.note+")":""}`).join("\n")}\n\nSag mir je Aussage kurz: richtig, teilweise oder falsch, und was die App falsch beurteilt hat.`; }
+function awClaudeText(R,text){ const ch=chOf(R.n); return `Prüf bitte meinen Text aus „Alles aufschreiben“ (${APP.name}, ${chLabel(R.n)} „${ch.title}“, aus dem Gedächtnis, ${R.w} Wörter).\n\nMein Text:\n${text}\n\nThemen:\n${R.themen.map(t=>"- "+t.t).join("\n")}\n\nUrteil der App: ${awZahl(awSumme(R))} von ${R.P.length} Themen.\n${R.A.map(s=>`- „${s.t}“: ${AW_WORT[s.man||s.u]}${s.note?" ("+s.note+")":""}`).join("\n")}\n\nSag mir je Aussage kurz: richtig, teilweise oder falsch, und was die App falsch beurteilt hat.`; }
 
 /* ---------- Essays und Gliederungen am Erwartungshorizont ---------- */
 const awKlar=text=>{ let o="", i=0; awTok(text).filter(t=>t.fix&&!t.teil).forEach(t=>{ if(t.a<i) return; o+=text.slice(i,t.a)+t.fix.w; i=t.b; }); return o+text.slice(i); };
 const AW_GL=new Map();
 function awEssay(x,text,art){
   let y=x; if(art==="gl"){ if(!AW_GL.has(x)) AW_GL.set(x,{q:x.q,k:x.gl,m:x.m}); y=AW_GL.get(x); }
-  const klar=awKlar(text), R=ckRun(y,klar); R.gegen=AW_EINWAND.test(klar); const A=awTrennen(awTeile(text),x.ch).map(s=>awSatz(s,x.ch));
+  const klar=awKlar(text), R=ckRun(y,klar); R.gegen=AW_EINWAND.test(klar); const A=awTrennen(awTeile(text),awCh(x)).map(s=>awSatz(s,awCh(x)));
   let P=R.it.map(i=>i.r);
   if(art==="gl"){ /* Stichworte statt Sätze: niedrigere Schwellen */
     const T=ckWords(klar), K=ckKeys(y); P=y.k.map((k,j)=>{ if(/^einleitung/i.test(k)) return /einleitung|problem|these|leitfrage|^\s*1[.)]/im.test(klar)?(R.n>15?2:1):0; if(/^(fazit|schluss)/i.test(k)) return /fazit|schluss|insgesamt|position|urteil/i.test(klar)?2:0;
       const F=K[j].filter(t=>ckHas(T,t.s)), s=K[j].reduce((a,t)=>a+t.g,0), v=s?F.reduce((a,t)=>a+t.g,0)/s:0, e=F.filter(t=>t.g>.6).length; return v>=.3&&e>=2?2:v>=.12&&e?1:0; }); }
-  if(R.n<8) P=P.map(()=>0);
+  if(typeof awEigen==="function"){ const e=awEigen(x,klar); if(e) P=e; }
+  if(R.n<awMinW(x)) P=P.map(()=>0);
   /* Auffällig sind nur klare Fälle: Irrtümer, Vertauschtes, Widersprüche zur Karte */
-  const F=A.filter(s=>s.u==="nein"||(s.u==="teil"&&(s.quelle==="irr"||s.quelle==="abk"||/^(Prüf das|Achte auf)/.test(s.note))));
+  const F=A.filter(s=>s.u==="nein"||(s.u==="teil"&&(s.quelle==="irr"||s.quelle==="abk"||(AW_HINWEISE&&/^(Prüf das|Achte auf)/.test(s.note)))));
   const fix=[...new Map(A.flatMap(s=>s.fix).map(f=>[f.von,f])).values()];
   return {x,y,R,P,A,F,fix,n:R.n,klar}; }
 const AW_EINWAND=/(\bjedoch\b|\ballerdings\b|\bdagegen\b|\bandererseits\b|\beinwand|\beinwände|\bkritik|\bhingegen\b|\bgleichwohl\b|\bdem steht|\bspricht gegen|\bschwäche|\bnachteil|\bgrenzen (hat|des|der|sind|liegen|hat)|\bhat (das konzept |aber |auch )*(klare |deutliche )?grenzen|\bgegen (diese|die|eine|den|das))/i;
@@ -4338,21 +4372,29 @@ function awKriterien(E){ const R=E.R, t=E.klar, q=awAnteil(E), g=(t.match(AW_GRU
 const awAnteil=E=>E.P.length?E.P.reduce((a,b)=>a+b,0)/2/E.P.length:0;
 /* Gesamturteil: Seminar nach den vier Kriterien, sonst nach Punkten; sehr kurze Texte bestehen nie */
 function awEssayUrteil(E,rub,art){ const q=awAnteil(E); if(rub){ const p=sePass(rub); if(p===false&&q<AW_TEILS) return {k:"nein",t:"Noch nicht"}; return p?{k:"ok",t:"Voraussichtlich bestanden"}:{k:"teil",t:"Noch nicht bestanden"}; }
-  const u=awUrteil(q); if(art!=="gl"&&E.x.kind==="lang"&&E.n<200&&u.k==="ok") return {k:"teil",t:"Inhalt reicht, Text zu kurz"}; return u.k==="ok"&&art!=="gl"?{k:"ok",t:"Voraussichtlich bestanden"}:u; }
+  const u=awUrteil(q); if(art!=="gl"&&awLang(E.x)&&E.n<AW_MINW&&u.k==="ok") return {k:"teil",t:"Inhalt reicht, Text zu kurz"}; return u.k==="ok"&&art!=="gl"?{k:"ok",t:"Voraussichtlich bestanden"}:u; }
+const awFRows=E=>`${E.F.map(s=>awZeile(s.u,"",awText(s.t,s.T),`<p class="aw-n">${s.note?inl(s.note):""}</p>${s.ref?`<p class="aw-r">${inl(s.ref)}</p>`:""}`,true)).join("")}`;
+/* Kurzfassung ohne eigene Kästen, für die Bewertung einer ganzen Klausur */
+const awInnen=E=>`${E.F.length?`<div class="aw-in">${awFRows(E)}</div>`:""}${E.fix.length?`<p class="small muted aw-hin">Verschrieben, aber verstanden: ${E.fix.map(f=>`${esc(f.von)} → ${esc(f.zu)}`).join(", ")}</p>`:""}`;
+const awPkte=E=>Math.round(awAnteil(E)*awMaxP(E.x,E.y.k)*2)/2;
 function awEssayHTML(E,rub,art){
   const k=E.y.k, fehlt=k.filter((_,j)=>E.P[j]===0), da=k.filter((_,j)=>E.P[j]===2), kurz=t=>{ const s=awPlain(t).replace(/\s*\([^)]*\)/g,"").replace(/[:;].*$/,"").trim(); return s.length>70?s.slice(0,s.lastIndexOf(" ",70))+" …":s; };
   const satz=[da.length?`<b>Gut drin:</b> ${da.slice(0,2).map(kurz).join(", ")}.`:"", fehlt.length?`<b>Am meisten bringt jetzt:</b> ${fehlt.slice(0,2).map(kurz).join(", ")}.`:""].filter(Boolean).join(" ");
   const bau=(ok,t)=>`<li class="${ok?"ok":""}">${t}</li>`, R=E.R;
-  return `${awKopf(awEssayUrteil(E,rub,art),awAnteil(E),E.P.reduce((a,b)=>a+b,0)/2,k.length,art==="gl"?"Schritten":"Punkten",satz,rub?"es zählen die vier Kriterien":"")}
-  ${E.F.length?`<section class="block"><h3>Das stimmt so nicht oder nur halb</h3>${E.F.map(s=>awZeile(s.u,"",awText(s.t,s.T),`<p class="aw-n">${s.note?inl(s.note):""}</p>${s.ref?`<p class="aw-r">${inl(s.ref)}</p>`:""}`,true)).join("")}</section>`:""}
+  return `${awKopf(awEssayUrteil(E,rub,art),awAnteil(E),awPkte(E),awMaxP(E.x,k),art==="gl"?"Schritten":"Punkten",satz,rub?"es zählen die vier Kriterien":"")}
+  ${E.F.length?`<section class="block"><h3>Das stimmt so nicht oder nur halb</h3>${awFRows(E)}</section>`:""}
   <section class="block"><h3>${art==="gl"?"Deine Schritte am Vorschlag":"Erwartungshorizont"}</h3>${k.map((t,j)=>{ const r=E.P[j], i=R.it[j]||{found:[],miss:[]}, u=r===2?"ok":r===1?"teil":"nein"; const f=i.found.length&&r?`<p class="aw-n">Erkannt: ${i.found.map(esc).join(", ")}</p>`:"", m=i.miss.length&&r<2&&E.n>=8?`<p class="aw-n">Es fehlt: ${i.miss.map(esc).join(", ")}</p>`:""; return awZeile(r?u:"leer",j,inl(t),E.man&&E.man[j]!==undefined?`<p class="aw-n">Von dir geändert</p>`:i.hint&&art!=="gl"?`<p class="aw-n">${i.hint[0].toUpperCase()+i.hint.slice(1)}</p>`:f+m); }).join("")}</section>
-  ${art!=="gl"&&E.x.kind==="lang"&&E.n>=8?`<section class="block ckbox"><h3>Aufbau</h3><ul class="ckl">${isSE(E.x)?bau(R.n>=SE_WORDS*.8&&R.n<=SE_WORDS*1.4,`${R.n} Wörter, Ziel etwa ${SE_WORDS}`):bau(R.n>=250,`${R.n} Wörter`)}${bau(R.abs>=4,R.abs===1?"1 Absatz, besser je Gedanke einer":`${R.abs} Absätze`)}${bau(R.gegen,R.gegen?"Gegenargument erkannt":"Kein Gegenargument erkannt")}${bau(R.bsp,R.bsp?"Beispiel erkannt":"Kein Beispiel erkannt")}${bau(R.fazit,R.fazit?"Urteil am Schluss":"Kein Urteil am Schluss erkannt")}</ul></section>`:""}
+  ${art!=="gl"&&awLang(E.x)&&E.n>=8?`<section class="block ckbox"><h3>Aufbau</h3><ul class="ckl">${isSE(E.x)?bau(R.n>=SE_WORDS*.8&&R.n<=SE_WORDS*1.4,`${R.n} Wörter, Ziel etwa ${SE_WORDS}`):bau(R.n>=AW_ZIEL,`${R.n} Wörter`)}${bau(R.abs>=4,R.abs===1?"1 Absatz, besser je Gedanke einer":`${R.abs} Absätze`)}${bau(R.gegen,R.gegen?"Gegenargument erkannt":"Kein Gegenargument erkannt")}${bau(R.bsp,R.bsp?"Beispiel erkannt":"Kein Beispiel erkannt")}${bau(R.fazit,R.fazit?"Urteil am Schluss":"Kein Urteil am Schluss erkannt")}</ul></section>`:""}
   ${awFixHTML(E.fix)}`; }
 /* Antippen eines Zeichens: nächste Wertung. Gibt es einen Stapel, landet die Stelle dort, damit Claude die Auswertung verbessert */
 const awWechsel=u=>u==="ok"?"teil":u==="teil"?"nein":"ok";
 const awMelden=(id,x,stelle,zurueck)=>{ if(typeof stapelAuto==="function") stapelAuto(id,x,stelle,zurueck); };
+const AW_HINWEIS=`<p class="small muted aw-hin">Die App urteilt nach Karten, Lektionen und Musteressay, ohne KI. Liegt sie daneben, tippe auf das Zeichen vor dem Punkt.</p>`;
+/* Antippen eines Zeichens am Erwartungshorizont ändert die Wertung */
+function awEssayBind(R,x,after){ document.querySelectorAll("[data-aw]").forEach(b=>b.onclick=()=>{ const j=+b.dataset.aw, alt=R.P[j]; R.man=R.man||{}; R.app=R.app||{}; if(!(j in R.app)) R.app[j]=alt; R.P[j]=alt===2?1:alt===1?0:2; R.man[j]=R.P[j]; const W=["nicht erfüllt","teilweise","erfüllt"];
+    awMelden(x.id,`Essay: ${x.short||x.q.replace(/<[^>]+>/g,"").slice(0,90)}`,`Punkt „${R.y.k[j].replace(/<[^>]+>/g,"")}“, App: ${W[R.app[j]]}. Talib: ${W[R.P[j]]}.`,R.P[j]===R.app[j]); if(R.P[j]===R.app[j]) delete R.man[j]; after(); }); }
 
-/* ================= Alles aufschreiben (freies Abrufen) =================
+/* ================= Alles aufschreiben (freies Abrufen, wortgleich in Politik I, BiWi II und Wirtschaft II) =================
    Forschung: Freies Abrufen mit anschließender Rückmeldung gehört zu den wirksamsten Formen des Abrufübens
    (Rowland 2014, g ≈ 0,8). Kurze Texte aus dem Gedächtnis bringen so viel wie lange Texte mit offenem Buch
    (Studie „Two routes to the same place“: quick closed-book essays). Genau das verlangt der Essay.
@@ -4361,7 +4403,7 @@ const awMelden=(id,x,stelle,zurueck)=>{ if(typeof stapelAuto==="function") stape
    Der laufende Text liegt nur auf diesem Gerät (KEY-lauf), damit er nach einem Neustart nicht weg ist.
    Ergebnis in state.dump[n] = {p, max, t, w, k, u, x} (p in halben Punkten je Thema, k = Versuche, u = Urteil, x = Text). */
 /* Zeit nach Umfang: etwa eine halbe Minute je Thema, 5 bis 10 Minuten */
-const dumpMin=n=>Math.min(10,Math.max(5,Math.ceil((LESSONS[n]||[]).length/2)));
+const dumpMin=n=>Math.min(10,Math.max(5,Math.ceil((LESSONS[n]||[]).reduce((a,_,i)=>a+awSoll(n,i),0)/2)));
 const dumpReady=()=>courseChs().filter(ch=>(LESSONS[ch.n]||[]).some(x=>lessonState(x.id)));
 function pickDump(){ const R=dumpReady(), d=state.dump||{}; return R.slice().sort((a,b)=>((d[a.n]||{}).t||0)-((d[b.n]||{}).t||0))[0]; }
 const DUMP_LAUF=KEY+"-lauf";
@@ -4374,7 +4416,7 @@ function renderDump(){
   const D=cur.dp, n=D.n, ch=n&&chOf(n), back=sess?"Heute":"Üben", backFn=()=>go(sess?"home":"practice");
   if(!ch){ $("#app").innerHTML=`${backTo(back)}<h1>Alles aufschreiben</h1><div class="block"><p class="muted" style="margin:0">Lies zuerst eine Lektion. Dann kannst du hier aufschreiben, was hängen geblieben ist.</p></div>`; bindCrumb(backFn); return; }
   const min=dumpMin(n), last=(state.dump||{})[n], left=()=>D.t0?D.t0+min*60000-Date.now():min*60000;
-  const head=z=>`${backTo(back)}<p class="eyebrow">Alles aufschreiben · ${COURSES[ch.c].short} · ${chLabel(n)}${z}</p>
+  const head=z=>`${backTo(back)}<p class="eyebrow">Alles aufschreiben · ${ch.c?COURSES[ch.c].short+" · ":""}${chLabel(n)}${z}</p>
     <h1>${ch.title}</h1>`;
   const fertig=um=>{ if(D.phase!=="write") return; clearInterval(dumpTimer); D.phase="check"; D.um=!!um; D.used=D.t0?Math.min(Date.now()-D.t0,min*60000):0; lsDel(DUMP_LAUF);
     const ta=$("#dt"); if(ta){ ta.disabled=true; } $("#app").classList.add("aw-wart"); awWoerter().then(()=>{ $("#app").classList.remove("aw-wart"); D.R=awDump(n,D.text); dumpSichern(D); if(view==="dump"){ renderDump(); window.scrollTo(0,0); } }); };
@@ -4383,12 +4425,12 @@ function renderDump(){
     awWoerter();
     const others=dumpReady().filter(c=>c.n!==n);
     $("#app").innerHTML=`${head(last?` · zuletzt ${awZahl(last.p)} von ${last.max}`:"")}
-      <div class="block"><p class="small" style="margin:0"><b>Auftrag:</b> Schreib alles auf, was du zu dieser Sitzung noch weißt: Begriffe, Autoren, Modelle, Zusammenhänge. Je Gedanke eine Zeile, Stichworte reichen. Nicht nachschauen.</p>
+      <div class="block"><p class="small" style="margin:0"><b>Auftrag:</b> Schreib alles auf, was du zu ${AW_EINH} noch weißt: Begriffe, Namen, Modelle, Zusammenhänge. Je Gedanke eine Zeile, Stichworte reichen. Nicht nachschauen.</p>
         <p class="small muted" style="margin:6px 0 0">Die Uhr startet, wenn du losschreibst. Nach ${min} Minuten ist Schluss und die App wertet aus.</p></div>
       <div class="etop"><span class="small muted">${min} Minuten</span><span class="clock" id="dtime">${mmss(left())}</span></div>
       <div class="essay"><textarea id="dt" style="min-height:14rem" placeholder="Alles, was dir einfällt …">${esc(D.text)}</textarea><p class="wc" id="dwc">${wordCount(D.text)} Wörter</p></div>
-      <div class="row" style="margin-top:8px"><button class="btn" id="dDone">Fertig, auswerten</button>${others.length&&!D.t0?`<button class="btn ghost" id="dOther">Andere Sitzung</button>`:""}</div>`;
-    const ta=$("#dt"); attachDictation(ta);
+      <div class="row" style="margin-top:8px"><button class="btn" id="dDone">Fertig, auswerten</button>${others.length&&!D.t0?`<button class="btn ghost" id="dOther">${AW_ANDER}</button>`:""}</div>`;
+    const ta=$("#dt"); if(typeof attachDictation==="function") attachDictation(ta);
     const uhr=()=>{ clearInterval(dumpTimer); dumpTimer=setInterval(()=>{ const c=$("#dtime"); if(!c||view!=="dump"){ clearInterval(dumpTimer); return; } const l=left(); c.textContent=mmss(l); c.classList.toggle("knapp",l<30000); if(l<=0) fertig(true); },250); };
     ta.oninput=e=>{ if(D.phase!=="write") return; if(D.t0&&left()<=0){ fertig(true); return; } D.text=e.target.value; if(!D.t0&&D.text.trim()){ D.t0=Date.now(); const o=$("#dOther"); if(o) o.remove(); uhr(); } $("#dwc").textContent=wordCount(D.text)+" Wörter"; lsSet(DUMP_LAUF,JSON.stringify({n,t0:D.t0||Date.now(),text:D.text})); };
     $("#dDone").onclick=()=>fertig(false);
@@ -4399,9 +4441,9 @@ function renderDump(){
     const sitzt=R.P.map((x,i)=>[i,x]).filter(([,x])=>x===2).map(([i])=>L[i].t), satz=[sitzt.length?`<b>Sitzt:</b> ${sitzt.slice(0,3).map(t=>"„"+t+"“").join(", ")}.`:"", M.length?`<b>Als Nächstes:</b> ${M.slice(0,2).map(i=>"„"+L[i].t+"“").join(", ")}.`:"Alle Themen waren dabei."].filter(Boolean).join(" ");
     const thema=i=>`<button class="titem aw-m" data-li="${i}"><span class="t">${L[i].t}</span><span class="d">${inl(awKern(n,i))}</span></button>`, halb=R.P.map((x,i)=>[i,x]).filter(([,x])=>x===1).map(([i])=>i);
     $("#app").innerHTML=`${head(leer?"":` · ${R.w} Wörter in ${minu===1?"1 Minute":minu+" Minuten"}${D.um?", Zeit um":""}`)}
-      ${leer?`<div class="block"><p style="margin:0">Du hast nichts aufgeschrieben, darum gibt es nichts auszuwerten. Unten steht, worum es in der Sitzung geht.</p></div>`:awKopf(awUrteil(q),q,p,R.P.length,"Themen",satz)}
+      ${leer?`<div class="block"><p style="margin:0">Du hast nichts aufgeschrieben, darum gibt es nichts auszuwerten. Unten steht, worum es in ${AW_EINH} geht.</p></div>`:awKopf(awUrteil(q),q,p,R.P.length,"Themen",satz)}
       ${leer?"":`<section class="block"><h3>Deine Aussagen</h3>${R.A.map((s,i)=>{ const v=R.A[i-1], th=x=>x&&x.li.length&&(x.man||x.u)!=="nein"?x.li[0][0]:-1; return awSatzHTML(s,i,n,th(s)>=0&&th(s)===th(v)); }).join("")}</section>${awFixHTML(R.fix)}`}
-      ${M.length?`<section class="block"><h3>${leer?"Die Themen der Sitzung":"Das fehlte noch"}</h3><div class="tlist">${M.slice(0,4).map(thema).join("")}</div>${M.length>4?`<details class="tief"><summary><span class="tt">Weitere ${M.length-4} Themen</span></summary><div class="tlist">${M.slice(4).map(thema).join("")}</div></details>`:""}</section>`:""}
+      ${M.length?`<section class="block"><h3>${leer?"Die Themen":"Das fehlte noch"}</h3><div class="tlist">${M.slice(0,4).map(thema).join("")}</div>${M.length>4?`<details class="tief"><summary><span class="tt">Weitere ${M.length-4} Themen</span></summary><div class="tlist">${M.slice(4).map(thema).join("")}</div></details>`:""}</section>`:""}
       ${halb.length&&!leer?`<section class="block"><h3>Angerissen, da geht mehr</h3><div class="tlist">${halb.map(thema).join("")}</div></section>`:""}
       <div class="row" style="margin-bottom:6px">${sess?(leer?"":sessBtn()):`<button class="btn" id="dAus">Fertig</button>`}<button class="btn ghost" id="dNeu">Noch einmal schreiben</button></div>
       ${leer?"":`<button class="qlink" id="dCl">Für Claude kopieren</button><div id="dCopy"></div><p class="small muted aw-hin">Die App urteilt nach den Karten und Lektionen, ohne KI. Liegt sie daneben, tippe auf das Zeichen vor der Aussage.</p>`}`;
@@ -13685,31 +13727,14 @@ TERM_GROUPS.push(
 );
 termsReady();
 
-/* ================= Merken: Stapel für „Prüf den Stapel“ (01.01.2027, Muster Politik I) =================
-   Ein Lesezeichen auf jeder Seite, immer am selben Platz: unten neben „Aa“, beim Lernen oben rechts in der Leiste.
-   Ein Tipp (am Laptop die Taste M) merkt sich die Stelle, auf der man gerade ist: Karte, Frage, Lektion mit Abschnitt, Essay, Auswertung, Seite.
-   Ist Text markiert, gehört der markierte Satz dazu. Danach kann man in einem kleinen Zettel einen Grund antippen oder etwas dazuschreiben, muss aber nicht.
-   Gespeichert in state.stapel[schlüssel] = {t Zeit, art, id, x Titel, s Stelle, g [Gründe], n Notiz, v Ansicht}; gelöscht = {t, weg:1}, damit der
-   Geräte-Abgleich das Löschen mitnimmt. Claude liest den Stapel aus fortschritt.json (Zweig fortschritt, nur lesen).
-   Erledigt: Claude trägt den Schlüssel in STAPEL_OK ein, mit Datum und einem Satz, was sich geändert hat. Ältere Einträge mit diesem Schlüssel
-   wandern dann in der App unter „Erledigt“. Der Zweig fortschritt wird dafür nie beschrieben. */
+/* ================= Merken: was von dieser App abhängt (02.01.2027) =================
+   stapel.js ist in allen vier Apps wortgleich. Hier stehen die erledigten Stellen und die Frage „Wo bin ich gerade?“. */
 const STAPEL_OK={
  /* "karte:v1-c12":["2027-01-05","Karte geteilt, Beispiel ergänzt"] */
 };
-const SP_GRUND={falsch:"Falsch",schwer:"Zu kompliziert",unklar:"Unklar",duenn:"Zu wenig",unnoetig:"Überflüssig",ansicht:"Ansicht"};
-const SP_ART={karte:"Karte",frage:"Frage",lektion:"Lektion",essay:"Essay",wertung:"Auswertung",sitzung:"Sitzung",seite:"Seite"};
-const spTxt=h=>awPlain(h).replace(/\s+/g," ").trim();
-const spKurz=(t,n)=>{ t=spTxt(t); return t.length>n?t.slice(0,t.lastIndexOf(" ",n))+" …":t; };
-const spSlug=t=>ckNorm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
-/* Zuletzt markierter Text: Beim Tippen auf das Lesezeichen verliert der Browser die Markierung manchmal schon vorher */
-let spSel={t:"",z:0};
-document.addEventListener("selectionchange",()=>{ const s=getSelection(), a=s&&s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement); const t=s?String(s).trim():""; if(t.length>2&&a&&a.closest("#app,.sheet")) spSel={t:t.replace(/\s+/g," ").slice(0,300),z:Date.now()}; });
-const spMark=()=>{ const s=String(getSelection()||"").trim(); return (s.length>2||Date.now()-spSel.z<1500)?spSel.t:""; };
-/* Abschnitt, der gerade oben auf dem Bildschirm steht */
-function spAbschnitt(root){ const H=[...root.querySelectorAll("h2,h3,.merkt,.tief>summary .tt")].filter(h=>h.offsetParent); let b=null; H.forEach(h=>{ if(h.getBoundingClientRect().top<window.innerHeight*.45) b=h; }); return b?spKurz(b.textContent,80):""; }
 /* Wo bin ich gerade? */
 function stapelHier(){
-  const m=spMark(), mk=m?`Markiert: „${m}“`:"", sh=document.querySelector(".sheet .lsheet"), mach=(art,id,x,s,extra)=>({key:art+":"+id+(m?"#"+spSlug(m):extra?"#"+spSlug(extra):""),art,id,x,s:mk||s||""});
+  const mach=spMach, sh=document.querySelector(".sheet .lsheet");
   if(sh){ const t=sh.querySelector("h2").textContent, L=Object.entries(LESSONS).flatMap(([n,l])=>l.map(x=>({n:+n,x}))).find(o=>spTxt(o.x.t)===spTxt(t)); if(L) return mach("lektion",L.x.id,`${chLabel(L.n)}: ${spTxt(t)}`,""); }
   if(view==="cards"&&cur.deck&&cur.deck[cur.ci]){ const c=cur.deck[cur.ci]; return mach("karte",c.id,spKurz(c.f,140),cur.flip?"Rückseite":"Vorderseite"); }
   if(view==="recall"&&cur.rq&&cur.rq.list[cur.rq.i]){ const q=cur.rq.list[cur.rq.i]; return mach("frage",q.id,`${chLabel(q.n)}: ${spKurz(q.c.q,140)}`,cur.rq.ans===undefined?"":`gewählt: ${cur.rq.ans<0?"weiß ich nicht":spKurz(q.c.o[cur.rq.ans],80)}`); }
@@ -13722,12 +13747,37 @@ function stapelHier(){
   if(view==="chapter"&&cur.ch) return mach("sitzung",String(cur.ch),`${chLabel(cur.ch)}: ${chOf(cur.ch).title}`,spAbschnitt($("#app"))?`bei „${spAbschnitt($("#app"))}“`:"");
   const a=spAbschnitt($("#app")); return mach("seite",view,({home:"Lernpfad",practice:"Üben",stats:"Statistik",terms:"Begriffe"})[view]||"Seite",a?`bei „${a}“`:"",a);
 }
+
+/* ================= Merken: Stapel für „Prüf den Stapel“ (01.01.2027, wortgleich in allen vier Apps) =================
+   Ein Lesezeichen auf jeder Seite, immer am selben Platz: unten neben „Aa“, beim Lernen oben rechts in der Leiste.
+   Ein Tipp (am Laptop die Taste M) merkt sich die Stelle, auf der man gerade ist: Karte, Frage, Lektion mit Abschnitt, Essay, Auswertung, Seite.
+   Ist Text markiert, gehört der markierte Satz dazu. Danach kann man in einem kleinen Zettel einen Grund antippen oder etwas dazuschreiben, muss aber nicht.
+   Gespeichert in state.stapel[schlüssel] = {t Zeit, art, id, x Titel, s Stelle, g [Gründe], n Notiz, v Ansicht}; gelöscht = {t, weg:1}, damit der
+   Geräte-Abgleich das Löschen mitnimmt. Claude liest den Stapel aus fortschritt.json (Zweig fortschritt, nur lesen).
+   Was von der App abhängt (stapelHier: wo bin ich gerade?) und STAPEL_OK stehen in stapel_app.js.
+   Erledigt: Claude trägt den Schlüssel in STAPEL_OK ein, mit Datum und einem Satz, was sich geändert hat. Ältere Einträge mit diesem Schlüssel
+   wandern dann in der App unter „Erledigt“. Der Zweig fortschritt wird dafür nie beschrieben. */
+const SP_GRUND={falsch:"Falsch",schwer:"Zu kompliziert",unklar:"Unklar",duenn:"Zu wenig",unnoetig:"Überflüssig",ansicht:"Ansicht"};
+const SP_ART={karte:"Karte",frage:"Frage",lektion:"Lektion",essay:"Essay",aufgabe:"Aufgabe",wertung:"Auswertung",sitzung:"Sitzung",seite:"Seite"};
+const spTxt=h=>awPlain(h).replace(/\s+/g," ").trim();
+const spKurz=(t,n)=>{ t=spTxt(t); return t.length>n?t.slice(0,t.lastIndexOf(" ",n))+" …":t; };
+const spSlug=t=>ckNorm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+/* Zuletzt markierter Text: Beim Tippen auf das Lesezeichen verliert der Browser die Markierung manchmal schon vorher */
+let spSel={t:"",z:0};
+document.addEventListener("selectionchange",()=>{ const s=getSelection(), a=s&&s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement); const t=s?String(s).trim():""; if(t.length>2&&a&&a.closest("#app,.sheet")) spSel={t:t.replace(/\s+/g," ").slice(0,300),z:Date.now()}; });
+const spMark=()=>{ const s=String(getSelection()||"").trim(); return (s.length>2||Date.now()-spSel.z<1500)?spSel.t:""; };
+/* Abschnitt, der gerade oben auf dem Bildschirm steht */
+function spAbschnitt(root){ const H=[...root.querySelectorAll("h2,h3,.merkt,.tief>summary .tt")].filter(h=>h.offsetParent); let b=null; H.forEach(h=>{ if(h.getBoundingClientRect().top<window.innerHeight*.45) b=h; }); return b?spKurz(b.textContent,80):""; }
+/* Eintrag bauen. Ist Text markiert, gehört er zur Stelle */
+function spMach(art,id,x,s,extra){ const m=spMark(); return {key:art+":"+id+(m?"#"+spSlug(m):extra?"#"+spSlug(extra):""),art,id,x,s:m?`Markiert: „${m}“`:s||""}; }
+const spBei=()=>{ const a=spAbschnitt($("#app")); return a?`bei „${a}“`:""; };
+const spSeite=(v,N)=>{ const a=spAbschnitt($("#app")); return spMach("seite",v,N[v]||"Seite",a?`bei „${a}“`:"",a); };
 const spOk=(k,e)=>{ const o=STAPEL_OK[k]; return o&&e.t<new Date(o[0]+"T23:59:59").getTime()?o:null; };
 const spDa=k=>{ const e=(state.stapel||{})[k]; return e&&!e.weg&&!spOk(k,e)?e:null; };
-const stapelListe=()=>Object.entries(state.stapel||{}).filter(([k])=>spDa(k)).sort((a,b)=>b[1].t-a[1].t);
+const stapelListe=()=>Object.entries(state.stapel||{}).filter(([k,e])=>spDa(k)&&(typeof spSicht!=="function"||spSicht(e))).sort((a,b)=>b[1].t-a[1].t);
 function spSetzen(k,e){ state.stapel[k]=Object.assign(e,{t:Date.now()}); save(); spKnopf(); }
 /* Antippen: merken bzw. Zettel der schon gemerkten Stelle öffnen */
-function stapelTipp(){ if(document.getElementById("spz")){ spZu(); return; } const h=stapelHier(), da=spDa(h.key); if(!da) spSetzen(h.key,{art:h.art,id:h.id,x:h.x,s:h.s,g:[],n:"",v:view}); spSel.z=0; spZettel(h.key,!da); }
+function stapelTipp(){ if(document.getElementById("spz")){ spZu(); return; } const h=stapelHier(), da=spDa(h.key); if(!da) spSetzen(h.key,Object.assign({art:h.art,id:h.id,x:h.x,s:h.s,g:[],n:"",v:view},h.c?{c:h.c}:{})); spSel.z=0; spZettel(h.key,!da); }
 /* Von der Auswertung: geänderte Wertung still mitnehmen */
 let spGesagt=false;
 function stapelAuto(id,x,s,zurueck){ const k="wertung:"+id+"#"+spSlug(x+" "+s.replace(/Talib:.*$/,"")); if(zurueck){ if(spDa(k)) spSetzen(k,{weg:1}); return; } spSetzen(k,{art:"wertung",id,x:spKurz(x,160),s:s.slice(0,300),g:["falsch"],n:"",v:view}); toast(spGesagt?"Geändert":"Geändert und für Claude gemerkt"); spGesagt=true; }
@@ -13757,15 +13807,15 @@ function spKnopf(){ let on=false; try{ on=!!spDa(stapelHier().key); }catch(e){} 
   new MutationObserver(spaeter).observe(document.getElementById("app"),{childList:true}); new MutationObserver(spaeter).observe(document.getElementById("sessbar"),{childList:true});
   /* Nach dem Zeichnen der Lernleiste (status.js) */
   const fb=new MutationObserver(spaeter), warte=()=>{ const f=document.getElementById("focusbar"); if(f) fb.observe(f,{childList:true}); else requestAnimationFrame(warte); }; warte();
-  let roll=0; window.addEventListener("scroll",()=>{ if(view!=="lesson"||roll) return; roll=setTimeout(()=>{ roll=0; spKnopf(); },250); },{passive:true});
+  let roll=0; window.addEventListener("scroll",()=>{ if(!["lesson","lekt"].includes(view)||roll) return; roll=setTimeout(()=>{ roll=0; spKnopf(); },250); },{passive:true});
   /* Anderswo tippen schließt den Zettel */
   document.addEventListener("pointerdown",e=>{ if(document.getElementById("spz")&&!e.target.closest("#spz,.mk")){ spZu(); e.stopPropagation(); window.__noClick=Date.now(); } },true);
   document.addEventListener("keydown",e=>{ if((e.key==="m"||e.key==="M")&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target.closest&&e.target.closest("textarea,input,select"))){ e.preventDefault(); stapelTipp(); } });
 })();
 /* Statistik: der Stapel und was Claude daraus gemacht hat */
-const stapelText=L=>`Prüf den Stapel (Politik I, ${L.length} ${L.length===1?"Stelle":"Stellen"}).\n\n${L.map(([k,e],i)=>`${i+1}. ${SP_ART[e.art]||e.art} [${k}]: ${e.x}${e.s?"\n   Stelle: "+e.s:""}${(e.g||[]).length?"\n   Grund: "+e.g.map(g=>SP_GRUND[g]||g).join(", "):""}${e.n?"\n   Notiz: "+e.n:""}`).join("\n")}\n\nLies die Regel „Prüf den Stapel“ in der CLAUDE.md, behebe die Stellen und such nach ähnlichen Fällen.`;
+const stapelText=L=>`Prüf den Stapel (${APP.name}, ${L.length} ${L.length===1?"Stelle":"Stellen"}).\n\n${L.map(([k,e],i)=>`${i+1}. ${SP_ART[e.art]||e.art} [${k}]: ${e.x}${e.s?"\n   Stelle: "+e.s:""}${(e.g||[]).length?"\n   Grund: "+e.g.map(g=>SP_GRUND[g]||g).join(", "):""}${e.n?"\n   Notiz: "+e.n:""}`).join("\n")}\n\nLies die Regel „Prüf den Stapel“ in der CLAUDE.md, behebe die Stellen und such nach ähnlichen Fällen.`;
 function stapelBlock(){
-  const L=stapelListe(), OK=Object.entries(state.stapel||{}).filter(([k,e])=>!e.weg&&spOk(k,e)).map(([k,e])=>[k,e,spOk(k,e)]).sort((a,b)=>a[2][0]<b[2][0]?1:-1).slice(0,12);
+  const L=stapelListe(), OK=Object.entries(state.stapel||{}).filter(([k,e])=>!e.weg&&spOk(k,e)&&(typeof spSicht!=="function"||spSicht(e))).map(([k,e])=>[k,e,spOk(k,e)]).sort((a,b)=>a[2][0]<b[2][0]?1:-1).slice(0,12);
   return `<div class="block" id="stapel"><h3>Stapel für Claude</h3>${L.length?`<p class="small muted" style="margin:0 0 4px">Schreib im Projekt „Prüf den Stapel“.${ghToken?"":" Dieses Gerät ist nicht verbunden, darum bitte kopieren und mitschicken."}</p>
     <div class="tlist">${L.map(([k,e])=>`<button class="titem" data-sp="${esc(k)}"><span class="t">${esc(e.x)}</span><span class="d">${[SP_ART[e.art],e.s,(e.g||[]).map(g=>SP_GRUND[g]).filter(Boolean).join(", "),e.n].filter(Boolean).map(esc).join(" · ")}</span></button>`).join("")}</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost small" id="spCopy">Stapel kopieren</button></div><div id="spBox"></div>`
@@ -13798,7 +13848,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load", ()=>navigator.
    Beim Start lädt die App eine neue Version sofort. Beim Zurückkehren nur, wenn gerade nichts läuft;
    mitten in Karten, Aufgaben oder Probeklausur erscheint stattdessen ein Hinweis zum Antippen. Der Lernstand liegt im Gerät und wird vorher abgeglichen. */
 (function(){
-  var V="085fda048b4b", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline"];
+  var V="f8d3bd31c4ca", BUSY=["task","exam","essay","graph","kurz","lesson","cards","kreuz","recall","who","outline","dump"];
   function busy(){ try{ return BUSY.indexOf(view)>=0; }catch(e){ return false; } }
   function syncing(){ try{ return !!(pushTimer||pushing); }catch(e){ return false; } }
   function reload(t){ try{ sessionStorage.setItem("upd-"+t,"1"); }catch(e){} location.replace(location.pathname+"?v="+t+location.hash); }

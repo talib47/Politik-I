@@ -32,3 +32,5 @@ button.aw-i:active svg{transform:scale(.88)}
 .aw-fix span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 .aw-m .d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .aw-hin{margin:12px 0 20px}
+.aw-in{margin-top:12px} .aw-in>.aw-z:first-child{border-top:0}
+p+.essaytext{margin-top:10px}
